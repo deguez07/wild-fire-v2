@@ -1216,11 +1216,31 @@ static const struct TrainerMonNoItemDefaultMoves sParty_CamperDrew[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_PicnickerDiana[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_PicnickerDiana[] = {
     {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_GOLDEEN,
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_CASTFORM,
+        .moves = {MOVE_WEATHER_BALL, MOVE_RAIN_DANCE, MOVE_SHADOW_BALL, MOVE_THUNDERBOLT},
+    },
+    {
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_KADABRA,
+        .moves = {MOVE_PSYCHIC, MOVE_THUNDER_PUNCH, MOVE_FIRE_PUNCH, MOVE_ICE_PUNCH},
+    },
+    {
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_AZUMARILL,
+        .moves = {MOVE_SURF, MOVE_BODY_SLAM, MOVE_PERISH_SONG, MOVE_NONE},
+        .abilityNum = 1,
+    },
+    {
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_METANG,
+        .moves = {MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_METAL_CLAW, MOVE_ROCK_SLIDE},
     },
 };
 
@@ -2598,16 +2618,30 @@ static const struct TrainerMonNoItemDefaultMoves sParty_FishermanAndrew[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_SwimmerMaleLuis[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_SwimmerMaleLuis[] = {
     {
-        .iv = 0,
-        .lvl = 16,
-        .species = SPECIES_HORSEA,
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_MARSHTOMP,
+        .moves = {MOVE_SURF, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_NONE},
     },
     {
-        .iv = 0,
-        .lvl = 16,
-        .species = SPECIES_SHELLDER,
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_DRAGONAIR,
+        .moves = {MOVE_THUNDERBOLT, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_WATERFALL},
+    },
+    {
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_WARTORTLE,
+        .moves = {MOVE_SURF, MOVE_WATERFALL, MOVE_ICE_BEAM, MOVE_NONE},
+    },
+    {
+        .iv = 255,
+        .lvl = 31,
+        .species = SPECIES_LUNATONE,
+        .moves = {MOVE_PSYCHIC, MOVE_ROCK_SLIDE, MOVE_NONE, MOVE_NONE},
     },
 };
 
@@ -5948,16 +5982,41 @@ static const struct TrainerMonNoItemCustomMoves sParty_LeaderBrock[] = {
 
 static const struct TrainerMonNoItemCustomMoves sParty_LeaderMisty[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_STARYU,
-        .moves = {MOVE_TACKLE, MOVE_HARDEN, MOVE_RECOVER, MOVE_WATER_PULSE},
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_KINGDRA,
+        .moves = {MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_DRAGON_BREATH, MOVE_RAIN_DANCE},
     },
     {
-        .iv = 0,
-        .lvl = 21,
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_SNORLAX,
+        .moves = {MOVE_SHADOW_BALL, MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE},
+    },
+    {
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_LANTURN,
+        .moves = {MOVE_THUNDERBOLT, MOVE_WATERFALL, MOVE_CONFUSE_RAY, MOVE_THUNDER_WAVE},
+    },
+    {
+        .iv = 255,
+        .lvl = 33,
         .species = SPECIES_STARMIE,
-        .moves = {MOVE_SWIFT, MOVE_RECOVER, MOVE_RAPID_SPIN, MOVE_WATER_PULSE},
+        .moves = {MOVE_THUNDERBOLT, MOVE_HYDRO_PUMP, MOVE_ICE_BEAM, MOVE_THUNDER_WAVE},
+        .abilityNum = 1,
+    },
+    {
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_WHISCASH,
+        .moves = {MOVE_HYDRO_PUMP, MOVE_EARTHQUAKE, MOVE_RAIN_DANCE, MOVE_NONE},
+    },
+    {
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_SLOWKING,
+        .moves = {MOVE_HYDRO_PUMP, MOVE_PSYCHIC, MOVE_FLAMETHROWER, MOVE_ICE_BEAM},
     },
 };
 

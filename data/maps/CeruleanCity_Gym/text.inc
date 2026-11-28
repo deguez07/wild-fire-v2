@@ -90,3 +90,14 @@ CeruleanCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+CeruleanCity_Gym_Text_MistyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CeruleanCity_Gym_Text_DianaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CeruleanCity_Gym_Text_LuisNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

@@ -313,6 +313,41 @@ Not rematchable.
 | 4 | Dratini | Ice Beam, Thunderbolt, Flamethrower, Waterfall |
 | 5 | Kadabra | Psychic, ThunderPunch, Ice Punch, Fire Punch |
 
+## Cerulean City Gym
+
+All are double battles with IVs 255 (31 in every stat) and EVs 0. No held items.
+Luis and Diana are AI level 7; Misty is AI level 8 and carries one Super Potion.
+Abilities are the species' first ability unless noted.
+
+### Swimmer Luis (`TRAINER_SWIMMER_MALE_LUIS`) - all level 31
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Marshtomp | Surf, Waterfall, Earthquake |
+| 2 | Dragonair | Thunderbolt, Ice Beam, Fire Blast, Waterfall |
+| 3 | Wartortle | Surf, Waterfall, Ice Beam |
+| 4 | Lunatone | Psychic, Rock Slide |
+
+### Picnicker Diana (`TRAINER_PICNICKER_DIANA`) - all level 31
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Castform | Weather Ball, Rain Dance, Shadow Ball, Thunderbolt |
+| 2 | Kadabra | Psychic, Thunder Punch, Fire Punch, Ice Punch |
+| 3 | Azumarill (Huge Power) | Surf, Body Slam, Perish Song |
+| 4 | Metang | Earthquake, Shadow Ball, Metal Claw, Rock Slide |
+
+### Leader Misty (`TRAINER_LEADER_MISTY`) - all level 33
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Kingdra | Hydro Pump, Ice Beam, Dragon Breath, Rain Dance |
+| 2 | Snorlax | Shadow Ball, Body Slam, Earthquake, Rock Slide |
+| 3 | Lanturn | Thunderbolt, Waterfall, Confuse Ray, Thunder Wave |
+| 4 | Starmie (Natural Cure) | Thunderbolt, Hydro Pump, Ice Beam, Thunder Wave |
+| 5 | Whiscash | Hydro Pump, Earthquake, Rain Dance |
+| 6 | Slowking | Hydro Pump, Psychic, Flamethrower, Ice Beam |
+
 ## Route 24
 
 All are double battles, IVs 0, default movesets, no items. AI level 5, except the Rocket Grunt (7).
