@@ -98,3 +98,27 @@ Route24_Text_CaleDefeat::
 
 Route24_Text_CalePostBattle::
     .string "I did my best. I have no regrets!$"
+
+Route24_Text_TimmyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route24_Text_CaleNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route24_Text_ReliNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route24_Text_AliNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route24_Text_ShaneNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route24_Text_EthanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

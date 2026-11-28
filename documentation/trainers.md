@@ -297,3 +297,87 @@ Robby, Iris, Kent, Josh, Marcos, Miriam; B2F Grunt 2, Grunt 1, Miguel, Grunt 3, 
 | 2 | Minun |
 | 3 | Lickitung |
 | 4 | Mightyena |
+
+## Cerulean City
+
+### Rival Terry (`TRAINER_RIVAL_CERULEAN_SQUIRTLE` / `_BULBASAUR` / `_CHARMANDER`) - all level 23
+
+Double battle, AI level 7, IVs 100, no items. The three trainer IDs (one per starter) share the same team.
+Not rematchable.
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Ivysaur | Giga Drain, Sludge Bomb, Sleep Powder |
+| 2 | Charmeleon | Flamethrower, Dragon Rage, Dragon Claw |
+| 3 | Wartortle | Surf, Waterfall, Ice Beam |
+| 4 | Dratini | Ice Beam, Thunderbolt, Flamethrower, Waterfall |
+| 5 | Kadabra | Psychic, ThunderPunch, Ice Punch, Fire Punch |
+
+## Route 24
+
+All are double battles, IVs 0, default movesets, no items. AI level 5, except the Rocket Grunt (7).
+All except the Rocket Grunt are rematchable with the VS Seeker (see `sRematches` in
+`src/vs_seeker.c`); a rematch uses the same team.
+
+### Bug Catcher Cale (`TRAINER_BUG_CATCHER_CALE`) - all level 22
+
+| # | Pokemon |
+|---|---------|
+| 1 | Cacnea |
+| 2 | Shuppet |
+| 3 | Exeggcute |
+| 4 | Mawile |
+
+### Lass Ali (`TRAINER_LASS_ALI`) - all level 23
+
+| # | Pokemon |
+|---|---------|
+| 1 | Slowpoke |
+| 2 | Drowzee |
+| 3 | Murkrow |
+| 4 | Gligar |
+
+### Youngster Timmy (`TRAINER_YOUNGSTER_TIMMY`) - all level 23
+
+| # | Pokemon |
+|---|---------|
+| 1 | Raticate |
+| 2 | Nidorino |
+| 3 | Haunter |
+| 4 | Dunsparce |
+
+### Lass Reli (`TRAINER_LASS_RELI`) - all level 24
+
+| # | Pokemon |
+|---|---------|
+| 1 | Vigoroth |
+| 2 | Loudred |
+| 3 | Vibrava |
+| 4 | Lickitung |
+
+### Camper Ethan (`TRAINER_CAMPER_ETHAN`) - all level 24
+
+| # | Pokemon |
+|---|---------|
+| 1 | Parasect |
+| 2 | Linoone |
+| 3 | Sealeo |
+| 4 | Porygon |
+
+### Rocket Grunt (`TRAINER_TEAM_ROCKET_GRUNT_6`) - all level 26
+
+| # | Pokemon |
+|---|---------|
+| 1 | Mightyena |
+| 2 | Sneasel |
+| 3 | Kecleon |
+| 4 | Ariados |
+
+### Camper Shane (`TRAINER_CAMPER_SHANE`) - all level 25
+
+| # | Pokemon |
+|---|---------|
+| 1 | Clefable |
+| 2 | Poliwhirl |
+| 3 | Gloom |
+| 4 | Ledian |

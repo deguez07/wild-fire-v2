@@ -68,11 +68,14 @@ enum {
 // For the second argument of GetMoveTarget, when no target override is needed
 #define NO_TARGET_OVERRIDE 0
 
+// Trainer EVs: always check that each Pokemon's `evs` total is 510 or less
+// (MAX_TOTAL_EVS). The game does not enforce this for trainer parties.
 struct TrainerMonNoItemDefaultMoves
 {
     u16 iv;
     u8 lvl;
     u16 species;
+    u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
 };
 
 struct TrainerMonItemDefaultMoves
@@ -81,6 +84,7 @@ struct TrainerMonItemDefaultMoves
     u8 lvl;
     u16 species;
     u16 heldItem;
+    u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
 };
 
 struct TrainerMonNoItemCustomMoves
@@ -89,6 +93,7 @@ struct TrainerMonNoItemCustomMoves
     u8 lvl;
     u16 species;
     u16 moves[MAX_MON_MOVES];
+    u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
 };
 
 struct TrainerMonItemCustomMoves
@@ -98,6 +103,7 @@ struct TrainerMonItemCustomMoves
     u16 species;
     u16 heldItem;
     u16 moves[MAX_MON_MOVES];
+    u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
 };
 
 #define NO_ITEM_DEFAULT_MOVES(party) { .NoItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = 0
