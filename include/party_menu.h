@@ -47,8 +47,6 @@ void SpriteCB_BounceConfirmCancelButton(u8 spriteId, u8 spriteId2, u8 animNum);
 void CB2_SelectBagItemToGive(void);
 void CB2_GiveHoldItem(void);
 bool8 FieldCallback_PrepareFadeInFromMenu(void);
-void CB2_ReturnToPartyMenuFromFlyMap(void);
-void SetUsedFlyQuestLogEvent(const u8 *healLocCtrlData);
 void CB2_ShowPartyMenuForItemUse(void);
 void ItemUseCB_Medicine(u8 taskId, TaskFunc func);
 void ItemUseCB_ReduceEV(u8 taskId, TaskFunc func);
@@ -56,7 +54,6 @@ void ItemUseCB_MedicineStep(u8 taskId, TaskFunc func);
 void ItemUseCB_TryRestorePP(u8 taskId, TaskFunc func);
 void ItemUseCB_PPUp(u8 taskId, TaskFunc func);
 u16 ItemIdToBattleMoveId(u16 item);
-bool8 IsMoveHm(u16 move);
 bool8 MonKnowsMove(struct Pokemon *mon, u16 move);
 void ItemUseCB_TMHM(u8 taskId, TaskFunc func);
 void ItemUseCB_RareCandy(u8 taskId, TaskFunc func);
@@ -83,5 +80,7 @@ u8 GetPartyIdFromBattlePartyId(u8 battlePartyId);
 void ShowPartyMenuToShowcaseMultiBattleParty(void);
 void ChooseMonForDaycare(void);
 void ChoosePartyMonByMenuType(u8 menuType);
+bool8 CanUseFieldMoveItem(u8 fieldMove);
+bool8 SetUpFieldMoveFromKeyItem(u8 fieldMove);
 
 #endif // GUARD_PARTY_MENU_H

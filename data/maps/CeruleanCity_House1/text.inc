@@ -14,10 +14,8 @@ CeruleanCity_House1_Text_ComeVisitAnytime::
     .string "Come visit me anytime you wish.$"
 
 CeruleanCity_House1_Text_AttackStatFlash::
-    .string "The ATTACK stat of all your\n"
-    .string "POKéMON increases a little bit.\p"
-    .string "It also lets you use the move\n"
-    .string "FLASH outside of battle.$"
+    .string "It lets you use the FLASHLIGHT\n"
+    .string "to light up dark caves.$"
 
 CeruleanCity_House1_Text_ObeyLv30Cut::
     .string "POKéMON up to Lv. 30 will obey\n"
@@ -26,14 +24,12 @@ CeruleanCity_House1_Text_ObeyLv30Cut::
     .string "obtain in trades.\p"
     .string "POKéMON of higher levels will\n"
     .string "be unruly in battle, however.\p"
-    .string "It also lets you use the move\n"
-    .string "CUT outside of battle.$"
+    .string "It also lets you use\n"
+    .string "the CHAINSAW.$"
 
 CeruleanCity_House1_Text_SpeedStatFly::
-    .string "The SPEED stat of all your\n"
-    .string "POKéMON increases a little bit.\p"
-    .string "It also lets you use the move\n"
-    .string "FLY outside of battle.$"
+    .string "It lets you use the FLIGHT PASS\n"
+    .string "to ride the flying taxi.$"
 
 CeruleanCity_House1_Text_ObeyLv50Strength::
     .string "POKéMON up to Lv. 50 will obey\n"
@@ -42,14 +38,12 @@ CeruleanCity_House1_Text_ObeyLv50Strength::
     .string "obtain in trades.\p"
     .string "POKéMON of higher levels will\n"
     .string "be unruly in battle, however.\p"
-    .string "It also lets you use the move\n"
-    .string "STRENGTH outside of battle.$"
+    .string "It also lets you use\n"
+    .string "the EXOSKELETON.$"
 
 CeruleanCity_House1_Text_DefenseStatSurf::
-    .string "The DEFENSE stat of all your\n"
-    .string "POKéMON increases a little bit.\p"
-    .string "It also lets you use the move\n"
-    .string "SURF outside of battle.$"
+    .string "It lets you use the KYOGRE BOAT\n"
+    .string "to travel across the water.$"
 
 CeruleanCity_House1_Text_ObeyLv70RockSmash::
     .string "POKéMON up to Lv. 70 will obey\n"
@@ -58,14 +52,12 @@ CeruleanCity_House1_Text_ObeyLv70RockSmash::
     .string "obtain in trades.\p"
     .string "POKéMON of higher levels will\n"
     .string "be unruly in battle, however.\p"
-    .string "It also lets you use the move\n"
-    .string "ROCK SMASH outside of battle.$"
+    .string "It also lets you use\n"
+    .string "the IRON GLOVES.$"
 
 CeruleanCity_House1_Text_SpStatsWaterfall::
-    .string "The SP. ATK and SP. DEF stats of\n"
-    .string "all your POKéMON rise a little bit.\p"
-    .string "It also lets you use the move\n"
-    .string "WATERFALL outside of battle.$"
+    .string "It lets you use the AQUA\n"
+    .string "ASCENDER to climb waterfalls.$"
 
 CeruleanCity_House1_Text_AllMonsWillObeyYou::
     .string "All POKéMON will obey you!$"

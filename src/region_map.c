@@ -282,6 +282,7 @@ static EWRAM_DATA struct SwitchMapMenu * sSwitchMapMenu = NULL;
 static EWRAM_DATA struct DungeonMapPreview * sDungeonMapPreview = NULL;
 static EWRAM_DATA struct MapOpenCloseAnim * sMapOpenCloseAnim = NULL;
 static EWRAM_DATA struct MapCursor * sMapCursor = NULL;
+static EWRAM_DATA MainCallback sFlyMapCancelCallback = NULL;
 static EWRAM_DATA struct PlayerIcon * sPlayerIcon = NULL;
 static EWRAM_DATA struct MapIcons * sMapIcons = NULL;
 static EWRAM_DATA struct RegionMapGpuRegs * sRegionMapGpuRegs[3] = {};
@@ -3870,6 +3871,13 @@ static void ClearOrDrawTopBar(bool8 clear)
     }
 }
 
+// Opens the fly map from the FLIGHT PASS. Backing out of the map returns to cancelCallback.
+void OpenFlyMapWithCancelCB(MainCallback cancelCallback)
+{
+    sFlyMapCancelCallback = cancelCallback;
+    SetMainCallback2(CB2_OpenFlyMap);
+}
+
 void CB2_OpenFlyMap(void)
 {
     InitFlyMap();
@@ -4015,8 +4023,10 @@ static void FreeFlyMap(u8 taskId)
     FreeAllWindowBuffers();
     if (sFlyMap->selectedDestination == TRUE)
         SetMainCallback2(CB2_ReturnToField);
+    else if (sFlyMapCancelCallback != NULL)
+        SetMainCallback2(sFlyMapCancelCallback);
     else
-        SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
+        SetMainCallback2(CB2_ReturnToField);
     FREE_IF_NOT_NULL(sFlyMap);
 }
 
@@ -4026,7 +4036,6 @@ static void SetFlyWarpDestination(u16 mapsec)
     if (sMapFlyDestinations[idx][2])
     {
         SetWarpDestinationToHealLocation(sMapFlyDestinations[idx][2]);
-        SetUsedFlyQuestLogEvent(sMapFlyDestinations[idx]);
     }
     else
     {

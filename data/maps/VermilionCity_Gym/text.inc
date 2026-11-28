@@ -16,10 +16,8 @@ VermilionCity_Gym_Text_LtSurgePostBattle::
     .string "type POKéMON!$"
 
 VermilionCity_Gym_Text_ExplainThunderBadgeTakeThis::
-    .string "The THUNDERBADGE cranks up your\n"
-    .string "POKéMON's SPEED!\p"
-    .string "It also lets your POKéMON FLY\n"
-    .string "lightning-quick anytime, kid!\p"
+    .string "The THUNDERBADGE lets you ride\n"
+    .string "the flying taxi lightning-quick!\p"
     .string "You're special, kid!\n"
     .string "Take this!$"
 

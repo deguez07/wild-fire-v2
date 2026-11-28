@@ -9,25 +9,26 @@ SSAnne_CaptainsOffice_Text_RubbedCaptainsBack::
     .string "Rub-rub…\n"
     .string "Rub-rub…$"
 
-SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut::
+SSAnne_CaptainsOffice_Text_ThankYouHaveChainsaw::
     .string "CAPTAIN: Whew! Thank you!\n"
     .string "I'm feeling much better now.\p"
-    .string "You want to see my hidden CUT\n"
-    .string "technique?\p"
-    .string "I could show you my prized CUT\n"
-    .string "technique if I weren't so ill…\p"
-    .string "I know! You can have this!\n"
-    .string "This HIDDEN MACHINE!\p"
-    .string "Teach CUT to your POKéMON, and\n"
-    .string "you can see it CUT anytime!$"
+    .string "At every port, I clear the brush\n"
+    .string "with my trusty CHAINSAW.\p"
+    .string "But I'm in no shape to use it\n"
+    .string "while I'm feeling this ill…\p"
+    .string "I know! You can have it!$"
 
-SSAnne_CaptainsOffice_Text_ObtainedHM01FromCaptain::
-    .string "{PLAYER} obtained HM01\n"
+SSAnne_CaptainsOffice_Text_ObtainedChainsawFromCaptain::
+    .string "{PLAYER} obtained a CHAINSAW\n"
     .string "from the CAPTAIN!$"
 
-SSAnne_CaptainsOffice_Text_ExplainCut::
-    .string "Using CUT, you can chop down\n"
-    .string "small trees.\p"
+SSAnne_CaptainsOffice_Text_ExplainChainsaw::
+    .string "With the CHAINSAW, you can chop\n"
+    .string "down small trees and tall grass.\p"
+    .string "Walk up to a tree to use it, or\n"
+    .string "use it from your BAG.\p"
+    .string "You'll need the CASCADEBADGE from\n"
+    .string "CERULEAN GYM to use it, though.\p"
     .string "Why not try it with the trees\n"
     .string "around VERMILION CITY?$"
 

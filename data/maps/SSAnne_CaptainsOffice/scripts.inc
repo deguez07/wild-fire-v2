@@ -3,7 +3,7 @@ SSAnne_CaptainsOffice_MapScripts::
 
 SSAnne_CaptainsOffice_EventScript_Captain::
 	lock
-	goto_if_set FLAG_GOT_HM01, SSAnne_CaptainsOffice_EventScript_AlreadyGotCut
+	goto_if_set FLAG_GOT_CHAINSAW, SSAnne_CaptainsOffice_EventScript_AlreadyGotChainsaw
 	msgbox SSAnne_CaptainsOffice_Text_CaptainIFeelSeasick
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	message SSAnne_CaptainsOffice_Text_RubbedCaptainsBack
@@ -14,16 +14,16 @@ SSAnne_CaptainsOffice_EventScript_Captain::
 	delay 50
 	applymovement LOCALID_SS_ANNE_CAPTAIN, Common_Movement_FacePlayer
 	waitmovement 0
-	msgbox SSAnne_CaptainsOffice_Text_ThankYouHaveHMForCut
-	giveitem_msg SSAnne_CaptainsOffice_Text_ObtainedHM01FromCaptain, ITEM_HM01, 1, MUS_OBTAIN_KEY_ITEM
-	msgbox SSAnne_CaptainsOffice_Text_ExplainCut
-	setflag FLAG_GOT_HM01
+	msgbox SSAnne_CaptainsOffice_Text_ThankYouHaveChainsaw
+	giveitem_msg SSAnne_CaptainsOffice_Text_ObtainedChainsawFromCaptain, ITEM_CHAINSAW, 1, MUS_OBTAIN_KEY_ITEM
+	msgbox SSAnne_CaptainsOffice_Text_ExplainChainsaw
+	setflag FLAG_GOT_CHAINSAW
 	setvar VAR_MAP_SCENE_VERMILION_CITY, 1
 	release
 	end
 
 @ Unused
-SSAnne_CaptainsOffice_EventScript_NoRoomForCut::
+SSAnne_CaptainsOffice_EventScript_NoRoomForChainsaw::
 	msgbox SSAnne_CaptainsOffice_Text_YouHaveNoRoomForThis
 	closemessage
 	applymovement LOCALID_SS_ANNE_CAPTAIN, Common_Movement_FaceOriginalDirection
@@ -31,7 +31,7 @@ SSAnne_CaptainsOffice_EventScript_NoRoomForCut::
 	release
 	end
 
-SSAnne_CaptainsOffice_EventScript_AlreadyGotCut::
+SSAnne_CaptainsOffice_EventScript_AlreadyGotChainsaw::
 	applymovement LOCALID_SS_ANNE_CAPTAIN, Common_Movement_FacePlayer
 	waitmovement 0
 	msgbox SSAnne_CaptainsOffice_Text_SSAnneWillSetSailSoon

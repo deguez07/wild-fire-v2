@@ -115,4 +115,8 @@
 #define FLDEFFOBJ_BUBBLES                  34
 #define FLDEFFOBJ_SMALL_SPARKLE            35
 
+// Passed as the "party slot" field effect argument when a field move is performed with a
+// key item (FLASHLIGHT, CHAINSAW, ...) instead of a Pokémon. Skips the Pokémon cut-in.
+#define FIELD_MOVE_USER_KEY_ITEM 0xFF
+
 #endif // GUARD_CONSTANTS_FIELD_EFFECTS_H

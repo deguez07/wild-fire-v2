@@ -1,6 +1,6 @@
 SSAnne_3F_Corridor_Text_CaptainTeachesCutToMons::
-    .string "Our CAPTAIN is a sword master.\n"
-    .string "He's awesome at using CUT.\p"
-    .string "They say he even teaches CUT\n"
-    .string "to POKéMON!$"
+    .string "Our CAPTAIN clears the brush at\n"
+    .string "every port with his CHAINSAW.\p"
+    .string "They say he might even lend it\n"
+    .string "to a helpful TRAINER!$"
 

@@ -403,6 +403,27 @@ const u32 gItemIconPalette_MachoBrace[] = INCBIN_U32("graphics/items/icon_palett
 const u32 gItemIcon_ExpShare[] = INCBIN_U32("graphics/items/icons/exp_share.4bpp.lz");
 const u32 gItemIconPalette_ExpShare[] = INCBIN_U32("graphics/items/icon_palettes/exp_share.gbapal.lz");
 
+const u32 gItemIcon_Flashlight[] = INCBIN_U32("graphics/items/icons/flashlight.4bpp.lz");
+const u32 gItemIconPalette_Flashlight[] = INCBIN_U32("graphics/items/icon_palettes/flashlight.gbapal.lz");
+
+const u32 gItemIcon_Chainsaw[] = INCBIN_U32("graphics/items/icons/chainsaw.4bpp.lz");
+const u32 gItemIconPalette_Chainsaw[] = INCBIN_U32("graphics/items/icon_palettes/chainsaw.gbapal.lz");
+
+const u32 gItemIcon_FlightPass[] = INCBIN_U32("graphics/items/icons/flight_pass.4bpp.lz");
+const u32 gItemIconPalette_FlightPass[] = INCBIN_U32("graphics/items/icon_palettes/flight_pass.gbapal.lz");
+
+const u32 gItemIcon_Exoskeleton[] = INCBIN_U32("graphics/items/icons/exoskeleton.4bpp.lz");
+const u32 gItemIconPalette_Exoskeleton[] = INCBIN_U32("graphics/items/icon_palettes/exoskeleton.gbapal.lz");
+
+const u32 gItemIcon_KyogreBoat[] = INCBIN_U32("graphics/items/icons/kyogre_boat.4bpp.lz");
+const u32 gItemIconPalette_KyogreBoat[] = INCBIN_U32("graphics/items/icon_palettes/kyogre_boat.gbapal.lz");
+
+const u32 gItemIcon_IronGloves[] = INCBIN_U32("graphics/items/icons/iron_gloves.4bpp.lz");
+const u32 gItemIconPalette_IronGloves[] = INCBIN_U32("graphics/items/icon_palettes/iron_gloves.gbapal.lz");
+
+const u32 gItemIcon_AquaAscender[] = INCBIN_U32("graphics/items/icons/aqua_ascender.4bpp.lz");
+const u32 gItemIconPalette_AquaAscender[] = INCBIN_U32("graphics/items/icon_palettes/aqua_ascender.gbapal.lz");
+
 const u32 gItemIcon_QuickClaw[] = INCBIN_U32("graphics/items/icons/quick_claw.4bpp.lz");
 const u32 gItemIconPalette_QuickClaw[] = INCBIN_U32("graphics/items/icon_palettes/quick_claw.gbapal.lz");
 

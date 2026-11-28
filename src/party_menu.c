@@ -301,8 +301,6 @@ static void Task_HandleSendMailToPCYesNoInput(u8 taskId);
 static void Task_LoseMailMessageYesNo(u8 taskId);
 static void Task_HandleLoseMailMessageYesNoInput(u8 taskId);
 static bool8 TrySwitchInPokemon(void);
-static void DisplayCantUseFlashMessage(void);
-static void DisplayCantUseSurfMessage(void);
 static void Task_CancelAfterAorBPress(u8 taskId);
 static void DisplayFieldMoveExitAreaMessage(u8 taskId);
 static void Task_FieldMoveExitAreaYesNo(u8 taskId);
@@ -2966,10 +2964,11 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
 
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_SUMMARY);
-    // Add field moves to action list
+    // Add field moves to action list. Flash, Cut, Fly, Strength, Surf, Rock Smash and Waterfall
+    // are no longer used from the party menu; their field effects come from key items instead.
     for (i = 0; i < MAX_MON_MOVES; ++i)
     {
-        for (j = 0; sFieldMoves[j] != FIELD_MOVE_END; ++j)
+        for (j = FIELD_MOVE_TELEPORT; sFieldMoves[j] != FIELD_MOVE_END; ++j)
         {
             if (GetMonData(&mons[slotId], i + MON_DATA_MOVE1) == sFieldMoves[j])
             {
@@ -3922,13 +3921,7 @@ static void CursorCB_FieldMove(u8 taskId)
     }
     else
     {
-        // All field moves before WATERFALL are HMs.
-        if (fieldMove <= FIELD_MOVE_WATERFALL && FlagGet(FLAG_BADGE01_GET + fieldMove) != TRUE)
-        {
-            DisplayPartyMenuMessage(gText_CantUseUntilNewBadge, TRUE);
-            gTasks[taskId].func = Task_ReturnToChooseMonAfterText;
-        }
-        else if (sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc() == TRUE)
+        if (sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc() == TRUE)
         {
             switch (fieldMove)
             {
@@ -3950,10 +3943,6 @@ static void CursorCB_FieldMove(u8 taskId)
                 DisplayFieldMoveExitAreaMessage(taskId);
                 sPartyMenuInternal->data[0] = fieldMove;
                 break;
-            case FIELD_MOVE_FLY:
-                gPartyMenu.exitCallback = CB2_OpenFlyMap;
-                Task_ClosePartyMenu(taskId);
-                break;
             default:
                 gPartyMenu.exitCallback = CB2_ReturnToField;
                 SetUsedFieldMoveQuestLogEvent(&gPlayerParty[GetCursorSelectionMonId()], fieldMove);
@@ -3964,18 +3953,7 @@ static void CursorCB_FieldMove(u8 taskId)
         // Cant use Field Move
         else
         {
-            switch (fieldMove)
-            {
-            case FIELD_MOVE_SURF:
-                DisplayCantUseSurfMessage();
-                break;
-            case FIELD_MOVE_FLASH:
-                DisplayCantUseFlashMessage();
-                break;
-            default:
-                DisplayPartyMenuStdMessage(sFieldMoveCursorCallbacks[fieldMove].msgId);
-                break;
-            }
+            DisplayPartyMenuStdMessage(sFieldMoveCursorCallbacks[fieldMove].msgId);
             gTasks[taskId].func = Task_CancelAfterAorBPress;
         }
     }
@@ -4044,17 +4022,9 @@ static void Task_CancelAfterAorBPress(u8 taskId)
         CursorCB_Cancel1(taskId);
 }
 
-static void DisplayCantUseFlashMessage(void)
-{
-    if (FlagGet(FLAG_SYS_FLASH_ACTIVE) == TRUE)
-        DisplayPartyMenuStdMessage(PARTY_MSG_ALREADY_IN_USE);
-    else
-        DisplayPartyMenuStdMessage(PARTY_MSG_CANT_USE_HERE);
-}
-
 static void FieldCallback_Surf(void)
 {
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = FIELD_MOVE_USER_KEY_ITEM; // KYOGRE BOAT
     FieldEffectStart(FLDEFF_USE_SURF);
 }
 
@@ -4064,7 +4034,7 @@ static bool8 SetUpFieldMove_Surf(void)
     
     GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
     if (MetatileBehavior_IsFastWater(MapGridGetMetatileBehaviorAt(x, y)) != TRUE
-     && PartyHasMonWithSurf() == TRUE
+     && !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING)
      && IsPlayerFacingSurfableFishableWater() == TRUE)
     {
         gFieldCallback2 = FieldCallback_PrepareFadeInFromMenu;
@@ -4072,28 +4042,6 @@ static bool8 SetUpFieldMove_Surf(void)
         return TRUE;
     }
     return FALSE;
-}
-
-static void DisplayCantUseSurfMessage(void)
-{
-    s16 x, y;
-    
-    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-    {
-        DisplayPartyMenuStdMessage(PARTY_MSG_ALREADY_SURFING);
-    }
-    else
-    {
-        GetXYCoordsOneStepInFrontOfPlayer(&x, &y);
-        if (MetatileBehavior_IsFastWater(MapGridGetMetatileBehaviorAt(x, y)) == TRUE)
-            DisplayPartyMenuStdMessage(PARTY_MSG_CURRENT_TOO_FAST);
-        else if ((gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_ROUTE17))
-              && ((gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE17))
-                 || (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_ROUTE18))))
-            DisplayPartyMenuStdMessage(PARTY_MSG_ENJOY_CYCLING);
-        else
-            DisplayPartyMenuStdMessage(PARTY_MSG_CANT_SURF_HERE);
-    }
 }
 
 static bool8 SetUpFieldMove_Fly(void)
@@ -4104,14 +4052,9 @@ static bool8 SetUpFieldMove_Fly(void)
         return FALSE;
 }
 
-void CB2_ReturnToPartyMenuFromFlyMap(void)
-{
-    InitPartyMenu(PARTY_MENU_TYPE_FIELD, PARTY_LAYOUT_SINGLE, PARTY_ACTION_CHOOSE_MON, TRUE, PARTY_MSG_CHOOSE_MON, Task_HandleChooseMonInput, CB2_ReturnToFieldWithOpenMenu);
-}
-
 static void FieldCallback_Waterfall(void)
 {
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = FIELD_MOVE_USER_KEY_ITEM; // AQUA ASCENDER
     FieldEffectStart(FLDEFF_USE_WATERFALL);
 }
 
@@ -4164,28 +4107,21 @@ static void SetUsedFieldMoveQuestLogEvent(struct Pokemon *mon, u8 fieldMove)
     Free(data);
 }
 
-void SetUsedFlyQuestLogEvent(const u8 *healLocCtrlData)
+// Field moves performed with key items (FLASHLIGHT, CHAINSAW, FLIGHT PASS, EXOSKELETON,
+// KYOGRE BOAT, IRON GLOVES, AQUA ASCENDER). Each item needs the same badge its HM used to.
+bool8 CanUseFieldMoveItem(u8 fieldMove)
 {
-    const struct MapHeader *mapHeader;
-    struct QuestLogEvent_FieldMove *data;
-    struct
-    {
-        s8 group;
-        s8 num;
-        u32 unused;
-    } *map = Alloc(sizeof(*map));
+    return CheckBagHasItem(FIRST_FIELD_MOVE_ITEM + fieldMove, 1) == TRUE
+        && FlagGet(FLAG_BADGE01_GET + fieldMove) == TRUE;
+}
 
-    map->group = healLocCtrlData[0];
-    map->num = healLocCtrlData[1];
-    mapHeader = Overworld_GetMapHeaderByGroupAndId(map->group, map->num);
-    Free(map);
-
-    data = Alloc(sizeof(*data));
-    data->species = GetMonData(&gPlayerParty[GetCursorSelectionMonId()], MON_DATA_SPECIES_OR_EGG);
-    data->fieldMove = FIELD_MOVE_FLY;
-    data->mapSec = mapHeader->regionMapSectionId;
-    SetQuestLogEvent(QL_EVENT_USED_FIELD_MOVE, (const u16 *)data);
-    Free(data);
+// Checks whether the field move can be used where the player is standing and, if so, queues it
+// in gPostMenuFieldCallback (and gFieldCallback2, to run it once the field fades back in).
+bool8 SetUpFieldMoveFromKeyItem(u8 fieldMove)
+{
+    if (fieldMove > FIELD_MOVE_WATERFALL)
+        return FALSE;
+    return sFieldMoveCursorCallbacks[fieldMove].fieldMoveFunc();
 }
 
 void CB2_ShowPartyMenuForItemUse(void)
@@ -4285,8 +4221,7 @@ static void CB2_UseItem(void)
     {
         GiveMoveToMon(&gPlayerParty[gPartyMenu.slotId], ItemIdToBattleMoveId(gSpecialVar_ItemId));
         AdjustFriendship(&gPlayerParty[gPartyMenu.slotId], FRIENDSHIP_EVENT_LEARN_TMHM);
-        if (gSpecialVar_ItemId < ITEM_HM01)
-            RemoveBagItem(gSpecialVar_ItemId, 1);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
         SetMainCallback2(gPartyMenu.exitCallback);
     }
     else
@@ -4305,8 +4240,7 @@ static void CB2_UseTMHMAfterForgettingMove(void)
         SetMonMoveSlot(mon, ItemIdToBattleMoveId(gSpecialVar_ItemId), moveIdx);
         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
         ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, mon, gSpecialVar_ItemId, move);
-        if (gSpecialVar_ItemId < ITEM_HM01)
-            RemoveBagItem(gSpecialVar_ItemId, 1);
+        RemoveBagItem(gSpecialVar_ItemId, 1);
         SetMainCallback2(gPartyMenu.exitCallback);
     }
     else
@@ -4795,16 +4729,6 @@ u16 ItemIdToBattleMoveId(u16 item)
     return sTMHMMoves[tmNumber];
 }
 
-bool8 IsMoveHm(u16 move)
-{
-    u8 i;
-
-    for (i = 0; i < NUM_HIDDEN_MACHINES - 1; ++i) // no dive
-        if (sTMHMMoves[i + NUM_TECHNICAL_MACHINES] == move)
-            return TRUE;
-    return FALSE;
-}
-
 bool8 MonKnowsMove(struct Pokemon *mon, u16 move)
 {
     u8 i;
@@ -4883,8 +4807,7 @@ static void Task_LearnedMove(u8 taskId)
     if (learnMoveMethod == LEARN_VIA_TMHM)
     {
         AdjustFriendship(mon, FRIENDSHIP_EVENT_LEARN_TMHM);
-        if (item < ITEM_HM01)
-            RemoveBagItem(item, 1);
+        RemoveBagItem(item, 1);
     }
     GetMonNickname(mon, gStringVar1);
     StringCopy(gStringVar2, gMoveNames[learnMoveId]);

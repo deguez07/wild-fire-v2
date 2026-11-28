@@ -1104,17 +1104,11 @@ static const u16 *LoadEvent_UsedItem(const u16 *eventData)
         if (rItemParam != 0xFFFF)
         {
             StringCopy(gStringVar3, gMoveNames[rItemParam]);
-            if (rItemId >= ITEM_HM01)
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonReplacedMoveWithHM);
-            else
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonReplacedMoveWithTM);
+            StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonReplacedMoveWithTM);
         }
         else
         {
-            if (rItemId >= ITEM_HM01)
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonLearnedMoveFromHM);
-            else
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonLearnedMoveFromTM);
+            StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonLearnedMoveFromTM);
         }
         break;
     }

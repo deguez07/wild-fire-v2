@@ -1,15 +1,15 @@
+@ The HMs were replaced by key items. Each prompt checks for the item and the badge its HM needed.
+
 EventScript_CutTree::
 	goto_if_questlog EventScript_ReleaseEnd
 	lockall
-	goto_if_unset FLAG_BADGE02_GET, EventScript_CantCutTree
-	checkpartymove MOVE_CUT
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantCutTree
-	setfieldeffectargument 0, VAR_RESULT
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	buffermovename STR_VAR_2, MOVE_CUT
+	checkitem ITEM_CHAINSAW
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantCutTree
+	goto_if_unset FLAG_BADGE02_GET, EventScript_CutTreeNeedsBadge
+	setfieldeffectargument 0, FIELD_MOVE_USER_KEY_ITEM
 	msgbox Text_CutTreeDown, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DontCutTree
-	msgbox Text_MonUsedMove
+	msgbox Text_PlayerUsedChainsaw
 	closemessage
 	dofieldeffect FLDEFF_USE_CUT_ON_TREE
 	waitstate
@@ -39,35 +39,45 @@ EventScript_CantCutTree::
 	releaseall
 	end
 
+EventScript_CutTreeNeedsBadge::
+	msgbox Text_ChainsawNeedsBadge, MSGBOX_SIGN
+	releaseall
+	end
+
 EventScript_DontCutTree::
 	closemessage
 	releaseall
 	end
 
 Text_CutTreeDown::
-	.string "This tree looks like it can be CUT\n"
+	.string "This tree looks like it can be cut\n"
 	.string "down!\p"
-	.string "Would you like to CUT it?$"
+	.string "Would you like to use the\n"
+	.string "CHAINSAW?$"
 
-Text_MonUsedMove::
-	.string "{STR_VAR_1} used {STR_VAR_2}!$"
+Text_PlayerUsedChainsaw::
+	.string "{PLAYER} used the CHAINSAW!$"
 
 Text_TreeCanBeCutDown::
-	.string "This tree looks like it can be CUT\n"
+	.string "This tree looks like it can be cut\n"
 	.string "down!$"
+
+Text_ChainsawNeedsBadge::
+	.string "This tree looks like it can be cut\n"
+	.string "down!\p"
+	.string "But the CHAINSAW can't be used\n"
+	.string "without the CASCADEBADGE.$"
 
 EventScript_RockSmash::
 	goto_if_questlog EventScript_ReleaseEnd
 	lockall
-	goto_if_unset FLAG_BADGE06_GET, EventScript_CantSmashRock
-	checkpartymove MOVE_ROCK_SMASH
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantSmashRock
-	setfieldeffectargument 0, VAR_RESULT
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	buffermovename STR_VAR_2, MOVE_ROCK_SMASH
+	checkitem ITEM_IRON_GLOVES
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantSmashRock
+	goto_if_unset FLAG_BADGE06_GET, EventScript_SmashRockNeedsBadge
+	setfieldeffectargument 0, FIELD_MOVE_USER_KEY_ITEM
 	msgbox Text_UseRockSmash, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DontSmashRock
-	msgbox Text_MonUsedMove
+	msgbox Text_PlayerUsedIronGloves
 	closemessage
 	dofieldeffect FLDEFF_USE_ROCK_SMASH
 	waitstate
@@ -100,7 +110,11 @@ Movement_BreakRock::
 	step_end
 
 EventScript_CantSmashRock::
-	msgbox Text_MonMaySmashRock, MSGBOX_SIGN
+	msgbox Text_MaySmashRock, MSGBOX_SIGN
+	end
+
+EventScript_SmashRockNeedsBadge::
+	msgbox Text_IronGlovesNeedBadge, MSGBOX_SIGN
 	end
 
 EventScript_DontSmashRock::
@@ -110,20 +124,30 @@ EventScript_DontSmashRock::
 
 Text_UseRockSmash::
 	.string "This rock appears to be breakable.\n"
-	.string "Would you like to use ROCK SMASH?$"
+	.string "Would you like to use the\l"
+	.string "IRON GLOVES?$"
 
-Text_MonMaySmashRock::
-	.string "It's a rugged rock, but a POKéMON\n"
-	.string "may be able to smash it.$"
+Text_PlayerUsedIronGloves::
+	.string "{PLAYER} used the IRON GLOVES!$"
+
+Text_MaySmashRock::
+	.string "It's a rugged rock, but it may be\n"
+	.string "possible to smash it.$"
+
+Text_IronGlovesNeedBadge::
+	.string "It's a rugged rock, but it may be\n"
+	.string "possible to smash it.\p"
+	.string "But the IRON GLOVES can't be used\n"
+	.string "without the MARSHBADGE.$"
 
 EventScript_StrengthBoulder::
 	goto_if_questlog EventScript_ReleaseEnd
 	lockall
-	goto_if_unset FLAG_BADGE04_GET, EventScript_CantMoveBoulder
 	goto_if_set FLAG_SYS_USE_STRENGTH, EventScript_AlreadyUsedStrength
-	checkpartymove MOVE_STRENGTH
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_CantMoveBoulder
-	setfieldeffectargument 0, VAR_RESULT
+	checkitem ITEM_EXOSKELETON
+	goto_if_eq VAR_RESULT, FALSE, EventScript_CantMoveBoulder
+	goto_if_unset FLAG_BADGE04_GET, EventScript_StrengthNeedsBadge
+	setfieldeffectargument 0, FIELD_MOVE_USER_KEY_ITEM
 	msgbox Text_UseStrength, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_DontUseStrength
 	closemessage
@@ -141,15 +165,19 @@ EventScript_FldEffStrength::
 
 EventScript_UseStrength::
 	setflag FLAG_SYS_USE_STRENGTH
-	msgbox Text_MonUsedStrengthCanMoveBoulders, MSGBOX_SIGN
+	msgbox Text_PlayerUsedExoskeleton, MSGBOX_SIGN
 	end
 
 EventScript_CantMoveBoulder::
-	msgbox Text_MonMayPushBoulder, MSGBOX_SIGN
+	msgbox Text_MayPushBoulder, MSGBOX_SIGN
+	end
+
+EventScript_StrengthNeedsBadge::
+	msgbox Text_ExoskeletonNeedsBadge, MSGBOX_SIGN
 	end
 
 EventScript_AlreadyUsedStrength::
-	msgbox Text_StrengthMadeMovingBouldersPossible, MSGBOX_SIGN
+	msgbox Text_ExoskeletonMadeMovingBouldersPossible, MSGBOX_SIGN
 	end
 
 EventScript_DontUseStrength::
@@ -158,34 +186,45 @@ EventScript_DontUseStrength::
 	end
 
 Text_UseStrength::
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.\p"
-	.string "Would you like to use STRENGTH?$"
+	.string "It's a big boulder, but it may be\n"
+	.string "possible to push it aside.\p"
+	.string "Would you like to use the\n"
+	.string "EXOSKELETON?$"
 
-Text_MonUsedStrengthCanMoveBoulders::
-	.string "{STR_VAR_1} used STRENGTH!\p"
-	.string "{STR_VAR_1}'s STRENGTH made it\n"
-	.string "possible to move boulders around!$"
+Text_PlayerUsedExoskeleton::
+	.string "{PLAYER} put on the EXOSKELETON!\p"
+	.string "The EXOSKELETON made it possible\n"
+	.string "to move boulders around!$"
 
-Text_MonMayPushBoulder::
-	.string "It's a big boulder, but a POKéMON\n"
-	.string "may be able to push it aside.$"
+Text_MayPushBoulder::
+	.string "It's a big boulder, but it may be\n"
+	.string "possible to push it aside.$"
 
-Text_StrengthMadeMovingBouldersPossible::
-	.string "STRENGTH made it possible to move\n"
-	.string "boulders around.$"
+Text_ExoskeletonNeedsBadge::
+	.string "It's a big boulder, but it may be\n"
+	.string "possible to push it aside.\p"
+	.string "But the EXOSKELETON can't be used\n"
+	.string "without the RAINBOWBADGE.$"
+
+Text_ExoskeletonMadeMovingBouldersPossible::
+	.string "The EXOSKELETON made it possible\n"
+	.string "to move boulders around.$"
 
 EventScript_Waterfall::
 	goto_if_questlog EventScript_ReleaseEnd
 	lockall
-	checkpartymove MOVE_WATERFALL
-	goto_if_eq VAR_RESULT, PARTY_SIZE, EventScript_WaterCrashingDown
-	bufferpartymonnick STR_VAR_1, VAR_RESULT
-	setfieldeffectargument 0, VAR_RESULT
+	checkitem ITEM_AQUA_ASCENDER
+	goto_if_eq VAR_RESULT, FALSE, EventScript_WaterCrashingDown
+	setfieldeffectargument 0, FIELD_MOVE_USER_KEY_ITEM
 	msgbox Text_UseWaterfall, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, EventScript_EndWaterfall
-	msgbox Text_MonUsedWaterfall
+	msgbox Text_PlayerUsedAquaAscender
 	dofieldeffect FLDEFF_USE_WATERFALL
+	goto EventScript_EndWaterfall
+
+EventScript_WaterfallNeedsBadge::
+	lockall
+	msgbox Text_AquaAscenderNeedsBadge
 	goto EventScript_EndWaterfall
 
 EventScript_CantUseWaterfall::
@@ -202,10 +241,17 @@ Text_WallOfWaterCrashingDown::
 
 Text_UseWaterfall::
 	.string "It's a large waterfall.\n"
-	.string "Would you like to use WATERFALL?$"
+	.string "Would you like to use the\l"
+	.string "AQUA ASCENDER?$"
 
-Text_MonUsedWaterfall::
-	.string "{STR_VAR_1} used WATERFALL.$"
+Text_PlayerUsedAquaAscender::
+	.string "{PLAYER} used the AQUA ASCENDER!$"
+
+Text_AquaAscenderNeedsBadge::
+	.string "A wall of water is crashing down\n"
+	.string "with a mighty roar.\p"
+	.string "But the AQUA ASCENDER can't be\n"
+	.string "used without the VOLCANOBADGE.$"
 
 @ Unused leftover from R/S
 EventScript_DeepWater::

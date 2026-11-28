@@ -45,10 +45,14 @@ OneIsland_KindleRoad_EmberSpa_Text_UsedThisToMakeEmberSpa::
     .string "I made it years ago.\p"
     .string "I hewed the pool right out of a\n"
     .string "gigantic boulder by hand.\p"
-    .string "I was using this at the time.\n"
-    .string "I suppose I can part with it.$"
+    .string "I was wearing these at the time.\n"
+    .string "I suppose I can part with them.$"
 
-OneIsland_KindleRoad_EmberSpa_Text_ExplainHM06::
-    .string "That shatters boulders as if they\n"
-    .string "were made of crackers.$"
+OneIsland_KindleRoad_EmberSpa_Text_ExplainIronGloves::
+    .string "Those IRON GLOVES shatter boulders\n"
+    .string "as if they were made of crackers.\p"
+    .string "Walk up to a cracked rock and give\n"
+    .string "it a good smack!\p"
+    .string "They only work if you have the\n"
+    .string "MARSHBADGE from SAFFRON GYM.$"
 

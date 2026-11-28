@@ -1234,6 +1234,8 @@ extern const u8 EventScript_CurrentTooFast[];
 extern const u8 EventScript_UseSurf[];
 extern const u8 EventScript_Waterfall[];
 extern const u8 EventScript_CantUseWaterfall[];
+extern const u8 EventScript_WaterfallNeedsBadge[];
+extern const u8 EventScript_SurfNeedsBadge[];
 extern const u8 EventScript_VsSeekerChargingDone[];
 extern const u8 EventScript_FieldPoison[];
 extern const u8 EventScript_EggHatch[];

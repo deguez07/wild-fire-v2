@@ -39,8 +39,8 @@ OneIsland_KindleRoad_Text_GarrettDefeat::
     .string "You're good, you!$"
 
 OneIsland_KindleRoad_Text_GarrettPostBattle::
-    .string "Instead of using SURF all the time,\n"
-    .string "you should swim some.$"
+    .string "Instead of using a boat all the\n"
+    .string "time, you should swim some.$"
 
 OneIsland_KindleRoad_Text_TommyIntro::
     .string "Wait! Wait a second!\n"

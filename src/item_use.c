@@ -35,6 +35,7 @@
 #include "constants/items.h"
 #include "constants/item_effects.h"
 #include "constants/maps.h"
+#include "constants/party_menu.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/field_weather.h"
@@ -65,6 +66,8 @@ static void Task_UsedBlackWhiteFlute(u8 taskId);
 static void ItemUseOnFieldCB_EscapeRope(u8 taskId);
 static void UseTownMapFromBag(void);
 static void Task_UseTownMapFromField(u8 taskId);
+static void OpenFlyMapFromBag(void);
+static void Task_OpenFlyMapFromField(u8 taskId);
 static void UseFameCheckerFromBag(void);
 static void Task_UseFameCheckerFromField(u8 taskId);
 static void Task_BattleUse_StatBooster_DelayAndPrint(u8 taskId);
@@ -679,6 +682,84 @@ static void Task_UseTownMapFromField(u8 taskId)
         CleanupOverworldWindowsAndTilemaps();
         SetFieldCallback2ForItemUse();
         InitRegionMapWithExitCB(REGIONMAP_TYPE_NORMAL, CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
+
+static const u8 *const sFieldMoveItemBadgeNames[] = {
+    [FIELD_MOVE_FLASH]      = gText_BoulderBadge,
+    [FIELD_MOVE_CUT]        = gText_CascadeBadge,
+    [FIELD_MOVE_FLY]        = gText_ThunderBadge,
+    [FIELD_MOVE_STRENGTH]   = gText_RainbowBadge,
+    [FIELD_MOVE_SURF]       = gText_SoulBadge,
+    [FIELD_MOVE_ROCK_SMASH] = gText_MarshBadge,
+    [FIELD_MOVE_WATERFALL]  = gText_VolcanoBadge,
+};
+
+// Shared field function of the key items that replaced the HMs (FLASHLIGHT, CHAINSAW, FLIGHT PASS,
+// EXOSKELETON, KYOGRE BOAT, IRON GLOVES and AQUA ASCENDER). Works from the BAG and from SELECT.
+void FieldUseFunc_FieldMoveItem(u8 taskId)
+{
+    u8 fieldMove = gSpecialVar_ItemId - FIRST_FIELD_MOVE_ITEM;
+    bool8 inField = gTasks[taskId].data[3];
+
+    if (FlagGet(FLAG_BADGE01_GET + fieldMove) != TRUE)
+    {
+        StringCopy(gStringVar1, sFieldMoveItemBadgeNames[fieldMove]);
+        CopyItemName(gSpecialVar_ItemId, gStringVar2);
+        DisplayItemMessageInCurrentContext(taskId, inField, FONT_NORMAL, gText_FieldMoveItemNeedsBadge);
+        return;
+    }
+    if (SetUpFieldMoveFromKeyItem(fieldMove) != TRUE)
+    {
+        PrintNotTheTimeToUseThat(taskId, inField);
+        return;
+    }
+
+    if (fieldMove == FIELD_MOVE_FLY)
+    {
+        if (!inField)
+        {
+            ItemMenu_SetExitCallback(OpenFlyMapFromBag);
+            ItemMenu_StartFadeToExitCallback(taskId);
+        }
+        else
+        {
+            StopPokemonLeagueLightingEffectTask();
+            FadeScreen(FADE_TO_BLACK, 0);
+            gTasks[taskId].func = Task_OpenFlyMapFromField;
+        }
+    }
+    else if (!inField)
+    {
+        // SetUpFieldMoveFromKeyItem set gFieldCallback2, which runs the move once the field fades in.
+        ItemMenu_SetExitCallback(CB2_ReturnToField);
+        Bag_BeginCloseWin0Animation();
+        ItemMenu_StartFadeToExitCallback(taskId);
+    }
+    else
+    {
+        // Used with SELECT: we're already in the field, so run the move right away.
+        gFieldCallback2 = NULL;
+        DestroyTask(taskId);
+        ClearPlayerHeldMovementAndUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        gPostMenuFieldCallback();
+    }
+}
+
+static void OpenFlyMapFromBag(void)
+{
+    OpenFlyMapWithCancelCB(CB2_BagMenuFromStartMenu);
+}
+
+static void Task_OpenFlyMapFromField(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        SetFieldCallback2ForItemUse();
+        OpenFlyMapWithCancelCB(CB2_ReturnToField);
         DestroyTask(taskId);
     }
 }

@@ -59,7 +59,7 @@ static void BuildMainTopicsListAndMoveToH00(struct HelpSystemListMenu * a0, stru
 static void SetHelpSystemSubmenuItems(struct HelpSystemListMenu * a0, struct ListMenuItem * a1);
 static bool8 HelpSystem_ShouldShowBasicTerms(void);
 static bool8 IsHelpSystemSubmenuEnabled(u8);
-static bool8 HasGottenAtLeastOneHM(void);
+static bool8 HasGottenAtLeastOneFieldItem(void);
 
 static void PrintWelcomeMessageOnPanel1(void);
 static void PrintTextOnPanel2Row52RightAlign(const u8 *);
@@ -2085,7 +2085,7 @@ static bool8 IsHelpSystemSubmenuEnabled(u8 id)
             return FlagGet(FLAG_BADGE01_GET);
         case HELP_WHAT_ARE_HIDDEN_MOVES:
         case HELP_WHAT_DOES_HIDDEN_MOVE_DO:
-            return HasGottenAtLeastOneHM();
+            return HasGottenAtLeastOneFieldItem();
         case HELP_WHAT_IS_THAT_PERSON_LIKE:
             return FlagGet(FLAG_GOT_FAME_CHECKER);
         case HELP_WHAT_IS_A_GYM:
@@ -2152,7 +2152,7 @@ static bool8 IsHelpSystemSubmenuEnabled(u8 id)
             return FlagGet(FLAG_BADGE01_GET);
         case HELP_USING_HM:
         case HELP_USING_MOVE_OUTSIDE_OF_BATTLE:
-            return HasGottenAtLeastOneHM();
+            return HasGottenAtLeastOneFieldItem();
         case HELP_RIDING_BICYCLE:
             return FlagGet(FLAG_GOT_BICYCLE);
         case HELP_USING_HALL_OF_FAME:
@@ -2211,7 +2211,7 @@ static bool8 IsHelpSystemSubmenuEnabled(u8 id)
             return FlagGet(FLAG_SYS_POKEMON_GET);
         case HELP_TERM_HM:
         case HELP_TERM_HM_MOVE:
-            return HasGottenAtLeastOneHM();
+            return HasGottenAtLeastOneFieldItem();
         case HELP_TERM_MOVES:
         case HELP_TERM_MOVE_TYPE:
         case HELP_TERM_PP:
@@ -2239,21 +2239,21 @@ static bool8 IsHelpSystemSubmenuEnabled(u8 id)
     return FALSE;
 }
 
-static bool8 HasGottenAtLeastOneHM(void)
+static bool8 HasGottenAtLeastOneFieldItem(void)
 {
-    if (FlagGet(FLAG_GOT_HM01) == TRUE)
+    if (FlagGet(FLAG_GOT_CHAINSAW) == TRUE)
         return TRUE;
-    if (FlagGet(FLAG_GOT_HM02) == TRUE)
+    if (FlagGet(FLAG_GOT_FLIGHT_PASS) == TRUE)
         return TRUE;
-    if (FlagGet(FLAG_GOT_HM03) == TRUE)
+    if (FlagGet(FLAG_GOT_KYOGRE_BOAT) == TRUE)
         return TRUE;
-    if (FlagGet(FLAG_GOT_HM04) == TRUE)
+    if (FlagGet(FLAG_GOT_EXOSKELETON) == TRUE)
         return TRUE;
-    if (FlagGet(FLAG_GOT_HM05) == TRUE)
+    if (FlagGet(FLAG_GOT_FLASHLIGHT) == TRUE)
         return TRUE;
-    if (FlagGet(FLAG_GOT_HM06) == TRUE)
+    if (FlagGet(FLAG_GOT_IRON_GLOVES) == TRUE)
         return TRUE;
-    if (FlagGet(FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_HM07) == TRUE)
+    if (FlagGet(FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_AQUA_ASCENDER) == TRUE)
         return TRUE;
     return FALSE;
 }

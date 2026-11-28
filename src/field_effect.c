@@ -1065,6 +1065,7 @@ static void Task_FlyIntoMap(u8 taskId);
 void ReturnToFieldFromFlyMapSelect(void)
 {
     SetMainCallback2(CB2_ReturnToField);
+    gFieldCallback2 = NULL; // The FLIGHT PASS may have been used from the field, which sets this.
     gFieldCallback = FieldCallback_UseFly;
 }
 
@@ -1085,9 +1086,7 @@ static void Task_UseFly(u8 taskId)
     {
         if (!IsWeatherNotFadingIn())
             return;
-        gFieldEffectArguments[0] = GetCursorSelectionMonId();
-        if ((int)gFieldEffectArguments[0] >= PARTY_SIZE)
-            gFieldEffectArguments[0] = 0;
+        gFieldEffectArguments[0] = FIELD_MOVE_USER_KEY_ITEM; // FLIGHT PASS
         FieldEffectStart(FLDEFF_FLY_OUT);
         task->data[0]++;
     }
@@ -2589,6 +2588,13 @@ u32 FldEff_FieldMoveShowMonInit(void)
 {
     u32 r6 = gFieldEffectArguments[0] & 0x80000000;
     u8 partyIdx = gFieldEffectArguments[0];
+
+    // Field moves done with key items have no Pokémon to show.
+    if (partyIdx == FIELD_MOVE_USER_KEY_ITEM)
+    {
+        FieldEffectActiveListRemove(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+        return 0;
+    }
     gFieldEffectArguments[0] = GetMonData(&gPlayerParty[partyIdx], MON_DATA_SPECIES);
     gFieldEffectArguments[1] = GetMonData(&gPlayerParty[partyIdx], MON_DATA_OT_ID);
     gFieldEffectArguments[2] = GetMonData(&gPlayerParty[partyIdx], MON_DATA_PERSONALITY);
@@ -3011,6 +3017,12 @@ static void UseSurfEffect_2(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     if (!ObjectEventIsMovementOverridden(objectEvent) || ObjectEventClearHeldMovementIfFinished(objectEvent))
     {
+        if ((u8)task->data[15] == FIELD_MOVE_USER_KEY_ITEM)
+        {
+            // KYOGRE BOAT: no Poké Ball pose or Pokémon cut-in, hop straight onto the water.
+            task->data[0] = 3;
+            return;
+        }
         StartPlayerAvatarSummonMonForFieldMoveAnim();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->data[0]++;
@@ -3232,6 +3244,12 @@ static void FlyOutFieldEffect_FieldMovePose(struct Task *task)
         task->tAvatarFlags = gPlayerAvatar.flags;
         gPlayerAvatar.preventStep = TRUE;
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
+        if ((u8)task->tMonPartyId == FIELD_MOVE_USER_KEY_ITEM)
+        {
+            // FLIGHT PASS: no Poké Ball pose or Pokémon cut-in, the flying taxi just arrives.
+            task->tState += 2;
+            return;
+        }
         StartPlayerAvatarSummonMonForFieldMoveAnim();
         ObjectEventSetHeldMovement(objectEvent, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->tState++;

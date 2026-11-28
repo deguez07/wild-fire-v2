@@ -18,8 +18,9 @@ PokedexRating_Text_LessThan10::
 PokedexRating_Text_LessThan20::
 	.string "It looks as if you're getting on\n"
 	.string "the right track!\p"
-	.string "I've given one of my AIDES a FLASH\n"
-	.string "HM. Make sure you go get it!$"
+	.string "One of my AIDES has a FLASHLIGHT\n"
+	.string "for you once you've caught 70\l"
+	.string "kinds of POKéMON. Keep at it!$"
 
 PokedexRating_Text_LessThan30::
 	.string "Your POKéDEX could use a bit more\n"
