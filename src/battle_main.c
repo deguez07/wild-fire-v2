@@ -69,6 +69,7 @@ static void CB2_PreInitMultiBattle(void);
 static void CB2_HandleStartMultiBattle(void);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 static void SetTrainerMonEVs(struct Pokemon *mon, const u8 *evs);
+static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum);
 static void CB2_HandleStartBattle(void);
 static void TryCorrectShedinjaLanguage(struct Pokemon *mon);
 static void BattleMainCB1(void);
@@ -1548,6 +1549,16 @@ static void SetTrainerMonEVs(struct Pokemon *mon, const u8 *evs)
     CalculateMonStats(mon);
 }
 
+// Trainer mons are created with the first ability. Species without a second one
+// keep it, since selecting the empty slot would leave them with no ability.
+static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+
+    if (abilityNum && gSpeciesInfo[species].abilities[1])
+        SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 nameHash = 0;
@@ -1588,6 +1599,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
                 break;
             }
             case F_TRAINER_PARTY_CUSTOM_MOVESET:
@@ -1601,6 +1613,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)
                 {
@@ -1620,6 +1633,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
                 break;
@@ -1635,6 +1649,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
                 CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)

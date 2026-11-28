@@ -381,3 +381,89 @@ All except the Rocket Grunt are rematchable with the VS Seeker (see `sRematches`
 | 2 | Poliwhirl |
 | 3 | Gloom |
 | 4 | Ledian |
+
+## Route 25
+
+All are double battles at AI level 5, IVs 50, EVs 0, default movesets, no items.
+All are rematchable with the VS Seeker; a rematch uses the same team.
+
+### Hiker Franklin (`TRAINER_HIKER_FRANKLIN`) - all level 26
+
+| # | Pokemon |
+|---|---------|
+| 1 | Graveler |
+| 2 | Rhyhorn |
+| 3 | Sudowoodo |
+| 4 | Skiploom |
+
+### Hiker Wayne (`TRAINER_HIKER_WAYNE`) - all level 26
+
+| # | Pokemon |
+|---|---------|
+| 1 | Sudowoodo |
+| 2 | Quagsire |
+| 3 | Jynx |
+| 4 | Hitmontop |
+
+### Youngster Joey (`TRAINER_YOUNGSTER_JOEY`) - all level 27
+
+| # | Pokemon |
+|---|---------|
+| 1 | Delcatty |
+| 2 | Venomoth |
+| 3 | Mr. Mime |
+| 4 | Kirlia |
+
+### Youngster Dan (`TRAINER_YOUNGSTER_DAN`) - all level 27
+
+| # | Pokemon |
+|---|---------|
+| 1 | Ivysaur |
+| 2 | Charmeleon |
+| 3 | Croconaw |
+| 4 | Lombre |
+
+### Picnicker Kelsey (`TRAINER_PICNICKER_KELSEY`) - all level 28
+
+| # | Pokemon |
+|---|---------|
+| 1 | Bayleef |
+| 2 | Wartortle |
+| 3 | Quilava |
+| 4 | Wailmer |
+
+### Hiker Nob (`TRAINER_HIKER_NOB`) - all level 28
+
+| # | Pokemon |
+|---|---------|
+| 1 | Hitmonlee |
+| 2 | Hitmonchan |
+| 3 | Hitmontop |
+| 4 | Combusken |
+
+### Camper Flint (`TRAINER_CAMPER_FLINT`) - all level 29
+
+| # | Pokemon |
+|---|---------|
+| 1 | Kadabra |
+| 2 | Castform |
+| 3 | Machoke |
+| 4 | Sunflora |
+
+### Youngster Chad (`TRAINER_YOUNGSTER_CHAD`) - all level 29
+
+| # | Pokemon |
+|---|---------|
+| 1 | Volbeat |
+| 2 | Illumise |
+| 3 | Arbok |
+| 4 | Yanma |
+
+### Lass Haley (`TRAINER_LASS_HALEY`) - all level 30
+
+| # | Pokemon |
+|---|---------|
+| 1 | Dragonair |
+| 2 | Pupitar |
+| 3 | Shelgon |
+| 4 | Misdreavus |

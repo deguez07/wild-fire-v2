@@ -76,6 +76,7 @@ struct TrainerMonNoItemDefaultMoves
     u8 lvl;
     u16 species;
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
+    u8 abilityNum; // 0 = first ability, 1 = second
 };
 
 struct TrainerMonItemDefaultMoves
@@ -85,6 +86,7 @@ struct TrainerMonItemDefaultMoves
     u16 species;
     u16 heldItem;
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
+    u8 abilityNum; // 0 = first ability, 1 = second
 };
 
 struct TrainerMonNoItemCustomMoves
@@ -94,6 +96,7 @@ struct TrainerMonNoItemCustomMoves
     u16 species;
     u16 moves[MAX_MON_MOVES];
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
+    u8 abilityNum; // 0 = first ability, 1 = second
 };
 
 struct TrainerMonItemCustomMoves
@@ -104,6 +107,7 @@ struct TrainerMonItemCustomMoves
     u16 heldItem;
     u16 moves[MAX_MON_MOVES];
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
+    u8 abilityNum; // 0 = first ability, 1 = second
 };
 
 #define NO_ITEM_DEFAULT_MOVES(party) { .NoItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = 0
