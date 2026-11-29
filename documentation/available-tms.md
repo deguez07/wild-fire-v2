@@ -1,0 +1,48 @@
+# Available TMs
+
+TMs that can be bought at the Viridian City or Pewter City Poké Mart.
+
+> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City or Pewter City mart goes here; a TM removed from both goes there.
+
+Total available: 31
+
+## Viridian City Mart (17)
+
+| TM | Move | Price |
+|----|------|-------|
+| TM04 | Calm Mind | 3000 |
+| TM05 | Roar | 1000 |
+| TM06 | Toxic | 3000 |
+| TM07 | Hail | 3000 |
+| TM08 | Bulk Up | 3000 |
+| TM09 | Bullet Seed | 3000 |
+| TM10 | Hidden Power | 3000 |
+| TM12 | Taunt | 3000 |
+| TM17 | Protect | 3000 |
+| TM20 | Safeguard | 3000 |
+| TM21 | Frustration | 1000 |
+| TM27 | Return | 1000 |
+| TM32 | Double Team | 2000 |
+| TM41 | Torment | 3000 |
+| TM45 | Attract | 3000 |
+| TM46 | Thief | 3000 |
+| TM49 | Snatch | 3000 |
+
+## Pewter City Mart (14)
+
+| TM | Move | Price |
+|----|------|-------|
+| TM01 | Focus Punch | 3000 |
+| TM03 | Water Pulse | 3000 |
+| TM11 | Sunny Day | 2000 |
+| TM16 | Light Screen | 3000 |
+| TM18 | Rain Dance | 2000 |
+| TM19 | Giga Drain | 3000 |
+| TM28 | Dig | 2000 |
+| TM33 | Reflect | 3000 |
+| TM34 | Shock Wave | 3000 |
+| TM37 | Sandstorm | 2000 |
+| TM39 | Rock Tomb | 3000 |
+| TM40 | Aerial Ace | 3000 |
+| TM44 | Rest | 3000 |
+| TM48 | Skill Swap | 3000 |

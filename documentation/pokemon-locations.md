@@ -2,6 +2,8 @@
 
 Source: `../src/data/wild_encounters.json`
 
+> **Keep in sync:** when you add a Pokémon here, remove it from [`missing-pokemon.md`](missing-pokemon.md). When a Pokémon is no longer listed here, add it back there (sorted by capture rate) and update its total.
+
 ## Route 1 (`MAP_ROUTE1`)
 
 ### Grass (land encounters)
@@ -96,6 +98,90 @@ Encounter rate: 7. The data is identical for FireRed and LeafGreen.
 | Clefairy | 22 | 25% |
 | Snubbull | 22 | 25% |
 | Dunsparce | 22 | 25% |
+
+## Route 4 (`MAP_ROUTE4`)
+
+Route 4 still uses the vanilla encounter data, which differs between FireRed and LeafGreen. Surfing (water) encounters are not listed.
+
+### Grass (land encounters)
+
+Encounter rate: 21.
+
+| Pokémon   | Version  | Level | Total chance |
+|-----------|----------|-------|--------------|
+| Spearow   | Both     | 8–12  | 35%          |
+| Rattata   | Both     | 8–12  | 35%          |
+| Ekans     | FireRed  | 6–12  | 25%          |
+| Sandshrew | LeafGreen| 6–12  | 25%          |
+| Mankey    | Both     | 10–12 | 5%           |
+
+### Fishing
+
+Encounter rate: 20.
+
+| Rod       | Pokémon  | Version   | Level | Chance |
+|-----------|----------|-----------|-------|--------|
+| Old Rod   | Magikarp | Both      | 5     | 100%   |
+| Good Rod  | Horsea   | FireRed   | 5–15  | 60%    |
+| Good Rod  | Krabby   | FireRed   | 5–15  | 20%    |
+| Good Rod  | Krabby   | LeafGreen | 5–15  | 60%    |
+| Good Rod  | Horsea   | LeafGreen | 5–15  | 20%    |
+| Good Rod  | Magikarp | Both      | 5–15  | 20%    |
+| Super Rod | Horsea   | FireRed   | 15–35 | 84%    |
+| Super Rod | Krabby   | LeafGreen | 15–35 | 84%    |
+| Super Rod | Gyarados | Both      | 15–25 | 15%    |
+| Super Rod | Psyduck  | FireRed   | 25–35 | 1%     |
+| Super Rod | Slowpoke | LeafGreen | 25–35 | 1%     |
+
+## Route 24 (`MAP_ROUTE24`)
+
+Surfing (water) encounters are not listed. The data is identical for FireRed and LeafGreen.
+
+### Grass (land encounters)
+
+Encounter rate: 21.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Pidgey   | 7–13  | 25%          |
+| Zubat    | 7–14  | 25%          |
+| Hoothoot | 8–12  | 25%          |
+| Hoppip   | 8–13  | 25%          |
+
+### Fishing
+
+Encounter rate: 20.
+
+| Rod       | Pokémon | Level | Chance |
+|-----------|---------|-------|--------|
+| Old Rod   | Luvdisc | 5     | 100%   |
+| Good Rod  | Surskit | 5–15  | 100%   |
+| Super Rod | Seel    | 15–35 | 100%   |
+
+## Route 25 (`MAP_ROUTE25`)
+
+Surfing (water) encounters are not listed. The data is identical for FireRed and LeafGreen.
+
+### Grass (land encounters)
+
+Encounter rate: 21.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Wurmple   | 8–11  | 25%          |
+| Seedot    | 8–12  | 25%          |
+| Shroomish | 9–14  | 25%          |
+| Nincada   | 9–13  | 25%          |
+
+### Fishing
+
+Encounter rate: 20.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Chinchou  | 5     | 100%   |
+| Good Rod  | Tentacool | 5–15  | 100%   |
+| Super Rod | Shellder  | 15–35 | 100%   |
 
 ## Pallet Town (`MAP_PALLET_TOWN`)
 
