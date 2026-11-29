@@ -1,10 +1,10 @@
 # Available TMs
 
-TMs that can be bought at the Viridian City or Pewter City Poké Mart.
+TMs that can be bought at the Viridian City, Pewter City, or Cerulean City Poké Mart.
 
-> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City or Pewter City mart goes here; a TM removed from both goes there.
+> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City, Pewter City, or Cerulean City mart goes here; a TM removed from all three goes there.
 
-Total available: 31
+Total available: 42
 
 ## Viridian City Mart (17)
 
@@ -46,3 +46,19 @@ Total available: 31
 | TM40 | Aerial Ace | 3000 |
 | TM44 | Rest | 3000 |
 | TM48 | Skill Swap | 3000 |
+
+## Cerulean City Mart (11)
+
+| TM | Move | Price |
+|----|------|-------|
+| TM15 | Hyper Beam | 7500 |
+| TM23 | Iron Tail | 3000 |
+| TM31 | Brick Break | 3000 |
+| TM42 | Facade | 3000 |
+| TM43 | Secret Power | 3000 |
+| TM47 | Steel Wing | 3000 |
+| TM51 | Cut | 2000 |
+| TM52 | Fly | 3000 |
+| TM55 | Flash | 1000 |
+| TM56 | Rock Smash | 1000 |
+| TM58 | Dive | 3000 |
