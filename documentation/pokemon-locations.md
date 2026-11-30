@@ -148,7 +148,7 @@ Encounter rate: 21. The data is identical for FireRed and LeafGreen.
 
 ## Route 6 (`MAP_ROUTE6`)
 
-Surfing (water) and fishing encounters are not listed.
+Surfing (water) encounters are not listed.
 
 ### Grass (land encounters)
 
@@ -160,6 +160,16 @@ Encounter rate: 21. The data is identical for FireRed and LeafGreen.
 | Gulpin    | 38    | 25%          |
 | Shuppet   | 38    | 25%          |
 | Taillow   | 38    | 25%          |
+
+### Fishing
+
+Encounter rate: 20.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Goldeen   | 39    | 100%   |
+| Good Rod  | Barboach  | 39    | 100%   |
+| Super Rod | Crawdaunt | 39    | 100%   |
 
 ## Route 24 (`MAP_ROUTE24`)
 

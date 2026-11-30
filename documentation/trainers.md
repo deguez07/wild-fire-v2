@@ -502,3 +502,62 @@ All are rematchable with the VS Seeker; a rematch uses the same team.
 | 2 | Pupitar |
 | 3 | Shelgon |
 | 4 | Misdreavus |
+
+## Route 6
+
+All are double battles with 31 IVs, 0 EVs, AI level 6, default movesets and no items. Party data lives in `src/data/trainer_parties.h`.
+All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); a rematch uses the same team.
+
+### Bug Catcher Keigo (`TRAINER_BUG_CATCHER_KEIGO`) - all level 32
+
+| # | Pokemon | Nature |
+|---|---------|--------|
+| 1 | Electabuzz | Modest |
+| 2 | Ninjask | Adamant |
+| 3 | Muk | Adamant |
+| 4 | Whiscash | Serious |
+
+### Camper Ricky (`TRAINER_CAMPER_RICKY`) - all level 33
+
+| # | Pokemon | Nature |
+|---|---------|--------|
+| 1 | Lairon | Adamant |
+| 2 | Roselia | Quiet |
+| 3 | Azumarill | Brave |
+| 4 | Magcargo | Brave |
+
+### Picnicker Nancy (`TRAINER_PICNICKER_NANCY`) - all level 34
+
+| # | Pokemon | Nature |
+|---|---------|--------|
+| 1 | Beedrill | Adamant |
+| 2 | Butterfree | Modest |
+| 3 | Piloswine | Serious |
+| 4 | Magneton | Modest |
+
+### Bug Catcher Elijah (`TRAINER_BUG_CATCHER_ELIJAH`) - all level 34
+
+| # | Pokemon | Nature |
+|---|---------|--------|
+| 1 | Butterfree | Modest |
+| 2 | Piloswine | Brave |
+| 3 | Ninjask | Adamant |
+| 4 | Magcargo | Brave |
+
+### Picnicker Isabelle (`TRAINER_PICNICKER_ISABELLE`) - all level 35
+
+| # | Pokemon | Nature |
+|---|---------|--------|
+| 1 | Dustox | Adamant |
+| 2 | Fearow | Adamant |
+| 3 | Torkoal | Modest |
+| 4 | Slowbro | Modest |
+
+### Camper Jeff (`TRAINER_CAMPER_JEFF`) - all level 35
+
+| # | Pokemon | Nature |
+|---|---------|--------|
+| 1 | Beautifly | Adamant |
+| 2 | Crawdaunt | Modest |
+| 3 | Sandslash | Adamant |
+| 4 | Pelipper | Brave |

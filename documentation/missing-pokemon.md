@@ -8,11 +8,10 @@ Capture rates come from the `gen3` database (`pokemons` table) and don't include
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 290
+Total missing: 287
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
-| 118 | Goldeen | 225 |
 | 297 | Hariyama | 200 |
 | 311 | Plusle | 200 |
 | 312 | Minun | 200 |
@@ -36,13 +35,11 @@ Total missing: 290
 | 278 | Wingull | 190 |
 | 293 | Whismur | 190 |
 | 331 | Cacnea | 190 |
-| 339 | Barboach | 190 |
 | 361 | Snorunt | 190 |
 | 296 | Makuhita | 180 |
 | 307 | Meditite | 180 |
 | 39 | Jigglypuff | 170 |
 | 174 | Igglybuff | 170 |
-| 342 | Crawdaunt | 155 |
 | 173 | Cleffa | 150 |
 | 298 | Azurill | 150 |
 | 313 | Volbeat | 150 |

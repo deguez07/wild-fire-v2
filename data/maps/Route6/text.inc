@@ -67,6 +67,30 @@ Route6_Text_ElijahPostBattle::
     .string "Or, am I just bad?\l"
     .string "Which do you think?$"
 
+Route6_Text_KeigoNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route6_Text_RickyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route6_Text_NancyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route6_Text_ElijahNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route6_Text_IsabelleNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route6_Text_JeffNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
 Route6_Text_UndergroundPathSign::
     .string "UNDERGROUND PATH\n"
     .string "CERULEAN CITY - VERMILION CITY$"
