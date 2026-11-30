@@ -68,6 +68,9 @@ enum {
 // For the second argument of GetMoveTarget, when no target override is needed
 #define NO_TARGET_OVERRIDE 0
 
+// Offset by 1 so that an omitted .nature (0) is distinct from NATURE_HARDY
+#define TRAINER_NATURE(nature) ((nature) + 1)
+
 // Trainer EVs: always check that each Pokemon's `evs` total is 510 or less
 // (MAX_TOTAL_EVS). The game does not enforce this for trainer parties.
 struct TrainerMonNoItemDefaultMoves
@@ -77,6 +80,7 @@ struct TrainerMonNoItemDefaultMoves
     u16 species;
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
+    u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
 };
 
 struct TrainerMonItemDefaultMoves
@@ -87,6 +91,7 @@ struct TrainerMonItemDefaultMoves
     u16 heldItem;
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
+    u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
 };
 
 struct TrainerMonNoItemCustomMoves
@@ -97,6 +102,7 @@ struct TrainerMonNoItemCustomMoves
     u16 moves[MAX_MON_MOVES];
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
+    u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
 };
 
 struct TrainerMonItemCustomMoves
@@ -108,6 +114,7 @@ struct TrainerMonItemCustomMoves
     u16 moves[MAX_MON_MOVES];
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
+    u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
 };
 
 #define NO_ITEM_DEFAULT_MOVES(party) { .NoItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = 0
