@@ -29,6 +29,7 @@ CeruleanCity_Mart_Items::
 	.2byte ITEM_SUPER_POTION
 	.2byte ITEM_HYPER_POTION
 	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_MAX_REPEL
 	.2byte ITEM_TM15
 	.2byte ITEM_TM23
 	.2byte ITEM_TM31

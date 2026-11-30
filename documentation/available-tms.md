@@ -1,10 +1,10 @@
 # Available TMs
 
-TMs that can be bought at the Viridian City, Pewter City, or Cerulean City Poké Mart.
+TMs that can be bought at the Viridian City, Pewter City, Cerulean City, or Vermilion City Poké Mart.
 
-> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City, Pewter City, or Cerulean City mart goes here; a TM removed from all three goes there.
+> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City, Pewter City, Cerulean City, or Vermilion City mart goes here; a TM removed from all four goes there.
 
-Total available: 42
+Total available: 46
 
 ## Viridian City Mart (17)
 
@@ -62,3 +62,12 @@ Total available: 42
 | TM55 | Flash | 1000 |
 | TM56 | Rock Smash | 1000 |
 | TM58 | Dive | 3000 |
+
+## Vermilion City Mart (4)
+
+| TM | Move | Price |
+|----|------|-------|
+| TM14 | Blizzard | 5500 |
+| TM22 | Solar Beam | 3000 |
+| TM25 | Thunder | 5500 |
+| TM38 | Fire Blast | 5500 |
