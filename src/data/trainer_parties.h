@@ -4560,16 +4560,30 @@ static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt4[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt5[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt5[] = {
     {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_MACHOP,
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_DUGTRIO,
+        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_NONE, MOVE_NONE},
     },
     {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_DROWZEE,
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_SOLROCK,
+        .moves = {MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_ROCK_SLIDE, MOVE_NONE},
+    },
+    {
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_LUNATONE,
+        .moves = {MOVE_ICE_BEAM, MOVE_PSYCHIC, MOVE_NONE, MOVE_NONE},
+    },
+    {
+        .iv = 255,
+        .lvl = 33,
+        .species = SPECIES_SNORLAX,
+        .moves = {MOVE_SHADOW_BALL, MOVE_EARTHQUAKE, MOVE_DOUBLE_EDGE, MOVE_NONE},
     },
 };
 

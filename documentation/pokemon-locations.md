@@ -133,6 +133,34 @@ Encounter rate: 20.
 | Super Rod | Psyduck  | FireRed   | 25–35 | 1%     |
 | Super Rod | Slowpoke | LeafGreen | 25–35 | 1%     |
 
+## Route 5 (`MAP_ROUTE5`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Swablu    | 35    | 25%          |
+| Nidoran♀  | 35    | 25%          |
+| Nidoran♂  | 35    | 25%          |
+| Sunkern   | 35    | 25%          |
+
+## Route 6 (`MAP_ROUTE6`)
+
+Surfing (water) and fishing encounters are not listed.
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Unown     | 38    | 25%          |
+| Gulpin    | 38    | 25%          |
+| Shuppet   | 38    | 25%          |
+| Taillow   | 38    | 25%          |
+
 ## Route 24 (`MAP_ROUTE24`)
 
 Surfing (water) encounters are not listed. The data is identical for FireRed and LeafGreen.

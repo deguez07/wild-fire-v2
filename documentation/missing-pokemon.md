@@ -2,25 +2,17 @@
 
 Pokémon that are not yet obtainable in the wild, meaning they don't appear in [`pokemon-locations.md`](pokemon-locations.md). Sorted by capture rate, highest first.
 
-Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
+Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Route 5, Route 6, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
 
 Capture rates come from the `gen3` database (`pokemons` table) and don't include this hack's changes in `../src/data/pokemon/species_info.h`.
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 298
+Total missing: 290
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
-| 333 | Swablu | 255 |
-| 29 | Nidoran? | 235 |
-| 32 | Nidoran? | 235 |
-| 191 | Sunkern | 235 |
 | 118 | Goldeen | 225 |
-| 201 | Unown | 225 |
-| 316 | Gulpin | 225 |
-| 353 | Shuppet | 225 |
-| 276 | Taillow | 200 |
 | 297 | Hariyama | 200 |
 | 311 | Plusle | 200 |
 | 312 | Minun | 200 |
