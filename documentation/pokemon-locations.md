@@ -143,10 +143,10 @@ Encounter rate: 21.
 
 | Pokémon  | Level | Total chance |
 |----------|-------|--------------|
-| Pidgey   | 7–13  | 25%          |
-| Zubat    | 7–14  | 25%          |
-| Hoothoot | 8–12  | 25%          |
-| Hoppip   | 8–13  | 25%          |
+| Pidgey   | 25    | 25%          |
+| Zubat    | 25    | 25%          |
+| Hoothoot | 25    | 25%          |
+| Hoppip   | 25    | 25%          |
 
 ### Fishing
 
@@ -154,9 +154,9 @@ Encounter rate: 20.
 
 | Rod       | Pokémon | Level | Chance |
 |-----------|---------|-------|--------|
-| Old Rod   | Luvdisc | 5     | 100%   |
-| Good Rod  | Surskit | 5–15  | 100%   |
-| Super Rod | Seel    | 15–35 | 100%   |
+| Old Rod   | Luvdisc | 25    | 100%   |
+| Good Rod  | Surskit | 25    | 100%   |
+| Super Rod | Seel    | 25    | 100%   |
 
 ## Route 25 (`MAP_ROUTE25`)
 
@@ -168,10 +168,10 @@ Encounter rate: 21.
 
 | Pokémon   | Level | Total chance |
 |-----------|-------|--------------|
-| Wurmple   | 8–11  | 25%          |
-| Seedot    | 8–12  | 25%          |
-| Shroomish | 9–14  | 25%          |
-| Nincada   | 9–13  | 25%          |
+| Wurmple   | 29    | 25%          |
+| Seedot    | 29    | 25%          |
+| Shroomish | 29    | 25%          |
+| Nincada   | 29    | 25%          |
 
 ### Fishing
 
@@ -179,9 +179,9 @@ Encounter rate: 20.
 
 | Rod       | Pokémon   | Level | Chance |
 |-----------|-----------|-------|--------|
-| Old Rod   | Chinchou  | 5     | 100%   |
-| Good Rod  | Tentacool | 5–15  | 100%   |
-| Super Rod | Shellder  | 15–35 | 100%   |
+| Old Rod   | Chinchou  | 29    | 100%   |
+| Good Rod  | Tentacool | 29    | 100%   |
+| Super Rod | Shellder  | 29    | 100%   |
 
 ## Pallet Town (`MAP_PALLET_TOWN`)
 

@@ -55,11 +55,11 @@ Route4_EventScript_ItemTM05::
 	end
 
 Route24_EventScript_ItemTM45::
-	finditem ITEM_TM45
+	finditem ITEM_TM25
 	end
 
 Route25_EventScript_ItemTM43::
-	finditem ITEM_TM43
+	finditem ITEM_TM02
 	end
 
 SSAnne_1F_Room2_EventScript_ItemTM31::
