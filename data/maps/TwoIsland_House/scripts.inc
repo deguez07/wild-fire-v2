@@ -1,48 +1,25 @@
-.equ CHECKED_MUSHROOMS,  FLAG_TEMP_1
-.equ HAS_BIG_MUSHROOM,   FLAG_TEMP_2
-.equ HAS_TINY_MUSHROOMS, FLAG_TEMP_3
-.equ HAS_BOTH_MUSHROOMS, FLAG_TEMP_4
+.equ MOVE_TUTOR_PRICE, 5000
+.equ REQUIRED_CAUGHT_MONS, 70
 
 TwoIsland_House_MapScripts::
 	.byte 0
 
-TwoIsland_House_EventScript_MoveManiac::
+TwoIsland_House_EventScript_Aide::
 	goto_if_questlog EventScript_ReleaseEnd
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	clearflag HAS_BIG_MUSHROOM
-	clearflag HAS_TINY_MUSHROOMS
-	clearflag HAS_BOTH_MUSHROOMS
-	goto_if_set CHECKED_MUSHROOMS, TwoIsland_House_EventScript_CheckPlayerHasMushrooms
-	msgbox TwoIsland_House_Text_TeachMonMoveForMushroom
-	setflag CHECKED_MUSHROOMS
-	goto TwoIsland_House_EventScript_CheckPlayerHasMushrooms
-	end
-
-TwoIsland_House_EventScript_CheckPlayerHasMushrooms::
-	checkitem ITEM_BIG_MUSHROOM
-	call_if_eq VAR_RESULT, TRUE, TwoIsland_House_EventScript_SetHasBigMushroom
-	checkitem ITEM_TINY_MUSHROOM, 2
-	call_if_eq VAR_RESULT, TRUE, TwoIsland_House_EventScript_SetHasTinyMushrooms
-	goto_if_set HAS_BIG_MUSHROOM, TwoIsland_House_EventScript_CheckAlsoHasTinyMushrooms
-	goto_if_set HAS_TINY_MUSHROOMS, TwoIsland_House_EventScript_CheckAlsoHasBigMushroom
-	goto TwoIsland_House_EventScript_EndTutorMove
-	end
-
-TwoIsland_House_EventScript_CheckAlsoHasTinyMushrooms::
-	call_if_set HAS_TINY_MUSHROOMS, TwoIsland_House_EventScript_SetHasBothMushrooms
-	goto TwoIsland_House_EventScript_AskTutorMon
-	end
-
-TwoIsland_House_EventScript_CheckAlsoHasBigMushroom::
-	call_if_set HAS_BIG_MUSHROOM, TwoIsland_House_EventScript_SetHasBothMushrooms
-	goto TwoIsland_House_EventScript_AskTutorMon
-	end
-
-TwoIsland_House_EventScript_AskTutorMon::
-	msgbox TwoIsland_House_Text_WantMeToTeachMove, MSGBOX_YESNO
+	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, GetPokedexCount
+	buffernumberstring STR_VAR_3, VAR_0x8006
+	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, TwoIsland_House_EventScript_HaventCaughtEnough
+	showmoneybox 0, 0
+	msgbox TwoIsland_House_Text_TeachMonMoveForMoney, MSGBOX_YESNO
 	goto_if_eq VAR_RESULT, NO, TwoIsland_House_EventScript_EndTutorMove
+	checkmoney MOVE_TUTOR_PRICE
+	goto_if_eq VAR_RESULT, FALSE, TwoIsland_House_EventScript_NotEnoughMoney
+	hidemoneybox
 	goto TwoIsland_House_EventScript_ChooseMonToTutor
 	end
 
@@ -50,7 +27,7 @@ TwoIsland_House_EventScript_ChooseMonToTutor::
 	msgbox TwoIsland_House_Text_TutorWhichMon
 	special ChooseMonForMoveRelearner
 	waitstate
-	goto_if_ge VAR_0x8004, PARTY_SIZE, TwoIsland_House_EventScript_EndTutorMove
+	goto_if_ge VAR_0x8004, PARTY_SIZE, TwoIsland_House_EventScript_CancelTutorMove
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, TwoIsland_House_EventScript_CantTutorEgg
 	goto_if_eq VAR_0x8005, 0, TwoIsland_House_EventScript_NoMoveToTutorMon
@@ -62,34 +39,15 @@ TwoIsland_House_EventScript_ChooseMoveToTeach::
 	special TeachMoveRelearnerMove
 	waitstate
 	goto_if_eq VAR_0x8004, 0, TwoIsland_House_EventScript_ChooseMonToTutor
-	goto_if_set HAS_BOTH_MUSHROOMS, TwoIsland_House_EventScript_ChooseMushroom
-	goto_if_set HAS_BIG_MUSHROOM, TwoIsland_House_EventScript_GiveBigMushroom
-	goto_if_set HAS_TINY_MUSHROOMS, TwoIsland_House_EventScript_GiveTinyMushrooms
-	end
-
-TwoIsland_House_EventScript_GiveBigMushroom::
-	removeitem ITEM_BIG_MUSHROOM
+	showmoneybox 0, 0
+	removemoney MOVE_TUTOR_PRICE
+	playse SE_SHOP
+	updatemoneybox
+	waitse
 	textcolor NPC_TEXT_COLOR_NEUTRAL
-	msgbox TwoIsland_House_Text_HandedOverOneBigMushroom
+	msgbox TwoIsland_House_Text_HandedOverMoney
 	call EventScript_RestorePrevTextColor
 	goto TwoIsland_House_EventScript_EndTutorMove
-	end
-
-TwoIsland_House_EventScript_GiveTinyMushrooms::
-	removeitem ITEM_TINY_MUSHROOM, 2
-	textcolor NPC_TEXT_COLOR_NEUTRAL
-	msgbox TwoIsland_House_Text_HandedOverTwoTinyMushrooms
-	call EventScript_RestorePrevTextColor
-	goto TwoIsland_House_EventScript_EndTutorMove
-	end
-
-TwoIsland_House_EventScript_ChooseMushroom::
-	message TwoIsland_House_Text_IllNeedMushroomOrTwo
-	waitmessage
-	multichoice 0, 0, MULTICHOICE_MUSHROOMS, TRUE
-	switch VAR_RESULT
-	case 0, TwoIsland_House_EventScript_GiveTinyMushrooms
-	case 1, TwoIsland_House_EventScript_GiveBigMushroom
 	end
 
 TwoIsland_House_EventScript_NoMoveToTutorMon::
@@ -102,19 +60,24 @@ TwoIsland_House_EventScript_CantTutorEgg::
 	goto TwoIsland_House_EventScript_ChooseMonToTutor
 	end
 
-TwoIsland_House_EventScript_EndTutorMove::
-	msgbox TwoIsland_House_Text_NeedMushroomOrTwoToLearnMove
+TwoIsland_House_EventScript_CancelTutorMove::
+	showmoneybox 0, 0
+	goto TwoIsland_House_EventScript_EndTutorMove
+	end
+
+TwoIsland_House_EventScript_HaventCaughtEnough::
+	msgbox TwoIsland_House_Text_HaventCaughtEnough
 	release
 	end
 
-TwoIsland_House_EventScript_SetHasBigMushroom::
-	setflag HAS_BIG_MUSHROOM
-	return
+TwoIsland_House_EventScript_NotEnoughMoney::
+	msgbox TwoIsland_House_Text_NotEnoughMoney
+	hidemoneybox
+	release
+	end
 
-TwoIsland_House_EventScript_SetHasTinyMushrooms::
-	setflag HAS_TINY_MUSHROOMS
-	return
-
-TwoIsland_House_EventScript_SetHasBothMushrooms::
-	setflag HAS_BOTH_MUSHROOMS
-	return
+TwoIsland_House_EventScript_EndTutorMove::
+	msgbox TwoIsland_House_Text_ComeBackToLearnMove
+	hidemoneybox
+	release
+	end

@@ -1,18 +1,20 @@
-TwoIsland_House_Text_TeachMonMoveForMushroom::
-    .string "I'm the POKéMON MOVE MANIAC.\p"
-    .string "I know every single move that\n"
-    .string "POKéMON learn growing up.\p"
-    .string "I'm also a mushroom maniac.\p"
-    .string "Bring me two TINYMUSHROOMS,\n"
-    .string "or one BIG MUSHROOM.\p"
-    .string "If you do that for me, I'll teach\n"
-    .string "a move to one POKéMON.$"
+TwoIsland_House_Text_TeachMonMoveForMoney::
+    .string "Hi! I'm one of PROF. OAK's AIDES.\p"
+    .string "You've caught {STR_VAR_3} kinds of\n"
+    .string "POKéMON! Great work!\p"
+    .string "I can help your POKéMON remember\n"
+    .string "moves they learn growing up.\p"
+    .string "For ¥5000, I'll teach a move\n"
+    .string "to one of your POKéMON.\p"
+    .string "Do you want me to teach one?$"
 
-TwoIsland_House_Text_WantMeToTeachMove::
-    .string "Sniff, sniff…\n"
-    .string "Hm! You smell of MUSHROOMS!\p"
-    .string "Do you want me to teach a move\n"
-    .string "to a POKéMON of yours?$"
+TwoIsland_House_Text_HaventCaughtEnough::
+    .string "Hi! I'm one of PROF. OAK's AIDES.\p"
+    .string "I can help your POKéMON remember\n"
+    .string "moves, but only once you've caught\l"
+    .string "{STR_VAR_1} kinds of POKéMON.\p"
+    .string "You've caught {STR_VAR_3} so far.\n"
+    .string "Come back when you have more!$"
 
 TwoIsland_House_Text_TutorWhichMon::
     .string "Which POKéMON needs tutoring?$"
@@ -25,23 +27,17 @@ TwoIsland_House_Text_NoMoveICanTeachThatMon::
     .string "It doesn't appear as if I have a\n"
     .string "move I can teach that POKéMON.$"
 
-TwoIsland_House_Text_IllNeedMushroomOrTwo::
-    .string "Then, I'll need a MUSHROOM or two.\n"
-    .string "What are you going to give me?$"
+TwoIsland_House_Text_HandedOverMoney::
+    .string "{PLAYER} paid ¥5000.$"
 
-TwoIsland_House_Text_HandedOverTwoTinyMushrooms::
-    .string "{PLAYER} handed over two\n"
-    .string "TINYMUSHROOMS in exchange.$"
+TwoIsland_House_Text_NotEnoughMoney::
+    .string "Hmm… You don't have enough money.\p"
+    .string "I charge ¥5000 for each move.$"
 
-TwoIsland_House_Text_HandedOverOneBigMushroom::
-    .string "{PLAYER} handed over one\n"
-    .string "BIG MUSHROOM in exchange.$"
-
-TwoIsland_House_Text_NeedMushroomOrTwoToLearnMove::
+TwoIsland_House_Text_ComeBackToLearnMove::
     .string "If your POKéMON need to learn a\n"
-    .string "move, I need a MUSHROOM or two.$"
+    .string "move, come see me with ¥5000.$"
 
 TwoIsland_House_Text_CantTeachAnEgg::
     .string "Hunh? There isn't a single move\n"
     .string "that I can teach an EGG.$"
-
