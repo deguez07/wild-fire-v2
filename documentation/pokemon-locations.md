@@ -175,6 +175,42 @@ Encounter rate: 20.
 | Good Rod  | Barboach  | 39    | 100%   |
 | Super Rod | Crawdaunt | 39    | 100%   |
 
+## Route 11 (`MAP_ROUTE11`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Hariyama | 42    | 25%          |
+| Plusle   | 42    | 25%          |
+| Minun    | 42    | 25%          |
+| Tropius  | 42    | 25%          |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen. Surfing (water) encounters are not listed.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Dewgong   | 44    | 100%   |
+| Good Rod  | Octillery | 44    | 100%   |
+| Super Rod | Whiscash  | 44    | 100%   |
+
+## Diglett's Cave (`MAP_DIGLETTS_CAVE_B1F`)
+
+### Cave (land encounters)
+
+Encounter rate: 5. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Camerupt | 45    | 25%          |
+| Graveler | 45    | 25%          |
+| Rhyhorn  | 45    | 25%          |
+| Dugtrio  | 45    | 25%          |
+
 ## Route 24 (`MAP_ROUTE24`)
 
 Surfing (water) encounters are not listed. The data is identical for FireRed and LeafGreen.
@@ -243,11 +279,11 @@ Encounter rate: 100. The data is identical for FireRed and LeafGreen. Surfing (w
 
 Encounter rate: 100. The data is identical for FireRed and LeafGreen. Surfing (water) encounters are unchanged.
 
-| Rod       | Pokémon | Level | Chance |
-|-----------|---------|-------|--------|
-| Old Rod   | Wooper  | 8     | 100%   |
-| Good Rod  | Lotad   | 9     | 100%   |
-| Super Rod | Spheal  | 10    | 100%   |
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Seadra    | 41    | 100%   |
+| Good Rod  | Lanturn   | 41    | 100%   |
+| Super Rod | Azumarill | 41    | 100%   |
 
 ## Route 22 (`MAP_ROUTE22`)
 

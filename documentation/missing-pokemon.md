@@ -2,20 +2,16 @@
 
 Pokémon that are not yet obtainable in the wild, meaning they don't appear in [`pokemon-locations.md`](pokemon-locations.md). Sorted by capture rate, highest first.
 
-Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
+Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 11, Diglett's Cave, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
 
 Capture rates come from the `gen3` database (`pokemons` table) and don't include this hack's changes in `../src/data/pokemon/species_info.h`.
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 283
+Total missing: 269
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
-| 297 | Hariyama | 200 |
-| 311 | Plusle | 200 |
-| 312 | Minun | 200 |
-| 357 | Tropius | 200 |
 | 37 | Vulpix | 190 |
 | 46 | Paras | 190 |
 | 48 | Venonat | 190 |
@@ -45,7 +41,6 @@ Total missing: 283
 | 313 | Volbeat | 150 |
 | 314 | Illumise | 150 |
 | 315 | Roselia | 150 |
-| 323 | Camerupt | 150 |
 | 20 | Raticate | 127 |
 | 262 | Mightyena | 127 |
 | 360 | Wynaut | 125 |
@@ -56,8 +51,6 @@ Total missing: 283
 | 33 | Nidorino | 120 |
 | 44 | Gloom | 120 |
 | 70 | Weepinbell | 120 |
-| 75 | Graveler | 120 |
-| 111 | Rhyhorn | 120 |
 | 180 | Flaaffy | 120 |
 | 188 | Skiploom | 120 |
 | 192 | Sunflora | 120 |
@@ -103,25 +96,19 @@ Total missing: 283
 | 49 | Venomoth | 75 |
 | 57 | Primeape | 75 |
 | 59 | Arcanine | 75 |
-| 87 | Dewgong | 75 |
 | 89 | Muk | 75 |
 | 97 | Hypno | 75 |
 | 105 | Marowak | 75 |
-| 117 | Seadra | 75 |
-| 171 | Lanturn | 75 |
 | 176 | Togetic | 75 |
 | 178 | Xatu | 75 |
-| 184 | Azumarill | 75 |
 | 193 | Yanma | 75 |
 | 205 | Forretress | 75 |
 | 210 | Granbull | 75 |
 | 219 | Magcargo | 75 |
 | 221 | Piloswine | 75 |
-| 224 | Octillery | 75 |
 | 236 | Tyrogue | 75 |
 | 284 | Masquerain | 75 |
 | 317 | Swalot | 75 |
-| 340 | Whiscash | 75 |
 | 362 | Glalie | 75 |
 | 199 | Slowking | 70 |
 | 185 | Sudowoodo | 65 |
@@ -150,7 +137,6 @@ Total missing: 283
 | 367 | Huntail | 60 |
 | 368 | Gorebyss | 60 |
 | 40 | Wigglytuff | 50 |
-| 51 | Dugtrio | 50 |
 | 65 | Alakazam | 50 |
 | 2 | Ivysaur | 45 |
 | 3 | Venusaur | 45 |
