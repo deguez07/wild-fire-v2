@@ -79,6 +79,10 @@
 #define LISTMENU_WIRELESS_LECTURE_HEADERS  4
 #define LISTMENU_BERRY_POWDER              5
 #define LISTMENU_TRAINER_TOWER_FLOORS      6
+#define LISTMENU_HIDDEN_POWER_TYPES        7
+
+// Hidden Power type list: 16 types (indexes 0-15), then CANCEL
+#define HIDDEN_POWER_MENU_CANCEL           16
 
 // Std String Ids
 #define STDSTRING_COOL              0

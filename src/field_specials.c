@@ -10,6 +10,7 @@
 #include "event_data.h"
 #include "strings.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "fieldmap.h"
 #include "field_specials.h"
 #include "region_map.h"
@@ -1245,6 +1246,16 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_HIDDEN_POWER_TYPES:
+        task->data[0] = 7;
+        task->data[1] = 17;
+        task->data[2] = 29; // Clamped to the right edge so the money box stays visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1254,7 +1265,7 @@ void ListMenu(void)
     }
 }
 
-static const u8 *const sListMenuLabels[][12] = {
+static const u8 *const sListMenuLabels[][17] = {
     [LISTMENU_BADGES] = 
     {
         gText_BoulderBadge,
@@ -1325,7 +1336,27 @@ static const u8 *const sListMenuLabels[][12] = {
         gText_Rooftop,
         gText_B1F,
         gOtherText_Exit,
-    }
+    },
+    [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerIVSets
+    {
+        gTypeNames[TYPE_FIGHTING],
+        gTypeNames[TYPE_FLYING],
+        gTypeNames[TYPE_POISON],
+        gTypeNames[TYPE_GROUND],
+        gTypeNames[TYPE_ROCK],
+        gTypeNames[TYPE_BUG],
+        gTypeNames[TYPE_GHOST],
+        gTypeNames[TYPE_STEEL],
+        gTypeNames[TYPE_FIRE],
+        gTypeNames[TYPE_WATER],
+        gTypeNames[TYPE_GRASS],
+        gTypeNames[TYPE_ELECTRIC],
+        gTypeNames[TYPE_PSYCHIC],
+        gTypeNames[TYPE_ICE],
+        gTypeNames[TYPE_DRAGON],
+        gTypeNames[TYPE_DARK],
+        gFameCheckerText_Cancel,
+    },
 };
 
 static void Task_CreateScriptListMenu(u8 taskId)
@@ -2546,4 +2577,65 @@ static void Task_WingFlapSound(u8 taskId)
     }
     if (data[0] == gSpecialVar_0x8004 - 1)
         DestroyTask(taskId);
+}
+
+// IV spreads for each Hidden Power type, in LISTMENU_HIDDEN_POWER_TYPES order.
+// Every IV is 30 or 31, so Hidden Power always has 70 base power. Each spread
+// has as many 31s as the type allows; when two spreads tie, Attack gets the 30.
+struct HiddenPowerIVSet
+{
+    u8 type;
+    u8 hp, atk, def, spAtk, spDef, speed;
+};
+
+static const struct HiddenPowerIVSet sHiddenPowerIVSets[] = {
+    //  type            HP  Atk Def SpA SpD Spe
+    { TYPE_FIGHTING,    31, 31, 30, 30, 30, 30 },
+    { TYPE_FLYING,      31, 31, 31, 30, 30, 30 },
+    { TYPE_POISON,      31, 31, 30, 30, 30, 31 },
+    { TYPE_GROUND,      31, 31, 31, 30, 30, 31 },
+    { TYPE_ROCK,        31, 31, 30, 31, 30, 30 },
+    { TYPE_BUG,         31, 31, 31, 31, 30, 30 },
+    { TYPE_GHOST,       31, 30, 31, 31, 30, 31 },
+    { TYPE_STEEL,       31, 31, 31, 31, 30, 31 },
+    { TYPE_FIRE,        31, 30, 31, 30, 31, 30 },
+    { TYPE_WATER,       31, 31, 31, 30, 31, 30 },
+    { TYPE_GRASS,       31, 30, 31, 30, 31, 31 },
+    { TYPE_ELECTRIC,    31, 31, 31, 30, 31, 31 },
+    { TYPE_PSYCHIC,     31, 30, 31, 31, 31, 30 },
+    { TYPE_ICE,         31, 31, 31, 31, 31, 30 },
+    { TYPE_DRAGON,      31, 30, 31, 31, 31, 31 },
+    { TYPE_DARK,        31, 31, 31, 31, 31, 31 },
+};
+
+// Rewrites the IVs of party mon VAR_0x8004 so its Hidden Power has the type at
+// index VAR_0x8005 of LISTMENU_HIDDEN_POWER_TYPES, then recalculates its stats.
+// Buffers the type name in STR_VAR_2.
+void SetMonHiddenPowerIVs(void)
+{
+    struct Pokemon *mon;
+    const struct HiddenPowerIVSet *set;
+    u8 iv;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= ARRAY_COUNT(sHiddenPowerIVSets))
+        return;
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    set = &sHiddenPowerIVSets[gSpecialVar_0x8005];
+
+    iv = set->hp;
+    SetMonData(mon, MON_DATA_HP_IV, &iv);
+    iv = set->atk;
+    SetMonData(mon, MON_DATA_ATK_IV, &iv);
+    iv = set->def;
+    SetMonData(mon, MON_DATA_DEF_IV, &iv);
+    iv = set->speed;
+    SetMonData(mon, MON_DATA_SPEED_IV, &iv);
+    iv = set->spAtk;
+    SetMonData(mon, MON_DATA_SPATK_IV, &iv);
+    iv = set->spDef;
+    SetMonData(mon, MON_DATA_SPDEF_IV, &iv);
+    CalculateMonStats(mon);
+
+    StringCopy(gStringVar2, gTypeNames[set->type]);
 }

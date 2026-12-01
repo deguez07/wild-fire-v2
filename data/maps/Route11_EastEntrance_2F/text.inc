@@ -50,3 +50,54 @@ Route11_EastEntrance_2F_Text_RockTunnelGoodRouteToLavender::
     .string "ROCK TUNNEL appears to be a good\n"
     .string "route to take.$"
 
+
+Route11_EastEntrance_2F_Text_HiddenPowerOffer::
+    .string "Hi! I'm one of PROF. OAK's AIDES.\p"
+    .string "You've caught {STR_VAR_3} kinds of\n"
+    .string "POKéMON! Impressive!\p"
+    .string "I study HIDDEN POWER. Its type\n"
+    .string "depends on a POKéMON's hidden\l"
+    .string "potential.\p"
+    .string "For ¥25000, I can retune that\n"
+    .string "potential so HIDDEN POWER becomes\l"
+    .string "the type you want.\p"
+    .string "Do you want me to retune one of\n"
+    .string "your POKéMON?$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerHaventCaughtEnough::
+    .string "Hi! I'm one of PROF. OAK's AIDES.\p"
+    .string "I can change the type of a\n"
+    .string "POKéMON's HIDDEN POWER, but only\l"
+    .string "for a trainer who has caught\l"
+    .string "{STR_VAR_1} kinds of POKéMON.\p"
+    .string "You've caught {STR_VAR_3} so far.\n"
+    .string "Come back when you have more!$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerWhichMon::
+    .string "Which POKéMON should I retune?$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerWhichType::
+    .string "What type should {STR_VAR_1}'s\n"
+    .string "HIDDEN POWER be?$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerPaidMoney::
+    .string "{PLAYER} paid ¥25000.$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerChanged::
+    .string "All done!\p"
+    .string "{STR_VAR_1}'s HIDDEN POWER is now\n"
+    .string "{STR_VAR_2}-type!$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerCantChangeEgg::
+    .string "Hm? An EGG doesn't have any\n"
+    .string "HIDDEN POWER to retune yet.$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerNotEnoughMoney::
+    .string "Hmm… You don't have enough money.\p"
+    .string "I charge ¥25000 to retune\n"
+    .string "HIDDEN POWER.$"
+
+Route11_EastEntrance_2F_Text_HiddenPowerComeBack::
+    .string "If you want a different HIDDEN\n"
+    .string "POWER type, come see me with\l"
+    .string "¥25000.$"
