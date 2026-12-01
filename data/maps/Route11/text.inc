@@ -108,6 +108,46 @@ Route11_Text_DavePostBattle::
     .string "Tch…\n"
     .string "I better go find stronger ones!$"
 
+Route11_Text_HugoNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_JasperNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_EddieNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_BraxtonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_DillonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_DirkNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_DarianNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_YasuNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_BernieNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route11_Text_DaveNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
 Route11_Text_DiglettsCave::
     .string "DIGLETT'S CAVE$"
 

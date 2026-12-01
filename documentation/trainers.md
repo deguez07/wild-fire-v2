@@ -561,3 +561,98 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 | 2 | Crawdaunt | Modest |
 | 3 | Sandslash | Adamant |
 | 4 | Pelipper | Brave |
+
+## Route 11
+
+All are double battles with 31 IVs, 0 EVs, AI level 6, default movesets and no items. Party data lives in `src/data/trainer_parties.h`.
+All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); a rematch uses the same team.
+
+### Gamer Hugo (`TRAINER_GAMER_HUGO`) - all level 36
+
+| # | Pokemon |
+|---|---------|
+| 1 | Swellow |
+| 2 | Noctowl |
+| 3 | Fearow |
+| 4 | Pelipper |
+
+### Youngster Eddie (`TRAINER_YOUNGSTER_EDDIE`) - all level 36
+
+| # | Pokemon |
+|---|---------|
+| 1 | Slowbro |
+| 2 | Slowking |
+| 3 | Octillery |
+| 4 | Pelipper |
+
+### Youngster Dave (`TRAINER_YOUNGSTER_DAVE`) - all level 37
+
+| # | Pokemon |
+|---|---------|
+| 1 | Sandslash |
+| 2 | Grumpig |
+| 3 | Hypno |
+| 4 | Stantler |
+
+### Youngster Dillon (`TRAINER_YOUNGSTER_DILLON`) - all level 37
+
+| # | Pokemon |
+|---|---------|
+| 1 | Breloom |
+| 2 | Zangoose |
+| 3 | Seviper |
+| 4 | Tangela |
+
+### Engineer Bernie (`TRAINER_ENGINEER_BERNIE`) - all level 38
+
+| # | Pokemon |
+|---|---------|
+| 1 | Magmar |
+| 2 | Mantine |
+| 3 | Skarmory |
+| 4 | Golem |
+
+### Gamer Jasper (`TRAINER_GAMER_JASPER`) - all level 38
+
+| # | Pokemon |
+|---|---------|
+| 1 | Manectric |
+| 2 | Kingdra |
+| 3 | Swalot |
+| 4 | Tropius |
+
+### Engineer Braxton (`TRAINER_ENGINEER_BRAXTON`) - all level 39
+
+| # | Pokemon |
+|---|---------|
+| 1 | Golbat |
+| 2 | Magneton |
+| 3 | Xatu |
+| 4 | Lanturn |
+
+### Gamer Darian (`TRAINER_GAMER_DARIAN`) - all level 39
+
+| # | Pokemon |
+|---|---------|
+| 1 | Seaking |
+| 2 | Pidgeot |
+| 3 | Weezing |
+| 4 | Golduck |
+
+### Youngster Yasu (`TRAINER_YOUNGSTER_YASU`) - all level 40
+
+| # | Pokemon |
+|---|---------|
+| 1 | Absol |
+| 2 | Kangaskhan |
+| 3 | Sharpedo |
+| 4 | Weezing |
+
+### Gamer Dirk (`TRAINER_GAMER_DIRK`) - all level 40
+
+| # | Pokemon |
+|---|---------|
+| 1 | Camerupt |
+| 2 | Dewgong |
+| 3 | Jumpluff |
+| 4 | Grumpig |

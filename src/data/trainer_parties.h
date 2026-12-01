@@ -282,53 +282,93 @@ static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterTyler[] = {
 
 static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterEddie[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_EKANS,
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_SLOWBRO,
+    },
+    {
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_SLOWKING,
+    },
+    {
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_OCTILLERY,
+    },
+    {
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_PELIPPER,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterDillon[] = {
     {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_SANDSHREW,
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_BRELOOM,
     },
     {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_ZUBAT,
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_ZANGOOSE,
+    },
+    {
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_SEVIPER,
+    },
+    {
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_TANGELA,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterYasu[] = {
     {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_RATTATA,
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_ABSOL,
     },
     {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_RATTATA,
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_KANGASKHAN,
     },
     {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_RATICATE,
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_SHARPEDO,
+    },
+    {
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_WEEZING,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_YoungsterDave[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_NIDORAN_M,
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_SANDSLASH,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_NIDORINO,
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_GRUMPIG,
+    },
+    {
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_HYPNO,
+    },
+    {
+        .iv = 255,
+        .lvl = 37,
+        .species = SPECIES_STANTLER,
     },
 };
 
@@ -2485,27 +2525,47 @@ static const struct TrainerMonNoItemDefaultMoves sParty_EngineerBaily[] = {
 
 static const struct TrainerMonNoItemDefaultMoves sParty_EngineerBraxton[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_MAGNEMITE,
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_GOLBAT,
+    },
+    {
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_MAGNETON,
+    },
+    {
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_XATU,
+    },
+    {
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_LANTURN,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_EngineerBernie[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_MAGNEMITE,
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_MAGMAR,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_MAGNEMITE,
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_MANTINE,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_MAGNETON,
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_SKARMORY,
+    },
+    {
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_GOLEM,
     },
 };
 
@@ -3085,53 +3145,93 @@ static const struct TrainerMonNoItemDefaultMoves sParty_CueBallChase[] = {
 
 static const struct TrainerMonNoItemDefaultMoves sParty_GamerHugo[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_POLIWAG,
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_SWELLOW,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_HORSEA,
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_NOCTOWL,
+    },
+    {
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_FEAROW,
+    },
+    {
+        .iv = 255,
+        .lvl = 36,
+        .species = SPECIES_PELIPPER,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_GamerJasper[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_BELLSPROUT,
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_MANECTRIC,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_ODDISH,
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_KINGDRA,
+    },
+    {
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_SWALOT,
+    },
+    {
+        .iv = 255,
+        .lvl = 38,
+        .species = SPECIES_TROPIUS,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_GamerDirk[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_VOLTORB,
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_CAMERUPT,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_MAGNEMITE,
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_DEWGONG,
+    },
+    {
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_JUMPLUFF,
+    },
+    {
+        .iv = 255,
+        .lvl = 40,
+        .species = SPECIES_GRUMPIG,
     },
 };
 
 static const struct TrainerMonNoItemDefaultMoves sParty_GamerDarian[] = {
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_GROWLITHE,
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_SEAKING,
     },
     {
-        .iv = 0,
-        .lvl = 18,
-        .species = SPECIES_VULPIX,
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_PIDGEOT,
+    },
+    {
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_WEEZING,
+    },
+    {
+        .iv = 255,
+        .lvl = 39,
+        .species = SPECIES_GOLDUCK,
     },
 };
 
