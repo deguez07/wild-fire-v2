@@ -2,13 +2,13 @@
 
 Pokémon that are not yet obtainable in the wild, meaning they don't appear in [`pokemon-locations.md`](pokemon-locations.md). Sorted by capture rate, highest first.
 
-Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Route 5, Route 6, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
+Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
 
 Capture rates come from the `gen3` database (`pokemons` table) and don't include this hack's changes in `../src/data/pokemon/species_info.h`.
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 287
+Total missing: 283
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
@@ -19,6 +19,7 @@ Total missing: 287
 | 37 | Vulpix | 190 |
 | 46 | Paras | 190 |
 | 48 | Venonat | 190 |
+| 54 | Psyduck | 190 |
 | 58 | Growlithe | 190 |
 | 77 | Ponyta | 190 |
 | 84 | Doduo | 190 |
@@ -41,14 +42,12 @@ Total missing: 287
 | 39 | Jigglypuff | 170 |
 | 174 | Igglybuff | 170 |
 | 173 | Cleffa | 150 |
-| 298 | Azurill | 150 |
 | 313 | Volbeat | 150 |
 | 314 | Illumise | 150 |
 | 315 | Roselia | 150 |
 | 323 | Camerupt | 150 |
 | 20 | Raticate | 127 |
 | 262 | Mightyena | 127 |
-| 320 | Wailmer | 125 |
 | 360 | Wynaut | 125 |
 | 11 | Metapod | 120 |
 | 14 | Kakuna | 120 |
@@ -56,7 +55,6 @@ Total missing: 287
 | 30 | Nidorina | 120 |
 | 33 | Nidorino | 120 |
 | 44 | Gloom | 120 |
-| 61 | Poliwhirl | 120 |
 | 70 | Weepinbell | 120 |
 | 75 | Graveler | 120 |
 | 111 | Rhyhorn | 120 |
@@ -90,7 +88,6 @@ Total missing: 287
 | 166 | Ledian | 90 |
 | 168 | Ariados | 90 |
 | 169 | Crobat | 90 |
-| 195 | Quagsire | 90 |
 | 264 | Linoone | 90 |
 | 286 | Breloom | 90 |
 | 305 | Lairon | 90 |
@@ -104,10 +101,8 @@ Total missing: 287
 | 38 | Ninetales | 75 |
 | 47 | Parasect | 75 |
 | 49 | Venomoth | 75 |
-| 55 | Golduck | 75 |
 | 57 | Primeape | 75 |
 | 59 | Arcanine | 75 |
-| 80 | Slowbro | 75 |
 | 87 | Dewgong | 75 |
 | 89 | Muk | 75 |
 | 97 | Hypno | 75 |
@@ -190,6 +185,7 @@ Total missing: 287
 | 126 | Magmar | 45 |
 | 127 | Pinsir | 45 |
 | 128 | Tauros | 45 |
+| 130 | Gyarados | 45 |
 | 131 | Lapras | 45 |
 | 134 | Vaporeon | 45 |
 | 135 | Jolteon | 45 |

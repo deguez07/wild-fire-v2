@@ -117,21 +117,25 @@ Encounter rate: 21.
 
 ### Fishing
 
-Encounter rate: 20.
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
 
-| Rod       | Pokémon  | Version   | Level | Chance |
-|-----------|----------|-----------|-------|--------|
-| Old Rod   | Magikarp | Both      | 5     | 100%   |
-| Good Rod  | Horsea   | FireRed   | 5–15  | 60%    |
-| Good Rod  | Krabby   | FireRed   | 5–15  | 20%    |
-| Good Rod  | Krabby   | LeafGreen | 5–15  | 60%    |
-| Good Rod  | Horsea   | LeafGreen | 5–15  | 20%    |
-| Good Rod  | Magikarp | Both      | 5–15  | 20%    |
-| Super Rod | Horsea   | FireRed   | 15–35 | 84%    |
-| Super Rod | Krabby   | LeafGreen | 15–35 | 84%    |
-| Super Rod | Gyarados | Both      | 15–25 | 15%    |
-| Super Rod | Psyduck  | FireRed   | 25–35 | 1%     |
-| Super Rod | Slowpoke | LeafGreen | 25–35 | 1%     |
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Quagsire | 25    | 100%   |
+| Good Rod  | Golduck  | 25    | 100%   |
+| Super Rod | Slowbro  | 25    | 100%   |
+
+## Cerulean City (`MAP_CERULEAN_CITY`)
+
+### Fishing
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen. Surfing (water) encounters are not listed.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Azurill   | 23    | 100%   |
+| Good Rod  | Wailmer   | 23    | 100%   |
+| Super Rod | Poliwhirl | 23    | 100%   |
 
 ## Route 5 (`MAP_ROUTE5`)
 
