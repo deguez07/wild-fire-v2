@@ -662,6 +662,19 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 All are single battles with 31 IVs, AI level 8 and no items. EVs are 0 unless listed. Natures are derived from the trainer and species names unless listed. Party data lives in `src/data/trainer_parties.h`.
 None are rematchable: the S.S. Anne trainers have no VS Seeker entries in `src/vs_seeker.c`.
 
+### Rival Terry (`TRAINER_RIVAL_SS_ANNE_SQUIRTLE` / `_BULBASAUR` / `_CHARMANDER`) - all level 45
+
+All three starter variants share the same team.
+
+| # | Pokemon | Nature | Moves | EVs |
+|---|---------|--------|-------|-----|
+| 1 | Venusaur | Quiet | Giga Drain, Sludge Bomb, Sleep Powder | 252 SpA |
+| 2 | Charizard | Modest | Flamethrower, Dragon Claw | 252 SpA |
+| 3 | Blastoise | Modest | Surf, Waterfall, Ice Beam | 252 SpA |
+| 4 | Dragonair | Modest | Ice Beam, Thunderbolt, Flamethrower, Waterfall | 252 SpA |
+| 5 | Alakazam | Modest | Psychic, Thunder Punch, Ice Punch, Fire Punch | 252 SpA |
+| 6 | Gengar | Modest | Psychic, Giga Drain, Thunderbolt | 252 SpA |
+
 ### Fisherman Barny (`TRAINER_FISHERMAN_BARNY`) - all level 45
 
 | # | Pokemon | Nature | Moves | EVs |
