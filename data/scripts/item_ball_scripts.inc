@@ -1,5 +1,5 @@
 Route2_EventScript_ItemEther::
-	finditem ITEM_ETHER
+	finditem ITEM_UP_GRADE
 	end
 
 Route2_EventScript_ItemParalyzeHeal::

@@ -1264,16 +1264,38 @@ static const struct TrainerMonNoItemCustomMoves sParty_SailorPhillip[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_SailorDwayne[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_SailorDwayne[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_PIKACHU,
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_LUDICOLO,
+        .moves = {MOVE_SURF, MOVE_GIGA_DRAIN, MOVE_RAIN_DANCE, MOVE_HYDRO_PUMP},
+        .evs = {0, 0, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
     },
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_PIKACHU,
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_MAGNETON,
+        .moves = {MOVE_THUNDER, MOVE_THUNDERBOLT, MOVE_TRI_ATTACK, MOVE_NONE},
+        .evs = {0, 0, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_QUIET),
+    },
+    {
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_LANTURN,
+        .moves = {MOVE_THUNDER, MOVE_HYDRO_PUMP, MOVE_THUNDERBOLT, MOVE_CONFUSE_RAY},
+        .evs = {0, 0, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_SCEPTILE,
+        .moves = {MOVE_LEAF_BLADE, MOVE_THUNDER_PUNCH, MOVE_DRAGON_CLAW, MOVE_NONE},
+        .evs = {0, 0, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
     },
 };
 
@@ -2647,16 +2669,38 @@ static const struct TrainerMonNoItemDefaultMoves sParty_BurglarLewis[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_EngineerBaily[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_EngineerBaily[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_VOLTORB,
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_JOLTEON,
+        .moves = {MOVE_THUNDER, MOVE_THUNDERBOLT, MOVE_THUNDER_WAVE, MOVE_NONE},
+        .evs = {0, 0, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
     },
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_MAGNEMITE,
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_VAPOREON,
+        .moves = {MOVE_RAIN_DANCE, MOVE_ICE_BEAM, MOVE_HYDRO_PUMP, MOVE_NONE},
+        .evs = {252, 0, 0, 0, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_VENUSAUR,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_DOUBLE_EDGE, MOVE_SLEEP_POWDER, MOVE_GIGA_DRAIN},
+        .evs = {252, 0, 0, 0, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_BRAVE),
+    },
+    {
+        .iv = 255,
+        .lvl = 46,
+        .species = SPECIES_AMPHAROS,
+        .moves = {MOVE_THUNDERBOLT, MOVE_FIRE_PUNCH, MOVE_THUNDER, MOVE_THUNDER_WAVE},
+        .evs = {0, 0, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
     },
 };
 
@@ -6546,11 +6590,38 @@ static const struct TrainerMonNoItemDefaultMoves sParty_GentlemanArthur[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_GentlemanTucker[] = {
+static const struct TrainerMonNoItemCustomMoves sParty_GentlemanTucker[] = {
     {
-        .iv = 0,
-        .lvl = 23,
-        .species = SPECIES_PIKACHU,
+        .iv = 255,
+        .lvl = 47,
+        .species = SPECIES_ARCANINE,
+        .moves = {MOVE_EXTREME_SPEED, MOVE_FLAMETHROWER, MOVE_IRON_TAIL, MOVE_CRUNCH},
+        .evs = {0, 252, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_LONELY),
+    },
+    {
+        .iv = 255,
+        .lvl = 47,
+        .species = SPECIES_ELECTABUZZ,
+        .moves = {MOVE_ICE_PUNCH, MOVE_FIRE_PUNCH, MOVE_THUNDERBOLT, MOVE_THUNDER_WAVE},
+        .evs = {0, 0, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 47,
+        .species = SPECIES_LANTURN,
+        .moves = {MOVE_THUNDERBOLT, MOVE_HYDRO_PUMP, MOVE_THUNDER_WAVE, MOVE_NONE},
+        .evs = {0, 0, 0, 0, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 47,
+        .species = SPECIES_MEGANIUM,
+        .moves = {MOVE_BODY_SLAM, MOVE_SWORDS_DANCE, MOVE_EARTHQUAKE, MOVE_DOUBLE_EDGE},
+        .evs = {252, 252, 0, 0, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
     },
 };
 

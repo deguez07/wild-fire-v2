@@ -55,7 +55,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Moon Stone | Mt. Moon 1F<br>Mt. Moon B2F (hidden)<br>Pokémon Mansion 1F (hidden)<br>Rocket Hideout B2F<br>S.S. Anne 1F Room 2<br>Two Island Joyful Game Corner (gift) | — |
 | Sun Stone | S.S. Anne 2F Room 2<br>Six Island Ruin Valley | — |
 | Thunderstone | Power Plant<br>Power Plant (hidden)<br>S.S. Anne B1F Room 3 | Celadon City Dept. Store 4F |
-| Up-Grade | Five Island Rocket Warehouse<br>Trainer Tower (prize) | — |
+| Up-Grade | Five Island Rocket Warehouse<br>Route 2<br>Trainer Tower (prize) | — |
 | Water Stone | S.S. Anne 2F Room 4<br>Seafoam Islands B1F<br>Seafoam Islands B4F (hidden) | Celadon City Dept. Store 4F |
 
 ## Key Items
@@ -135,7 +135,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Elixir | Pokémon Mansion B1F (hidden)<br>Pokémon Tower 4F<br>Power Plant<br>Route 25 (hidden)<br>Silph Co. 5F (hidden)<br>Six Island Water Path | — |
 | EnergyPowder | — | Cerulean City House 5 (Berry Powder exchange) |
 | Energy Root | — | Cerulean City House 5 (Berry Powder exchange) |
-| Ether | Celadon City<br>Mt. Moon B2F (hidden)<br>One Island Kindle Road<br>Route 2<br>Route 25 (hidden)<br>Route 9 (hidden)<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | — |
+| Ether | Celadon City<br>Mt. Moon B2F (hidden)<br>One Island Kindle Road<br>Route 25 (hidden)<br>Route 9 (hidden)<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | — |
 | Fresh Water | — | Celadon City Dept. Store Roof (vending machine)<br>Two Island (mart) |
 | Full Heal | Silph Co. 4F<br>Three Island Berry Forest<br>Victory Road 2F | Cerulean City Mart<br>Cinnabar Island Mart<br>Four Island Mart<br>Fuchsia City Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart)<br>Vermilion City Mart |
 | Full Restore | Cerulean Cave 1F<br>Cerulean Cave 2F<br>Four Island Icefall Cave B1F<br>Pokémon Mansion B1F<br>Route 17 (hidden)<br>Route 23 (hidden)<br>Six Island Ruin Valley<br>Three Island (gift)<br>Victory Road 1F (hidden) | Four Island Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Seven Island Mart<br>Six Island Mart<br>Trainer Tower Lobby (mart) |
