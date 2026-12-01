@@ -63,31 +63,31 @@ Route25_EventScript_ItemTM43::
 	end
 
 SSAnne_1F_Room2_EventScript_ItemTM31::
-	finditem ITEM_TM31
+	finditem ITEM_MOON_STONE
 	end
 
 SSAnne_2F_Room2_EventScript_ItemStardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_SUN_STONE
 	end
 
 SSAnne_2F_Room4_EventScript_ItemXAttack::
-	finditem ITEM_X_ATTACK
+	finditem ITEM_WATER_STONE
 	end
 
 SSAnne_B1F_Room2_EventScript_ItemTM44::
-	finditem ITEM_TM44
+	finditem ITEM_FIRE_STONE
 	end
 
 SSAnne_B1F_Room3_EventScript_ItemEther::
-	finditem ITEM_ETHER
+	finditem ITEM_THUNDER_STONE
 	end
 
 SSAnne_B1F_Room5_EventScript_ItemSuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_DRAGON_SCALE
 	end
 
 SSAnne_Kitchen_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_METAL_COAT
 	end
 
 Route9_EventScript_ItemTM40::
@@ -423,7 +423,7 @@ MtMoon_B2F_EventScript_ItemAntidote::
 	end
 
 Route11_EventScript_ItemXDefend::
-	finditem ITEM_X_DEFEND
+	finditem ITEM_TM13
 	end
 
 Route9_EventScript_ItemBurnHeal::
@@ -475,11 +475,11 @@ ViridianCity_EventScript_ItemPotion::
 	end
 
 Route11_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_TM26
 	end
 
 Route11_EventScript_ItemAwakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_TM35
 	end
 
 PokemonTower_5F_EventScript_ItemCleanseTag::

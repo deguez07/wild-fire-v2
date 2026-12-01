@@ -959,7 +959,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("TYLER"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_YoungsterTyler),
     },
     [TRAINER_YOUNGSTER_EDDIE] = {
@@ -1259,7 +1259,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("ANN"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_LassAnn),
     },
     [TRAINER_LASS_DAWN] = {
@@ -1269,7 +1269,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("DAWN"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_LassDawn),
     },
     [TRAINER_LASS_PAIGE] = {
@@ -1339,7 +1339,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("EDMOND"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorEdmond),
     },
     [TRAINER_SAILOR_TREVOR] = {
@@ -1349,7 +1349,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("TREVOR"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorTrevor),
     },
     [TRAINER_SAILOR_LEONARD] = {
@@ -1359,8 +1359,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("LEONARD"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorLeonard),
+        .aiFlags = AI_LEVEL(8),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_SailorLeonard),
     },
     [TRAINER_SAILOR_DUNCAN] = {
         .trainerClass = TRAINER_CLASS_SAILOR,
@@ -1369,7 +1369,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("DUNCAN"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorDuncan),
     },
     [TRAINER_SAILOR_HUEY] = {
@@ -1379,8 +1379,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("HUEY"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorHuey),
+        .aiFlags = AI_LEVEL(8),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_SailorHuey),
     },
     [TRAINER_SAILOR_DYLAN] = {
         .trainerClass = TRAINER_CLASS_SAILOR,
@@ -1389,8 +1389,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("DYLAN"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorDylan),
+        .aiFlags = AI_LEVEL(8),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_SailorDylan),
     },
     [TRAINER_SAILOR_PHILLIP] = {
         .trainerClass = TRAINER_CLASS_SAILOR,
@@ -1399,8 +1399,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("PHILLIP"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_SailorPhillip),
+        .aiFlags = AI_LEVEL(8),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_SailorPhillip),
     },
     [TRAINER_SAILOR_DWAYNE] = {
         .trainerClass = TRAINER_CLASS_SAILOR,
@@ -2229,7 +2229,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("DALE"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_FishermanDale),
     },
     [TRAINER_FISHERMAN_BARNY] = {
@@ -2239,8 +2239,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("BARNY"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_FishermanBarny),
+        .aiFlags = AI_LEVEL(8),
+        .party = NO_ITEM_CUSTOM_MOVES(sParty_FishermanBarny),
     },
     [TRAINER_FISHERMAN_NED] = {
         .trainerClass = TRAINER_CLASS_FISHERMAN,
@@ -4209,7 +4209,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("THOMAS"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_GentlemanThomas),
     },
     [TRAINER_GENTLEMAN_ARTHUR] = {
@@ -4219,7 +4219,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("ARTHUR"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_GentlemanArthur),
     },
     [TRAINER_GENTLEMAN_TUCKER] = {
@@ -4819,7 +4819,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("BROOKS"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_GentlemanBrooks),
     },
     [TRAINER_GENTLEMAN_LAMAR] = {
@@ -4829,7 +4829,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("LAMAR"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(3),
+        .aiFlags = AI_LEVEL(8),
         .party = NO_ITEM_DEFAULT_MOVES(sParty_GentlemanLamar),
     },
     [TRAINER_TWINS_ELI_ANNE] = {

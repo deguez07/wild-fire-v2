@@ -656,3 +656,154 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 | 2 | Dewgong |
 | 3 | Jumpluff |
 | 4 | Grumpig |
+
+## S.S. Anne
+
+All are single battles with 31 IVs, AI level 8 and no items. EVs are 0 unless listed. Natures are derived from the trainer and species names unless listed. Party data lives in `src/data/trainer_parties.h`.
+None are rematchable: the S.S. Anne trainers have no VS Seeker entries in `src/vs_seeker.c`.
+
+### Fisherman Barny (`TRAINER_FISHERMAN_BARNY`) - all level 45
+
+| # | Pokemon | Nature | Moves | EVs |
+|---|---------|--------|-------|-----|
+| 1 | Gyarados | Adamant | Earthquake, Body Slam | 252 Atk, 252 Spe |
+| 2 | Whiscash | Adamant | Earthquake, Body Slam | 252 HP, 252 Atk |
+| 3 | Mantine | Quiet | Surf, Waterfall, Wing Attack | 252 HP, 252 Atk |
+| 4 | Slowking | Modest | Psychic, Flamethrower, Surf, Ice Beam | 252 HP, 252 SpA |
+
+### Sailor Phillip (`TRAINER_SAILOR_PHILLIP`) - all level 45
+
+| # | Pokemon | Nature | Moves | EVs |
+|---|---------|--------|-------|-----|
+| 1 | Dewgong | Modest | Surf, Ice Beam | - |
+| 2 | Walrein | Modest | Surf, Ice Beam | - |
+| 3 | Absol | Adamant | Body Slam, Shadow Ball, Thunder Wave | - |
+| 4 | Golem | Adamant | Earthquake, Rock Slide | - |
+
+### Sailor Huey (`TRAINER_SAILOR_HUEY`) - all level 45
+
+| # | Pokemon | Nature | Moves | EVs |
+|---|---------|--------|-------|-----|
+| 1 | Kingdra | Modest | Surf, Dragon Breath, Waterfall, Ice Beam | - |
+| 2 | Sharpedo | Modest | Crunch, Waterfall | - |
+| 3 | Alakazam | Modest | Fire Punch, Ice Punch, Thunder Punch, Psychic | 252 Spe |
+| 4 | Hariyama | Adamant | Brick Break, Body Slam, Double-Edge, Rock Slide | 252 Atk |
+
+### Sailor Dylan (`TRAINER_SAILOR_DYLAN`) - all level 45
+
+| # | Pokemon | Nature | Moves | EVs |
+|---|---------|--------|-------|-----|
+| 1 | Poliwrath | Brave | Brick Break, Waterfall | 252 Atk, 252 SpA |
+| 2 | Politoed | Modest | Surf, Waterfall, Ice Beam | - |
+| 3 | Ursaring | Adamant | Double-Edge, Shadow Ball | - |
+| 4 | Exploud | Modest | Thunderbolt, Flamethrower, Ice Beam | 252 SpA |
+
+### Sailor Leonard (`TRAINER_SAILOR_LEONARD`) - all level 45
+
+| # | Pokemon | Nature | Moves | EVs |
+|---|---------|--------|-------|-----|
+| 1 | Hariyama | - | Knock Off, Smelling Salt, Belly Drum, Endure | - |
+| 2 | Donphan | - | Flail, Fury Attack, Rollout, Rapid Spin | - |
+| 3 | Claydol | - | Ancient Power, Sandstorm, Hyper Beam, Cosmic Power | - |
+| 4 | Alakazam | - | Fire Punch, Ice Punch, Thunder Punch, Psychic | - |
+
+Hariyama, Donphan and Claydol use their level-45 level-up moves, written out because the party uses custom movesets.
+
+### Sailor Duncan (`TRAINER_SAILOR_DUNCAN`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Glalie |
+| 2 | Altaria |
+| 3 | Scizor |
+| 4 | Ludicolo |
+
+### Lass Ann (`TRAINER_LASS_ANN`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Porygon2 |
+| 2 | Shiftry |
+| 3 | Vileplume |
+| 4 | Bellossom |
+
+### Youngster Tyler (`TRAINER_YOUNGSTER_TYLER`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Delibird |
+| 2 | Cacturne |
+| 3 | Ninetales |
+| 4 | Wobbuffet |
+
+### Gentleman Arthur (`TRAINER_GENTLEMAN_ARTHUR`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Huntail |
+| 2 | Gorebyss |
+| 3 | Ludicolo |
+| 4 | Milotic |
+
+### Gentleman Thomas (`TRAINER_GENTLEMAN_THOMAS`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Dusclops |
+| 2 | Banette |
+| 3 | Porygon2 |
+| 4 | Xatu |
+
+### Fisherman Dale (`TRAINER_FISHERMAN_DALE`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Alakazam |
+| 2 | Scizor |
+| 3 | Gyarados |
+| 4 | Milotic |
+
+### Gentleman Brooks (`TRAINER_GENTLEMAN_BROOKS`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Jolteon |
+| 2 | Flareon |
+| 3 | Espeon |
+| 4 | Umbreon |
+
+### Gentleman Lamar (`TRAINER_GENTLEMAN_LAMAR`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Nidoqueen |
+| 2 | Nidoking |
+| 3 | Walrein |
+| 4 | Victreebel |
+
+### Lass Dawn (`TRAINER_LASS_DAWN`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Flygon |
+| 2 | Nidoking |
+| 3 | Relicanth |
+| 4 | Omastar |
+
+### Sailor Edmond (`TRAINER_SAILOR_EDMOND`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Machamp |
+| 2 | Ampharos |
+| 3 | Steelix |
+| 4 | Vaporeon |
+
+### Sailor Trevor (`TRAINER_SAILOR_TREVOR`) - all level 45
+
+| # | Pokemon |
+|---|---------|
+| 1 | Machamp |
+| 2 | Walrein |
+| 3 | Vaporeon |
+| 4 | Omastar |
