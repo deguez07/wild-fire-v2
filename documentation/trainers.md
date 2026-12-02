@@ -1,5 +1,9 @@
 # Trainers
 
+Trainer Pokemon have max friendship (255) unless their party entry sets
+`.friendship = TRAINER_FRIENDSHIP(n)` (0-255), so Return hits at full power by default.
+Give a Frustration user `TRAINER_FRIENDSHIP(0)`.
+
 ## Viridian Forest
 
 All five are Bug Catchers. Party data lives in `src/data/trainer_parties.h`.
@@ -820,3 +824,51 @@ Hariyama, Donphan and Claydol use their level-45 level-up moves, written out bec
 | 2 | Walrein |
 | 3 | Vaporeon |
 | 4 | Omastar |
+
+## Vermilion City Gym
+
+All are single battles with IVs 255 (31 in every stat), custom natures and EVs.
+Dwayne, Baily and Tucker are AI level 8 with no held items. Lt. Surge is AI level 9
+and carries one Super Potion and one Full Heal. Abilities are the species' first
+ability.
+
+### Sailor Dwayne (`TRAINER_SAILOR_DWAYNE`) - all level 46
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Ludicolo | Surf, Giga Drain, Rain Dance, Hydro Pump |
+| 2 | Magneton | Thunder, Thunderbolt, Tri Attack |
+| 3 | Lanturn | Thunder, Hydro Pump, Thunderbolt, Confuse Ray |
+| 4 | Sceptile | Leaf Blade, Thunder Punch, Dragon Claw |
+
+### Engineer Baily (`TRAINER_ENGINEER_BAILY`) - all level 46
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Jolteon | Thunder, Thunderbolt, Thunder Wave |
+| 2 | Vaporeon | Rain Dance, Ice Beam, Hydro Pump |
+| 3 | Venusaur | Sludge Bomb, Double-Edge, Sleep Powder, Giga Drain |
+| 4 | Ampharos | Thunderbolt, Fire Punch, Thunder, Thunder Wave |
+
+### Gentleman Tucker (`TRAINER_GENTLEMAN_TUCKER`) - all level 47
+
+| # | Pokemon | Moves |
+|---|---------|-------|
+| 1 | Arcanine | Extreme Speed, Flamethrower, Iron Tail, Crunch |
+| 2 | Electabuzz | Ice Punch, Fire Punch, Thunderbolt, Thunder Wave |
+| 3 | Lanturn | Thunderbolt, Hydro Pump, Thunder Wave |
+| 4 | Meganium | Body Slam, Swords Dance, Earthquake, Double-Edge |
+
+### Leader Lt. Surge (`TRAINER_LEADER_LT_SURGE`) - all level 49
+
+The Carl Classic ADV OU team (by Carlo) with Zapdos in place of Cloyster. Hidden Power
+types are set with the party's `hiddenPowerType` field.
+
+| # | Pokemon | Item | Nature | EVs | Moves |
+|---|---------|------|--------|-----|-------|
+| 1 | Jolteon | Leftovers | Timid | 252 HP / 80 SpD / 176 Spe | Baton Pass, Substitute, Thunderbolt, Wish |
+| 2 | Zapdos | Leftovers | Modest | 252 HP / 252 SpA | Extrasensory, Thunderbolt, Hidden Power (Grass), Thunder Wave |
+| 3 | Gyarados | Leftovers | Adamant | 252 HP / 240 Atk / 16 Spe | Dragon Dance, Earthquake, Hidden Power (Flying), Taunt |
+| 4 | Flygon | Choice Band | Adamant | 4 HP / 252 Atk / 252 Spe | Earthquake, Fire Blast, Hidden Power (Bug), Rock Slide |
+| 5 | Metagross | Leftovers | Adamant | 252 HP / 252 Atk / 4 Spe | Earthquake, Meteor Mash, Rest, Sleep Talk |
+| 6 | Snorlax | Leftovers | Careful | 160 HP / 116 Atk / 56 Def / 176 SpD | Counter, Return, Self-Destruct, Shadow Ball |

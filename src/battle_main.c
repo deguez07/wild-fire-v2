@@ -70,6 +70,8 @@ static void CB2_HandleStartMultiBattle(void);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 static void SetTrainerMonEVs(struct Pokemon *mon, const u8 *evs);
 static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum);
+static void SetTrainerMonHiddenPower(struct Pokemon *mon, u8 type);
+static void SetTrainerMonFriendship(struct Pokemon *mon, u8 friendship);
 static void CB2_HandleStartBattle(void);
 static void TryCorrectShedinjaLanguage(struct Pokemon *mon);
 static void BattleMainCB1(void);
@@ -1572,6 +1574,24 @@ static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum)
         SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
 }
 
+// type is TYPE_*, or 0 (TYPE_NORMAL, which Hidden Power can't be) to keep the
+// IVs from the party's .iv.
+static void SetTrainerMonHiddenPower(struct Pokemon *mon, u8 type)
+{
+    if (type != TYPE_NORMAL)
+        SetMonHiddenPowerType(mon, type);
+}
+
+// friendship is TRAINER_FRIENDSHIP(0-255), or 0 (omitted) for max friendship.
+static void SetTrainerMonFriendship(struct Pokemon *mon, u8 friendship)
+{
+    if (friendship == 0)
+        friendship = MAX_FRIENDSHIP;
+    else
+        friendship--;
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 nameHash = 0;
@@ -1613,6 +1633,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
                 break;
             }
             case F_TRAINER_PARTY_CUSTOM_MOVESET:
@@ -1627,6 +1649,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)
                 {
@@ -1647,6 +1671,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
                 break;
@@ -1663,6 +1689,8 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)

@@ -1337,7 +1337,7 @@ static const u8 *const sListMenuLabels[][17] = {
         gText_B1F,
         gOtherText_Exit,
     },
-    [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerIVSets
+    [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerMenuTypes
     {
         gTypeNames[TYPE_FIGHTING],
         gTypeNames[TYPE_FLYING],
@@ -2579,33 +2579,24 @@ static void Task_WingFlapSound(u8 taskId)
         DestroyTask(taskId);
 }
 
-// IV spreads for each Hidden Power type, in LISTMENU_HIDDEN_POWER_TYPES order.
-// Every IV is 30 or 31, so Hidden Power always has 70 base power. Each spread
-// has as many 31s as the type allows; when two spreads tie, Attack gets the 30.
-struct HiddenPowerIVSet
-{
-    u8 type;
-    u8 hp, atk, def, spAtk, spDef, speed;
-};
-
-static const struct HiddenPowerIVSet sHiddenPowerIVSets[] = {
-    //  type            HP  Atk Def SpA SpD Spe
-    { TYPE_FIGHTING,    31, 31, 30, 30, 30, 30 },
-    { TYPE_FLYING,      31, 31, 31, 30, 30, 30 },
-    { TYPE_POISON,      31, 31, 30, 30, 30, 31 },
-    { TYPE_GROUND,      31, 31, 31, 30, 30, 31 },
-    { TYPE_ROCK,        31, 31, 30, 31, 30, 30 },
-    { TYPE_BUG,         31, 31, 31, 31, 30, 30 },
-    { TYPE_GHOST,       31, 30, 31, 31, 30, 31 },
-    { TYPE_STEEL,       31, 31, 31, 31, 30, 31 },
-    { TYPE_FIRE,        31, 30, 31, 30, 31, 30 },
-    { TYPE_WATER,       31, 31, 31, 30, 31, 30 },
-    { TYPE_GRASS,       31, 30, 31, 30, 31, 31 },
-    { TYPE_ELECTRIC,    31, 31, 31, 30, 31, 31 },
-    { TYPE_PSYCHIC,     31, 30, 31, 31, 31, 30 },
-    { TYPE_ICE,         31, 31, 31, 31, 31, 30 },
-    { TYPE_DRAGON,      31, 30, 31, 31, 31, 31 },
-    { TYPE_DARK,        31, 31, 31, 31, 31, 31 },
+// Hidden Power types in LISTMENU_HIDDEN_POWER_TYPES order.
+static const u8 sHiddenPowerMenuTypes[] = {
+    TYPE_FIGHTING,
+    TYPE_FLYING,
+    TYPE_POISON,
+    TYPE_GROUND,
+    TYPE_ROCK,
+    TYPE_BUG,
+    TYPE_GHOST,
+    TYPE_STEEL,
+    TYPE_FIRE,
+    TYPE_WATER,
+    TYPE_GRASS,
+    TYPE_ELECTRIC,
+    TYPE_PSYCHIC,
+    TYPE_ICE,
+    TYPE_DRAGON,
+    TYPE_DARK,
 };
 
 // Rewrites the IVs of party mon VAR_0x8004 so its Hidden Power has the type at
@@ -2613,29 +2604,12 @@ static const struct HiddenPowerIVSet sHiddenPowerIVSets[] = {
 // Buffers the type name in STR_VAR_2.
 void SetMonHiddenPowerIVs(void)
 {
-    struct Pokemon *mon;
-    const struct HiddenPowerIVSet *set;
-    u8 iv;
+    u8 type;
 
-    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= ARRAY_COUNT(sHiddenPowerIVSets))
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= ARRAY_COUNT(sHiddenPowerMenuTypes))
         return;
 
-    mon = &gPlayerParty[gSpecialVar_0x8004];
-    set = &sHiddenPowerIVSets[gSpecialVar_0x8005];
-
-    iv = set->hp;
-    SetMonData(mon, MON_DATA_HP_IV, &iv);
-    iv = set->atk;
-    SetMonData(mon, MON_DATA_ATK_IV, &iv);
-    iv = set->def;
-    SetMonData(mon, MON_DATA_DEF_IV, &iv);
-    iv = set->speed;
-    SetMonData(mon, MON_DATA_SPEED_IV, &iv);
-    iv = set->spAtk;
-    SetMonData(mon, MON_DATA_SPATK_IV, &iv);
-    iv = set->spDef;
-    SetMonData(mon, MON_DATA_SPDEF_IV, &iv);
-    CalculateMonStats(mon);
-
-    StringCopy(gStringVar2, gTypeNames[set->type]);
+    type = sHiddenPowerMenuTypes[gSpecialVar_0x8005];
+    SetMonHiddenPowerType(&gPlayerParty[gSpecialVar_0x8004], type);
+    StringCopy(gStringVar2, gTypeNames[type]);
 }

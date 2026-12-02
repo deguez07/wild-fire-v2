@@ -2162,6 +2162,71 @@ void CalculateMonStats(struct Pokemon *mon)
     SetMonData(mon, MON_DATA_HP, &currentHP);
 }
 
+// IV spreads for each Hidden Power type. Every IV is 30 or 31, so Hidden Power
+// always has 70 base power. Each spread has as many 31s as the type allows;
+// when two spreads tie, Attack gets the 30.
+struct HiddenPowerIVSet
+{
+    u8 type;
+    u8 hp, atk, def, spAtk, spDef, speed;
+};
+
+static const struct HiddenPowerIVSet sHiddenPowerIVSets[] = {
+    //  type            HP  Atk Def SpA SpD Spe
+    { TYPE_FIGHTING,    31, 31, 30, 30, 30, 30 },
+    { TYPE_FLYING,      31, 31, 31, 30, 30, 30 },
+    { TYPE_POISON,      31, 31, 30, 30, 30, 31 },
+    { TYPE_GROUND,      31, 31, 31, 30, 30, 31 },
+    { TYPE_ROCK,        31, 31, 30, 31, 30, 30 },
+    { TYPE_BUG,         31, 31, 31, 31, 30, 30 },
+    { TYPE_GHOST,       31, 30, 31, 31, 30, 31 },
+    { TYPE_STEEL,       31, 31, 31, 31, 30, 31 },
+    { TYPE_FIRE,        31, 30, 31, 30, 31, 30 },
+    { TYPE_WATER,       31, 31, 31, 30, 31, 30 },
+    { TYPE_GRASS,       31, 30, 31, 30, 31, 31 },
+    { TYPE_ELECTRIC,    31, 31, 31, 30, 31, 31 },
+    { TYPE_PSYCHIC,     31, 30, 31, 31, 31, 30 },
+    { TYPE_ICE,         31, 31, 31, 31, 31, 30 },
+    { TYPE_DRAGON,      31, 30, 31, 31, 31, 31 },
+    { TYPE_DARK,        31, 31, 31, 31, 31, 31 },
+};
+
+// Rewrites the mon's IVs so its Hidden Power has the given type, then
+// recalculates its stats. Returns FALSE, changing nothing, for a type Hidden
+// Power can't have (Normal or ???).
+bool8 SetMonHiddenPowerType(struct Pokemon *mon, u8 type)
+{
+    const struct HiddenPowerIVSet *set = NULL;
+    u8 iv;
+    s32 i;
+
+    for (i = 0; i < (s32)ARRAY_COUNT(sHiddenPowerIVSets); i++)
+    {
+        if (sHiddenPowerIVSets[i].type == type)
+        {
+            set = &sHiddenPowerIVSets[i];
+            break;
+        }
+    }
+    if (set == NULL)
+        return FALSE;
+
+    iv = set->hp;
+    SetMonData(mon, MON_DATA_HP_IV, &iv);
+    iv = set->atk;
+    SetMonData(mon, MON_DATA_ATK_IV, &iv);
+    iv = set->def;
+    SetMonData(mon, MON_DATA_DEF_IV, &iv);
+    iv = set->speed;
+    SetMonData(mon, MON_DATA_SPEED_IV, &iv);
+    iv = set->spAtk;
+    SetMonData(mon, MON_DATA_SPATK_IV, &iv);
+    iv = set->spDef;
+    SetMonData(mon, MON_DATA_SPDEF_IV, &iv);
+    CalculateMonStats(mon);
+    return TRUE;
+}
+
 void BoxMonToMon(struct BoxPokemon *src, struct Pokemon *dest)
 {
     u32 value = 0;

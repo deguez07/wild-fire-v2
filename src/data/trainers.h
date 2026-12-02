@@ -4159,8 +4159,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("LT. SURGE"),
         .items = {ITEM_SUPER_POTION, ITEM_FULL_HEAL},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(8),
-        .party = NO_ITEM_CUSTOM_MOVES(sParty_LeaderLtSurge),
+        .aiFlags = AI_LEVEL(9),
+        .party = ITEM_CUSTOM_MOVES(sParty_LeaderLtSurge),
     },
     [TRAINER_LEADER_ERIKA] = {
         .trainerClass = TRAINER_CLASS_LEADER,

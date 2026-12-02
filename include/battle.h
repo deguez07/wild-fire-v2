@@ -71,6 +71,10 @@ enum {
 // Offset by 1 so that an omitted .nature (0) is distinct from NATURE_HARDY
 #define TRAINER_NATURE(nature) ((nature) + 1)
 
+// Offset by 1 so that an omitted .friendship (0) means max friendship. 255 wraps
+// to 0, which also gives max.
+#define TRAINER_FRIENDSHIP(friendship) ((u8)((friendship) + 1))
+
 // Trainer EVs: always check that each Pokemon's `evs` total is 510 or less
 // (MAX_TOTAL_EVS). The game does not enforce this for trainer parties.
 struct TrainerMonNoItemDefaultMoves
@@ -81,6 +85,8 @@ struct TrainerMonNoItemDefaultMoves
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
     u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
+    u8 hiddenPowerType; // TYPE_*: sets IVs (30/31) for this Hidden Power type, overriding .iv; omit to keep .iv
+    u8 friendship; // TRAINER_FRIENDSHIP(0-255), omit for max (255)
 };
 
 struct TrainerMonItemDefaultMoves
@@ -92,6 +98,8 @@ struct TrainerMonItemDefaultMoves
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
     u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
+    u8 hiddenPowerType; // TYPE_*: sets IVs (30/31) for this Hidden Power type, overriding .iv; omit to keep .iv
+    u8 friendship; // TRAINER_FRIENDSHIP(0-255), omit for max (255)
 };
 
 struct TrainerMonNoItemCustomMoves
@@ -103,6 +111,8 @@ struct TrainerMonNoItemCustomMoves
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
     u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
+    u8 hiddenPowerType; // TYPE_*: sets IVs (30/31) for this Hidden Power type, overriding .iv; omit to keep .iv
+    u8 friendship; // TRAINER_FRIENDSHIP(0-255), omit for max (255)
 };
 
 struct TrainerMonItemCustomMoves
@@ -115,6 +125,8 @@ struct TrainerMonItemCustomMoves
     u8 evs[NUM_STATS]; // HP, Atk, Def, Speed, SpAtk, SpDef
     u8 abilityNum; // 0 = first ability, 1 = second
     u8 nature; // TRAINER_NATURE(NATURE_*), omit to derive from names
+    u8 hiddenPowerType; // TYPE_*: sets IVs (30/31) for this Hidden Power type, overriding .iv; omit to keep .iv
+    u8 friendship; // TRAINER_FRIENDSHIP(0-255), omit for max (255)
 };
 
 #define NO_ITEM_DEFAULT_MOVES(party) { .NoItemDefaultMoves = party }, .partySize = ARRAY_COUNT(party), .partyFlags = 0
