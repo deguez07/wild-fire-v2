@@ -8,11 +8,10 @@ Capture rates come from the `gen3` database (`pokemons` table) and don't include
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 269
+Total missing: 268
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
-| 37 | Vulpix | 190 |
 | 46 | Paras | 190 |
 | 48 | Venonat | 190 |
 | 54 | Psyduck | 190 |

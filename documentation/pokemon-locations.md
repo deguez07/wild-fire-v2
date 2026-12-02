@@ -101,19 +101,18 @@ Encounter rate: 7. The data is identical for FireRed and LeafGreen.
 
 ## Route 4 (`MAP_ROUTE4`)
 
-Route 4 still uses the vanilla encounter data, which differs between FireRed and LeafGreen. Surfing (water) encounters are not listed.
+The land data is identical for FireRed and LeafGreen. Surfing (water) encounters are not listed.
 
 ### Grass (land encounters)
 
 Encounter rate: 21.
 
-| Pokémon   | Version  | Level | Total chance |
-|-----------|----------|-------|--------------|
-| Spearow   | Both     | 8–12  | 35%          |
-| Rattata   | Both     | 8–12  | 35%          |
-| Ekans     | FireRed  | 6–12  | 25%          |
-| Sandshrew | LeafGreen| 6–12  | 25%          |
-| Mankey    | Both     | 10–12 | 5%           |
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Spearow | 24    | 25%          |
+| Mankey  | 24    | 25%          |
+| Ekans   | 24    | 25%          |
+| Vulpix  | 24    | 25%          |
 
 ### Fishing
 
