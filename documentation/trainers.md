@@ -872,3 +872,20 @@ types are set with the party's `hiddenPowerType` field.
 | 4 | Flygon | Choice Band | Adamant | 4 HP / 252 Atk / 252 Spe | Earthquake, Fire Blast, Hidden Power (Bug), Rock Slide |
 | 5 | Metagross | Leftovers | Adamant | 252 HP / 252 Atk / 4 Spe | Earthquake, Meteor Mash, Rest, Sleep Talk |
 | 6 | Snorlax | Leftovers | Careful | 160 HP / 116 Atk / 56 Def / 176 SpD | Counter, Return, Self-Destruct, Shadow Ball |
+
+## Route 9
+
+All nine are double battles at AI level 7, with 31 IVs, a set nature and 252 EVs in the stat
+that nature boosts. Rematches (VS Seeker) use the same team. Moves are not from the design list.
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Alicia (`TRAINER_PICNICKER_ALICIA`) | 48 | Victreebel (Lonely), Rapidash (Rash), Walrein (Modest), Nidoqueen (Adamant) |
+| Jeremy (`TRAINER_HIKER_JEREMY`) | 48 | Ampharos, Vaporeon, Espeon (Modest), Flareon (Lonely) |
+| Chris (`TRAINER_CAMPER_CHRIS`) | 49 | Umbreon (Lonely), Flygon (Lonely), Nidoking (Quiet), Omastar (Modest) |
+| Brent (`TRAINER_BUG_CATCHER_BRENT`) | 49 | Kabutops (Adamant), Armaldo (Adamant), Cradily (Modest), Heracross (Adamant) |
+| Drew (`TRAINER_CAMPER_DREW`) | 50 | Miltank, Snorlax, Aerodactyl (Adamant), Cloyster (Modest) |
+| Conner (`TRAINER_BUG_CATCHER_CONNER`) | 50 | Pinsir, Scizor (Adamant), Houndoom, Kingdra (Modest) |
+| Brice (`TRAINER_HIKER_BRICE`) | 51 | Rhydon (Adamant), Flygon (Lonely), Crobat, Aggron (Adamant) |
+| Caitlin (`TRAINER_PICNICKER_CAITLIN`) | 51 | Tentacruel (Quiet), Starmie (Modest), Blaziken (Mild), Venusaur (Brave) |
+| Alan (`TRAINER_HIKER_ALAN`) | 52 | Kingler (Brave), Wailord (Modest), Metagross (Lonely), Tauros (Adamant) |

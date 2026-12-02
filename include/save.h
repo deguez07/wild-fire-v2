@@ -104,4 +104,23 @@ u32 TryReadSpecialSaveSector(u8 sector, u8 *dst);
 u32 TryWriteSpecialSaveSector(u8 sector, u8 *src);
 void Task_LinkFullSave(u8 taskId);
 
+// Return values of AsyncSave_Continue
+enum
+{
+    ASYNC_SAVE_CONTINUE,
+    ASYNC_SAVE_DONE,
+    ASYNC_SAVE_ERROR,
+};
+
+#define ASYNC_SAVE_NUM_SPECIAL_SECTORS (SECTORS_COUNT - SECTOR_ID_HOF_1)
+
+u16 AsyncSave_ScanlinesLeft(void);
+bool8 AsyncSave_Begin(void);
+u8 AsyncSave_Continue(void);
+bool8 AsyncSave_Commit(void);
+void AsyncSave_Abort(void);
+void AsyncSave_SetNoTimeLimit(bool8 noTimeLimit);
+void AsyncSave_LockInFirstSector(void);
+void AsyncSave_EraseSpecialSector(u8 index);
+
 #endif // GUARD_SAVE_H

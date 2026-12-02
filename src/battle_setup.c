@@ -30,6 +30,7 @@
 #include "constants/event_objects.h"
 #include "constants/items.h"
 #include "constants/maps.h"
+#include "autosave.h"
 #include "constants/songs.h"
 #include "constants/pokemon.h"
 #include "constants/trainers.h"
@@ -199,6 +200,7 @@ static void Task_BattleStart(u8 taskId)
     case 1:
         if (IsBattleTransitionDone() == TRUE)
         {
+            Autosave_OnBattleTransitionEnd();
             HelpSystem_Enable();
             CleanupOverworldWindowsAndTilemaps();
             SetMainCallback2(CB2_InitBattle);
@@ -213,6 +215,11 @@ static void Task_BattleStart(u8 taskId)
 static void CreateBattleStartTask(u8 transition, u16 song) // song == 0 means default music for current map
 {
     u8 taskId = CreateTask(Task_BattleStart, 1);
+
+    // Only battles against trainers lead to an autosave. A wild battle lets a
+    // running autosave keep going, but drops one that is only queued.
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        Autosave_OnWildBattleStart();
 
     gTasks[taskId].tTransition = transition;
     PlayMapChosenOrBattleBGM(song);
@@ -905,6 +912,8 @@ void StartTrainerBattle(void)
 
 static void CB2_EndTrainerBattle(void)
 {
+    // Save once the player is back in control after the battle
+    Autosave_Request();
     if (sTrainerBattleMode == TRAINER_BATTLE_EARLY_RIVAL)
     {
         if (IsPlayerDefeated(gBattleOutcome) == TRUE)
@@ -953,6 +962,7 @@ static void CB2_EndTrainerBattle(void)
 
 static void CB2_EndRematchBattle(void)
 {
+    Autosave_Request();
     if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
     {
         SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);

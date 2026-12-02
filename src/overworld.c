@@ -50,6 +50,7 @@
 #include "constants/cable_club.h"
 #include "constants/event_objects.h"
 #include "constants/maps.h"
+#include "autosave.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -783,6 +784,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RunOnResumeMapScript();
     if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId)
         ShowMapNamePopup(TRUE);
+    Autosave_Request();
 }
 
 static void LoadMapFromWarp(bool32 unused)
@@ -1485,6 +1487,7 @@ static void CB2_Overworld(void)
     OverworldBasic();
     if (fading)
         SetFieldVBlankCallback();
+    Autosave_Update();
 }
 
 void SetMainCallback1(MainCallback cb)
@@ -1853,6 +1856,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 inLink)
         InitOverworldBgs();
         FieldClearVBlankHBlankCallbacks();
         LoadMapFromWarp(inLink);
+        Autosave_Request();
         (*state)++;
         break;
     case 1:
@@ -2047,6 +2051,8 @@ static void DoMapLoadLoop(u8 *state)
 
 static void MoveSaveBlocks_ResetHeap_(void)
 {
+    // The save blocks move, so an unfinished autosave can't continue
+    Autosave_OnOverworldReset();
     MoveSaveBlocks_ResetHeap();
 }
 

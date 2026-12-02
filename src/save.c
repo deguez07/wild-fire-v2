@@ -879,6 +879,371 @@ u32 TryWriteSpecialSaveSector(u8 sector, u8 *src)
     return SAVE_STATUS_OK;
 }
 
+// Asynchronous full save, used by autosave.
+//
+// Flash is programmed one byte at a time and the chip needs time for each byte,
+// so a 4 KB sector takes many frames' worth of CPU time. To keep the game running
+// at full speed, each sector is written in small pieces: every frame, bytes are
+// programmed only until the frame's time runs out, then the work continues on
+// the next frame.
+//
+// The new save slot only becomes valid once AsyncSave_Commit writes the last
+// sector's first signature byte, so a save that is aborted midway leaves the
+// previous save slot as the one that gets loaded.
+
+enum
+{
+    ASYNC_PHASE_PREPARE,
+    ASYNC_PHASE_ERASE,
+    ASYNC_PHASE_PROGRAM,
+    ASYNC_PHASE_VERIFY,
+};
+
+// Scanlines per frame, including VBlank
+#define SCANLINES_PER_FRAME 228
+// Stop this many scanlines before the next VBlank, to leave time for the rest
+// of the main loop. Programming one byte takes about one scanline.
+#define ASYNC_SAVE_FRAME_MARGIN 24
+// Bytes programmed between checks of the time left. About one scanline per byte.
+#define ASYNC_SAVE_PROGRAM_CHUNK 8
+#define ASYNC_SAVE_VERIFY_CHUNK 64
+#define ASYNC_SAVE_MAX_TRIES 3
+// Scanlines needed by the steps that can't be split up
+#define ASYNC_SAVE_PREPARE_SCANLINES 64
+#define ASYNC_SAVE_ERASE_SCANLINES   48
+// After waiting this many frames for enough time, do the step anyway
+#define ASYNC_SAVE_MAX_WAIT_FRAMES 8
+
+// Sector write order. The first SaveBlock1 sector holds the player's position,
+// map, party, money, bag and flags, so it is written first: when a wild battle
+// starts during the save, that sector is already captured from before the battle
+// and the rest can keep being written while the battle runs.
+//
+// The new slot stays invalid until AsyncSave_Commit: the last sector's signature
+// is written only then, and any partly written slot that contains the new first
+// SaveBlock1 sector is missing at least one sector id (each sector moves two
+// places from where it was in the save that used this slot before), so loading
+// falls back to the previous save.
+static const u8 sAsyncSectorOrder[NUM_SECTORS_PER_SLOT] =
+{
+    SECTOR_ID_SAVEBLOCK1_START,
+    SECTOR_ID_SAVEBLOCK2,
+    2, 3, 4,
+    5, 6, 7, 8, 9, 10, 11, 12, 13,
+};
+STATIC_ASSERT(SECTOR_ID_SAVEBLOCK1_START == 1 && SECTOR_ID_SAVEBLOCK2 == 0 && NUM_SECTORS_PER_SLOT == 14, AsyncSaveSectorOrder);
+
+static EWRAM_DATA u8 sAsyncStep = 0;    // index into sAsyncSectorOrder
+static EWRAM_DATA u8 sAsyncPhase = 0;
+static EWRAM_DATA u8 sAsyncTries = 0;
+static EWRAM_DATA u8 sAsyncWaitFrames = 0;
+static EWRAM_DATA bool8 sAsyncNoTimeLimit = FALSE;
+static EWRAM_DATA u32 sAsyncFrame = 0;   // VBlank count when this frame's work started
+static EWRAM_DATA u16 sAsyncOffset = 0;
+static EWRAM_DATA u16 sAsyncFlashSector = 0;
+static EWRAM_DATA struct Coords16 sAsyncPlayerPos = {0};
+
+// The main loop runs once per frame, starting when VBlank begins (scanline 160),
+// and waits for the next VBlank when it's done. Returns how many scanlines are
+// left before the next VBlank.
+u16 AsyncSave_ScanlinesLeft(void)
+{
+    u16 vcount = REG_VCOUNT;
+    u16 elapsed;
+
+    if (sAsyncNoTimeLimit)
+        return SCANLINES_PER_FRAME;
+
+    if (vcount >= DISPLAY_HEIGHT)
+        elapsed = vcount - DISPLAY_HEIGHT;
+    else
+        elapsed = vcount + (SCANLINES_PER_FRAME - DISPLAY_HEIGHT);
+    return SCANLINES_PER_FRAME - elapsed;
+}
+
+static bool8 AsyncSave_HasFrameTime(void)
+{
+    if (sAsyncNoTimeLimit)
+        return TRUE;
+    // A VBlank went by during the work: this frame is already over
+    if (gMain.vblankCounter2 != sAsyncFrame)
+        return FALSE;
+    return AsyncSave_ScanlinesLeft() > ASYNC_SAVE_FRAME_MARGIN;
+}
+
+// TRUE if more bytes can be written in this frame. When a frame has no time
+// left and nothing was written yet, wait a few frames before writing anyway,
+// so a busy scene can't stall the save.
+static bool8 AsyncSave_MayContinue(u16 chunksDone)
+{
+    if (AsyncSave_HasFrameTime())
+    {
+        sAsyncWaitFrames = 0;
+        return TRUE;
+    }
+    if (chunksDone == 0 && ++sAsyncWaitFrames > ASYNC_SAVE_MAX_WAIT_FRAMES)
+    {
+        sAsyncWaitFrames = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+// TRUE when a step that needs this many scanlines fits in the rest of the frame.
+// Gives up waiting after a few frames, so a busy scene can't stall the save.
+static bool8 AsyncSave_FitsInFrame(u16 scanlines)
+{
+    if ((AsyncSave_HasFrameTime() && AsyncSave_ScanlinesLeft() >= scanlines + ASYNC_SAVE_FRAME_MARGIN)
+     || ++sAsyncWaitFrames > ASYNC_SAVE_MAX_WAIT_FRAMES)
+    {
+        sAsyncWaitFrames = 0;
+        return TRUE;
+    }
+    return FALSE;
+}
+
+static u16 CurrentSectorId(void)
+{
+    return sAsyncSectorOrder[sAsyncStep];
+}
+
+static bool8 IsLastSectorOfSlot(void)
+{
+    return CurrentSectorId() == NUM_SECTORS_PER_SLOT - 1;
+}
+
+// The last sector's first signature byte is written by AsyncSave_Commit
+static bool8 IsDeferredByte(u16 offset)
+{
+    return IsLastSectorOfSlot() && offset == SECTOR_SIGNATURE_OFFSET;
+}
+
+// Builds the sector image in gSaveDataBuffer from the save data in RAM
+static void AsyncSave_PrepareSector(void)
+{
+    u16 sectorId = CurrentSectorId();
+    u8 *data = gRamSaveSectorLocations[sectorId].data;
+    u16 size = gRamSaveSectorLocations[sectorId].size;
+    u16 i;
+
+    sAsyncFlashSector = gLastWrittenSector + sectorId;
+    sAsyncFlashSector %= NUM_SECTORS_PER_SLOT;
+    sAsyncFlashSector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
+
+    gSaveDataBufferPtr = &gSaveDataBuffer;
+
+    // Unused bytes are left at 0xFF, the erased value, so they don't need programming
+    CpuFill32(0xFFFFFFFF, gSaveDataBufferPtr, sizeof(struct SaveSector));
+    // Copy whole words with the BIOS (much faster than a byte loop), then any
+    // leftover bytes. The save blocks are word aligned.
+    CpuCopy32(data, gSaveDataBufferPtr->data, size & ~3);
+    for (i = size & ~3; i < size; i++)
+        gSaveDataBufferPtr->data[i] = data[i];
+
+    // The player keeps walking while the save is written. Save the position from
+    // when the save started, which matches the map view and object events saved then.
+    if (sectorId == SECTOR_ID_SAVEBLOCK1_START)
+        memcpy(gSaveDataBufferPtr->data + offsetof(struct SaveBlock1, pos), &sAsyncPlayerPos, sizeof(sAsyncPlayerPos));
+
+    gSaveDataBufferPtr->id = sectorId;
+    gSaveDataBufferPtr->signature = SECTOR_SIGNATURE;
+    gSaveDataBufferPtr->counter = gSaveCounter;
+    gSaveDataBufferPtr->checksum = CalculateChecksum(gSaveDataBufferPtr->data, size);
+}
+
+static u8 AsyncSave_FailSector(void)
+{
+    SetDamagedSectorBits(ENABLE, sAsyncFlashSector);
+    gLastWrittenSector = gLastKnownGoodSector;
+    gSaveCounter = gLastSaveCounter;
+    return ASYNC_SAVE_ERROR;
+}
+
+// Starts the current sector over, or gives up after too many tries
+static bool8 AsyncSave_RetrySector(void)
+{
+    if (++sAsyncTries >= ASYNC_SAVE_MAX_TRIES)
+        return FALSE;
+    sAsyncPhase = ASYNC_PHASE_ERASE;
+    return TRUE;
+}
+
+bool8 AsyncSave_Begin(void)
+{
+    if (gFlashMemoryPresent != TRUE)
+        return FALSE;
+
+    UpdateSaveAddresses();
+    SaveSerializedGame();
+    RestoreSaveBackupVarsAndIncrement(gRamSaveSectorLocations);
+    sAsyncPlayerPos = gSaveBlock1Ptr->pos;
+    sAsyncStep = 0;
+    sAsyncPhase = ASYNC_PHASE_PREPARE;
+    sAsyncWaitFrames = 0;
+    return TRUE;
+}
+
+// Call once per frame. Writes as much of the slot as fits in the rest of the frame.
+// Returns ASYNC_SAVE_DONE once every sector is written and the slot is ready to commit.
+u8 AsyncSave_Continue(void)
+{
+    u16 count = 0;
+    u8 verifyBuffer[ASYNC_SAVE_VERIFY_CHUNK];
+    u16 i, n;
+
+    sAsyncFrame = gMain.vblankCounter2;
+
+    // The save block pointers can move, so refresh them before every step
+    UpdateSaveAddresses();
+
+    while (sAsyncStep < NUM_SECTORS_PER_SLOT)
+    {
+        switch (sAsyncPhase)
+        {
+        case ASYNC_PHASE_PREPARE:
+            if (!AsyncSave_FitsInFrame(ASYNC_SAVE_PREPARE_SCANLINES))
+                return ASYNC_SAVE_CONTINUE;
+            AsyncSave_PrepareSector();
+            sAsyncTries = 0;
+            sAsyncPhase = ASYNC_PHASE_ERASE;
+            return ASYNC_SAVE_CONTINUE;
+        case ASYNC_PHASE_ERASE:
+#if REVISION >= 0xA
+            svc_WriteSector(sAsyncFlashSector, (u8 *)gSaveDataBufferPtr);
+            SetDamagedSectorBits(DISABLE, sAsyncFlashSector);
+            sAsyncStep++;
+            sAsyncPhase = ASYNC_PHASE_PREPARE;
+            return ASYNC_SAVE_CONTINUE;
+#else
+            if (!AsyncSave_FitsInFrame(ASYNC_SAVE_ERASE_SCANLINES))
+                return ASYNC_SAVE_CONTINUE;
+            if (EraseFlashSector(sAsyncFlashSector) != 0 && !AsyncSave_RetrySector())
+                return AsyncSave_FailSector();
+            sAsyncOffset = 0;
+            sAsyncPhase = ASYNC_PHASE_PROGRAM;
+            return ASYNC_SAVE_CONTINUE;
+#endif
+        case ASYNC_PHASE_PROGRAM:
+            while (sAsyncOffset < SECTOR_SIZE)
+            {
+                if (!AsyncSave_MayContinue(count))
+                    return ASYNC_SAVE_CONTINUE;
+                if (IsDeferredByte(sAsyncOffset))
+                {
+                    sAsyncOffset++;
+                    continue;
+                }
+                n = SECTOR_SIZE - sAsyncOffset;
+                if (n > ASYNC_SAVE_PROGRAM_CHUNK)
+                    n = ASYNC_SAVE_PROGRAM_CHUNK;
+                // Stop the chunk before the deferred signature byte
+                if (IsLastSectorOfSlot() && sAsyncOffset < SECTOR_SIGNATURE_OFFSET && sAsyncOffset + n > SECTOR_SIGNATURE_OFFSET)
+                    n = SECTOR_SIGNATURE_OFFSET - sAsyncOffset;
+                count++;
+                if (ProgramFlashBytes_MX(sAsyncFlashSector, sAsyncOffset, (u8 *)gSaveDataBufferPtr + sAsyncOffset, n) != 0)
+                {
+                    if (!AsyncSave_RetrySector())
+                        return AsyncSave_FailSector();
+                    return ASYNC_SAVE_CONTINUE;
+                }
+                sAsyncOffset += n;
+            }
+            sAsyncOffset = 0;
+            sAsyncPhase = ASYNC_PHASE_VERIFY;
+            break;
+        case ASYNC_PHASE_VERIFY:
+            while (sAsyncOffset < SECTOR_SIZE)
+            {
+                if (!AsyncSave_MayContinue(count))
+                    return ASYNC_SAVE_CONTINUE;
+                count++;
+                n = SECTOR_SIZE - sAsyncOffset;
+                if (n > ASYNC_SAVE_VERIFY_CHUNK)
+                    n = ASYNC_SAVE_VERIFY_CHUNK;
+                ReadFlash(sAsyncFlashSector, sAsyncOffset, verifyBuffer, n);
+                for (i = 0; i < n; i++)
+                {
+                    if (IsDeferredByte(sAsyncOffset + i))
+                        continue;
+                    if (verifyBuffer[i] != ((u8 *)gSaveDataBufferPtr)[sAsyncOffset + i])
+                    {
+                        if (!AsyncSave_RetrySector())
+                            return AsyncSave_FailSector();
+                        return ASYNC_SAVE_CONTINUE;
+                    }
+                }
+                sAsyncOffset += n;
+            }
+            SetDamagedSectorBits(DISABLE, sAsyncFlashSector);
+            sAsyncStep++;
+            sAsyncPhase = ASYNC_PHASE_PREPARE;
+            // Prepare the next sector in a new frame
+            return sAsyncStep < NUM_SECTORS_PER_SLOT ? ASYNC_SAVE_CONTINUE : ASYNC_SAVE_DONE;
+        }
+    }
+    return ASYNC_SAVE_DONE;
+}
+
+// Writes the last signature byte, which makes the new slot valid.
+bool8 AsyncSave_Commit(void)
+{
+    u8 status = SAVE_STATUS_OK;
+
+#if REVISION >= 0xA
+    svc_FinishSave();
+#else
+    status = WriteSectorSignatureByte(NUM_SECTORS_PER_SLOT, gRamSaveSectorLocations);
+#endif
+    if (status == SAVE_STATUS_ERROR)
+    {
+        gSaveAttemptStatus = SAVE_STATUS_ERROR;
+        return FALSE;
+    }
+    gSaveAttemptStatus = SAVE_STATUS_OK;
+    return TRUE;
+}
+
+// Drops an unfinished save and restores the counters, so the next save
+// writes to the same slot again instead of overwriting the last good one.
+// With no time limit, the save steps run in full instead of stopping when the
+// frame's time runs out. Used to finish a save in one go.
+void AsyncSave_SetNoTimeLimit(bool8 noTimeLimit)
+{
+    sAsyncNoTimeLimit = noTimeLimit;
+}
+
+// Only call it after AsyncSave_Begin.
+void AsyncSave_Abort(void)
+{
+    gLastWrittenSector = gLastKnownGoodSector;
+    gSaveCounter = gLastSaveCounter;
+    sAsyncStep = 0;
+    sAsyncPhase = ASYNC_PHASE_PREPARE;
+}
+
+// Makes sure the first sector's image (position, party, money, bag, flags) is
+// built now, from the current data. Call after AsyncSave_Begin, before
+// something like a battle changes that data. Its image stays in the save
+// buffer until it has been written.
+void AsyncSave_LockInFirstSector(void)
+{
+    if (sAsyncStep == 0 && sAsyncPhase == ASYNC_PHASE_PREPARE)
+    {
+        UpdateSaveAddresses();
+        AsyncSave_PrepareSector();
+        sAsyncTries = 0;
+        sAsyncWaitFrames = 0;
+        sAsyncPhase = ASYNC_PHASE_ERASE;
+    }
+}
+
+// Erases one of the Hall of Fame and Trainer Tower sectors, like
+// SAVE_OVERWRITE_DIFFERENT_FILE does. index goes from 0 to ASYNC_SAVE_NUM_SPECIAL_SECTORS - 1.
+void AsyncSave_EraseSpecialSector(u8 index)
+{
+    EraseFlashSector(SECTOR_ID_HOF_1 + index);
+}
+
 void Task_LinkFullSave(u8 taskId)
 {
     switch (gTasks[taskId].data[0])

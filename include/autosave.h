@@ -1,0 +1,27 @@
+#ifndef GUARD_AUTOSAVE_H
+#define GUARD_AUTOSAVE_H
+
+// Queues an autosave. It starts once the player is free to move in the overworld.
+void Autosave_Request(void);
+
+// Runs once per overworld frame. Starts a queued autosave and writes it a
+// little at a time, using the time left in each frame, while showing
+// "Saving..." in the top right corner.
+void Autosave_Update(void);
+
+// Called when a battle that isn't against a trainer starts. An autosave that is
+// already running keeps going in the background during the battle, and one
+// that is only queued is dropped, so the game doesn't save after a wild battle.
+void Autosave_OnWildBattleStart(void);
+
+// Called when the battle transition ends, right before the battle starts.
+void Autosave_OnBattleTransitionEnd(void);
+
+// Runs once per battle frame, from BattleMainCB2
+void Autosave_UpdateInBattle(void);
+
+// Called when the overworld is set up again (warp, return from a menu or battle).
+// An unfinished autosave is dropped and queued again.
+void Autosave_OnOverworldReset(void);
+
+#endif // GUARD_AUTOSAVE_H

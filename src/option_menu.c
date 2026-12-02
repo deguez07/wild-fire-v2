@@ -10,6 +10,8 @@
 #include "strings.h"
 #include "field_fadetransition.h"
 #include "gba/m4a_internal.h"
+#include "menu_indicators.h"
+#include "list_menu.h"
 
 // can't include the one in menu_helpers.h since Task_OptionMenu needs bool32 for matching
 bool32 IsActiveOverworldLinkBusy(void);
@@ -23,9 +25,16 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_AUTOSAVE,
     MENUITEM_CANCEL,
     MENUITEM_COUNT
 };
+
+// The options box fits this many rows; the rest scroll into view.
+#define MAX_ITEMS_SHOWN 7
+#define MAX_SCROLL_OFFSET (MENUITEM_COUNT - MAX_ITEMS_SHOWN)
+
+#define TAG_SCROLL_ARROW 110
 
 // Window Ids
 enum
@@ -42,6 +51,8 @@ struct OptionMenu
     /*0x10*/ u8 loadState;
     /*0x11*/ u8 state;
     /*0x12*/ u8 loadPaletteState;
+    u16 scrollOffset;
+    u8 arrowTaskId;
 };
 
 static EWRAM_DATA struct OptionMenu *sOptionMenuPtr = NULL;
@@ -65,6 +76,7 @@ static void PrintOptionMenuHeader(void);
 static void DrawOptionMenuBg(void);
 static void LoadOptionMenuItemNames(void);
 static void UpdateSettingSelectionDisplay(u16 selection);
+static void RedrawOptionMenuItems(void);
 
 // Data Definitions
 static const struct WindowTemplate sOptionMenuWinTemplates[] =
@@ -131,7 +143,7 @@ static const struct BgTemplate sOptionMenuBgTemplates[] =
 };
 
 static const u16 sOptionMenuPalette[] = INCBIN_U16("graphics/misc/option_menu.gbapal");
-static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, 0};
+static const u16 sOptionMenuItemCounts[MENUITEM_COUNT] = {3, 2, 2, 2, 3, 10, 2, 0};
 
 static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
 {
@@ -141,6 +153,7 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_SOUND]       = gText_Sound,
     [MENUITEM_BUTTONMODE]  = gText_ButtonMode,
     [MENUITEM_FRAMETYPE]   = gText_Frame,
+    [MENUITEM_AUTOSAVE]    = gText_Autosave,
     [MENUITEM_CANCEL]      = gText_OptionMenuCancel,
 };
 
@@ -161,6 +174,12 @@ static const u8 *const sBattleStyleOptions[] =
 {
     gText_BattleStyleShift,
     gText_BattleStyleSet
+};
+
+static const u8 *const sAutosaveOptions[] =
+{
+    gText_BattleSceneOn,
+    gText_BattleSceneOff
 };
 
 static const u8 *const sSoundOptions[] =
@@ -206,12 +225,14 @@ void CB2_OptionsMenuFromStartMenu(void)
     sOptionMenuPtr->loadPaletteState = 0;
     sOptionMenuPtr->state = 0;
     sOptionMenuPtr->cursorPos = 0;
+    sOptionMenuPtr->scrollOffset = 0;
     sOptionMenuPtr->option[MENUITEM_TEXTSPEED] = gSaveBlock2Ptr->optionsTextSpeed;
     sOptionMenuPtr->option[MENUITEM_BATTLESCENE] = gSaveBlock2Ptr->optionsBattleSceneOff;
     sOptionMenuPtr->option[MENUITEM_BATTLESTYLE] = gSaveBlock2Ptr->optionsBattleStyle;
     sOptionMenuPtr->option[MENUITEM_SOUND] = gSaveBlock2Ptr->optionsSound;
     sOptionMenuPtr->option[MENUITEM_BUTTONMODE] = gSaveBlock2Ptr->optionsButtonMode;
     sOptionMenuPtr->option[MENUITEM_FRAMETYPE] = gSaveBlock2Ptr->optionsWindowFrameType;
+    sOptionMenuPtr->option[MENUITEM_AUTOSAVE] = gSaveBlock2Ptr->optionsAutosaveOff;
     
     for (i = 0; i < MENUITEM_COUNT - 1; i++)
     {
@@ -281,6 +302,8 @@ static void CB2_OptionMenu(void)
 static void SetOptionMenuTask(void)
 {
     CreateTask(Task_OptionMenu, 0);
+    // Up/down arrows on the box's top and bottom border, shown while more rows are hidden
+    sOptionMenuPtr->arrowTaskId = AddScrollIndicatorArrowPairParameterized(SCROLL_ARROW_UP, 120, 52, 156, MAX_SCROLL_OFFSET, TAG_SCROLL_ARROW, TAG_SCROLL_ARROW, &sOptionMenuPtr->scrollOffset);
     SetMainCallback2(CB2_InitOptionMenu);
 }
 
@@ -305,8 +328,8 @@ static void InitOptionMenuBg(void)
     DeactivateAllTextPrinters();
     SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT1_BG0 | BLDCNT_EFFECT_BLEND | BLDCNT_EFFECT_LIGHTEN);
     SetGpuReg(REG_OFFSET_BLDY, BLDCNT_TGT1_BG1);
-    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0);
-    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_CLR);
+    SetGpuReg(REG_OFFSET_WININ, WININ_WIN0_BG0 | WININ_WIN0_OBJ);
+    SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG0 | WINOUT_WIN01_BG1 | WINOUT_WIN01_BG2 | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR);
     SetGpuReg(REG_OFFSET_DISPCNT, DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON);
     ShowBg(0);
     ShowBg(1);
@@ -391,6 +414,10 @@ static void Task_OptionMenu(u8 taskId)
         case 4:
             BufferOptionMenuString(sOptionMenuPtr->cursorPos);
             break;
+        case 5:
+            RedrawOptionMenuItems();
+            UpdateSettingSelectionDisplay(sOptionMenuPtr->cursorPos);
+            break;
         }
         break;
     case 3:
@@ -437,20 +464,33 @@ static u8 OptionMenu_ProcessInput(void)
         else
             return 4;
     }
-    else if (JOY_REPT(DPAD_UP))
+    else if (JOY_REPT(DPAD_UP) || JOY_REPT(DPAD_DOWN))
     {
-        if (sOptionMenuPtr->cursorPos == MENUITEM_TEXTSPEED)
-            sOptionMenuPtr->cursorPos = MENUITEM_CANCEL;
+        u16 oldScroll = sOptionMenuPtr->scrollOffset;
+
+        if (JOY_REPT(DPAD_UP))
+        {
+            if (sOptionMenuPtr->cursorPos == MENUITEM_TEXTSPEED)
+                sOptionMenuPtr->cursorPos = MENUITEM_CANCEL;
+            else
+                sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos - 1;
+        }
         else
-            sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos - 1;
-        return 3;        
-    }
-    else if (JOY_REPT(DPAD_DOWN))
-    {
-        if (sOptionMenuPtr->cursorPos == MENUITEM_CANCEL)
-            sOptionMenuPtr->cursorPos = MENUITEM_TEXTSPEED;
-        else
-            sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos + 1;
+        {
+            if (sOptionMenuPtr->cursorPos == MENUITEM_CANCEL)
+                sOptionMenuPtr->cursorPos = MENUITEM_TEXTSPEED;
+            else
+                sOptionMenuPtr->cursorPos = sOptionMenuPtr->cursorPos + 1;
+        }
+
+        // Keep the cursor row inside the visible part of the list
+        if (sOptionMenuPtr->cursorPos < sOptionMenuPtr->scrollOffset)
+            sOptionMenuPtr->scrollOffset = sOptionMenuPtr->cursorPos;
+        else if (sOptionMenuPtr->cursorPos >= sOptionMenuPtr->scrollOffset + MAX_ITEMS_SHOWN)
+            sOptionMenuPtr->scrollOffset = sOptionMenuPtr->cursorPos - MAX_ITEMS_SHOWN + 1;
+
+        if (sOptionMenuPtr->scrollOffset != oldScroll)
+            return 5;
         return 3;
     }
     else if (JOY_NEW(B_BUTTON) || JOY_NEW(A_BUTTON))
@@ -469,10 +509,14 @@ static void BufferOptionMenuString(u8 selection)
     u8 buf[12];
     u8 dst[3];
     u8 x, y;
-    
+
+    // Rows scrolled out of view are drawn when they scroll back in
+    if (selection < sOptionMenuPtr->scrollOffset || selection >= sOptionMenuPtr->scrollOffset + MAX_ITEMS_SHOWN)
+        return;
+
     memcpy(dst, sOptionMenuTextColor, 3);
     x = 0x82;
-    y = ((GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) - 1) * selection) + 2;
+    y = ((GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT) - 1) * (selection - sOptionMenuPtr->scrollOffset)) + 2;
     FillWindowPixelRect(1, 1, x, y, 0x46, GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT));
 
     switch (selection)
@@ -498,6 +542,9 @@ static void BufferOptionMenuString(u8 selection)
         StringAppendN(str, buf, 3);
         AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, str);
         break;
+    case MENUITEM_AUTOSAVE:
+        AddTextPrinterParameterized3(1, FONT_NORMAL, x, y, dst, -1, sAutosaveOptions[sOptionMenuPtr->option[selection]]);
+        break;
     default:
         break;
     }
@@ -516,6 +563,8 @@ static void CloseAndSaveOptionMenu(u8 taskId)
     gSaveBlock2Ptr->optionsSound = sOptionMenuPtr->option[MENUITEM_SOUND];
     gSaveBlock2Ptr->optionsButtonMode = sOptionMenuPtr->option[MENUITEM_BUTTONMODE];
     gSaveBlock2Ptr->optionsWindowFrameType = sOptionMenuPtr->option[MENUITEM_FRAMETYPE];
+    gSaveBlock2Ptr->optionsAutosaveOff = sOptionMenuPtr->option[MENUITEM_AUTOSAVE];
+    RemoveScrollIndicatorArrowPair(sOptionMenuPtr->arrowTaskId);
     SetPokemonCryStereo(gSaveBlock2Ptr->optionsSound);
     FREE_AND_SET_NULL(sOptionMenuPtr);
     DestroyTask(taskId);
@@ -558,10 +607,19 @@ static void LoadOptionMenuItemNames(void)
     u8 i;
     
     FillWindowPixelBuffer(1, PIXEL_FILL(1));
-    for (i = 0; i < MENUITEM_COUNT; i++)
+    for (i = 0; i < MAX_ITEMS_SHOWN; i++)
     {
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (u8)((i * (GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);    
+        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[sOptionMenuPtr->scrollOffset + i], 8, (u8)((i * (GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT))) + 2) - i, TEXT_SKIP_DRAW, NULL);
     }
+}
+
+static void RedrawOptionMenuItems(void)
+{
+    u8 i;
+
+    LoadOptionMenuItemNames();
+    for (i = 0; i < MENUITEM_COUNT; i++)
+        BufferOptionMenuString(i);
 }
 
 static void UpdateSettingSelectionDisplay(u16 selection)
@@ -569,7 +627,7 @@ static void UpdateSettingSelectionDisplay(u16 selection)
     u16 maxLetterHeight, y;
     
     maxLetterHeight = GetFontAttribute(FONT_NORMAL, FONTATTR_MAX_LETTER_HEIGHT);
-    y = selection * (maxLetterHeight - 1) + 0x3A;
+    y = (selection - sOptionMenuPtr->scrollOffset) * (maxLetterHeight - 1) + 0x3A;
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(y, y + maxLetterHeight));
     SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0x10, 0xE0));
 }

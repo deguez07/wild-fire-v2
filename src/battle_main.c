@@ -41,6 +41,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
+#include "autosave.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
 
@@ -1456,6 +1457,7 @@ void BattleMainCB2(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
+    Autosave_UpdateInBattle();
 
     if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
     {

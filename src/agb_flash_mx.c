@@ -157,6 +157,44 @@ static u16 ProgramByte(u8 *src, u8 *dest)
     return WaitForFlashWrite(1, dest, *src);
 }
 
+// Programs count bytes of an erased sector, starting at offset. Bytes that are
+// 0xFF are skipped, since erased flash already holds 0xFF. The bank switch and
+// setup are done once for all the bytes, which makes this much faster than
+// calling ProgramFlashByte for each byte.
+u16 ProgramFlashBytes_MX(u16 sectorNum, u32 offset, const u8 *src, u32 count)
+{
+    u8 *dest;
+    u16 result = 0;
+    u16 readFlash1Buffer[0x20];
+
+    if (sectorNum >= gFlash->sector.count || offset + count > gFlash->sector.size)
+        return 0x80FF;
+
+    SwitchFlashBank(sectorNum / SECTORS_PER_BANK);
+    sectorNum %= SECTORS_PER_BANK;
+
+    SetReadFlash1(readFlash1Buffer);
+
+    REG_WAITCNT = (REG_WAITCNT & ~WAITCNT_SRAM_MASK) | gFlash->wait[0];
+
+    dest = FLASH_BASE + (sectorNum << gFlash->sector.shift) + offset;
+
+    while (count > 0)
+    {
+        if (*src != 0xFF)
+        {
+            result = ProgramByte((u8 *)src, dest);
+            if (result != 0)
+                break;
+        }
+        count--;
+        src++;
+        dest++;
+    }
+
+    return result;
+}
+
 u16 ProgramFlashSector_MX(u16 sectorNum, void *src)
 {
     u16 result;
