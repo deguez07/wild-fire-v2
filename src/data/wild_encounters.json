@@ -18329,64 +18329,64 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_EKANS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_HARIYAMA"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_SPEAROW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_PLUSLE"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_EKANS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_SPEAROW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 11,
-                "max_level": 11,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_EKANS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_HARIYAMA"
               },
               {
-                "min_level": 17,
-                "max_level": 17,
-                "species": "SPECIES_SPEAROW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_PLUSLE"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_EKANS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_EKANS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               }
             ]
           },
@@ -18483,64 +18483,64 @@
             "encounter_rate": 21,
             "mons": [
               {
-                "min_level": 14,
-                "max_level": 14,
-                "species": "SPECIES_SANDSHREW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_HARIYAMA"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_SPEAROW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_PLUSLE"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_SANDSHREW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_SPEAROW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 11,
-                "max_level": 11,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               },
               {
-                "min_level": 13,
-                "max_level": 13,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_SANDSHREW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_HARIYAMA"
               },
               {
-                "min_level": 17,
-                "max_level": 17,
-                "species": "SPECIES_SPEAROW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_PLUSLE"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_SANDSHREW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               },
               {
-                "min_level": 12,
-                "max_level": 12,
-                "species": "SPECIES_SANDSHREW"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_MINUN"
               },
               {
-                "min_level": 15,
-                "max_level": 15,
-                "species": "SPECIES_DROWZEE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_TROPIUS"
               }
             ]
           },
@@ -22711,54 +22711,54 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_SEALEO"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_SEALEO"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_HORSEA"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_CROCONAW"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_CROCONAW"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_KRABBY"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_CROCONAW"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_HORSEA"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_SHELLDER"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_GYARADOS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_HORSEA"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               }
             ]
           }
@@ -22800,54 +22800,54 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_SEALEO"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_SEALEO"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_KRABBY"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_CROCONAW"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_CROCONAW"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_HORSEA"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_CROCONAW"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_KRABBY"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_STARYU"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_GYARADOS"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_HORSEA"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_SLOWPOKE"
+                "min_level": 42,
+                "max_level": 42,
+                "species": "SPECIES_WARTORTLE"
               }
             ]
           }
