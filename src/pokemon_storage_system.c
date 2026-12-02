@@ -1,6 +1,12 @@
 #include "global.h"
 #include "gflib.h"
 #include "pokemon_storage_system_internal.h"
+#include "autosave.h"
+
+// Every change to the PC storage goes through the functions in this file, which
+// tell the autosave (it doesn't hash the PC storage, which is large). The ones
+// that hand out a pointer count as a change too, since the caller may write
+// through it.
 
 void BackupPokemonStorage(struct PokemonStorage * dest)
 {
@@ -9,6 +15,7 @@ void BackupPokemonStorage(struct PokemonStorage * dest)
 
 void RestorePokemonStorage(struct PokemonStorage * src)
 {
+    Autosave_OnPcStorageChanged();
     *gPokemonStoragePtr = *src;
 }
 
@@ -20,6 +27,7 @@ u8 StorageGetCurrentBox(void)
 
 void SetCurrentBox(u8 boxId)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT)
         gPokemonStoragePtr->currentBox = boxId;
 }
@@ -34,6 +42,7 @@ u32 GetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request)
 
 void SetBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, const void *value)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
         SetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], request, value);
 }
@@ -58,6 +67,7 @@ void GetBoxMonNickAt(u8 boxId, u8 boxPosition, u8 *dst)
 
 void SetBoxMonNickAt(u8 boxId, u8 boxPosition, const u8 *nick)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
         SetBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition], MON_DATA_NICKNAME, nick);
 }
@@ -72,6 +82,7 @@ u32 GetAndCopyBoxMonDataAt(u8 boxId, u8 boxPosition, s32 request, void *dst)
 
 void SetBoxMonAt(u8 boxId, u8 boxPosition, struct BoxPokemon * src)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
         gPokemonStoragePtr->boxes[boxId][boxPosition] = *src;
 }
@@ -84,6 +95,7 @@ void CopyBoxMonAt(u8 boxId, u8 boxPosition, struct BoxPokemon * dst)
 
 void CreateBoxMonAt(u8 boxId, u8 boxPosition, u16 species, u8 level, u8 fixedIV, u8 hasFixedPersonality, u32 personality, u8 otIDType, u32 otID)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
     {
         CreateBoxMon(&gPokemonStoragePtr->boxes[boxId][boxPosition],
@@ -97,6 +109,7 @@ void CreateBoxMonAt(u8 boxId, u8 boxPosition, u16 species, u8 level, u8 fixedIV,
 
 void ZeroBoxMonAt(u8 boxId, u8 boxPosition)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
         ZeroBoxMonData(&gPokemonStoragePtr->boxes[boxId][boxPosition]);
 }
@@ -109,6 +122,7 @@ void BoxMonAtToMon(u8 boxId, u8 boxPosition, struct Pokemon * dst)
 
 struct BoxPokemon * GetBoxedMonPtr(u8 boxId, u8 boxPosition)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && boxPosition < IN_BOX_COUNT)
         return &gPokemonStoragePtr->boxes[boxId][boxPosition];
     else
@@ -117,6 +131,7 @@ struct BoxPokemon * GetBoxedMonPtr(u8 boxId, u8 boxPosition)
 
 u8 *GetBoxNamePtr(u8 boxId)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT)
         return gPokemonStoragePtr->boxNames[boxId];
     else
@@ -133,6 +148,7 @@ u8 GetBoxWallpaper(u8 boxId)
 
 void SetBoxWallpaper(u8 boxId, u8 wallpaperId)
 {
+    Autosave_OnPcStorageChanged();
     if (boxId < TOTAL_BOXES_COUNT && wallpaperId < WALLPAPER_COUNT)
         gPokemonStoragePtr->boxWallpapers[boxId] = wallpaperId;
 }

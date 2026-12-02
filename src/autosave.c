@@ -6,6 +6,8 @@
 #include "load_save.h"
 #include "new_game.h"
 #include "overworld.h"
+#include "pokemon.h"
+#include "pokemon_storage_system.h"
 #include "quest_log.h"
 #include "safari_zone.h"
 #include "save.h"
@@ -19,23 +21,33 @@
 // time left in each frame, and the game never slows down. Steps that can't be
 // split up wait for a frame with enough time left.
 //
-// The new save slot only becomes valid when the last step commits it, so if
-// anything interrupts the save (a script, a menu, a battle, a warp or a map
-// connection), the save is dropped, the previous save stays the one that loads,
-// and the autosave is queued again for when the player is free.
+// The new save slot only becomes valid when the last step commits it, so if the
+// save is dropped midway, the previous save stays the one that loads, and the
+// autosave is queued again for when the player is free.
 //
-// The one exception is a wild battle: the save keeps going in the background
+// Each sector is copied from the live save data when its turn comes. While the
+// player walks around, the only things that change are the player's position,
+// play time and step counters, so the save stays consistent. The position saved
+// is the one from when the save started.
+//
+// A script or menu (talking to someone, the start menu, the bag...) doesn't
+// stop the save. When the player loses control, a hash of the save data is
+// taken (the PC storage is tracked through its setters instead); the save keeps
+// being written in the background, but isn't committed.
+// When the player can move again, the data is hashed again: if nothing changed,
+// the save goes on, and if something did (an item was used, a flag was set...),
+// it is dropped and queued again. A warp or map connection always drops it.
+//
+// A wild battle is the other exception: the save keeps going in the background
 // during the battle, and after it if needed. The first sector written holds the
 // position, map, party, money, bag and flags; if it isn't written yet when the
 // battle starts, its image is built right then, so the save still matches the
-// moment before the battle. Once the player is free again after the battle, the
-// usual rules apply. A whiteout moves the player to another map, which drops
-// the save as usual (a new one is made at the Pokémon Center).
+// moment before the battle. A whiteout moves the player to another map, which
+// drops the save as usual (a new one is made at the Pokémon Center).
 //
-// Because the save is dropped whenever a script runs or the player leaves the
-// overworld, the only things that change while the sectors are written are the
-// player's position, play time and step counters, so the save stays consistent.
-// The position saved is the one from when the save started.
+// The encrypted values (money, bag quantities, game stats...) get a new key
+// whenever the save blocks move (battles, returning from a menu). The key is
+// kept while a save is being written, so all its sectors use the same key.
 
 enum
 {
@@ -89,6 +101,11 @@ static EWRAM_DATA bool8 sReplacingDifferentFile = FALSE;
 // A wild battle started during the save: keep going through the battle, until
 // the player is free again in the overworld
 static EWRAM_DATA bool8 sInWildBattle = FALSE;
+// A script or menu is running: hash of the save data from when it started,
+// and whether the PC storage (not in the hash) changed since then
+static EWRAM_DATA bool8 sHasDataHash = FALSE;
+static EWRAM_DATA u32 sDataHash = 0;
+static EWRAM_DATA bool8 sPcStorageChanged = FALSE;
 // Play time, in seconds, of the last save written or loaded
 static EWRAM_DATA bool8 sHasLastSaveTime = FALSE;
 static EWRAM_DATA u32 sLastSaveTime = 0;
@@ -108,7 +125,9 @@ static const struct OamData sOam_Indicator =
     .x = 0,
     .size = SPRITE_SIZE(64x32),
     .tileNum = 0,
-    .priority = 0,
+    // Behind the text windows (BG0), so the start menu and message boxes
+    // cover it, but in front of the map
+    .priority = 1,
     .paletteNum = 0,
 };
 
@@ -203,15 +222,110 @@ static bool8 HasMapChanged(void)
         || gSaveBlock1Ptr->location.mapNum != sAutosaveMapNum;
 }
 
+// TRUE when the player can take a step: no script, and the field controls
+// aren't locked by a menu. Unlike IsPlayerFreeInOverworld, a screen fade
+// doesn't count, because the player can already move during it.
+static bool8 CanPlayerMove(void)
+{
+    return !ArePlayerFieldControlsLocked()
+        && !ScriptContext_IsEnabled()
+        && gMain.callback1 == CB1_Overworld;
+}
+
+// The snapshot step ran: the save counters changed and sectors are being taken
+static bool8 IsWritingSectors(void)
+{
+    return sAutosaveState == AUTOSAVE_STATE_WRITE_SECTORS
+        || sAutosaveState == AUTOSAVE_STATE_COMMIT;
+}
+
+// Hashes whole words; the sizes and offsets passed are word aligned. Each step
+// can be undone (33 is odd), so changing any single word always changes the
+// hash. Unrolled, since it runs over about 14 KB in one frame.
+static u32 HashWords(u32 hash, const void *data, u32 size)
+{
+    const u32 *words = data;
+    const u32 *end = words + size / 4;
+
+    while (words + 4 <= end)
+    {
+        hash = (hash * 33) ^ words[0];
+        hash = (hash * 33) ^ words[1];
+        hash = (hash * 33) ^ words[2];
+        hash = (hash * 33) ^ words[3];
+        words += 4;
+    }
+    while (words < end)
+        hash = (hash * 33) ^ *words++;
+    return hash;
+}
+
+STATIC_ASSERT(offsetof(struct SaveBlock1, questLog) % 4 == 0, AutosaveQuestLogAligned);
+STATIC_ASSERT(sizeof(((struct SaveBlock1 *)0)->questLog) % 4 == 0, AutosaveQuestLogSize);
+STATIC_ASSERT(sizeof(struct SaveBlock1) % 4 == 0, AutosaveSaveBlock1Size);
+STATIC_ASSERT(sizeof(struct SaveBlock2) % 4 == 0, AutosaveSaveBlock2Size);
+STATIC_ASSERT(sizeof(gPlayerParty) % 4 == 0, AutosavePartySize);
+
+// Hash of what a script or menu can change in the save: SaveBlock1, SaveBlock2
+// and the party (copied into SaveBlock1 only by the snapshot step). Left out:
+// the play time, which keeps running, the quest log, which records what
+// happens and doesn't need to match the rest of the save, and the PC storage,
+// which is large and tracked by Autosave_OnPcStorageChanged instead.
+static u32 HashSaveData(void)
+{
+    u32 hash = 5381;
+    u16 hours = gSaveBlock2Ptr->playTimeHours;
+    u8 minutes = gSaveBlock2Ptr->playTimeMinutes;
+    u8 seconds = gSaveBlock2Ptr->playTimeSeconds;
+    u8 vblanks = gSaveBlock2Ptr->playTimeVBlanks;
+    u32 questLogStart = offsetof(struct SaveBlock1, questLog);
+    u32 questLogEnd = questLogStart + sizeof(gSaveBlock1Ptr->questLog);
+
+    // The play time only changes in the main loop, so it can be cleared for
+    // the hash and put back
+    gSaveBlock2Ptr->playTimeHours = 0;
+    gSaveBlock2Ptr->playTimeMinutes = 0;
+    gSaveBlock2Ptr->playTimeSeconds = 0;
+    gSaveBlock2Ptr->playTimeVBlanks = 0;
+    hash = HashWords(hash, gSaveBlock2Ptr, sizeof(struct SaveBlock2));
+    gSaveBlock2Ptr->playTimeHours = hours;
+    gSaveBlock2Ptr->playTimeMinutes = minutes;
+    gSaveBlock2Ptr->playTimeSeconds = seconds;
+    gSaveBlock2Ptr->playTimeVBlanks = vblanks;
+
+    hash = HashWords(hash, gSaveBlock1Ptr, questLogStart);
+    hash = HashWords(hash, (u8 *)gSaveBlock1Ptr + questLogEnd, sizeof(struct SaveBlock1) - questLogEnd);
+    hash = HashWords(hash, gPlayerParty, sizeof(gPlayerParty));
+    hash ^= gPlayerPartyCount;
+    return hash;
+}
+
+// The player lost control (a script or menu started) while sectors are being
+// written: remember what the save data looks like now
+static void TakeDataHash(void)
+{
+    if (!sHasDataHash && IsWritingSectors() && !sInWildBattle)
+    {
+        sDataHash = HashSaveData();
+        sHasDataHash = TRUE;
+        sPcStorageChanged = FALSE;
+    }
+}
+
+static bool8 DoesDataMatchHash(void)
+{
+    return !sPcStorageChanged && HashSaveData() == sDataHash;
+}
+
 static void AbortAutosave(void)
 {
-    // The save counters only change once the snapshot step ran
-    if (sAutosaveState == AUTOSAVE_STATE_WRITE_SECTORS || sAutosaveState == AUTOSAVE_STATE_COMMIT)
+    if (IsWritingSectors())
         AsyncSave_Abort();
     HideIndicator();
     sAutosaveState = AUTOSAVE_STATE_IDLE;
     sAutosavePending = TRUE;
     sInWildBattle = FALSE;
+    sHasDataHash = FALSE;
 }
 
 static void FailAutosave(void)
@@ -220,6 +334,7 @@ static void FailAutosave(void)
     HideIndicator();
     sAutosaveState = AUTOSAVE_STATE_IDLE;
     sInWildBattle = FALSE;
+    sHasDataHash = FALSE;
     DoSaveFailedScreen(SAVE_NORMAL);
 }
 
@@ -267,6 +382,7 @@ static void StartAutosave(void)
     sAutosaveTimer = 0;
     sStartStep = START_STEP_QUEST_LOG;
     sStartWaitFrames = 0;
+    sHasDataHash = FALSE;
     sAutosaveState = AUTOSAVE_STATE_START;
     ShowIndicator();
 }
@@ -382,23 +498,45 @@ void Autosave_Update(void)
     case AUTOSAVE_STATE_START:
     case AUTOSAVE_STATE_WRITE_SECTORS:
     case AUTOSAVE_STATE_COMMIT:
-        if (sInWildBattle)
-        {
-            // Battle transition, or back from the battle: keep going while the
-            // player is locked. A whiteout changes the map and drops the save.
-            if (HasMapChanged())
-            {
-                AbortAutosave();
-                break;
-            }
-            if (IsPlayerFreeInOverworld())
-                sInWildBattle = FALSE;
-        }
-        else if (!IsPlayerFreeInOverworld() || HasMapChanged())
+        // A warp, a map connection or a whiteout
+        if (HasMapChanged())
         {
             AbortAutosave();
             break;
         }
+        if (sInWildBattle)
+        {
+            // Battle transition, or back from the battle: keep going while the
+            // player is locked
+            if (IsPlayerFreeInOverworld())
+                sInWildBattle = FALSE;
+        }
+        else if (CanPlayerMove())
+        {
+            // Back from a script or menu: keep the save only if it didn't
+            // change anything. Checked before the player can take a step.
+            if (sHasDataHash)
+            {
+                if (!DoesDataMatchHash())
+                {
+                    AbortAutosave();
+                    break;
+                }
+                sHasDataHash = FALSE;
+            }
+        }
+        else
+        {
+            // Normally taken when the field controls were locked
+            TakeDataHash();
+        }
+
+        // The start steps take the snapshot, which must be from a moment the
+        // player is free. The commit waits until the data is known to match.
+        if (sAutosaveState == AUTOSAVE_STATE_START && !IsPlayerFreeInOverworld())
+            break;
+        if (sAutosaveState == AUTOSAVE_STATE_COMMIT && sHasDataHash)
+            break;
         if (!sIndicatorShown && IsPlayerFreeInOverworld())
             ShowIndicator();
         RunAutosaveStep();
@@ -413,8 +551,39 @@ void Autosave_Update(void)
     }
 }
 
+void Autosave_OnFieldControlsLocked(void)
+{
+    TakeDataHash();
+}
+
+bool8 Autosave_IsWritingSave(void)
+{
+    return IsWritingSectors();
+}
+
+void Autosave_OnOtherSaveAccess(void)
+{
+    // The other save would use the same buffer and save counters
+    if (IsAutosaveRunning())
+        AbortAutosave();
+}
+
+void Autosave_OnPcStorageChanged(void)
+{
+    sPcStorageChanged = TRUE;
+}
+
 void Autosave_OnWildBattleStart(void)
 {
+    // A wild battle started from a menu (Sweet Scent, a fishing rod): keep the
+    // save only if the menu didn't change anything
+    if (IsAutosaveRunning() && sHasDataHash)
+    {
+        if (!DoesDataMatchHash())
+            AbortAutosave();
+        sHasDataHash = FALSE;
+    }
+
     if (IsAutosaveRunning())
     {
         sInWildBattle = TRUE;
@@ -462,14 +631,14 @@ void Autosave_OnOverworldReset(void)
     case AUTOSAVE_STATE_START:
     case AUTOSAVE_STATE_WRITE_SECTORS:
     case AUTOSAVE_STATE_COMMIT:
-        if (sInWildBattle)
-        {
-            // Back from a wild battle: the save keeps going. The sprites were
-            // reset, so the indicator is shown again once the player is free.
-            HideIndicator();
-            break;
-        }
-        AbortAutosave();
+        // Back from a battle or a menu. The sprites were reset, so the
+        // indicator is shown again once the player is free.
+        HideIndicator();
+        // The save keeps going after a wild battle, or when the data hash from
+        // when the player was locked tells whether something changed. Without
+        // it there's no way to know, so the save is dropped.
+        if (IsWritingSectors() && !sInWildBattle && !sHasDataHash)
+            AbortAutosave();
         break;
     case AUTOSAVE_STATE_FINISHED:
         HideIndicator();

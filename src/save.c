@@ -701,6 +701,7 @@ u8 HandleSavingData(u8 saveType)
 
 u8 TrySavingData(u8 saveType)
 {
+    Autosave_OnOtherSaveAccess();
     if (gFlashMemoryPresent != TRUE)
     {
         gSaveAttemptStatus = SAVE_STATUS_ERROR;
@@ -724,6 +725,7 @@ u8 TrySavingData(u8 saveType)
 
 bool8 LinkFullSave_Init(void)
 {
+    Autosave_OnOtherSaveAccess();
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
 
@@ -765,6 +767,7 @@ bool8 LinkFullSave_SetLastSectorSignature(void)
 
 bool8 WriteSaveBlock2(void)
 {
+    Autosave_OnOtherSaveAccess();
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
 
@@ -806,6 +809,8 @@ u8 LoadGameSave(u8 saveType)
 {
     u8 result;
 
+    Autosave_OnOtherSaveAccess();
+
     if (gFlashMemoryPresent != TRUE)
     {
         gSaveFileStatus = SAVE_STATUS_NO_FLASH;
@@ -840,6 +845,8 @@ u32 TryReadSpecialSaveSector(u8 sectorId, u8 *dst)
     s32 size;
     u8 *savData;
 
+    Autosave_OnOtherSaveAccess();
+
     if (sectorId != SECTOR_ID_TRAINER_TOWER_1 && sectorId != SECTOR_ID_TRAINER_TOWER_2)
         return SAVE_STATUS_ERROR;
 
@@ -863,6 +870,8 @@ u32 TryWriteSpecialSaveSector(u8 sector, u8 *src)
     s32 size;
     u8 *savData;
     void *savDataBuffer;
+
+    Autosave_OnOtherSaveAccess();
 
     if (sector != SECTOR_ID_TRAINER_TOWER_1 && sector != SECTOR_ID_TRAINER_TOWER_2)
         return SAVE_STATUS_ERROR;
