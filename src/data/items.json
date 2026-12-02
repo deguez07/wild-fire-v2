@@ -99,7 +99,7 @@
     {
       "english": "NET BALL",
       "itemId": "ITEM_NET_BALL",
-      "price": 1000,
+      "price": 500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A somewhat different BALL that\\nworks especially well on WATER- and\\nBUG-type POKéMON.",
@@ -163,7 +163,7 @@
     {
       "english": "TIMER BALL",
       "itemId": "ITEM_TIMER_BALL",
-      "price": 1000,
+      "price": 500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A somewhat different BALL that\\nbecomes progressively better the\\nmore turns there are in a battle.",
