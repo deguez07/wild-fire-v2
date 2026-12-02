@@ -21,3 +21,10 @@ SSAnne_B1F_Room4_Text_DuncanPostBattle::
     .string "Did you see the FISHING GURU in\n"
     .string "VERMILION CITY?$"
 
+SSAnne_B1F_Room4_Text_LeonardNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SSAnne_B1F_Room4_Text_DuncanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

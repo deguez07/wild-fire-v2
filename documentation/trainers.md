@@ -663,7 +663,7 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 
 ## S.S. Anne
 
-All are single battles with 31 IVs, AI level 8 and no items. EVs are 0 unless listed. Natures are derived from the trainer and species names unless listed. Party data lives in `src/data/trainer_parties.h`.
+All are double battles (`.doubleBattle = TRUE`, scripted with `trainerbattle_double`; the rival uses the no-intro battle, which follows the trainer flag) with 31 IVs, AI level 8 and no items. EVs are 0 unless listed. Natures are derived from the trainer and species names unless listed. Party data lives in `src/data/trainer_parties.h`.
 None are rematchable: the S.S. Anne trainers have no VS Seeker entries in `src/vs_seeker.c`.
 
 ### Rival Terry (`TRAINER_RIVAL_SS_ANNE_SQUIRTLE` / `_BULBASAUR` / `_CHARMANDER`) - all level 45

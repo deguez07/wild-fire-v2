@@ -9,3 +9,6 @@ SSAnne_1F_Room7_Text_ThomasDefeat::
 SSAnne_1F_Room7_Text_ThomasPostBattle::
     .string "You should be nice to friends!$"
 
+SSAnne_1F_Room7_Text_ThomasNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

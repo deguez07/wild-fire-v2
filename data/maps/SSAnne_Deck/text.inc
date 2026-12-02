@@ -33,3 +33,10 @@ SSAnne_Deck_Text_TrevorPostBattle::
     .string "My pa said there are 100 kinds of\n"
     .string "POKéMON. I think there are more.$"
 
+SSAnne_Deck_Text_EdmondNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SSAnne_Deck_Text_TrevorNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

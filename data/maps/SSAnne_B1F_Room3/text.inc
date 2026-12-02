@@ -9,3 +9,6 @@ SSAnne_B1F_Room3_Text_DylanPostBattle::
     .string "Sea POKéMON live in deep water.\n"
     .string "You'll need a ROD to fish them up!$"
 
+SSAnne_B1F_Room3_Text_DylanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

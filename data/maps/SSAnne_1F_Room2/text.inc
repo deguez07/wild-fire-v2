@@ -29,3 +29,10 @@ SSAnne_1F_Room2_Text_CruisingAroundWorld::
     .string "We are cruising around the world,\n"
     .string "my children and I.$"
 
+SSAnne_1F_Room2_Text_AnnNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SSAnne_1F_Room2_Text_TylerNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
