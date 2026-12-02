@@ -1,5 +1,5 @@
 .equ MOVE_TUTOR_PRICE, 5000
-.equ REQUIRED_CAUGHT_MONS, 70
+.equ REQUIRED_CAUGHT_MONS, 50
 
 TwoIsland_House_MapScripts::
 	.byte 0

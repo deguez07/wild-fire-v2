@@ -1,5 +1,4 @@
-.equ REQUIRED_CAUGHT_MONS, 30
-.equ HIDDEN_POWER_REQUIRED_CAUGHT_MONS, 105
+.equ HIDDEN_POWER_REQUIRED_CAUGHT_MONS, 100
 .equ HIDDEN_POWER_PRICE, 25000
 
 Route11_EastEntrance_2F_MapScripts::
@@ -54,37 +53,6 @@ Route11_EastEntrance_2F_EventScript_AlreadyTraded::
 	msgbox Trade_Text_IsntMyOldMonGreat
 	release
 	end
-
-Route11_EastEntrance_2F_EventScript_Aide::
-	lock
-	faceplayer
-	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_set FLAG_GOT_ITEMFINDER, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
-	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
-	setvar VAR_0x8004, 1
-	specialvar VAR_RESULT, GetPokedexCount
-	buffernumberstring STR_VAR_3, VAR_0x8006
-	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
-	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
-	checkitemspace ITEM_ITEMFINDER
-	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ITEMFINDER
-	setflag FLAG_GOT_ITEMFINDER
-	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
-	release
-	end
-
-Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder::
-	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
-	release
-	end
-
-Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
-	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
-	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
-	return
 
 @ Rewrites a party mon's IVs so its Hidden Power has the chosen type
 Route11_EastEntrance_2F_EventScript_HiddenPowerAide::

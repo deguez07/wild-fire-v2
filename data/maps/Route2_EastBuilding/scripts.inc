@@ -1,4 +1,4 @@
-.equ REQUIRED_CAUGHT_MONS, 70
+.equ REQUIRED_CAUGHT_MONS, 75
 
 Route2_EastBuilding_MapScripts::
 	.byte 0

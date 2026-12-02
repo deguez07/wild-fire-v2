@@ -71,7 +71,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Fame Checker | Cerulean City (gift) | — |
 | Gold Teeth | Safari Zone West | — |
 | Good Rod | Viridian City House (gift) | — |
-| Itemfinder | Route 11 East Entrance 2F (gift) | — |
+| Itemfinder | — | — |
 | Lift Key | Rocket Hideout B4F (gift) | — |
 | Meteorite | One Island Pokémon Center 1F (gift) | — |
 | MysticTicket | Mystery Gift event | — |
