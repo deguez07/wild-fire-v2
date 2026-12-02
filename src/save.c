@@ -1,5 +1,6 @@
 #include "global.h"
 #include "save.h"
+#include "autosave.h"
 #include "decompress.h"
 #include "overworld.h"
 #include "load_save.h"
@@ -709,6 +710,7 @@ u8 TrySavingData(u8 saveType)
     HandleSavingData(saveType);
     if (!gDamagedSaveSectors)
     {
+        Autosave_OnGameSavedOrLoaded();
         gSaveAttemptStatus = SAVE_STATUS_OK;
         return SAVE_STATUS_OK;
     }
@@ -817,6 +819,8 @@ u8 LoadGameSave(u8 saveType)
     default:
         result = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
         LoadSerializedGame();
+        if (result == SAVE_STATUS_OK)
+            Autosave_OnGameSavedOrLoaded();
         gSaveFileStatus = result;
         gGameContinueCallback = NULL;
         break;

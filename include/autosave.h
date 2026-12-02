@@ -4,6 +4,13 @@
 // Queues an autosave. It starts once the player is free to move in the overworld.
 void Autosave_Request(void);
 
+// Records the play time of a save that was just written or loaded. An autosave
+// is skipped if less than a minute of play time has passed since then.
+void Autosave_OnGameSavedOrLoaded(void);
+
+// Forgets the last save time when a new game starts.
+void Autosave_OnNewGame(void);
+
 // Runs once per overworld frame. Starts a queued autosave and writes it a
 // little at a time, using the time left in each frame, while showing
 // "Saving..." in the top right corner.

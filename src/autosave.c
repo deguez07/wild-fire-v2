@@ -63,6 +63,11 @@ enum
 // Keep "Saving..." on screen at least this long so it can be read
 #define INDICATOR_MIN_FRAMES 60
 
+// Skip an autosave if the game was saved less than this long ago. Measured in
+// play time rather than frames or real time, so it behaves the same when an
+// emulator runs the game faster.
+#define MIN_SECONDS_BETWEEN_SAVES 60
+
 #define TAG_AUTOSAVE_INDICATOR 0x5AF1
 
 // Indicator sprite: 64x32, drawn in graphics/misc/autosave_indicator.png
@@ -84,6 +89,9 @@ static EWRAM_DATA bool8 sReplacingDifferentFile = FALSE;
 // A wild battle started during the save: keep going through the battle, until
 // the player is free again in the overworld
 static EWRAM_DATA bool8 sInWildBattle = FALSE;
+// Play time, in seconds, of the last save written or loaded
+static EWRAM_DATA bool8 sHasLastSaveTime = FALSE;
+static EWRAM_DATA u32 sLastSaveTime = 0;
 
 // Pre-drawn so showing it costs only a copy. Drawing the text at runtime took
 // most of a frame.
@@ -215,9 +223,32 @@ static void FailAutosave(void)
     DoSaveFailedScreen(SAVE_NORMAL);
 }
 
+static u32 GetPlayTimeSeconds(void)
+{
+    return gSaveBlock2Ptr->playTimeHours * 3600
+         + gSaveBlock2Ptr->playTimeMinutes * 60
+         + gSaveBlock2Ptr->playTimeSeconds;
+}
+
+static bool8 WasSavedRecently(void)
+{
+    u32 now;
+
+    if (!sHasLastSaveTime)
+        return FALSE;
+    // Play time stops at 999:59:59, so stop throttling there
+    if (gSaveBlock2Ptr->playTimeHours >= 999)
+        return FALSE;
+    now = GetPlayTimeSeconds();
+    return now >= sLastSaveTime && now - sLastSaveTime < MIN_SECONDS_BETWEEN_SAVES;
+}
+
 static bool8 CanAutosave(void)
 {
     if (gSaveBlock2Ptr->optionsAutosaveOff || gFlashMemoryPresent != TRUE)
+        return FALSE;
+
+    if (WasSavedRecently())
         return FALSE;
 
     // After starting a new game over an existing file, leave it to the manual
@@ -300,6 +331,7 @@ static void RunAutosaveStep(void)
         {
             if (sReplacingDifferentFile)
                 gDifferentSaveFile = FALSE;
+            Autosave_OnGameSavedOrLoaded();
             sAutosaveState = AUTOSAVE_STATE_FINISHED;
             sInWildBattle = FALSE;
         }
@@ -314,6 +346,17 @@ static void RunAutosaveStep(void)
 void Autosave_Request(void)
 {
     sAutosavePending = TRUE;
+}
+
+void Autosave_OnGameSavedOrLoaded(void)
+{
+    sLastSaveTime = GetPlayTimeSeconds();
+    sHasLastSaveTime = TRUE;
+}
+
+void Autosave_OnNewGame(void)
+{
+    sHasLastSaveTime = FALSE;
 }
 
 void Autosave_Update(void)
