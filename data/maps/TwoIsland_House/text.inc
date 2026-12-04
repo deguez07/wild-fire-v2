@@ -4,7 +4,7 @@ TwoIsland_House_Text_TeachMonMoveForMoney::
     .string "POKéMON! Great work!\p"
     .string "I can help your POKéMON remember\n"
     .string "moves they learn growing up.\p"
-    .string "For ¥5000, I'll teach a move\n"
+    .string "For ¥10000, I'll teach a move\n"
     .string "to one of your POKéMON.\p"
     .string "Do you want me to teach one?$"
 
@@ -28,15 +28,15 @@ TwoIsland_House_Text_NoMoveICanTeachThatMon::
     .string "move I can teach that POKéMON.$"
 
 TwoIsland_House_Text_HandedOverMoney::
-    .string "{PLAYER} paid ¥5000.$"
+    .string "{PLAYER} paid ¥10000.$"
 
 TwoIsland_House_Text_NotEnoughMoney::
     .string "Hmm… You don't have enough money.\p"
-    .string "I charge ¥5000 for each move.$"
+    .string "I charge ¥10000 for each move.$"
 
 TwoIsland_House_Text_ComeBackToLearnMove::
     .string "If your POKéMON need to learn a\n"
-    .string "move, come see me with ¥5000.$"
+    .string "move, come see me with ¥10000.$"
 
 TwoIsland_House_Text_CantTeachAnEgg::
     .string "Hunh? There isn't a single move\n"
