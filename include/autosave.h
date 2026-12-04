@@ -21,6 +21,14 @@ void Autosave_Update(void);
 // and is dropped later if the script or menu changed it.
 void Autosave_OnFieldControlsLocked(void);
 
+// Called when the player is about to go to another map (a warp or a map
+// connection), before the new map's data is loaded. A running autosave stays a
+// save of the area where it started.
+void Autosave_OnMapChangeStart(void);
+
+// Called by the async save each time it copies a sector from the save data.
+void Autosave_OnSectorTaken(u16 sectorId);
+
 // TRUE while an autosave is writing its sectors. The encryption key must not
 // change then, so all the sectors use the same one.
 bool8 Autosave_IsWritingSave(void);

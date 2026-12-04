@@ -1039,6 +1039,8 @@ static void AsyncSave_PrepareSector(void)
     u16 size = gRamSaveSectorLocations[sectorId].size;
     u16 i;
 
+    Autosave_OnSectorTaken(sectorId);
+
     sAsyncFlashSector = gLastWrittenSector + sectorId;
     sAsyncFlashSector %= NUM_SECTORS_PER_SLOT;
     sAsyncFlashSector += NUM_SECTORS_PER_SLOT * (gSaveCounter % NUM_SAVE_SLOTS);
@@ -1248,6 +1250,20 @@ void AsyncSave_LockInFirstSector(void)
         sAsyncWaitFrames = 0;
         sAsyncPhase = ASYNC_PHASE_ERASE;
     }
+}
+
+// TRUE once the sector's image was built from the save data, so changes to that
+// data no longer get into this save
+bool8 AsyncSave_IsSectorTaken(u16 sectorId)
+{
+    u8 i;
+
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        if (sAsyncSectorOrder[i] == sectorId)
+            break;
+    }
+    return i < sAsyncStep || (i == sAsyncStep && sAsyncPhase != ASYNC_PHASE_PREPARE);
 }
 
 // Erases one of the Hall of Fame and Trainer Tower sectors, like

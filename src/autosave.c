@@ -36,7 +36,15 @@
 // being written in the background, but isn't committed.
 // When the player can move again, the data is hashed again: if nothing changed,
 // the save goes on, and if something did (an item was used, a flag was set...),
-// it is dropped and queued again. A warp or map connection always drops it.
+// it is dropped and queued again.
+//
+// Going to another map (a warp or a map connection) doesn't stop the save
+// either: it stays a save of the area where it started. The first sector, taken
+// right at the start, holds the location, position and the area's objects, so
+// they stay the old ones. The hash is kept per sector: on the new map, the save
+// goes on if the sectors it hasn't taken yet still match it, so nothing the map
+// change did (an entry script's flag, the temporary vars it clears...) gets in.
+// Any sector taken in the meantime is checked against its hash when taken.
 //
 // A wild battle is the other exception: the save keeps going in the background
 // during the battle, and after it if needed. The first sector written holds the
@@ -101,11 +109,15 @@ static EWRAM_DATA bool8 sReplacingDifferentFile = FALSE;
 // A wild battle started during the save: keep going through the battle, until
 // the player is free again in the overworld
 static EWRAM_DATA bool8 sInWildBattle = FALSE;
-// A script or menu is running: hash of the save data from when it started,
-// and whether the PC storage (not in the hash) changed since then
+// A script, menu or map change is running: hash of each save block sector and
+// of the party from when it started, whether the PC storage (not hashed) changed
+// since then, and whether a sector taken since then didn't match its hash
+#define NUM_HASHED_SECTORS (SECTOR_ID_SAVEBLOCK1_END + 1)
 static EWRAM_DATA bool8 sHasDataHash = FALSE;
-static EWRAM_DATA u32 sDataHash = 0;
+static EWRAM_DATA u32 sSectorHashes[NUM_HASHED_SECTORS] = {0};
+static EWRAM_DATA u32 sPartyHash = 0;
 static EWRAM_DATA bool8 sPcStorageChanged = FALSE;
+static EWRAM_DATA bool8 sTakenSectorChanged = FALSE;
 // Play time, in seconds, of the last save written or loaded
 static EWRAM_DATA bool8 sHasLastSaveTime = FALSE;
 static EWRAM_DATA u32 sLastSaveTime = 0;
@@ -264,57 +276,143 @@ STATIC_ASSERT(offsetof(struct SaveBlock1, questLog) % 4 == 0, AutosaveQuestLogAl
 STATIC_ASSERT(sizeof(((struct SaveBlock1 *)0)->questLog) % 4 == 0, AutosaveQuestLogSize);
 STATIC_ASSERT(sizeof(struct SaveBlock1) % 4 == 0, AutosaveSaveBlock1Size);
 STATIC_ASSERT(sizeof(struct SaveBlock2) % 4 == 0, AutosaveSaveBlock2Size);
+STATIC_ASSERT(SECTOR_DATA_SIZE % 4 == 0, AutosaveSectorSize);
 STATIC_ASSERT(sizeof(gPlayerParty) % 4 == 0, AutosavePartySize);
+STATIC_ASSERT(SECTOR_ID_SAVEBLOCK2 == 0 && SECTOR_ID_SAVEBLOCK1_START == 1, AutosaveHashedSectors);
 
-// Hash of what a script or menu can change in the save: SaveBlock1, SaveBlock2
-// and the party (copied into SaveBlock1 only by the snapshot step). Left out:
-// the play time, which keeps running, the quest log, which records what
-// happens and doesn't need to match the rest of the save, and the PC storage,
-// which is large and tracked by Autosave_OnPcStorageChanged instead.
-static u32 HashSaveData(void)
+// Hashes [start, end) of a save block, leaving out [skipStart, skipEnd)
+static u32 HashRange(u32 hash, const void *block, u32 start, u32 end, u32 skipStart, u32 skipEnd)
 {
-    u32 hash = 5381;
-    u16 hours = gSaveBlock2Ptr->playTimeHours;
-    u8 minutes = gSaveBlock2Ptr->playTimeMinutes;
-    u8 seconds = gSaveBlock2Ptr->playTimeSeconds;
-    u8 vblanks = gSaveBlock2Ptr->playTimeVBlanks;
-    u32 questLogStart = offsetof(struct SaveBlock1, questLog);
-    u32 questLogEnd = questLogStart + sizeof(gSaveBlock1Ptr->questLog);
+    const u8 *data = block;
 
-    // The play time only changes in the main loop, so it can be cleared for
-    // the hash and put back
-    gSaveBlock2Ptr->playTimeHours = 0;
-    gSaveBlock2Ptr->playTimeMinutes = 0;
-    gSaveBlock2Ptr->playTimeSeconds = 0;
-    gSaveBlock2Ptr->playTimeVBlanks = 0;
-    hash = HashWords(hash, gSaveBlock2Ptr, sizeof(struct SaveBlock2));
-    gSaveBlock2Ptr->playTimeHours = hours;
-    gSaveBlock2Ptr->playTimeMinutes = minutes;
-    gSaveBlock2Ptr->playTimeSeconds = seconds;
-    gSaveBlock2Ptr->playTimeVBlanks = vblanks;
-
-    hash = HashWords(hash, gSaveBlock1Ptr, questLogStart);
-    hash = HashWords(hash, (u8 *)gSaveBlock1Ptr + questLogEnd, sizeof(struct SaveBlock1) - questLogEnd);
-    hash = HashWords(hash, gPlayerParty, sizeof(gPlayerParty));
-    hash ^= gPlayerPartyCount;
+    if (skipStart > start)
+        hash = HashWords(hash, data + start, min(end, skipStart) - start);
+    if (skipEnd < end)
+    {
+        u32 from = max(start, skipEnd);
+        hash = HashWords(hash, data + from, end - from);
+    }
     return hash;
 }
 
-// The player lost control (a script or menu started) while sectors are being
-// written: remember what the save data looks like now
+// Hash of the live data of one SaveBlock2 or SaveBlock1 sector. Left out: the
+// play time, which keeps running, and the quest log, which records what happens
+// and doesn't need to match the rest of the save. The PC storage sectors are
+// large and tracked by Autosave_OnPcStorageChanged instead.
+static u32 HashSector(u8 sectorId)
+{
+    u32 hash = 5381;
+
+    if (sectorId == SECTOR_ID_SAVEBLOCK2)
+    {
+        u16 hours = gSaveBlock2Ptr->playTimeHours;
+        u8 minutes = gSaveBlock2Ptr->playTimeMinutes;
+        u8 seconds = gSaveBlock2Ptr->playTimeSeconds;
+        u8 vblanks = gSaveBlock2Ptr->playTimeVBlanks;
+
+        // The play time only changes in the main loop, so it can be cleared
+        // for the hash and put back
+        gSaveBlock2Ptr->playTimeHours = 0;
+        gSaveBlock2Ptr->playTimeMinutes = 0;
+        gSaveBlock2Ptr->playTimeSeconds = 0;
+        gSaveBlock2Ptr->playTimeVBlanks = 0;
+        hash = HashWords(hash, gSaveBlock2Ptr, sizeof(struct SaveBlock2));
+        gSaveBlock2Ptr->playTimeHours = hours;
+        gSaveBlock2Ptr->playTimeMinutes = minutes;
+        gSaveBlock2Ptr->playTimeSeconds = seconds;
+        gSaveBlock2Ptr->playTimeVBlanks = vblanks;
+    }
+    else
+    {
+        u32 start = (sectorId - SECTOR_ID_SAVEBLOCK1_START) * SECTOR_DATA_SIZE;
+        u32 end = min(start + SECTOR_DATA_SIZE, sizeof(struct SaveBlock1));
+        u32 questLogStart = offsetof(struct SaveBlock1, questLog);
+        u32 questLogEnd = questLogStart + sizeof(gSaveBlock1Ptr->questLog);
+
+        hash = HashRange(hash, gSaveBlock1Ptr, start, end, questLogStart, questLogEnd);
+    }
+    return hash;
+}
+
+// The party is copied into SaveBlock1 only by the snapshot step, so the live
+// one is hashed too
+static u32 HashParty(void)
+{
+    return HashWords(5381, gPlayerParty, sizeof(gPlayerParty)) ^ gPlayerPartyCount;
+}
+
+// The player lost control (a script, menu or map change started) while sectors
+// are being written: remember what the save data looks like now
 static void TakeDataHash(void)
 {
+    u8 i;
+
     if (!sHasDataHash && IsWritingSectors() && !sInWildBattle)
     {
-        sDataHash = HashSaveData();
+        for (i = 0; i < NUM_HASHED_SECTORS; i++)
+            sSectorHashes[i] = HashSector(i);
+        sPartyHash = HashParty();
         sHasDataHash = TRUE;
         sPcStorageChanged = FALSE;
+        sTakenSectorChanged = FALSE;
     }
 }
 
+static bool8 DoesSectorMatchHash(u8 sectorId)
+{
+    if (sectorId < NUM_HASHED_SECTORS)
+        return HashSector(sectorId) == sSectorHashes[sectorId];
+    else
+        return !sPcStorageChanged;
+}
+
+// Back on the same map: nothing in the save may have changed, so the save
+// matches the data as it is now
 static bool8 DoesDataMatchHash(void)
 {
-    return !sPcStorageChanged && HashSaveData() == sDataHash;
+    u8 i;
+
+    if (sPcStorageChanged || sTakenSectorChanged || HashParty() != sPartyHash)
+        return FALSE;
+    for (i = 0; i < NUM_HASHED_SECTORS; i++)
+    {
+        if (!DoesSectorMatchHash(i))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// On another map: the save stays one of the area where it started. The sectors
+// already taken hold that area's data; the ones still to take must not have
+// changed, or the new map's data would get into the save.
+static bool8 DoesDataMatchHashAfterMapChange(void)
+{
+    u8 i;
+
+    if (sTakenSectorChanged)
+        return FALSE;
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        if (!AsyncSave_IsSectorTaken(i) && !DoesSectorMatchHash(i))
+            return FALSE;
+    }
+    return TRUE;
+}
+
+// Checks the data against the hash taken when the player lost control, and
+// forgets the hash. After a map change, the save goes on from the new map.
+static bool8 CheckDataHash(void)
+{
+    bool8 mapChanged = HasMapChanged();
+    bool8 match = mapChanged ? DoesDataMatchHashAfterMapChange() : DoesDataMatchHash();
+
+    sHasDataHash = FALSE;
+    if (match && mapChanged)
+    {
+        sAutosaveMapGroup = gSaveBlock1Ptr->location.mapGroup;
+        sAutosaveMapNum = gSaveBlock1Ptr->location.mapNum;
+    }
+    return match;
 }
 
 static void AbortAutosave(void)
@@ -498,31 +596,44 @@ void Autosave_Update(void)
     case AUTOSAVE_STATE_START:
     case AUTOSAVE_STATE_WRITE_SECTORS:
     case AUTOSAVE_STATE_COMMIT:
-        // A warp, a map connection or a whiteout
-        if (HasMapChanged())
-        {
-            AbortAutosave();
-            break;
-        }
         if (sInWildBattle)
         {
             // Battle transition, or back from the battle: keep going while the
-            // player is locked
+            // player is locked. A whiteout moves the player to another map and
+            // drops the save; a new one is made where the player wakes up.
+            if (HasMapChanged())
+            {
+                AbortAutosave();
+                break;
+            }
             if (IsPlayerFreeInOverworld())
                 sInWildBattle = FALSE;
         }
         else if (CanPlayerMove())
         {
-            // Back from a script or menu: keep the save only if it didn't
-            // change anything. Checked before the player can take a step.
+            // Back from a script, menu or map change: keep the save only if
+            // the data it still has to take didn't change. Checked before the
+            // player can take a step.
             if (sHasDataHash)
             {
-                if (!DoesDataMatchHash())
+                if (!CheckDataHash())
                 {
                     AbortAutosave();
                     break;
                 }
-                sHasDataHash = FALSE;
+            }
+            else if (HasMapChanged())
+            {
+                // Without a hash, there's no way to know what the map change
+                // did. Before the snapshot, the save is simply made on the
+                // new map.
+                if (IsWritingSectors())
+                {
+                    AbortAutosave();
+                    break;
+                }
+                sAutosaveMapGroup = gSaveBlock1Ptr->location.mapGroup;
+                sAutosaveMapNum = gSaveBlock1Ptr->location.mapNum;
             }
         }
         else
@@ -556,6 +667,19 @@ void Autosave_OnFieldControlsLocked(void)
     TakeDataHash();
 }
 
+void Autosave_OnMapChangeStart(void)
+{
+    TakeDataHash();
+}
+
+void Autosave_OnSectorTaken(u16 sectorId)
+{
+    // A sector taken while a script, menu or map change runs must still match
+    // the data from when it started
+    if (sHasDataHash && !DoesSectorMatchHash(sectorId))
+        sTakenSectorChanged = TRUE;
+}
+
 bool8 Autosave_IsWritingSave(void)
 {
     return IsWritingSectors();
@@ -577,12 +701,8 @@ void Autosave_OnWildBattleStart(void)
 {
     // A wild battle started from a menu (Sweet Scent, a fishing rod): keep the
     // save only if the menu didn't change anything
-    if (IsAutosaveRunning() && sHasDataHash)
-    {
-        if (!DoesDataMatchHash())
-            AbortAutosave();
-        sHasDataHash = FALSE;
-    }
+    if (IsAutosaveRunning() && sHasDataHash && !CheckDataHash())
+        AbortAutosave();
 
     if (IsAutosaveRunning())
     {
