@@ -827,7 +827,7 @@ Hariyama, Donphan and Claydol use their level-45 level-up moves, written out bec
 
 ## Vermilion City Gym
 
-All are single battles with IVs 255 (31 in every stat), custom natures and EVs.
+All are double battles with IVs 255 (31 in every stat), custom natures and EVs.
 Dwayne, Baily and Tucker are AI level 8 with no held items. Lt. Surge is AI level 9
 and carries one Super Potion and one Full Heal. Abilities are the species' first
 ability.
