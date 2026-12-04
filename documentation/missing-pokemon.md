@@ -2,55 +2,22 @@
 
 Pokémon that are not yet obtainable in the wild, meaning they don't appear in [`pokemon-locations.md`](pokemon-locations.md). Sorted by capture rate, highest first.
 
-Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 11, Diglett's Cave, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
+Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 7, Route 8, Route 9, Rock Tunnel (1F, B1F), Route 11, Route 12, Route 16, Pokémon Tower (3F–7F), Diglett's Cave, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
 
 Capture rates come from the `gen3` database (`pokemons` table) and don't include this hack's changes in `../src/data/pokemon/species_info.h`.
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 268
+Total missing: 218
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
-| 46 | Paras | 190 |
-| 48 | Venonat | 190 |
-| 54 | Psyduck | 190 |
-| 58 | Growlithe | 190 |
-| 77 | Ponyta | 190 |
-| 84 | Doduo | 190 |
-| 88 | Grimer | 190 |
-| 96 | Drowzee | 190 |
-| 100 | Voltorb | 190 |
-| 109 | Koffing | 190 |
-| 172 | Pichu | 190 |
-| 175 | Togepi | 190 |
-| 177 | Natu | 190 |
-| 204 | Pineco | 190 |
-| 213 | Shuckle | 190 |
-| 218 | Slugma | 190 |
 | 278 | Wingull | 190 |
-| 293 | Whismur | 190 |
-| 331 | Cacnea | 190 |
-| 361 | Snorunt | 190 |
-| 296 | Makuhita | 180 |
-| 307 | Meditite | 180 |
-| 39 | Jigglypuff | 170 |
-| 174 | Igglybuff | 170 |
-| 173 | Cleffa | 150 |
 | 313 | Volbeat | 150 |
 | 314 | Illumise | 150 |
-| 315 | Roselia | 150 |
-| 20 | Raticate | 127 |
-| 262 | Mightyena | 127 |
-| 360 | Wynaut | 125 |
 | 11 | Metapod | 120 |
 | 14 | Kakuna | 120 |
 | 17 | Pidgeotto | 120 |
-| 30 | Nidorina | 120 |
-| 33 | Nidorino | 120 |
-| 44 | Gloom | 120 |
-| 70 | Weepinbell | 120 |
-| 180 | Flaaffy | 120 |
 | 188 | Skiploom | 120 |
 | 192 | Sunflora | 120 |
 | 216 | Teddiursa | 120 |
@@ -73,7 +40,6 @@ Total missing: 268
 | 42 | Golbat | 90 |
 | 53 | Persian | 90 |
 | 67 | Machoke | 90 |
-| 93 | Haunter | 90 |
 | 102 | Exeggcute | 90 |
 | 162 | Furret | 90 |
 | 164 | Noctowl | 90 |
@@ -88,7 +54,6 @@ Total missing: 268
 | 335 | Zangoose | 90 |
 | 336 | Seviper | 90 |
 | 344 | Claydol | 90 |
-| 356 | Dusclops | 90 |
 | 26 | Raichu | 75 |
 | 38 | Ninetales | 75 |
 | 47 | Parasect | 75 |
@@ -98,28 +63,15 @@ Total missing: 268
 | 89 | Muk | 75 |
 | 97 | Hypno | 75 |
 | 105 | Marowak | 75 |
-| 176 | Togetic | 75 |
-| 178 | Xatu | 75 |
-| 193 | Yanma | 75 |
-| 205 | Forretress | 75 |
-| 210 | Granbull | 75 |
-| 219 | Magcargo | 75 |
-| 221 | Piloswine | 75 |
-| 236 | Tyrogue | 75 |
 | 284 | Masquerain | 75 |
 | 317 | Swalot | 75 |
 | 362 | Glalie | 75 |
-| 199 | Slowking | 70 |
 | 185 | Sudowoodo | 65 |
-| 73 | Tentacruel | 60 |
 | 78 | Rapidash | 60 |
 | 82 | Magneton | 60 |
-| 91 | Cloyster | 60 |
-| 99 | Kingler | 60 |
 | 101 | Electrode | 60 |
 | 110 | Weezing | 60 |
 | 112 | Rhydon | 60 |
-| 119 | Seaking | 60 |
 | 121 | Starmie | 60 |
 | 203 | Girafarig | 60 |
 | 207 | Gligar | 60 |
@@ -155,7 +107,6 @@ Total missing: 268
 | 76 | Golem | 45 |
 | 83 | Farfetch'd | 45 |
 | 85 | Dodrio | 45 |
-| 94 | Gengar | 45 |
 | 95 | Onix | 45 |
 | 103 | Exeggutor | 45 |
 | 106 | Hitmonlee | 45 |
@@ -165,7 +116,6 @@ Total missing: 268
 | 115 | Kangaskhan | 45 |
 | 122 | Mr. Mime | 45 |
 | 123 | Scyther | 45 |
-| 124 | Jynx | 45 |
 | 125 | Electabuzz | 45 |
 | 126 | Magmar | 45 |
 | 127 | Pinsir | 45 |
