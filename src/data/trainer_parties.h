@@ -1779,7 +1779,7 @@ static const struct TrainerMonNoItemCustomMoves sParty_PicnickerSofia[] = {
         .iv = 255,
         .lvl = 55,
         .species = SPECIES_TAUROS,
-        .moves = {MOVE_DOUBLE_EDGE, MOVE_RETURN, MOVE_SHADOW_BALL, MOVE_EARTHQUAKE},
+        .moves = {MOVE_DOUBLE_EDGE, MOVE_RETURN, MOVE_IRON_TAIL, MOVE_EARTHQUAKE},
         .evs = {0, 0, 0, 252, 0, 0},
         .nature = TRAINER_NATURE(NATURE_JOLLY),
     },
