@@ -3568,9 +3568,9 @@ const struct Trainer gTrainers[] = {
         .trainerPic = TRAINER_PIC_ROCKET_GRUNT_M,
         .trainerName = _("GRUNT"),
         .items = {},
-        .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(4),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_TeamRocketGrunt7),
+        .doubleBattle = TRUE,
+        .aiFlags = AI_LEVEL(7),
+        .party = ITEM_CUSTOM_MOVES(sParty_TeamRocketGrunt7),
     },
     [TRAINER_TEAM_ROCKET_GRUNT_8] = {
         .trainerClass = TRAINER_CLASS_TEAM_ROCKET,
@@ -4889,8 +4889,8 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("LEA & JED"),
         .items = {},
         .doubleBattle = TRUE,
-        .aiFlags = AI_LEVEL(4),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_YoungCoupleLeaJed),
+        .aiFlags = AI_LEVEL(7),
+        .party = ITEM_CUSTOM_MOVES(sParty_YoungCoupleLeaJed),
     },
     [TRAINER_SIS_AND_BRO_LIA_LUC] = {
         .trainerClass = TRAINER_CLASS_SIS_AND_BRO,

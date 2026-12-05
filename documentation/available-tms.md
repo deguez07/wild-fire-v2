@@ -1,10 +1,10 @@
 # Available TMs
 
-TMs that can be bought at the Viridian City, Pewter City, Cerulean City, or Vermilion City Poké Mart.
+TMs that can be bought at the Viridian City, Pewter City, Cerulean City, or Vermilion City Poké Mart, or the Celadon Department Store.
 
-> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City, Pewter City, Cerulean City, or Vermilion City mart goes here; a TM removed from all four goes there.
+> **Keep in sync:** whenever a Poké Mart's stock is modified, move the affected TMs between this list and [`missing-tms.md`](missing-tms.md) and update both totals. A TM added to the Viridian City, Pewter City, Cerulean City, or Vermilion City mart or the Celadon Department Store goes here; a TM removed from all five goes there.
 
-Total available: 46
+Total available: 58
 
 ## Viridian City Mart (17)
 
@@ -71,3 +71,20 @@ Total available: 46
 | TM22 | Solar Beam | 3000 |
 | TM25 | Thunder | 5500 |
 | TM38 | Fire Blast | 5500 |
+
+## Celadon Department Store 2F (12)
+
+| TM | Move | Price |
+|----|------|-------|
+| TM02 | Dragon Claw | 12000 |
+| TM13 | Ice Beam | 16000 |
+| TM24 | Thunderbolt | 16000 |
+| TM26 | Earthquake | 16000 |
+| TM29 | Psychic | 16000 |
+| TM30 | Shadow Ball | 12000 |
+| TM35 | Flamethrower | 16000 |
+| TM36 | Sludge Bomb | 14000 |
+| TM50 | Overheat | 16000 |
+| TM53 | Surf | 16000 |
+| TM54 | Strength | 8000 |
+| TM57 | Waterfall | 12000 |

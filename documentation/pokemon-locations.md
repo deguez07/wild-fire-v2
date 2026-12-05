@@ -532,7 +532,7 @@ Encounter rate: 100. The data is identical for FireRed and LeafGreen. Surfing (w
 |-----------|----------|-------|--------|
 | Old Rod   | Staryu   | 8     | 100%   |
 | Good Rod  | Slowpoke | 8     | 100%   |
-| Super Rod | Omanyte  | 8     | 100%   |
+| Super Rod | Grimer   | 8     | 100%   |
 
 ### Capture rate changes
 
@@ -545,7 +545,7 @@ These are global changes to `../src/data/pokemon/species_info.h`, so they apply 
 | Beldum   | 3                | 200              |
 | Gastly   | 190              | 200              |
 | Slowpoke | 190              | 200              |
-| Omanyte  | 45               | 200              |
+| Grimer   | 190              | 200              |
 
 Staryu remains at capture rate 225.
 
@@ -568,7 +568,7 @@ Encounter rate: 100. The data is identical for FireRed and LeafGreen. Surfing (w
 
 | Rod       | Pokémon  | Level | Chance |
 |-----------|----------|-------|--------|
-| Old Rod   | Kabuto   | 8     | 100%   |
+| Old Rod   | Gulpin   | 8     | 100%   |
 | Good Rod  | Marill   | 8     | 100%   |
 | Super Rod | Remoraid | 8     | 100%   |
 
@@ -582,9 +582,10 @@ These are global changes to `../src/data/pokemon/species_info.h`, so they apply 
 | Chikorita | 45               | 200              |
 | Cyndaquil | 45               | 200              |
 | Torchic   | 45               | 200              |
-| Kabuto    | 45               | 200              |
 | Marill    | 190              | 200              |
 | Remoraid  | 190              | 200              |
+
+Gulpin remains at capture rate 225.
 
 ## Safari Zone West (`MAP_SAFARI_ZONE_WEST`)
 

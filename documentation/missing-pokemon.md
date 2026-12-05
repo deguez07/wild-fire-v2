@@ -8,7 +8,7 @@ Capture rates come from the `gen3` database (`pokemons` table) and don't include
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 218
+Total missing: 220
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
@@ -126,7 +126,9 @@ Total missing: 218
 | 135 | Jolteon | 45 |
 | 136 | Flareon | 45 |
 | 137 | Porygon | 45 |
+| 138 | Omanyte | 45 |
 | 139 | Omastar | 45 |
+| 140 | Kabuto | 45 |
 | 141 | Kabutops | 45 |
 | 142 | Aerodactyl | 45 |
 | 148 | Dragonair | 45 |

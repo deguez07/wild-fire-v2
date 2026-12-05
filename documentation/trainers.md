@@ -963,3 +963,21 @@ Erika (`TRAINER_LEADER_ERIKA`) is a double battle at AI level 9 (her last slot, 
 | Trainer | Level | Team (nature, [non-default ability,] item: moves) |
 |---------|-------|------|
 | Erika (`TRAINER_LEADER_ERIKA`) | 68 | Ninetales (Timid, Lum Berry): Sunny Day / Heat Wave / Will-O-Wisp / Protect<br>Exeggutor (Modest, Leftovers): Solar Beam / Psychic / Sleep Powder / Protect<br>Shiftry (Timid, Miracle Seed): Fake Out / Solar Beam / Extrasensory / Protect<br>Arcanine (Naive, Charcoal): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Venusaur (Modest, Leftovers): Solar Beam / Sludge Bomb / Sleep Powder / Protect<br>Celebi (Timid, Leftovers): Solar Beam / Psychic / Recover / Protect |
+
+## Celadon City Game Corner
+
+The Rocket Grunt guarding the Rocket Hideout poster is a double battle at AI level 7, with 31 IVs,
+max happiness and purposeful EV spreads. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Grunt (`TRAINER_TEAM_ROCKET_GRUNT_7`) | 65 | Tyranitar (Adamant, Leftovers): Rock Slide / Earthquake / Crunch / Protect<br>Crobat (Jolly, Lum Berry): Sludge Bomb / Aerial Ace / Shadow Ball / Protect<br>Weezing (Impish, Leftovers): Sludge Bomb / Will-O-Wisp / Pain Split / Protect<br>Absol (Adamant, Scope Lens): Swords Dance / Return / Shadow Ball / Rock Slide |
+
+## Route 16
+
+Young Couple Lea & Jed is a double battle at AI level 7, with 31 IVs, max happiness and purposeful
+EV spreads. Rematches (VS Seeker) use the same team. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Lea & Jed (`TRAINER_YOUNG_COUPLE_LEA_JED`) | 65 | Tauros (Jolly, Silk Scarf): Return / Earthquake / Iron Tail / Protect<br>Miltank (Impish, Leftovers): Body Slam / Helping Hand / Milk Drink / Protect<br>Nidoking (Naive, Lum Berry): Earthquake / Megahorn / Ice Beam / Thunderbolt<br>Nidoqueen (Adamant, Leftovers): Sludge Bomb / Rock Slide / Superpower / Protect |

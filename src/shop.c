@@ -613,13 +613,16 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 item, u8 y)
 
     if (item != INDEX_CANCEL)
     {
-        ConvertIntToDecimalStringN(gStringVar1, ItemId_GetPrice(item), 0, 4);
-        x = 4 - StringLength(gStringVar1);
+        // Up to 5 digits (prices are u16). Pad with spaces so prices stay
+        // right-aligned; the column starts one 5px small-font digit further
+        // left than vanilla's 4-digit layout so its right edge is unchanged.
+        ConvertIntToDecimalStringN(gStringVar1, ItemId_GetPrice(item), 0, 5);
+        x = 5 - StringLength(gStringVar1);
         loc = gStringVar4;
         while (x-- != 0)
             *loc++ = 0;
         StringExpandPlaceholders(loc, gText_PokedollarVar1);
-        BuyMenuPrint(windowId, FONT_SMALL, gStringVar4, 0x69, y, 0, 0, TEXT_SKIP_DRAW, 1);
+        BuyMenuPrint(windowId, FONT_SMALL, gStringVar4, 0x69 - 5, y, 0, 0, TEXT_SKIP_DRAW, 1);
     }
 }
 

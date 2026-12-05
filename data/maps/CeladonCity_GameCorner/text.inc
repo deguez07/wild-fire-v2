@@ -113,6 +113,10 @@ CeladonCity_GameCorner_Text_GruntIntro::
 CeladonCity_GameCorner_Text_GruntDefeat::
     .string "Dang!$"
 
+CeladonCity_GameCorner_Text_GruntNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
 CeladonCity_GameCorner_Text_GruntPostBattle::
     .string "The TEAM ROCKET HIDEOUT might\n"
     .string "be discovered!\p"

@@ -403,7 +403,7 @@
     {
       "english": "MAX REVIVE",
       "itemId": "ITEM_MAX_REVIVE",
-      "price": 4000,
+      "price": 3000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A medicine that revives a fainted\\nPOKéMON, restoring HP fully.",
@@ -1491,7 +1491,7 @@
     {
       "english": "SUN STONE",
       "itemId": "ITEM_SUN_STONE",
-      "price": 2100,
+      "price": 2500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A peculiar stone that makes certain\\nspecies of POKéMON evolve.\\nIt is as red as the sun.",
@@ -1507,7 +1507,7 @@
     {
       "english": "MOON STONE",
       "itemId": "ITEM_MOON_STONE",
-      "price": 0,
+      "price": 2500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A peculiar stone that makes certain\\nspecies of POKéMON evolve.\\nIt is as black as the night sky.",
@@ -1523,7 +1523,7 @@
     {
       "english": "FIRE STONE",
       "itemId": "ITEM_FIRE_STONE",
-      "price": 2100,
+      "price": 2500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A peculiar stone that makes certain\\nspecies of POKéMON evolve.\\nIt is colored orange.",
@@ -1539,7 +1539,7 @@
     {
       "english": "THUNDERSTONE",
       "itemId": "ITEM_THUNDER_STONE",
-      "price": 2100,
+      "price": 2500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A peculiar stone that makes certain\\nspecies of POKéMON evolve.\\nIt has a thunderbolt pattern.",
@@ -1555,7 +1555,7 @@
     {
       "english": "WATER STONE",
       "itemId": "ITEM_WATER_STONE",
-      "price": 2100,
+      "price": 2500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A peculiar stone that makes certain\\nspecies of POKéMON evolve.\\nIt is a clear light blue.",
@@ -1571,7 +1571,7 @@
     {
       "english": "LEAF STONE",
       "itemId": "ITEM_LEAF_STONE",
-      "price": 2100,
+      "price": 2500,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A peculiar stone that makes certain\\nspecies of POKéMON evolve.\\nIt has a leaf pattern.",
@@ -2131,7 +2131,7 @@
     {
       "english": "CHERI BERRY",
       "itemId": "ITEM_CHERI_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_PAR",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to heal paralysis.",
@@ -2147,7 +2147,7 @@
     {
       "english": "CHESTO BERRY",
       "itemId": "ITEM_CHESTO_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_SLP",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to wake up.",
@@ -2163,7 +2163,7 @@
     {
       "english": "PECHA BERRY",
       "itemId": "ITEM_PECHA_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_PSN",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to cure poison.",
@@ -2179,7 +2179,7 @@
     {
       "english": "RAWST BERRY",
       "itemId": "ITEM_RAWST_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_BRN",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to heal a burn.",
@@ -2195,7 +2195,7 @@
     {
       "english": "ASPEAR BERRY",
       "itemId": "ITEM_ASPEAR_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_FRZ",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle for defrosting.",
@@ -2211,7 +2211,7 @@
     {
       "english": "LEPPA BERRY",
       "itemId": "ITEM_LEPPA_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_RESTORE_PP",
       "holdEffectParam": 10,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to restore 10 PP.",
@@ -2227,7 +2227,7 @@
     {
       "english": "ORAN BERRY",
       "itemId": "ITEM_ORAN_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_RESTORE_HP",
       "holdEffectParam": 10,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to restore 10 HP.",
@@ -2243,7 +2243,7 @@
     {
       "english": "PERSIM BERRY",
       "itemId": "ITEM_PERSIM_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_CONFUSION",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to lift confusion.",
@@ -2259,7 +2259,7 @@
     {
       "english": "LUM BERRY",
       "itemId": "ITEM_LUM_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CURE_STATUS",
       "holdEffectParam": 0,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to heal any problem.",
@@ -2275,7 +2275,7 @@
     {
       "english": "SITRUS BERRY",
       "itemId": "ITEM_SITRUS_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_RESTORE_HP",
       "holdEffectParam": 30,
       "description_english": "When held by a POKéMON, it will be\\nused in battle to restore 30 HP.",
@@ -2291,7 +2291,7 @@
     {
       "english": "FIGY BERRY",
       "itemId": "ITEM_FIGY_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CONFUSE_SPICY",
       "holdEffectParam": 8,
       "description_english": "A hold item that restores HP but\\nmay cause confusion when used.",
@@ -2307,7 +2307,7 @@
     {
       "english": "WIKI BERRY",
       "itemId": "ITEM_WIKI_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CONFUSE_DRY",
       "holdEffectParam": 8,
       "description_english": "A hold item that restores HP but\\nmay cause confusion when used.",
@@ -2323,7 +2323,7 @@
     {
       "english": "MAGO BERRY",
       "itemId": "ITEM_MAGO_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CONFUSE_SWEET",
       "holdEffectParam": 8,
       "description_english": "A hold item that restores HP but\\nmay cause confusion when used.",
@@ -2339,7 +2339,7 @@
     {
       "english": "AGUAV BERRY",
       "itemId": "ITEM_AGUAV_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CONFUSE_BITTER",
       "holdEffectParam": 8,
       "description_english": "A hold item that restores HP but\\nmay cause confusion when used.",
@@ -2355,7 +2355,7 @@
     {
       "english": "IAPAPA BERRY",
       "itemId": "ITEM_IAPAPA_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CONFUSE_SOUR",
       "holdEffectParam": 8,
       "description_english": "A hold item that restores HP but\\nmay cause confusion when used.",
@@ -2371,7 +2371,7 @@
     {
       "english": "RAZZ BERRY",
       "itemId": "ITEM_RAZZ_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2387,7 +2387,7 @@
     {
       "english": "BLUK BERRY",
       "itemId": "ITEM_BLUK_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2403,7 +2403,7 @@
     {
       "english": "NANAB BERRY",
       "itemId": "ITEM_NANAB_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2419,7 +2419,7 @@
     {
       "english": "WEPEAR BERRY",
       "itemId": "ITEM_WEPEAR_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2435,7 +2435,7 @@
     {
       "english": "PINAP BERRY",
       "itemId": "ITEM_PINAP_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2451,7 +2451,7 @@
     {
       "english": "POMEG BERRY",
       "itemId": "ITEM_POMEG_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Makes a POKéMON friendly but\\nlowers base HP.",
@@ -2467,7 +2467,7 @@
     {
       "english": "KELPSY BERRY",
       "itemId": "ITEM_KELPSY_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Makes a POKéMON friendly but\\nlowers base ATTACK.",
@@ -2483,7 +2483,7 @@
     {
       "english": "QUALOT BERRY",
       "itemId": "ITEM_QUALOT_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Makes a POKéMON friendly but\\nlowers base DEFENSE.",
@@ -2499,7 +2499,7 @@
     {
       "english": "HONDEW BERRY",
       "itemId": "ITEM_HONDEW_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Makes a POKéMON friendly but\\nlowers base SP. ATK.",
@@ -2515,7 +2515,7 @@
     {
       "english": "GREPA BERRY",
       "itemId": "ITEM_GREPA_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Makes a POKéMON friendly but\\nlowers base SP. DEF.",
@@ -2531,7 +2531,7 @@
     {
       "english": "TAMATO BERRY",
       "itemId": "ITEM_TAMATO_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Makes a POKéMON friendly but\\nlowers base SPEED.",
@@ -2547,7 +2547,7 @@
     {
       "english": "CORNN BERRY",
       "itemId": "ITEM_CORNN_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2563,7 +2563,7 @@
     {
       "english": "MAGOST BERRY",
       "itemId": "ITEM_MAGOST_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2579,7 +2579,7 @@
     {
       "english": "RABUTA BERRY",
       "itemId": "ITEM_RABUTA_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2595,7 +2595,7 @@
     {
       "english": "NOMEL BERRY",
       "itemId": "ITEM_NOMEL_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2611,7 +2611,7 @@
     {
       "english": "SPELON BERRY",
       "itemId": "ITEM_SPELON_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2627,7 +2627,7 @@
     {
       "english": "PAMTRE BERRY",
       "itemId": "ITEM_PAMTRE_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2643,7 +2643,7 @@
     {
       "english": "WATMEL BERRY",
       "itemId": "ITEM_WATMEL_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2659,7 +2659,7 @@
     {
       "english": "DURIN BERRY",
       "itemId": "ITEM_DURIN_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2675,7 +2675,7 @@
     {
       "english": "BELUE BERRY",
       "itemId": "ITEM_BELUE_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Can be ground up into a powder as\\nan ingredient for medicine.",
@@ -2691,7 +2691,7 @@
     {
       "english": "LIECHI BERRY",
       "itemId": "ITEM_LIECHI_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_ATTACK_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it raises\\nthe ATTACK stat in a pinch.",
@@ -2707,7 +2707,7 @@
     {
       "english": "GANLON BERRY",
       "itemId": "ITEM_GANLON_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_DEFENSE_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it raises\\nthe DEFENSE stat in a pinch.",
@@ -2723,7 +2723,7 @@
     {
       "english": "SALAC BERRY",
       "itemId": "ITEM_SALAC_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_SPEED_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it raises\\nthe SPEED stat in a pinch.",
@@ -2739,7 +2739,7 @@
     {
       "english": "PETAYA BERRY",
       "itemId": "ITEM_PETAYA_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_SP_ATTACK_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it raises\\nthe SP. ATK stat in a pinch.",
@@ -2755,7 +2755,7 @@
     {
       "english": "APICOT BERRY",
       "itemId": "ITEM_APICOT_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_SP_DEFENSE_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it raises\\nthe SP. DEF stat in a pinch.",
@@ -2771,7 +2771,7 @@
     {
       "english": "LANSAT BERRY",
       "itemId": "ITEM_LANSAT_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_CRITICAL_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it raises\\nthe critical-hit ratio in a pinch.",
@@ -2787,7 +2787,7 @@
     {
       "english": "STARF BERRY",
       "itemId": "ITEM_STARF_BERRY",
-      "price": 20,
+      "price": 100,
       "holdEffect": "HOLD_EFFECT_RANDOM_STAT_UP",
       "holdEffectParam": 4,
       "description_english": "When held by a POKéMON, it sharply\\nraises one stat in a pinch.",
@@ -2995,7 +2995,7 @@
     {
       "english": "KING'S ROCK",
       "itemId": "ITEM_KINGS_ROCK",
-      "price": 100,
+      "price": 3500,
       "holdEffect": "HOLD_EFFECT_FLINCH",
       "holdEffectParam": 10,
       "description_english": "An item to be held by a POKéMON.\\nIt may cause the foe to flinch\\nupon taking damage.",
@@ -3075,7 +3075,7 @@
     {
       "english": "DEEPSEATOOTH",
       "itemId": "ITEM_DEEP_SEA_TOOTH",
-      "price": 200,
+      "price": 3000,
       "holdEffect": "HOLD_EFFECT_DEEP_SEA_TOOTH",
       "holdEffectParam": 0,
       "description_english": "An item to be held by a POKéMON.\\nA fang that gleams a sharp silver.\\nIt raises the SP. ATK stat.",
@@ -3091,7 +3091,7 @@
     {
       "english": "DEEPSEASCALE",
       "itemId": "ITEM_DEEP_SEA_SCALE",
-      "price": 200,
+      "price": 3000,
       "holdEffect": "HOLD_EFFECT_DEEP_SEA_SCALE",
       "holdEffectParam": 0,
       "description_english": "An item to be held by a POKéMON.\\nA scale that shines a faint pink.\\nIt raises the SP. DEF stat.",
@@ -3187,7 +3187,7 @@
     {
       "english": "METAL COAT",
       "itemId": "ITEM_METAL_COAT",
-      "price": 100,
+      "price": 3500,
       "holdEffect": "HOLD_EFFECT_STEEL_POWER",
       "holdEffectParam": 10,
       "description_english": "An item to be held by a POKéMON.\\nA special metallic film that boosts\\nthe power of STEEL-type moves.",
@@ -3219,7 +3219,7 @@
     {
       "english": "DRAGON SCALE",
       "itemId": "ITEM_DRAGON_SCALE",
-      "price": 2100,
+      "price": 3500,
       "holdEffect": "HOLD_EFFECT_DRAGON_SCALE",
       "holdEffectParam": 10,
       "description_english": "A thick and tough scale.\\nA DRAGON-type POKéMON may be\\nholding it.",
@@ -3491,7 +3491,7 @@
     {
       "english": "UP-GRADE",
       "itemId": "ITEM_UP_GRADE",
-      "price": 2100,
+      "price": 3000,
       "holdEffect": "HOLD_EFFECT_UP_GRADE",
       "holdEffectParam": 0,
       "description_english": "A transparent device filled with all\\nsorts of data.\\nIt is made by SILPH CO.",
@@ -4644,7 +4644,7 @@
     {
       "english": "TM02",
       "itemId": "ITEM_TM02",
-      "price": 3000,
+      "price": 12000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Sharp, huge claws hook and slash\\nthe foe quickly and with great\\npower.",
@@ -4831,7 +4831,7 @@
     {
       "english": "TM13",
       "itemId": "ITEM_TM13",
-      "price": 3000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "An icy-cold beam is shot at the\\nfoe. It may leave the target\\nfrozen.",
@@ -5018,7 +5018,7 @@
     {
       "english": "TM24",
       "itemId": "ITEM_TM24",
-      "price": 3000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A massive jolt of electricity is\\nlaunched at the foe. It may cause\\nparalysis.",
@@ -5052,7 +5052,7 @@
     {
       "english": "TM26",
       "itemId": "ITEM_TM26",
-      "price": 3000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Causes an earthquake that strikes\\nall POKéMON in battle, excluding\\nthe user.",
@@ -5103,7 +5103,7 @@
     {
       "english": "TM29",
       "itemId": "ITEM_TM29",
-      "price": 2000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A powerful blast of telekinetic\\nenergy strikes the foe. It may\\nlower the target's SP. DEF stat.",
@@ -5120,7 +5120,7 @@
     {
       "english": "TM30",
       "itemId": "ITEM_TM30",
-      "price": 3000,
+      "price": 12000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "The foe is attacked with a shadowy\\nlump. It may lower the target's\\nSP. DEF stat.",
@@ -5205,7 +5205,7 @@
     {
       "english": "TM35",
       "itemId": "ITEM_TM35",
-      "price": 3000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "The foe is roasted with a heavy\\nblast of fire. It may leave the\\ntarget with a burn.",
@@ -5222,7 +5222,7 @@
     {
       "english": "TM36",
       "itemId": "ITEM_TM36",
-      "price": 1000,
+      "price": 14000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Toxic sludge is hurled at the foe\\nwith great force. It may also\\npoison the target.",
@@ -5460,7 +5460,7 @@
     {
       "english": "TM50",
       "itemId": "ITEM_TM50",
-      "price": 3000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A maximum-power attack of great\\nferocity, but one that also sharply\\nreduces the user's SP. ATK stat.",
@@ -5511,7 +5511,7 @@
     {
       "english": "TM53",
       "itemId": "ITEM_TM53",
-      "price": 3000,
+      "price": 16000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "Creates a huge wave, then crashes\\nit down on the foe. It can be used\\nfor traveling on water.",
@@ -5528,7 +5528,7 @@
     {
       "english": "TM54",
       "itemId": "ITEM_TM54",
-      "price": 3000,
+      "price": 8000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "The user builds enormous power,\\nthen slams the foe. It can be used\\nfor moving large, round boulders.",
@@ -5579,7 +5579,7 @@
     {
       "english": "TM57",
       "itemId": "ITEM_TM57",
-      "price": 3000,
+      "price": 12000,
       "holdEffect": "HOLD_EFFECT_NONE",
       "holdEffectParam": 0,
       "description_english": "A powerful charge attack. It can\\nbe used for climbing a torrential\\nwaterfall.",
