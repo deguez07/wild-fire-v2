@@ -21,7 +21,7 @@ RockTunnel_1F_EventScript_Oliver::
 	end
 
 RockTunnel_1F_EventScript_Lucas::
-	trainerbattle_single TRAINER_HIKER_LUCAS, RockTunnel_1F_Text_LucasIntro, RockTunnel_1F_Text_LucasDefeat
+	trainerbattle_double TRAINER_HIKER_LUCAS, RockTunnel_1F_Text_LucasIntro, RockTunnel_1F_Text_LucasDefeat, RockTunnel_1F_Text_LucasNotEnoughMons
 	msgbox RockTunnel_1F_Text_LucasPostBattle, MSGBOX_AUTOCLOSE
 	end
 

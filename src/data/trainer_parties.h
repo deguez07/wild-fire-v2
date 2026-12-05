@@ -2803,16 +2803,42 @@ static const struct TrainerMonNoItemCustomMoves sParty_HikerAllen[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_HikerEric[] = {
+static const struct TrainerMonItemCustomMoves sParty_HikerEric[] = {
     {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_MACHOP,
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_MACHAMP,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_CROSS_CHOP, MOVE_FIRE_PUNCH, MOVE_ICE_PUNCH, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
     },
     {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_ONIX,
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_CRADILY,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_GIGA_DRAIN, MOVE_ROCK_SLIDE, MOVE_SLUDGE_BOMB, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 252, 4},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_DONPHAN,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_ROCK_SLIDE, MOVE_RETURN, MOVE_IRON_TAIL, MOVE_PROTECT},
+        .evs = {4, 252, 0, 0, 0, 252},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_RHYDON,
+        .heldItem = ITEM_SALAC_BERRY,
+        .moves = {MOVE_ROCK_SLIDE, MOVE_RETURN, MOVE_FIRE_BLAST, MOVE_PROTECT},
+        .evs = {4, 252, 0, 0, 0, 252},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
     },
 };
 
@@ -2872,18 +2898,44 @@ static const struct TrainerMonNoItemDefaultMoves sParty_HikerOliver[] = {
     },
 };
 
-static const struct TrainerMonNoItemCustomMoves sParty_HikerLucas[] = {
+static const struct TrainerMonItemCustomMoves sParty_HikerLucas[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_GEODUDE,
-        .moves = {MOVE_MAGNITUDE, MOVE_ROCK_THROW, MOVE_MUD_SPORT, MOVE_DEFENSE_CURL},
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_HARIYAMA,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_FAKE_OUT, MOVE_CROSS_CHOP, MOVE_ROCK_SLIDE, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
     },
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_GRAVELER,
-        .moves = {MOVE_MAGNITUDE, MOVE_ROCK_THROW, MOVE_MUD_SPORT, MOVE_DEFENSE_CURL},
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_CAMERUPT,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_FIRE_BLAST, MOVE_ROCK_SLIDE, MOVE_HIDDEN_POWER, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 252, 4},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+        .hiddenPowerType = TYPE_GRASS,
+    },
+    {
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_FORRETRESS,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_RETURN, MOVE_SPIKES, MOVE_TOXIC, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 55,
+        .species = SPECIES_KABUTOPS,
+        .heldItem = ITEM_SALAC_BERRY,
+        .moves = {MOVE_WATERFALL, MOVE_RETURN, MOVE_AERIAL_ACE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .abilityNum = 1,
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
     },
 };
 
@@ -5519,21 +5571,62 @@ static const struct TrainerMonNoItemDefaultMoves sParty_ScientistIvan[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_BossGiovanni[] = {
+static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     {
-        .iv = 250,
-        .lvl = 25,
-        .species = SPECIES_ONIX,
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_TYRANITAR,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_DRAGON_DANCE, MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_HIDDEN_POWER},
+        .evs = {184, 116, 20, 188, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+        .hiddenPowerType = TYPE_BUG,
     },
     {
-        .iv = 250,
-        .lvl = 24,
-        .species = SPECIES_RHYHORN,
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_SKARMORY,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SPIKES, MOVE_ROAR, MOVE_PROTECT, MOVE_DRILL_PECK},
+        .evs = {252, 0, 0, 4, 0, 252},
+        .nature = TRAINER_NATURE(NATURE_CAREFUL),
     },
     {
-        .iv = 250,
-        .lvl = 29,
-        .species = SPECIES_KANGASKHAN,
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_BLISSEY,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_THUNDERBOLT, MOVE_CALM_MIND, MOVE_ICE_BEAM, MOVE_SOFT_BOILED},
+        .evs = {0, 0, 252, 28, 228, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_METAGROSS,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_EXPLOSION, MOVE_PROTECT, MOVE_METEOR_MASH, MOVE_EARTHQUAKE},
+        .evs = {252, 56, 140, 60, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_SALAMENCE,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_DRAGON_CLAW, MOVE_BRICK_BREAK, MOVE_HIDDEN_POWER, MOVE_FLAMETHROWER},
+        .evs = {0, 4, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MILD),
+        .hiddenPowerType = TYPE_GRASS,
+    },
+    {
+        .iv = 255,
+        .lvl = 70,
+        .species = SPECIES_CLAYDOL,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_EARTHQUAKE, MOVE_PSYCHIC, MOVE_EXPLOSION, MOVE_RAPID_SPIN},
+        .evs = {252, 196, 0, 60, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
     },
 };
 
@@ -5774,201 +5867,435 @@ static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt7[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt8[] = {
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt8[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_DROWZEE,
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_WEEZING,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_WILL_O_WISP, MOVE_EXPLOSION, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_IMPISH),
     },
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_MACHOP,
-    },
-};
-
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt9[] = {
-    {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_RATICATE,
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_MIGHTYENA,
+        .heldItem = ITEM_SILK_SCARF,
+        .moves = {MOVE_CRUNCH, MOVE_RETURN, MOVE_SHADOW_BALL, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
     },
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_RATICATE,
-    },
-};
-
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt10[] = {
-    {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_GRIMER,
-        .moves = {MOVE_MINIMIZE, MOVE_SLUDGE, MOVE_DISABLE, MOVE_HARDEN},
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_VILEPLUME,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_GIGA_DRAIN, MOVE_SLEEP_POWDER, MOVE_HIDDEN_POWER, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 252, 4},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+        .hiddenPowerType = TYPE_FIRE,
     },
     {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_KOFFING,
-        .moves = {MOVE_SMOG, MOVE_TACKLE, MOVE_POISON_GAS, MOVE_NONE},
-    },
-    {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_KOFFING,
-        .moves = {MOVE_SMOG, MOVE_TACKLE, MOVE_POISON_GAS, MOVE_NONE},
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_TENTACRUEL,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_SURF, MOVE_ICE_BEAM, MOVE_TOXIC, MOVE_PROTECT},
+        .evs = {252, 0, 0, 4, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt11[] = {
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt9[] = {
     {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_RATTATA,
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_PERSIAN,
+        .heldItem = ITEM_SILK_SCARF,
+        .moves = {MOVE_FAKE_OUT, MOVE_RETURN, MOVE_SHADOW_BALL, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
     },
     {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_RATICATE,
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_HOUNDOOM,
+        .heldItem = ITEM_CHARCOAL,
+        .moves = {MOVE_FLAMETHROWER, MOVE_CRUNCH, MOVE_SOLAR_BEAM, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_NAIVE),
     },
     {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_RATICATE,
-    },
-    {
-        .iv = 0,
-        .lvl = 19,
-        .species = SPECIES_RATTATA,
-    },
-};
-
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt12[] = {
-    {
-        .iv = 0,
-        .lvl = 22,
-        .species = SPECIES_GRIMER,
-        .moves = {MOVE_MINIMIZE, MOVE_SLUDGE, MOVE_DISABLE, MOVE_HARDEN},
-    },
-    {
-        .iv = 0,
-        .lvl = 22,
-        .species = SPECIES_KOFFING,
-        .moves = {MOVE_SLUDGE, MOVE_SMOG, MOVE_TACKLE, MOVE_POISON_GAS},
-    },
-};
-
-static const struct TrainerMonNoItemCustomMoves sParty_TeamRocketGrunt13[] = {
-    {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_ZUBAT,
-        .moves = {MOVE_BITE, MOVE_ASTONISH, MOVE_SUPERSONIC, MOVE_LEECH_LIFE},
-    },
-    {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_KOFFING,
-        .moves = {MOVE_SMOG, MOVE_TACKLE, MOVE_POISON_GAS, MOVE_NONE},
-    },
-    {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_GRIMER,
-        .moves = {MOVE_SLUDGE, MOVE_DISABLE, MOVE_HARDEN, MOVE_POUND},
-    },
-    {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_ZUBAT,
-        .moves = {MOVE_BITE, MOVE_ASTONISH, MOVE_SUPERSONIC, MOVE_LEECH_LIFE},
-    },
-    {
-        .iv = 0,
-        .lvl = 17,
-        .species = SPECIES_RATICATE,
-        .moves = {MOVE_HYPER_FANG, MOVE_QUICK_ATTACK, MOVE_TAIL_WHIP, MOVE_TACKLE},
-    },
-};
-
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt14[] = {
-    {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_RATTATA,
-    },
-    {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_RATICATE,
-    },
-    {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_DROWZEE,
-    },
-};
-
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt15[] = {
-    {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_MACHOP,
-    },
-    {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_MACHOP,
-    },
-};
-
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt16[] = {
-    {
-        .iv = 0,
-        .lvl = 23,
-        .species = SPECIES_SANDSHREW,
-    },
-    {
-        .iv = 0,
-        .lvl = 23,
-        .species = SPECIES_EKANS,
-    },
-    {
-        .iv = 0,
-        .lvl = 23,
-        .species = SPECIES_SANDSLASH,
-    },
-};
-
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt17[] = {
-    {
-        .iv = 0,
-        .lvl = 23,
-        .species = SPECIES_EKANS,
-    },
-    {
-        .iv = 0,
-        .lvl = 23,
-        .species = SPECIES_SANDSHREW,
-    },
-    {
-        .iv = 0,
-        .lvl = 23,
+        .iv = 255,
+        .lvl = 66,
         .species = SPECIES_ARBOK,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_EARTHQUAKE, MOVE_GLARE, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_MUK,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_BRICK_BREAK, MOVE_EXPLOSION, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .abilityNum = 1,
+        .nature = TRAINER_NATURE(NATURE_IMPISH),
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_TeamRocketGrunt18[] = {
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt10[] = {
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_KOFFING,
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_GENGAR,
+        .heldItem = ITEM_SALAC_BERRY,
+        .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_HYPNOSIS, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
     },
     {
-        .iv = 0,
-        .lvl = 21,
-        .species = SPECIES_ZUBAT,
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_HYPNO,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_PSYCHIC, MOVE_THUNDER_WAVE, MOVE_SHADOW_BALL, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_BOLD),
+    },
+    {
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_SNORLAX,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_BODY_SLAM, MOVE_EARTHQUAKE, MOVE_SHADOW_BALL, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 66,
+        .species = SPECIES_MACHAMP,
+        .heldItem = ITEM_SCOPE_LENS,
+        .moves = {MOVE_CROSS_CHOP, MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt11[] = {
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_ELECTRODE,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_THUNDERBOLT, MOVE_EXPLOSION, MOVE_TAUNT, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_RHYDON,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_MEGAHORN, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_ALAKAZAM,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_THUNDER_WAVE, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_PORYGON2,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_TRI_ATTACK, MOVE_ICE_BEAM, MOVE_THUNDER_WAVE, MOVE_RECOVER},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_BOLD),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt12[] = {
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_CROBAT,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_AERIAL_ACE, MOVE_CONFUSE_RAY, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_KANGASKHAN,
+        .heldItem = ITEM_SILK_SCARF,
+        .moves = {MOVE_FAKE_OUT, MOVE_RETURN, MOVE_EARTHQUAKE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_GYARADOS,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_DRAGON_DANCE, MOVE_PROTECT},
+        .evs = {252, 252, 0, 4, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_DUGTRIO,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_SLUDGE_BOMB, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt13[] = {
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_SABLEYE,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_CONFUSE_RAY, MOVE_SHADOW_BALL, MOVE_RECOVER, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_BOLD),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_CACTURNE,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_NEEDLE_ARM, MOVE_FAINT_ATTACK, MOVE_SWORDS_DANCE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_AERODACTYL,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_AERIAL_ACE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
+    },
+    {
+        .iv = 255,
+        .lvl = 67,
+        .species = SPECIES_AMPHAROS,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_THUNDERBOLT, MOVE_THUNDER_WAVE, MOVE_HIDDEN_POWER, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 252, 4},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+        .hiddenPowerType = TYPE_ICE,
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt14[] = {
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_DRAGONITE,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_FIRE_PUNCH, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_SHARPEDO,
+        .heldItem = ITEM_SILK_SCARF,
+        .moves = {MOVE_CRUNCH, MOVE_WATERFALL, MOVE_EARTHQUAKE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_SKARMORY,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_STEEL_WING, MOVE_TOXIC, MOVE_SPIKES, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_IMPISH),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_UMBREON,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_FAINT_ATTACK, MOVE_TOXIC, MOVE_CONFUSE_RAY, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 0, 252},
+        .nature = TRAINER_NATURE(NATURE_CALM),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt15[] = {
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_SALAMENCE,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_DRAGON_CLAW, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_BLISSEY,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SEISMIC_TOSS, MOVE_THUNDER_WAVE, MOVE_TOXIC, MOVE_SOFT_BOILED},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_BOLD),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_NIDOKING,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_EARTHQUAKE, MOVE_SLUDGE_BOMB, MOVE_ICE_BEAM, MOVE_THUNDERBOLT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_NAIVE),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_ARCANINE,
+        .heldItem = ITEM_CHARCOAL,
+        .moves = {MOVE_FLAMETHROWER, MOVE_EXTREME_SPEED, MOVE_CRUNCH, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_NAIVE),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt16[] = {
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_TYRANITAR,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_DRAGON_DANCE, MOVE_ROCK_SLIDE, MOVE_CRUNCH, MOVE_EARTHQUAKE},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_ARCANINE,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_FLAMETHROWER, MOVE_EXTREME_SPEED, MOVE_CRUNCH, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_WEEZING,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SLUDGE_BOMB, MOVE_FIRE_BLAST, MOVE_WILL_O_WISP, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_IMPISH),
+    },
+    {
+        .iv = 255,
+        .lvl = 68,
+        .species = SPECIES_SLOWKING,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SURF, MOVE_PSYCHIC, MOVE_THUNDER_WAVE, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_BOLD),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt17[] = {
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_METAGROSS,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_METEOR_MASH, MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_ALAKAZAM,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_PSYCHIC, MOVE_SHADOW_BALL, MOVE_FIRE_PUNCH, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_GENGAR,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SHADOW_BALL, MOVE_THUNDERBOLT, MOVE_HYPNOSIS, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_VENUSAUR,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SOLAR_BEAM, MOVE_SLEEP_POWDER, MOVE_SLUDGE_BOMB, MOVE_PROTECT},
+        .evs = {252, 0, 0, 4, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+};
+
+static const struct TrainerMonItemCustomMoves sParty_TeamRocketGrunt18[] = {
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_STEELIX,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_EARTHQUAKE, MOVE_ROCK_SLIDE, MOVE_EXPLOSION, MOVE_PROTECT},
+        .evs = {252, 252, 0, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_ADAMANT),
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_CHARIZARD,
+        .heldItem = ITEM_CHARCOAL,
+        .moves = {MOVE_FLAMETHROWER, MOVE_AERIAL_ACE, MOVE_DRAGON_CLAW, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_JOLTEON,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_THUNDERBOLT, MOVE_SHADOW_BALL, MOVE_THUNDER_WAVE, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+    },
+    {
+        .iv = 255,
+        .lvl = 69,
+        .species = SPECIES_SLOWBRO,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_SURF, MOVE_PSYCHIC, MOVE_THUNDER_WAVE, MOVE_PROTECT},
+        .evs = {252, 0, 252, 0, 0, 4},
+        .nature = TRAINER_NATURE(NATURE_BOLD),
     },
 };
 

@@ -96,3 +96,7 @@ RockTunnel_1F_Text_DanaNotEnoughMons::
 RockTunnel_1F_Text_LennyNotEnoughMons::
     .string "You need two POKéMON to\n"
     .string "battle me.$"
+
+RockTunnel_1F_Text_LucasNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

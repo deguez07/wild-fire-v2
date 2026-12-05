@@ -10,3 +10,7 @@ RocketHideout_B2F_Text_GruntPostBattle::
     .string "underground floors.\p"
     .string "Think you can reach the BOSS?$"
 
+
+RocketHideout_B2F_Text_GruntNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

@@ -24,3 +24,11 @@ RocketHideout_B3F_Text_Grunt2PostBattle::
     .string "But you can't run the elevator\n"
     .string "without the LIFT KEY.$"
 
+
+RocketHideout_B3F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B3F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

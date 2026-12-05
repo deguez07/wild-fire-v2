@@ -120,3 +120,7 @@ RockTunnel_B1F_Text_AllenNotEnoughMons::
 RockTunnel_B1F_Text_DudleyNotEnoughMons::
     .string "You need two POKéMON to\n"
     .string "battle me.$"
+
+RockTunnel_B1F_Text_EricNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
