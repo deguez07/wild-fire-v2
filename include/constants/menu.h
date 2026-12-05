@@ -84,6 +84,16 @@
 // Hidden Power type list: 16 types (indexes 0-15), then CANCEL
 #define HIDDEN_POWER_MENU_CANCEL           16
 
+#define LISTMENU_NATURES                   8
+
+// Nature list: 25 natures in alphabetical order (indexes 0-24), then CANCEL
+#define NATURE_MENU_CANCEL                 25
+
+// Results of the ChangeMonNature special
+#define NATURE_CHANGE_DONE                 0
+#define NATURE_CHANGE_ALREADY_HAS          1
+#define NATURE_CHANGE_FAILED               2
+
 // Std String Ids
 #define STDSTRING_COOL              0
 #define STDSTRING_BEAUTY            1

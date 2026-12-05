@@ -6164,6 +6164,69 @@ static bool8 IsShinyOtIdPersonality(u32 otId, u32 personality)
     return retVal;
 }
 
+// Changes a box mon's personality value. The substructs are decrypted, moved
+// into the order the new value selects and encrypted again with the new key.
+// The checksum is a sum over all substructs, so their order does not change it.
+static void SetBoxMonPersonality(struct BoxPokemon *boxMon, u32 personality)
+{
+    union PokemonSubstruct substructs[4];
+    u8 i;
+
+    DecryptBoxMon(boxMon);
+    for (i = 0; i < ARRAY_COUNT(substructs); i++)
+        substructs[i] = *GetSubstruct(boxMon, boxMon->personality, i);
+    boxMon->personality = personality;
+    for (i = 0; i < ARRAY_COUNT(substructs); i++)
+        *GetSubstruct(boxMon, personality, i) = substructs[i];
+    EncryptBoxMon(boxMon);
+}
+
+#define NATURE_CHANGE_MAX_TRIES 0x4000
+
+// Gives a mon a new personality value with the given nature, then recalculates
+// its stats. The new value keeps the low byte (gender), whether the mon is
+// shiny, its Unown letter and its Wurmple evolution. Ability is stored apart
+// from the personality value, so it does not change. Returns FALSE if no such
+// value was found, in which case the mon is left as it was.
+bool8 SetMonNature(struct Pokemon *mon, u8 nature)
+{
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY, NULL);
+    u32 otId = GetMonData(mon, MON_DATA_OT_ID, NULL);
+    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    bool8 shiny = IsShinyOtIdPersonality(otId, personality);
+    u32 keepMask = 0xFF;
+    u32 newPersonality;
+    u16 hiHalf;
+    u32 i;
+
+    if (species == SPECIES_UNOWN)
+        keepMask |= 0x03030303; // Bits that make up the letter
+
+    for (i = 0; i < NATURE_CHANGE_MAX_TRIES; i++)
+    {
+        newPersonality = (Random32() & ~keepMask) | (personality & keepMask);
+        if (shiny)
+        {
+            // Pick the upper half so the shiny value stays below SHINY_ODDS
+            hiHalf = HIHALF(otId) ^ LOHALF(otId) ^ LOHALF(newPersonality) ^ (Random() % SHINY_ODDS);
+            newPersonality = ((u32)hiHalf << 16) | LOHALF(newPersonality);
+        }
+        if (GetNatureFromPersonality(newPersonality) != nature)
+            continue;
+        if (IsShinyOtIdPersonality(otId, newPersonality) != shiny)
+            continue;
+        if (species == SPECIES_UNOWN && GET_UNOWN_LETTER(newPersonality) != GET_UNOWN_LETTER(personality))
+            continue;
+        if (species == SPECIES_WURMPLE && (HIHALF(newPersonality) % 10 <= 4) != (HIHALF(personality) % 10 <= 4))
+            continue;
+
+        SetBoxMonPersonality(&mon->box, newPersonality);
+        CalculateMonStats(mon);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 *GetTrainerPartnerName(void)
 {
     u8 id = GetMultiplayerId();

@@ -163,13 +163,26 @@ trainer's `.items` (bag items) as they are unless asked.
 
   Reuse an existing `NotEnoughMons` label if the trainer already has one.
 - Switching back to singles reverses this (remove the unused text label).
-- If the trainer is in `sRematches` in `src/vs_seeker.c`, its rematch uses the
-  same constant, so it gets the same team; mention that.
+- **Rematches use the same team by default.** Some trainers have extra rematch
+  entries in `src/data/trainers.h` (`TRAINER_X_2`, `TRAINER_X_3`, listed in
+  `sRematches` in `src/vs_seeker.c`) with their own party arrays. For each one,
+  set `.doubleBattle`, `.aiFlags` and `.party = ITEM_CUSTOM_MOVES(...)` to the
+  same values as the base trainer, point it at the base trainer's party array,
+  and delete its now-unused `sParty_<Name>2` / `3` array in
+  `trainer_parties.h`. Trainers whose rematch uses the base constant need
+  nothing extra. Skip this only if the user asks for different rematch teams.
 
 **`documentation/trainers.md`** — add or update the area section: one line on
 the shared rules (battle type, AI level, IVs/EVs), then a table of trainer,
-level and team with each mon's nature, ability (if not the first), item and
-Hidden Power type. Follow the style of the existing `## Rock Tunnel` section.
+level and team. Whenever moves are set explicitly (any `*_CUSTOM_MOVES`
+party, i.e. not the level-up default moveset), list every mon's four moves.
+Each mon goes on its own line (`<br>` inside the table cell) as
+`Species (Nature, [non-default ability,] Item): Move / Move / Move / Move`, with
+the Hidden Power type in parentheses after the move, e.g.
+`Raichu (Timid, Salac Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect`.
+See the `## Route 8` section for the format. If a trainer keeps default moves,
+no move list is needed. Rematch entries share the team, so don't list them
+separately.
 
 ### 5. Verify
 
@@ -179,7 +192,7 @@ Hidden Power type. Follow the style of the existing `## Rock Tunnel` section.
    python3 .claude/skills/trainer-teams/scripts/check_trainer_teams.py TRAINER_A TRAINER_B ...
    ```
 
-   Fix every `ERROR` (illegal move, EVs > 510, legendary, missing Hidden Power
+   Fix every `ERROR` (illegal move, rematch entry that differs from the base trainer, EVs > 510, legendary, missing Hidden Power
    type, struct/macro mismatch, single/double script mismatch). Read each
    `WARN` and fix it or be ready to explain it.
 2. Build: `make -j8` (must succeed with no new warnings in the touched files).

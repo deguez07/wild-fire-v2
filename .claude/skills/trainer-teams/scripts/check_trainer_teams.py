@@ -253,6 +253,16 @@ def check_trainer(const, ls, info, trainers_text, parties_text):
     if not scripts:
         warns.append("no trainerbattle script found (check data/maps and data/scripts by hand)")
 
+    # Rematch entries (TRAINER_X_2, _3, ...) must share the base trainer's team and battle setup.
+    for n in range(2, 10):
+        rc = f"{const}_{n}"
+        rt = load_trainer(trainers_text, rc)
+        if not rt:
+            continue
+        for key in ("party", "macro", "double", "ai"):
+            if rt[key] != tr[key]:
+                errors.append(f"rematch {rc} has {key}={rt[key]} but {const} has {tr[key]}")
+
     seen = set()
     for idx, e in enumerate(entries, 1):
         sp = (field(e, "species") or "?").replace("SPECIES_", "")

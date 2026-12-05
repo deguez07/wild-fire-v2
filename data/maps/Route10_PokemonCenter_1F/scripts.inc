@@ -1,4 +1,5 @@
-.equ REQUIRED_OWNED_MONS, 20
+.equ NATURE_REQUIRED_CAUGHT_MONS, 125
+.equ NATURE_PRICE, 30000
 
 Route10_PokemonCenter_1F_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, Route10_PokemonCenter_1F_OnTransition
@@ -29,33 +30,100 @@ Route10_PokemonCenter_1F_EventScript_Youngster::
 	msgbox Route10_PokemonCenter_1F_Text_HeardGhostsHauntLavender, MSGBOX_NPC
 	end
 
+@ Changes a party mon's nature to one picked from an alphabetical list
 Route10_PokemonCenter_1F_EventScript_Aide::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
 	lock
 	faceplayer
-	call Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo
-	goto_if_set FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE, Route10_PokemonCenter_1F_EventScript_AlreadyGotEverstone
-	msgbox Route10_PokemonCenter_1F_Text_GiveEverstoneIfCaught20Mons, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
+	buffernumberstring STR_VAR_1, NATURE_REQUIRED_CAUGHT_MONS
 	setvar VAR_0x8004, 1
 	specialvar VAR_RESULT, GetPokedexCount
 	buffernumberstring STR_VAR_3, VAR_0x8006
-	call Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_OWNED_MONS, Aide_EventScript_HaventCaughtEnough
-	msgbox Route10_PokemonCenter_1F_Text_GreatHereYouGo
-	checkitemspace ITEM_EVERSTONE
-	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route10_PokemonCenter_1F_Text_ReceivedEverstoneFromAide, ITEM_EVERSTONE
-	setflag FLAG_GOT_EVERSTONE_FROM_OAKS_AIDE
-	msgbox Route10_PokemonCenter_1F_Text_ExplainEverstone
+	goto_if_lt VAR_0x8006, NATURE_REQUIRED_CAUGHT_MONS, Route10_PokemonCenter_1F_EventScript_NatureHaventCaughtEnough
+	showmoneybox 0, 0
+	msgbox Route10_PokemonCenter_1F_Text_NatureOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route10_PokemonCenter_1F_EventScript_NatureDecline
+	checkmoney NATURE_PRICE
+	goto_if_eq VAR_RESULT, FALSE, Route10_PokemonCenter_1F_EventScript_NatureNotEnoughMoney
+	hidemoneybox
+	goto Route10_PokemonCenter_1F_EventScript_NatureChooseMon
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureChooseMon::
+	msgbox Route10_PokemonCenter_1F_Text_NatureWhichMon
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Route10_PokemonCenter_1F_EventScript_NatureCancel
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, Route10_PokemonCenter_1F_EventScript_NatureCantChangeEgg
+	copyvar VAR_0x8007, VAR_0x8004
+	showmoneybox 0, 0
+	goto Route10_PokemonCenter_1F_EventScript_NatureChooseNature
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureChooseNature::
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	message Route10_PokemonCenter_1F_Text_NatureWhichNature
+	waitmessage
+	setvar VAR_0x8004, LISTMENU_NATURES
+	special ListMenu
+	waitstate
+	goto_if_ge VAR_RESULT, NATURE_MENU_CANCEL, Route10_PokemonCenter_1F_EventScript_NatureDecline
+	copyvar VAR_0x8004, VAR_0x8007
+	copyvar VAR_0x8005, VAR_RESULT
+	special ChangeMonNature
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	goto_if_eq VAR_RESULT, NATURE_CHANGE_ALREADY_HAS, Route10_PokemonCenter_1F_EventScript_NatureAlreadyHas
+	goto_if_ne VAR_RESULT, NATURE_CHANGE_DONE, Route10_PokemonCenter_1F_EventScript_NatureFailed
+	removemoney NATURE_PRICE
+	playse SE_SHOP
+	updatemoneybox
+	waitse
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Route10_PokemonCenter_1F_Text_NaturePaidMoney
+	call EventScript_RestorePrevTextColor
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	msgbox Route10_PokemonCenter_1F_Text_NatureChanged
+	hidemoneybox
 	release
 	end
 
-Route10_PokemonCenter_1F_EventScript_AlreadyGotEverstone::
-	msgbox Route10_PokemonCenter_1F_Text_ExplainEverstone
+@ Not charged; back to the nature list so another nature can be picked
+Route10_PokemonCenter_1F_EventScript_NatureAlreadyHas::
+	msgbox Route10_PokemonCenter_1F_Text_NatureAlreadyHas
+	goto Route10_PokemonCenter_1F_EventScript_NatureChooseNature
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureFailed::
+	msgbox Route10_PokemonCenter_1F_Text_NatureFailed
+	hidemoneybox
 	release
 	end
 
-Route10_PokemonCenter_1F_EventScript_GetAideRequestInfo::
-	buffernumberstring STR_VAR_1, REQUIRED_OWNED_MONS
-	bufferitemname STR_VAR_2, ITEM_EVERSTONE
-	return
+Route10_PokemonCenter_1F_EventScript_NatureCantChangeEgg::
+	msgbox Route10_PokemonCenter_1F_Text_NatureCantChangeEgg
+	goto Route10_PokemonCenter_1F_EventScript_NatureChooseMon
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureHaventCaughtEnough::
+	msgbox Route10_PokemonCenter_1F_Text_NatureHaventCaughtEnough
+	release
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureNotEnoughMoney::
+	msgbox Route10_PokemonCenter_1F_Text_NatureNotEnoughMoney
+	hidemoneybox
+	release
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureCancel::
+	msgbox Route10_PokemonCenter_1F_Text_NatureComeBack
+	release
+	end
+
+Route10_PokemonCenter_1F_EventScript_NatureDecline::
+	msgbox Route10_PokemonCenter_1F_Text_NatureComeBack
+	hidemoneybox
+	release
+	end

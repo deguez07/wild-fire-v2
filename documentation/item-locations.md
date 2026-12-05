@@ -187,7 +187,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Belue Berry | Dodrio Berry Picking (link minigame) | — |
 | Bluk Berry | Dodrio Berry Picking (link minigame)<br>Five Island Memorial Pillar (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
 | Cheri Berry | Route 10 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Seven Island Sevault Canyon (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
-| Chesto Berry | Route 9 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
+| Chesto Berry | S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
 | Cornn Berry | Dodrio Berry Picking (link minigame) | — |
 | Durin Berry | Dodrio Berry Picking (link minigame) | — |
 | Enigma Berry | — | — |
@@ -220,7 +220,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Sitrus Berry | Five Island Memorial Pillar (hidden)<br>Pokémon Jump (link minigame)<br>Route 23 (hidden) | — |
 | Spelon Berry | Dodrio Berry Picking (link minigame) | — |
 | Starf Berry | — | — |
-| Tamato Berry | Dodrio Berry Picking (link minigame) | — |
+| Tamato Berry | Dodrio Berry Picking (link minigame)<br>Route 9 (hidden) | — |
 | Watmel Berry | Dodrio Berry Picking (link minigame) | — |
 | Wepear Berry | Dodrio Berry Picking (link minigame)<br>Route 7 (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
 | Wiki Berry | Pokémon Jump (link minigame) | — |
@@ -241,7 +241,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Deep Sea Tooth | Route 9 | — |
 | Dragon Fang | — | — |
 | Exp. Share | — | — |
-| Everstone | Route 10 Pokémon Center 1F (gift) | — |
+| Everstone | — | — |
 | Focus Band | Mt. Moon 1F | — |
 | Green Scarf | — | — |
 | Hard Stone | — | — |

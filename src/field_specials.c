@@ -34,6 +34,7 @@
 #include "party_menu.h"
 #include "dynamic_placeholder_text_util.h"
 #include "new_menu_helpers.h"
+#include "pokemon_summary_screen.h"
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "constants/maps.h"
@@ -1256,6 +1257,16 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_NATURES:
+        task->data[0] = 7;
+        task->data[1] = NATURE_MENU_CANCEL + 1;
+        task->data[2] = 29; // Clamped to the right edge so the money box stays visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1359,6 +1370,48 @@ static const u8 *const sListMenuLabels[][17] = {
     },
 };
 
+// LISTMENU_NATURES order. Indexes into this table are what ChangeMonNature gets.
+static const u8 sNatureMenuOrder[NUM_NATURES] = {
+    NATURE_ADAMANT,
+    NATURE_BASHFUL,
+    NATURE_BOLD,
+    NATURE_BRAVE,
+    NATURE_CALM,
+    NATURE_CAREFUL,
+    NATURE_DOCILE,
+    NATURE_GENTLE,
+    NATURE_HARDY,
+    NATURE_HASTY,
+    NATURE_IMPISH,
+    NATURE_JOLLY,
+    NATURE_LAX,
+    NATURE_LONELY,
+    NATURE_MILD,
+    NATURE_MODEST,
+    NATURE_NAIVE,
+    NATURE_NAUGHTY,
+    NATURE_QUIET,
+    NATURE_QUIRKY,
+    NATURE_RASH,
+    NATURE_RELAXED,
+    NATURE_SASSY,
+    NATURE_SERIOUS,
+    NATURE_TIMID,
+};
+
+// Nature names live in a pointer table, which can't go in sListMenuLabels'
+// static initializer, so the nature list is built here.
+static const u8 *GetScriptListMenuLabel(u16 menu, u8 index)
+{
+    if (menu == LISTMENU_NATURES)
+    {
+        if (index < NUM_NATURES)
+            return gNatureNamePointers[sNatureMenuOrder[index]];
+        return gFameCheckerText_Cancel;
+    }
+    return sListMenuLabels[menu][index];
+}
+
 static void Task_CreateScriptListMenu(u8 taskId)
 {
     struct WindowTemplate template;
@@ -1377,7 +1430,7 @@ static void Task_CreateScriptListMenu(u8 taskId)
     mwidth = 0;
     for (i = 0; i < task->data[1]; i++)
     {
-        sListMenuItems[i].label = sListMenuLabels[gSpecialVar_0x8004][i];
+        sListMenuItems[i].label = GetScriptListMenuLabel(gSpecialVar_0x8004, i);
         sListMenuItems[i].index = i;
         width = GetStringWidth(FONT_NORMAL, sListMenuItems[i].label, 0);
         if (width > mwidth)
@@ -2612,4 +2665,30 @@ void SetMonHiddenPowerIVs(void)
     type = sHiddenPowerMenuTypes[gSpecialVar_0x8005];
     SetMonHiddenPowerType(&gPlayerParty[gSpecialVar_0x8004], type);
     StringCopy(gStringVar2, gTypeNames[type]);
+}
+
+// Gives party mon VAR_0x8004 the nature at index VAR_0x8005 of LISTMENU_NATURES.
+// Buffers the nature name in STR_VAR_2 and sets VAR_RESULT to
+// NATURE_CHANGE_DONE, NATURE_CHANGE_ALREADY_HAS or NATURE_CHANGE_FAILED.
+void ChangeMonNature(void)
+{
+    struct Pokemon *mon;
+    u8 nature;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= NUM_NATURES)
+    {
+        gSpecialVar_Result = NATURE_CHANGE_FAILED;
+        return;
+    }
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    nature = sNatureMenuOrder[gSpecialVar_0x8005];
+    StringCopy(gStringVar2, gNatureNamePointers[nature]);
+
+    if (GetNature(mon) == nature)
+        gSpecialVar_Result = NATURE_CHANGE_ALREADY_HAS;
+    else if (SetMonNature(mon, nature))
+        gSpecialVar_Result = NATURE_CHANGE_DONE;
+    else
+        gSpecialVar_Result = NATURE_CHANGE_FAILED;
 }
