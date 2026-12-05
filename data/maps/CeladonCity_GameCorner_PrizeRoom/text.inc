@@ -21,10 +21,6 @@ CeladonCity_GameCorner_PrizeRoom_Text_HereYouGo::
 CeladonCity_GameCorner_PrizeRoom_Text_YouWantPrize::
     .string "So, you want the {STR_VAR_1}?$"
 
-CeladonCity_GameCorner_PrizeRoom_Text_YouWantTM::
-    .string "Okay, a TM of {STR_VAR_2}\n"
-    .string "is what you want?$"
-
 CeladonCity_GameCorner_PrizeRoom_Text_NeedMoreCoins::
     .string "Sorry, you'll need more COINS\n"
     .string "than that.$"

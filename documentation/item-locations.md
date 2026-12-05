@@ -229,7 +229,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 
 | Item | Overworld locations | Buying locations |
 |------|---------------------|------------------|
-| Amulet Coin | Route 16 North Entrance 2F (gift)<br>Viridian Forest | — |
+| Amulet Coin | Route 16 North Entrance 2F (gift)<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
 | Black Belt | — | — |
 | Black Glasses | Rocket Hideout B3F | — |
 | Blue Scarf | — | — |
@@ -247,11 +247,11 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Hard Stone | — | — |
 | King's Rock | Rock Tunnel 1F<br>Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
 | Lax Incense | Five Island Lost Cave Room 11 | — |
-| Leftovers | Route 12 (hidden)<br>Route 16 (hidden)<br>Viridian Forest | — |
-| Light Ball | Mt. Moon 1F | — |
-| Lucky Egg | Route 4<br>Safari Zone East<br>Safari Zone West<br>Viridian City | — |
+| Leftovers | Route 12 (hidden)<br>Route 16 (hidden)<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
+| Light Ball | Mt. Moon 1F | Celadon City Game Corner Prize Room (coins) |
+| Lucky Egg | Route 4<br>Safari Zone East<br>Safari Zone West<br>Viridian City | Celadon City Game Corner Prize Room (coins) |
 | Lucky Punch | Mt. Moon B2F<br>Seven Island Sevault Canyon House | — |
-| Macho Brace | Viridian City Gym (hidden) | — |
+| Macho Brace | Viridian City Gym (hidden) | Celadon City Game Corner Prize Room (coins) |
 | Magnet | — | — |
 | Mental Herb | Trainer Tower (prize) | — |
 | Metal Coat | Five Island Memorial Pillar<br>S.S. Anne Kitchen<br>Trainer Tower (prize) | — |
@@ -266,13 +266,13 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Scope Lens | Trainer Tower (prize) | — |
 | Sea Incense | Five Island Lost Cave Room 12 | — |
 | Sharp Beak | — | — |
-| Shell Bell | Mt. Moon 1F<br>Viridian Forest | — |
+| Shell Bell | Mt. Moon 1F<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
 | Silk Scarf | Five Island Lost Cave Room 10 | — |
 | SilverPowder | — | — |
 | Smoke Ball | Safari Zone East | Celadon City Game Corner Prize Room (coins) |
 | Soft Sand | — | — |
 | Soothe Bell | Pokémon Tower 7F (hidden) | — |
-| Soul Dew | — | — |
+| Soul Dew | — | Celadon City Game Corner Prize Room (coins) |
 | Spell Tag | — | — |
 | Stick | Mt. Moon B2F | — |
 | Thick Club | Mt. Moon 1F | — |
@@ -299,7 +299,7 @@ Items obtainable in Wild Fire that the Serebii list does not cover (vitamins, ex
 | Rare Candy | Cerulean City (hidden)<br>Five Island Lost Cave Room 14<br>Five Island Resort Gorgeous (reward)<br>Fuchsia City Warden's House<br>Mt. Moon 1F<br>Pokémon Mansion 3F (hidden)<br>Pokémon Tower 6F<br>Rocket Hideout B3F<br>Route 12 (hidden)<br>Route 17 (hidden)<br>Route 6 (hidden)<br>Route 9 (hidden)<br>Silph Co. 10F<br>Two Island Cape Brink (hidden)<br>Victory Road 1F | — |
 | PP Up | Celadon City (hidden)<br>Cerulean Cave 2F<br>Five Island Meadow<br>Rocket Hideout B1F (hidden)<br>Route 13 (hidden)<br>Route 17 (hidden)<br>Silph Co. 5F (hidden)<br>Six Island Outcast Island<br>Three Island (hidden) | Cerulean City House 5 (Berry Powder exchange) |
 | Zinc | Pokémon Mansion 2F<br>Route 14 (hidden)<br>Silph Co. 11F<br>Silph Co. 7F (hidden)<br>Three Island<br>Trainer Tower (prize) | Celadon City Dept. Store 5F<br>Cerulean City House 5 (Berry Powder exchange) |
-| PP Max | Two Island Cape Brink (hidden) | — |
+| PP Max | Two Island Cape Brink (hidden) | Celadon City Game Corner Prize Room (coins) |
 | Dream Mail | — | Six Island Mart |
 | Retro Mail | — | Celadon City Dept. Store 4F |
 | Bicycle | Cerulean City Bike Shop (gift) | — |
@@ -330,7 +330,7 @@ Mart stock in Viridian, Pewter, Cerulean, and Vermilion is also tracked in [`ava
 | TM10 | — | Viridian City Mart |
 | TM11 | — | Pewter City Mart |
 | TM12 | Rocket Hideout B2F | Viridian City Mart |
-| TM13 | Route 11 | Celadon City Game Corner Prize Room (coins) |
+| TM13 | Route 11 | — |
 | TM14 | Pokémon Mansion B1F | Vermilion City Mart |
 | TM15 | — | Celadon City Dept. Store 2F<br>Cerulean City Mart |
 | TM16 | Celadon City Dept. Store Roof (gift for a drink) | Pewter City Mart |
@@ -340,19 +340,17 @@ Mart stock in Viridian, Pewter, Cerulean, and Vermilion is also tracked in [`ava
 | TM20 | Celadon City Dept. Store Roof (gift for a drink) | Viridian City Mart |
 | TM21 | Rocket Hideout B3F | Viridian City Mart |
 | TM22 | Pokémon Mansion B1F | Vermilion City Mart |
-| TM23 | — | Celadon City Game Corner Prize Room (coins)<br>Cerulean City Mart |
-| TM24 | — | Celadon City Game Corner Prize Room (coins) |
+| TM23 | — | Cerulean City Mart |
 | TM25 | Power Plant<br>Route 24 | Vermilion City Mart |
 | TM26 | Rock Tunnel B1F<br>Route 11<br>Viridian City Gym (gift) | — |
 | TM27 | Route 12 North Entrance 2F (gift) | Viridian City Mart |
 | TM28 | Cerulean City (gift) | Celadon City Dept. Store 2F<br>Pewter City Mart |
 | TM29 | Rock Tunnel B1F<br>Saffron City Mr. Psychic's House (gift) | — |
-| TM30 | — | Celadon City Game Corner Prize Room (coins) |
 | TM31 | — | Celadon City Dept. Store 2F<br>Cerulean City Mart |
 | TM32 | — | Viridian City Mart |
 | TM33 | Celadon City Dept. Store Roof (gift for a drink) | Pewter City Mart |
 | TM34 | Vermilion City Gym (gift) | Pewter City Mart |
-| TM35 | Route 11 | Celadon City Game Corner Prize Room (coins) |
+| TM35 | Route 11 | — |
 | TM36 | Five Island Rocket Warehouse | — |
 | TM37 | Victory Road 2F | Pewter City Mart |
 | TM38 | Cinnabar Island Gym (gift) | Vermilion City Mart |

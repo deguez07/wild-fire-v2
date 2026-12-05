@@ -167,11 +167,13 @@ static const struct MenuAction sMultichoiceList_CeladonVendingMachine[] = {
 };
 
 static const struct MenuAction sMultichoiceList_GameCornerTMPrizes[] = {
-    { gText_Tm13_4000Coins },
-    { gText_Tm23_3500Coins },
-    { gText_Tm24_4000Coins },
-    { gText_Tm30_4500Coins },
-    { gText_Tm35_4000Coins },
+    { gText_LuckyEgg_6000Coins },
+    { gText_AmuletCoin_5000Coins },
+    { gText_MachoBrace_7500Coins },
+    { gText_SoulDew_8000Coins },
+    { gText_LightBall_7000Coins },
+    { gText_Leftovers_4000Coins },
+    { gText_ShellBell_4000Coins },
     { gText_NoThanks_2 }
 };
 
@@ -181,6 +183,7 @@ static const struct MenuAction sMultichoiceList_GameCornerBattleItemPrizes[] = {
     { gText_Charcoal_1000Coins },
     { gText_MysticWater_1000Coins },
     { gText_YellowFlute_1600Coins },
+    { gText_PPMax_1500Coins },
     { gText_NoThanks_2 }
 };
 
