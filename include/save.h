@@ -122,5 +122,6 @@ void AsyncSave_Abort(void);
 void AsyncSave_SetNoTimeLimit(bool8 noTimeLimit);
 void AsyncSave_LockInFirstSector(void);
 void AsyncSave_EraseSpecialSector(u8 index);
+bool8 AsyncSave_IsSectorTaken(u16 sectorId);
 
 #endif // GUARD_SAVE_H

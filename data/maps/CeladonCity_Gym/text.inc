@@ -150,3 +150,35 @@ CeladonCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+
+CeladonCity_Gym_Text_KayNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_LisaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_TinaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_BridgetNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_TamiaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_LoriNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_MaryNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_ErikaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

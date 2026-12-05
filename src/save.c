@@ -1,5 +1,6 @@
 #include "global.h"
 #include "save.h"
+#include "autosave.h"
 #include "decompress.h"
 #include "overworld.h"
 #include "load_save.h"
@@ -700,6 +701,7 @@ u8 HandleSavingData(u8 saveType)
 
 u8 TrySavingData(u8 saveType)
 {
+    Autosave_OnOtherSaveAccess();
     if (gFlashMemoryPresent != TRUE)
     {
         gSaveAttemptStatus = SAVE_STATUS_ERROR;
@@ -709,6 +711,7 @@ u8 TrySavingData(u8 saveType)
     HandleSavingData(saveType);
     if (!gDamagedSaveSectors)
     {
+        Autosave_OnGameSavedOrLoaded();
         gSaveAttemptStatus = SAVE_STATUS_OK;
         return SAVE_STATUS_OK;
     }
@@ -722,6 +725,7 @@ u8 TrySavingData(u8 saveType)
 
 bool8 LinkFullSave_Init(void)
 {
+    Autosave_OnOtherSaveAccess();
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
 
@@ -763,6 +767,7 @@ bool8 LinkFullSave_SetLastSectorSignature(void)
 
 bool8 WriteSaveBlock2(void)
 {
+    Autosave_OnOtherSaveAccess();
     if (gFlashMemoryPresent != TRUE)
         return TRUE;
 
@@ -804,6 +809,8 @@ u8 LoadGameSave(u8 saveType)
 {
     u8 result;
 
+    Autosave_OnOtherSaveAccess();
+
     if (gFlashMemoryPresent != TRUE)
     {
         gSaveFileStatus = SAVE_STATUS_NO_FLASH;
@@ -817,6 +824,8 @@ u8 LoadGameSave(u8 saveType)
     default:
         result = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
         LoadSerializedGame();
+        if (result == SAVE_STATUS_OK)
+            Autosave_OnGameSavedOrLoaded();
         gSaveFileStatus = result;
         gGameContinueCallback = NULL;
         break;
@@ -835,6 +844,8 @@ u32 TryReadSpecialSaveSector(u8 sectorId, u8 *dst)
     s32 i;
     s32 size;
     u8 *savData;
+
+    Autosave_OnOtherSaveAccess();
 
     if (sectorId != SECTOR_ID_TRAINER_TOWER_1 && sectorId != SECTOR_ID_TRAINER_TOWER_2)
         return SAVE_STATUS_ERROR;
@@ -859,6 +870,8 @@ u32 TryWriteSpecialSaveSector(u8 sector, u8 *src)
     s32 size;
     u8 *savData;
     void *savDataBuffer;
+
+    Autosave_OnOtherSaveAccess();
 
     if (sector != SECTOR_ID_TRAINER_TOWER_1 && sector != SECTOR_ID_TRAINER_TOWER_2)
         return SAVE_STATUS_ERROR;
@@ -1025,6 +1038,8 @@ static void AsyncSave_PrepareSector(void)
     u8 *data = gRamSaveSectorLocations[sectorId].data;
     u16 size = gRamSaveSectorLocations[sectorId].size;
     u16 i;
+
+    Autosave_OnSectorTaken(sectorId);
 
     sAsyncFlashSector = gLastWrittenSector + sectorId;
     sAsyncFlashSector %= NUM_SECTORS_PER_SLOT;
@@ -1235,6 +1250,20 @@ void AsyncSave_LockInFirstSector(void)
         sAsyncWaitFrames = 0;
         sAsyncPhase = ASYNC_PHASE_ERASE;
     }
+}
+
+// TRUE once the sector's image was built from the save data, so changes to that
+// data no longer get into this save
+bool8 AsyncSave_IsSectorTaken(u16 sectorId)
+{
+    u8 i;
+
+    for (i = 0; i < NUM_SECTORS_PER_SLOT; i++)
+    {
+        if (sAsyncSectorOrder[i] == sectorId)
+            break;
+    }
+    return i < sAsyncStep || (i == sAsyncStep && sAsyncPhase != ASYNC_PHASE_PREPARE);
 }
 
 // Erases one of the Hall of Fame and Trainer Tower sectors, like

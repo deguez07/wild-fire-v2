@@ -93,3 +93,30 @@ RockTunnel_B1F_Text_WinstonPostBattle::
     .string "I'm an artist, not a fighter.\n"
     .string "I'll go home to draw.$"
 
+RockTunnel_B1F_Text_WinstonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_B1F_Text_SteveNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_B1F_Text_CooperNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_B1F_Text_MarthaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_B1F_Text_SofiaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_B1F_Text_AllenNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_B1F_Text_DudleyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

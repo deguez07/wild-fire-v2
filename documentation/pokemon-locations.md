@@ -174,6 +174,83 @@ Encounter rate: 20.
 | Good Rod  | Barboach  | 39    | 100%   |
 | Super Rod | Crawdaunt | 39    | 100%   |
 
+## Route 7 (`MAP_ROUTE7`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Koffing | 59    | 25%          |
+| Pichu   | 59    | 25%          |
+| Togepi  | 59    | 25%          |
+| Natu    | 59    | 25%          |
+
+## Route 8 (`MAP_ROUTE8`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Doduo   | 57    | 25%          |
+| Grimer  | 57    | 25%          |
+| Drowzee | 57    | 25%          |
+| Voltorb | 57    | 25%          |
+
+## Route 9 (`MAP_ROUTE9`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Paras     | 47    | 25%          |
+| Venonat   | 47    | 25%          |
+| Growlithe | 47    | 25%          |
+| Ponyta    | 47    | 25%          |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Psyduck    | 49    | 100%   |
+| Good Rod  | Slowking   | 49    | 100%   |
+| Super Rod | Tentacruel | 49    | 100%   |
+
+## Rock Tunnel 1F (`MAP_ROCK_TUNNEL_1F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Togetic    | 51    | 25%          |
+| Xatu       | 51    | 25%          |
+| Yanma      | 51    | 25%          |
+| Forretress | 51    | 25%          |
+
+## Rock Tunnel B1F (`MAP_ROCK_TUNNEL_B1F`)
+
+Rock smash encounters are not listed.
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Granbull  | 53    | 25%          |
+| Magcargo  | 53    | 25%          |
+| Piloswine | 53    | 25%          |
+| Tyrogue   | 53    | 25%          |
+
 ## Route 11 (`MAP_ROUTE11`)
 
 ### Grass (land encounters)
@@ -197,6 +274,20 @@ Encounter rate: 20. The data is identical for FireRed and LeafGreen. Surfing (wa
 | Good Rod  | Octillery | 44    | 100%   |
 | Super Rod | Whiscash  | 44    | 100%   |
 
+## Route 12 (`MAP_ROUTE12`)
+
+Surfing (water) encounters are not listed.
+
+### Fishing
+
+Encounter rate: 60. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Cloyster | 55    | 100%   |
+| Good Rod  | Kingler  | 55    | 100%   |
+| Super Rod | Seaking  | 55    | 100%   |
+
 ## Diglett's Cave (`MAP_DIGLETTS_CAVE_B1F`)
 
 ### Cave (land encounters)
@@ -209,6 +300,84 @@ Encounter rate: 5. The data is identical for FireRed and LeafGreen.
 | Graveler | 45    | 25%          |
 | Rhyhorn  | 45    | 25%          |
 | Dugtrio  | 45    | 25%          |
+
+## Route 16 (`MAP_ROUTE16`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Pineco  | 61    | 25%          |
+| Shuckle | 61    | 25%          |
+| Slugma  | 61    | 25%          |
+| Whismur | 61    | 25%          |
+
+## Pokémon Tower 3F (`MAP_POKEMON_TOWER_3F`)
+
+### Grass (land encounters)
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Cacnea   | 63    | 25%          |
+| Snorunt  | 63    | 25%          |
+| Makuhita | 63    | 25%          |
+| Meditite | 63    | 25%          |
+
+## Pokémon Tower 4F (`MAP_POKEMON_TOWER_4F`)
+
+### Grass (land encounters)
+
+Encounter rate: 4. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Jigglypuff | 64    | 25%          |
+| Igglybuff  | 64    | 25%          |
+| Cleffa     | 64    | 25%          |
+| Roselia    | 64    | 25%          |
+
+## Pokémon Tower 5F (`MAP_POKEMON_TOWER_5F`)
+
+### Grass (land encounters)
+
+Encounter rate: 6. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Raticate  | 65    | 25%          |
+| Mightyena | 65    | 25%          |
+| Wynaut    | 65    | 25%          |
+| Flaaffy   | 65    | 25%          |
+
+## Pokémon Tower 6F (`MAP_POKEMON_TOWER_6F`)
+
+### Grass (land encounters)
+
+Encounter rate: 8. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Nidorino   | 66    | 25%          |
+| Nidorina   | 66    | 25%          |
+| Gloom      | 66    | 25%          |
+| Weepinbell | 66    | 25%          |
+
+## Pokémon Tower 7F (`MAP_POKEMON_TOWER_7F`)
+
+### Grass (land encounters)
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Haunter  | 67    | 25%          |
+| Dusclops | 67    | 25%          |
+| Gengar   | 67    | 25%          |
+| Jynx     | 67    | 25%          |
 
 ## Route 24 (`MAP_ROUTE24`)
 

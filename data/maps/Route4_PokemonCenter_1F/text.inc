@@ -78,5 +78,5 @@ Route4_PokemonCenter_1F_Text_ExplainExpShareV2::
     .string "As long as the EXP. SHARE V2 is in\n"
     .string "your BAG, every POKéMON in your\l"
     .string "party gets EXP. Points.\p"
-    .string "They'll get just as many as if\n"
-    .string "they had battled themselves!$"
+    .string "The ones that didn't battle get\n"
+    .string "80% of the EXP. Points!$"

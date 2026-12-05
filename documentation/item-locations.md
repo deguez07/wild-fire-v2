@@ -45,8 +45,8 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 
 | Item | Overworld locations | Buying locations |
 |------|---------------------|------------------|
-| Deep Sea Scale | — | — |
-| Deep Sea Tooth | — | — |
+| Deep Sea Scale | Route 9 | — |
+| Deep Sea Tooth | Route 9 | — |
 | Dragon Scale | S.S. Anne B1F Room 5<br>Six Island Water Path<br>Trainer Tower (prize) | — |
 | Fire Stone | Mt. Ember Exterior<br>Mt. Ember Exterior (hidden)<br>S.S. Anne B1F Room 2 | Celadon City Dept. Store 4F |
 | King's Rock | Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
@@ -131,7 +131,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Antidote | Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns)<br>Viridian Forest (hidden) | Celadon City Dept. Store 2F<br>Lavender Town Mart<br>Pewter City Mart<br>Viridian City Mart |
 | Awakening | Pokémon Tower 4F<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | Celadon City Dept. Store 2F |
 | Berry Juice | — | — |
-| Burn Heal | Route 9<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | Celadon City Dept. Store 2F<br>Lavender Town Mart<br>Pewter City Mart<br>Viridian City Mart |
+| Burn Heal | Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | Celadon City Dept. Store 2F<br>Lavender Town Mart<br>Pewter City Mart<br>Viridian City Mart |
 | Elixir | Pokémon Mansion B1F (hidden)<br>Pokémon Tower 4F<br>Power Plant<br>Route 25 (hidden)<br>Silph Co. 5F (hidden)<br>Six Island Water Path | — |
 | EnergyPowder | — | Cerulean City House 5 (Berry Powder exchange) |
 | Energy Root | — | Cerulean City House 5 (Berry Powder exchange) |
@@ -187,7 +187,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Belue Berry | Dodrio Berry Picking (link minigame) | — |
 | Bluk Berry | Dodrio Berry Picking (link minigame)<br>Five Island Memorial Pillar (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
 | Cheri Berry | Route 10 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Seven Island Sevault Canyon (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
-| Chesto Berry | Route 9 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
+| Chesto Berry | S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
 | Cornn Berry | Dodrio Berry Picking (link minigame) | — |
 | Durin Berry | Dodrio Berry Picking (link minigame) | — |
 | Enigma Berry | — | — |
@@ -220,7 +220,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Sitrus Berry | Five Island Memorial Pillar (hidden)<br>Pokémon Jump (link minigame)<br>Route 23 (hidden) | — |
 | Spelon Berry | Dodrio Berry Picking (link minigame) | — |
 | Starf Berry | — | — |
-| Tamato Berry | Dodrio Berry Picking (link minigame) | — |
+| Tamato Berry | Dodrio Berry Picking (link minigame)<br>Route 9 (hidden) | — |
 | Watmel Berry | Dodrio Berry Picking (link minigame) | — |
 | Wepear Berry | Dodrio Berry Picking (link minigame)<br>Route 7 (hidden)<br>Three Island Berry Forest (hidden, respawns) | — |
 | Wiki Berry | Pokémon Jump (link minigame) | — |
@@ -237,11 +237,11 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Charcoal | — | Celadon City Game Corner Prize Room (coins) |
 | Choice Band | Trainer Tower (prize)<br>Viridian Forest | — |
 | Cleanse Tag | Pokémon Tower 5F | — |
-| Deep Sea Scale | — | — |
-| Deep Sea Tooth | — | — |
+| Deep Sea Scale | Route 9 | — |
+| Deep Sea Tooth | Route 9 | — |
 | Dragon Fang | — | — |
 | Exp. Share | — | — |
-| Everstone | Route 10 Pokémon Center 1F (gift) | — |
+| Everstone | — | — |
 | Focus Band | Mt. Moon 1F | — |
 | Green Scarf | — | — |
 | Hard Stone | — | — |
@@ -357,7 +357,7 @@ Mart stock in Viridian, Pewter, Cerulean, and Vermilion is also tracked in [`ava
 | TM37 | Victory Road 2F | Pewter City Mart |
 | TM38 | Cinnabar Island Gym (gift) | Vermilion City Mart |
 | TM39 | Pewter City Gym (gift) | Pewter City Mart |
-| TM40 | Route 9 | Pewter City Mart |
+| TM40 | — | Pewter City Mart |
 | TM41 | Silph Co. 4F | Viridian City Mart |
 | TM42 | Five Island Memorial Pillar (gift) | Cerulean City Mart |
 | TM43 | — | Celadon City Dept. Store 2F<br>Cerulean City Mart |

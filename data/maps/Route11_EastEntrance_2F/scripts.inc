@@ -82,8 +82,8 @@ Route11_EastEntrance_2F_EventScript_HiddenPowerChooseMon::
 	special IsSelectedMonEgg
 	goto_if_eq VAR_RESULT, TRUE, Route11_EastEntrance_2F_EventScript_HiddenPowerCantChangeEgg
 	copyvar VAR_0x8007, VAR_0x8004
-	bufferpartymonnick STR_VAR_1, VAR_0x8007
 	showmoneybox 0, 0
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
 	message Route11_EastEntrance_2F_Text_HiddenPowerWhichType
 	waitmessage
 	setvar VAR_0x8004, LISTMENU_HIDDEN_POWER_TYPES
@@ -100,6 +100,7 @@ Route11_EastEntrance_2F_EventScript_HiddenPowerChooseMon::
 	textcolor NPC_TEXT_COLOR_NEUTRAL
 	msgbox Route11_EastEntrance_2F_Text_HiddenPowerPaidMoney
 	call EventScript_RestorePrevTextColor
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
 	msgbox Route11_EastEntrance_2F_Text_HiddenPowerChanged
 	hidemoneybox
 	release

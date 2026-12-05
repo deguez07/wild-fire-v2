@@ -91,7 +91,7 @@ SSAnne_Kitchen_EventScript_ItemGreatBall::
 	end
 
 Route9_EventScript_ItemTM40::
-	finditem ITEM_TM40
+	finditem ITEM_DEEP_SEA_SCALE
 	end
 
 RocketHideout_B1F_EventScript_ItemEscapeRope::
@@ -427,7 +427,7 @@ Route11_EventScript_ItemXDefend::
 	end
 
 Route9_EventScript_ItemBurnHeal::
-	finditem ITEM_BURN_HEAL
+	finditem ITEM_DEEP_SEA_TOOTH
 	end
 
 RockTunnel_1F_EventScript_ItemRepel::

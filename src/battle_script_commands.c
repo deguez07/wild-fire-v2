@@ -3206,7 +3206,7 @@ static void Cmd_getexp(void)
                 holdEffect = ItemId_GetHoldEffect(item);
 
             // With the Exp. Share V2 key item in the bag, every party mon (except eggs)
-            // is treated as if it participated in the battle.
+            // gets exp: participants get the full amount, non-participants get 80%.
             viaExpShareV2 = CheckBagHasItem(ITEM_EXP_SHARE_V2, 1)
                          && !(gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
                          && !GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_IS_EGG);
@@ -3235,8 +3235,15 @@ static void Cmd_getexp(void)
 
                 if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HP))
                 {
-                    if ((gBattleStruct->sentInPokes & 1) || viaExpShareV2)
-                        gBattleMoveDamage = *exp; // participant (or Exp. Share V2): full exp
+                    if (gBattleStruct->sentInPokes & 1)
+                        gBattleMoveDamage = *exp; // participant: full exp
+                    else if (viaExpShareV2)
+                    {
+                        // Exp. Share V2 non-participant: 80% of the full exp
+                        gBattleMoveDamage = (*exp * 80) / 100;
+                        if (gBattleMoveDamage == 0)
+                            gBattleMoveDamage = 1;
+                    }
                     else if (holdEffect == HOLD_EFFECT_EXP_SHARE)
                         gBattleMoveDamage = gExpShareExp;
                     else

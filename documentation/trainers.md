@@ -566,6 +566,16 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 | 3 | Sandslash | Adamant |
 | 4 | Pelipper | Brave |
 
+## Route 10
+
+Picnicker Heidi is a double battle at AI level 7, with 31 IVs (Hidden Power IVs where a type is set),
+max happiness, and purposeful EV spreads. Rematches use the same team. All moves are set explicitly
+and listed below; Hidden Power type in parentheses.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Heidi (`TRAINER_PICNICKER_HEIDI`) | 52 | Clefable (Modest, Leftovers): Follow Me / Ice Beam / Fire Blast / Protect<br>Raichu (Timid, Salac Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect<br>Wigglytuff (Modest, Lum Berry): Hyper Voice / Shadow Ball / Ice Beam / Protect<br>Delcatty (Jolly, Silk Scarf): Helping Hand / Return / Thunder Wave / Protect |
+
 ## Route 11
 
 All are double battles with 31 IVs, 0 EVs, AI level 6, default movesets and no items. Party data lives in `src/data/trainer_parties.h`.
@@ -827,7 +837,7 @@ Hariyama, Donphan and Claydol use their level-45 level-up moves, written out bec
 
 ## Vermilion City Gym
 
-All are single battles with IVs 255 (31 in every stat), custom natures and EVs.
+All are double battles with IVs 255 (31 in every stat), custom natures and EVs.
 Dwayne, Baily and Tucker are AI level 8 with no held items. Lt. Surge is AI level 9
 and carries one Super Potion and one Full Heal. Abilities are the species' first
 ability.
@@ -889,3 +899,67 @@ that nature boosts. Rematches (VS Seeker) use the same team. Moves are not from 
 | Brice (`TRAINER_HIKER_BRICE`) | 51 | Rhydon (Adamant), Flygon (Lonely), Crobat, Aggron (Adamant) |
 | Caitlin (`TRAINER_PICNICKER_CAITLIN`) | 51 | Tentacruel (Quiet), Starmie (Modest), Blaziken (Mild), Venusaur (Brave) |
 | Alan (`TRAINER_HIKER_ALAN`) | 52 | Kingler (Brave), Wailord (Modest), Metagross (Lonely), Tauros (Adamant) |
+
+## Rock Tunnel
+
+Eleven trainers (1F and B1F) are double battles at AI level 7, with 31 IVs (Hidden Power IVs where
+a type is set), max happiness, and 252 EVs in the stat their nature boosts. All moves are set explicitly (not level-up defaults) and listed below; Hidden Power type in parentheses. Ariana, Eric, Oliver
+and Lucas are unchanged.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Ashton (`TRAINER_POKEMANIAC_ASHTON`) | 52 | Nidoking (Modest): Ice Beam / Flamethrower / Thunderbolt / Surf<br>Vaporeon (Modest): Ice Beam / Hydro Pump / Hidden Power (Fire)<br>Espeon (Modest): Psychic / Bite / Hidden Power (Fire)<br>Omastar (Modest): Hydro Pump / Ice Beam / Hidden Power (Electric) |
+| Winston (`TRAINER_POKEMANIAC_WINSTON`) | 53 | Nidoqueen (Adamant): Earthquake / Protect / Rock Slide / Hidden Power (Bug)<br>Flygon (Jolly): Rock Slide / Hidden Power (Ground) / Double-Edge<br>Steelix (Adamant): Hidden Power (Steel) / Earthquake / Rock Slide / Return<br>Armaldo (Adamant): Hidden Power (Bug) / Rock Slide / Return |
+| Martha (`TRAINER_PICNICKER_MARTHA`) | 53 | Scizor (Adamant): Metal Claw / Hidden Power (Steel) / Swords Dance / Return<br>Vaporeon (Modest): Rain Dance / Ice Beam / Hidden Power (Dark) / Hydro Pump<br>Lanturn (Modest): Rain Dance / Ice Beam / Thunder / Hydro Pump<br>Jolteon (Modest): Rain Dance / Thunder / Hidden Power (Water) / Bite |
+| Steve (`TRAINER_POKEMANIAC_STEVE`) | 54 | Houndoom (Modest): Crunch / Flamethrower / Sunny Day / Solar Beam<br>Sceptile (Modest): Solar Beam / Leaf Blade / Thunder Punch / Dragon Claw<br>Charizard (Modest): Flamethrower / Blast Burn / Hidden Power (Grass) / Dragon Claw<br>Salamence (Adamant): Hidden Power (Flying) / Earthquake / Rock Slide |
+| Allen (`TRAINER_HIKER_ALLEN`) | 54 | Aerodactyl (Timid): Earthquake / Rock Slide / Hidden Power (Flying) / Double-Edge<br>Crobat (Adamant): Shadow Ball / Sludge Bomb / Hidden Power (Flying)<br>Metagross (Adamant): Meteor Mash / Earthquake / Rock Slide / Hidden Power (Bug)<br>Blaziken (Lonely): Protect / Fire Blast / Sky Uppercut / Hidden Power (Rock) |
+| Lenny (`TRAINER_HIKER_LENNY`) | 55 | Aggron (Adamant): Earthquake / Rock Slide / Hidden Power (Steel) / Protect<br>Tyranitar (Adamant): Protect / Rock Slide / Earthquake / Hidden Power (Flying)<br>Heracross (Jolly): Protect / Megahorn / Brick Break / Hidden Power (Rock)<br>Swampert (Quiet): Hydro Pump / Ice Beam / Earthquake / Protect |
+| Sofia (`TRAINER_PICNICKER_SOFIA`) | 55 | Snorlax (Adamant): Shadow Ball / Earthquake / Return / Protect<br>Slaking (Adamant): Earthquake / Shadow Ball / Return / Brick Break<br>Gengar (Timid): Thunderbolt / Psychic / Fire Punch / Ice Punch<br>Tauros (Jolly): Double-Edge / Return / Iron Tail / Earthquake |
+| Dudley (`TRAINER_HIKER_DUDLEY`) | 56 | Tyranitar (Jolly): Dragon Dance / Rock Slide / Earthquake / Hidden Power (Bug)<br>Gyarados (Adamant): Earthquake / Hidden Power (Flying) / Thunder Wave / Return<br>Golem (Adamant): Earthquake / Rock Slide / Hidden Power (Ghost) / Explosion<br>Dusclops (Adamant): Shadow Ball / Return / Rock Slide |
+| Cooper (`TRAINER_POKEMANIAC_COOPER`) | 56 | Wobbuffet (Bold): Counter / Mirror Coat / Destiny Bond / Safeguard<br>Typhlosion (Timid): Thunder Punch / Flamethrower / Hidden Power (Grass)<br>Sceptile (Timid): Thunder Punch / Leaf Blade / Dragon Claw / Crunch<br>Blastoise (Quiet): Ice Beam / Surf / Earthquake / Return |
+| Leah (`TRAINER_PICNICKER_LEAH`) | 57 | Milotic (Modest): Surf / Hydro Pump / Ice Beam / Rain Dance<br>Scizor (Adamant): Hidden Power (Steel) / Silver Wind / Swords Dance / Agility<br>Jolteon (Modest): Thunder / Rain Dance / Thunderbolt / Hidden Power (Grass)<br>Dugtrio (Jolly): Hidden Power (Ground) / Rock Slide / Earthquake |
+| Dana (`TRAINER_PICNICKER_DANA`) | 57 | Snorlax (Adamant): Shadow Ball / Double-Edge / Return / Hidden Power (Bug)<br>Alakazam (Modest): Psychic / Thunder Punch / Fire Punch / Ice Punch<br>Gengar (Modest): Psychic / Thunderbolt / Giga Drain / Ice Punch<br>Metagross (Adamant): Meteor Mash / Earthquake / Shadow Ball / Sludge Bomb |
+
+## Route 8
+
+Twelve trainers are double battles at AI level 7, with 31 IVs (Hidden Power IVs where a type is
+set), max happiness, and purposeful EV spreads. Rematch entries (`_2`/`_3`) use the same teams.
+All moves are set explicitly (not level-up defaults) and listed below; Hidden Power type in parentheses.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Julia (`TRAINER_LASS_JULIA`) | 58 | Ninetales (Timid, Lum Berry): Sunny Day / Heat Wave / Will-O-Wisp / Protect<br>Bellossom (Modest, Leftovers): Solar Beam / Sleep Powder / Moonlight / Protect<br>Clefable (Modest, Leftovers): Follow Me / Thunderbolt / Ice Beam / Protect<br>Raichu (Timid, Salac Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect |
+| Rich (`TRAINER_GAMER_RICH`) | 58 | Arcanine (Naive, Lum Berry): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Porygon2 (Modest, Leftovers): Thunderbolt / Ice Beam / Recover / Protect<br>Electrode (Timid, Salac Berry): Thunderbolt / Hidden Power (Ice) / Explosion / Protect<br>Weezing (Modest, Leftovers): Sludge Bomb / Flamethrower / Will-O-Wisp / Protect |
+| Glenn (`TRAINER_SUPER_NERD_GLENN`) | 59 | Claydol (Modest, Leftovers): Psychic / Ice Beam / Earthquake / Protect<br>Metagross (Adamant, Leftovers): Meteor Mash / Earthquake / Explosion / Protect<br>Muk (Adamant, Leftovers): Sludge Bomb / Brick Break / Shadow Punch / Protect<br>Alakazam (Timid, Lum Berry): Psychic / Shadow Ball / Hidden Power (Fire) / Protect |
+| Eli & Anne (`TRAINER_TWINS_ELI_ANNE`) | 59 | Espeon (Timid, Lum Berry): Psychic / Shadow Ball / Hidden Power (Fire) / Protect<br>Umbreon (Careful, Leftovers): Moonlight / Toxic / Helping Hand / Protect<br>Jolteon (Timid, Salac Berry): Thunderbolt / Hidden Power (Ice) / Thunder Wave / Protect<br>Vaporeon (Modest, Leftovers): Surf / Ice Beam / Helping Hand / Protect |
+| Stan (`TRAINER_GAMER_STAN`) | 60 | Lanturn (Modest, Leftovers): Surf / Thunderbolt / Ice Beam / Protect<br>Magneton (Modest, Lum Berry): Thunderbolt / Thunder Wave / Hidden Power (Fire) / Protect<br>Snorlax (Adamant, Leftovers): Return / Shadow Ball / Rock Slide / Protect<br>Skarmory (Impish, Sturdy, Leftovers): Drill Peck / Steel Wing / Toxic / Protect |
+| Paige (`TRAINER_LASS_PAIGE`) | 60 | Kangaskhan (Jolly, Lum Berry): Fake Out / Return / Brick Break / Protect<br>Gardevoir (Modest, Leftovers): Psychic / Thunderbolt / Will-O-Wisp / Protect<br>Milotic (Modest, Leftovers): Surf / Ice Beam / Recover / Protect<br>Blissey (Bold, Leftovers): Seismic Toss / Softboiled / Thunder Wave / Protect |
+| Leslie (`TRAINER_SUPER_NERD_LESLIE`) | 61 | Jynx (Timid, Lum Berry): Fake Out / Ice Beam / Psychic / Lovely Kiss<br>Electabuzz (Timid, Salac Berry): Follow Me / Thunderbolt / Hidden Power (Ice) / Protect<br>Starmie (Timid, Leftovers): Surf / Psychic / Thunderbolt / Ice Beam<br>Magmar (Timid, Charcoal): Flamethrower / Thunder Punch / Cross Chop / Protect |
+| Andrea (`TRAINER_LASS_ANDREA`) | 61 | Persian (Jolly, Lum Berry): Fake Out / Return / Shadow Ball / Protect<br>Vileplume (Modest, Leftovers): Solar Beam / Sleep Powder / Sludge Bomb / Protect<br>Ampharos (Modest, Leftovers): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect<br>Azumarill (Adamant, Huge Power, Salac Berry): Return / Brick Break / Dig / Protect |
+| Megan (`TRAINER_LASS_MEGAN`) | 62 | Ludicolo (Modest, Lum Berry): Fake Out / Rain Dance / Surf / Giga Drain<br>Kingdra (Modest, Mystic Water): Surf / Ice Beam / Hydro Pump / Protect<br>Altaria (Modest, Leftovers): Dragon Claw / Flamethrower / Hidden Power (Ice) / Protect<br>Granbull (Adamant, Leftovers): Return / Brick Break / Rock Slide / Protect |
+| Aidan (`TRAINER_SUPER_NERD_AIDAN`) | 62 | Gengar (Timid, Salac Berry): Thunderbolt / Ice Punch / Hidden Power (Fighting) / Will-O-Wisp<br>Scizor (Adamant, Leftovers): Steel Wing / Return / Aerial Ace / Protect<br>Crobat (Jolly, Lum Berry): Sludge Bomb / Air Cutter / Shadow Ball / Protect<br>Dusclops (Impish, Leftovers): Shadow Ball / Will-O-Wisp / Pain Split / Protect |
+| Ricardo (`TRAINER_BIKER_RICARDO`) | 63 | Houndoom (Timid, Flash Fire, Charcoal): Flamethrower / Crunch / Sunny Day / Protect<br>Mightyena (Jolly, Lum Berry): Return / Shadow Ball / Crunch / Protect<br>Typhlosion (Timid, Salac Berry): Fire Blast / Thunder Punch / Hidden Power (Water) / Protect<br>Tyranitar (Naive, Leftovers): Rock Slide / Crunch / Flamethrower / Protect |
+| Jaren (`TRAINER_BIKER_JAREN`) | 63 | Salamence (Naive, Lum Berry): Dragon Claw / Earthquake / Rock Slide / Fire Blast<br>Flygon (Jolly, Leftovers): Earthquake / Rock Slide / Return / Protect<br>Gyarados (Adamant, Leftovers): Dragon Dance / Return / Earthquake / Surf<br>Charizard (Timid, Salac Berry): Heat Wave / Dragon Claw / Hidden Power (Grass) / Protect |
+
+## Celadon City Gym
+
+The seven trainers other than Erika are double battles at AI level 7, all level 66, with 31 IVs (Hidden Power IVs where a type is
+set), max happiness, and purposeful EV spreads. All moves are set explicitly and listed below; Hidden Power type in parentheses.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Kay (`TRAINER_LASS_KAY`) | 66 | Delcatty (Jolly, Silk Scarf): Return / Thunderbolt / Shadow Ball / Protect<br>Meganium (Modest, Leftovers): Solar Beam / Earthquake / Leech Seed / Protect<br>Wigglytuff (Modest, Leftovers): Hyper Voice / Ice Beam / Fire Blast / Protect<br>Miltank (Adamant, Lum Berry): Helping Hand / Return / Earthquake / Milk Drink |
+| Lisa (`TRAINER_LASS_LISA`) | 66 | Ninetales (Timid, Lum Berry): Sunny Day / Heat Wave / Will-O-Wisp / Protect<br>Exeggutor (Modest, Leftovers): Solar Beam / Psychic / Sleep Powder / Protect<br>Venusaur (Modest, Leftovers): Solar Beam / Sludge Bomb / Sleep Powder / Protect<br>Snorlax (Adamant, Thick Fat, Leftovers): Return / Earthquake / Shadow Ball / Protect |
+| Tina (`TRAINER_PICNICKER_TINA`) | 66 | Breloom (Jolly, Lum Berry): Spore / Sky Uppercut / Brick Break / Protect<br>Heracross (Jolly, Guts, Salac Berry): Megahorn / Brick Break / Rock Slide / Protect<br>Pidgeot (Jolly, Sharp Beak): Aerial Ace / Return / Quick Attack / Protect<br>Swampert (Mild, Leftovers): Muddy Water / Earthquake / Ice Beam / Protect |
+| Bridget (`TRAINER_BEAUTY_BRIDGET`) | 66 | Dewgong (Modest, Lum Berry): Fake Out / Icy Wind / Surf / Protect<br>Milotic (Modest, Leftovers): Surf / Ice Beam / Recover / Protect<br>Gardevoir (Timid, Leftovers): Psychic / Thunderbolt / Calm Mind / Protect<br>Altaria (Naive, Dragon Fang): Dragon Claw / Earthquake / Flamethrower / Protect |
+| Tamia (`TRAINER_BEAUTY_TAMIA`) | 66 | Persian (Jolly, Lum Berry): Fake Out / Return / Shadow Ball / Protect<br>Bellossom (Modest, Leftovers): Solar Beam / Sleep Powder / Moonlight / Protect<br>Umbreon (Careful, Leftovers): Moonlight / Toxic / Helping Hand / Protect<br>Starmie (Timid, Natural Cure, Salac Berry): Surf / Psychic / Thunderbolt / Ice Beam |
+| Lori (`TRAINER_BEAUTY_LORI`) | 66 | Ludicolo (Modest, Lum Berry): Fake Out / Rain Dance / Surf / Giga Drain<br>Kingdra (Modest, Mystic Water): Surf / Ice Beam / Hydro Pump / Protect<br>Blissey (Bold, Leftovers): Seismic Toss / Soft-Boiled / Thunder Wave / Protect<br>Espeon (Timid, Salac Berry): Psychic / Shadow Ball / Hidden Power (Fire) / Protect |
+| Mary (`TRAINER_COOLTRAINER_MARY`) | 66 | Tauros (Jolly, Leftovers): Return / Earthquake / Iron Tail / Protect<br>Gengar (Timid, Salac Berry): Thunderbolt / Ice Punch / Hidden Power (Fighting) / Will-O-Wisp<br>Metagross (Adamant, Leftovers): Meteor Mash / Earthquake / Explosion / Protect<br>Salamence (Naive, Lum Berry): Dragon Claw / Earthquake / Rock Slide / Fire Blast |
+
+### Erika
+
+Erika (`TRAINER_LEADER_ERIKA`) is a double battle at AI level 9 (her last slot, Celebi, is the ace), level 68, 6 Pokémon, 31 IVs, max happiness and purposeful EV spreads. Sun team; legendary species allowed for her.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Erika (`TRAINER_LEADER_ERIKA`) | 68 | Ninetales (Timid, Lum Berry): Sunny Day / Heat Wave / Will-O-Wisp / Protect<br>Exeggutor (Modest, Leftovers): Solar Beam / Psychic / Sleep Powder / Protect<br>Shiftry (Timid, Miracle Seed): Fake Out / Solar Beam / Extrasensory / Protect<br>Arcanine (Naive, Charcoal): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Venusaur (Modest, Leftovers): Solar Beam / Sludge Bomb / Sleep Powder / Protect<br>Celebi (Timid, Leftovers): Solar Beam / Psychic / Recover / Protect |
