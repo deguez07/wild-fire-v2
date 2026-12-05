@@ -44,6 +44,10 @@ Route10_Text_HeidiDefeat::
     .string "Ohh!\n"
     .string "After all my training!$"
 
+Route10_Text_HeidiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
 Route10_Text_HeidiPostBattle::
     .string "I noticed some POKéMANIACS\n"
     .string "prowling around.\p"

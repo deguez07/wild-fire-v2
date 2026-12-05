@@ -1812,16 +1812,43 @@ static const struct TrainerMonNoItemCustomMoves sParty_PicnickerCaitlin[] = {
     },
 };
 
-static const struct TrainerMonNoItemDefaultMoves sParty_PicnickerHeidi[] = {
+static const struct TrainerMonItemCustomMoves sParty_PicnickerHeidi[] = {
     {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_PIKACHU,
+        .iv = 255,
+        .lvl = 52,
+        .species = SPECIES_CLEFABLE,
+        .heldItem = ITEM_LEFTOVERS,
+        .moves = {MOVE_FOLLOW_ME, MOVE_ICE_BEAM, MOVE_FIRE_BLAST, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 252, 4},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
     },
     {
-        .iv = 0,
-        .lvl = 20,
-        .species = SPECIES_CLEFAIRY,
+        .iv = 255,
+        .lvl = 52,
+        .species = SPECIES_RAICHU,
+        .heldItem = ITEM_SALAC_BERRY,
+        .moves = {MOVE_THUNDERBOLT, MOVE_THUNDER_WAVE, MOVE_HIDDEN_POWER, MOVE_PROTECT},
+        .evs = {4, 0, 0, 252, 252, 0},
+        .nature = TRAINER_NATURE(NATURE_TIMID),
+        .hiddenPowerType = TYPE_ICE,
+    },
+    {
+        .iv = 255,
+        .lvl = 52,
+        .species = SPECIES_WIGGLYTUFF,
+        .heldItem = ITEM_LUM_BERRY,
+        .moves = {MOVE_HYPER_VOICE, MOVE_SHADOW_BALL, MOVE_ICE_BEAM, MOVE_PROTECT},
+        .evs = {252, 0, 0, 0, 252, 4},
+        .nature = TRAINER_NATURE(NATURE_MODEST),
+    },
+    {
+        .iv = 255,
+        .lvl = 52,
+        .species = SPECIES_DELCATTY,
+        .heldItem = ITEM_SILK_SCARF,
+        .moves = {MOVE_HELPING_HAND, MOVE_RETURN, MOVE_THUNDER_WAVE, MOVE_PROTECT},
+        .evs = {4, 252, 0, 252, 0, 0},
+        .nature = TRAINER_NATURE(NATURE_JOLLY),
     },
 };
 

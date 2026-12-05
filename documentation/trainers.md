@@ -566,6 +566,16 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 | 3 | Sandslash | Adamant |
 | 4 | Pelipper | Brave |
 
+## Route 10
+
+Picnicker Heidi is a double battle at AI level 7, with 31 IVs (Hidden Power IVs where a type is set),
+max happiness, and purposeful EV spreads. Rematches use the same team. All moves are set explicitly
+and listed below; Hidden Power type in parentheses.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Heidi (`TRAINER_PICNICKER_HEIDI`) | 52 | Clefable (Modest, Leftovers): Follow Me / Ice Beam / Fire Blast / Protect<br>Raichu (Timid, Salac Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect<br>Wigglytuff (Modest, Lum Berry): Hyper Voice / Shadow Ball / Ice Beam / Protect<br>Delcatty (Jolly, Silk Scarf): Helping Hand / Return / Thunder Wave / Protect |
+
 ## Route 11
 
 All are double battles with 31 IVs, 0 EVs, AI level 6, default movesets and no items. Party data lives in `src/data/trainer_parties.h`.

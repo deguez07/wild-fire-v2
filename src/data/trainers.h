@@ -1558,9 +1558,9 @@ const struct Trainer gTrainers[] = {
         .trainerPic = TRAINER_PIC_PICNICKER,
         .trainerName = _("HEIDI"),
         .items = {},
-        .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(4),
-        .party = NO_ITEM_DEFAULT_MOVES(sParty_PicnickerHeidi),
+        .doubleBattle = TRUE,
+        .aiFlags = AI_LEVEL(7),
+        .party = ITEM_CUSTOM_MOVES(sParty_PicnickerHeidi),
     },
     [TRAINER_PICNICKER_CAROL] = {
         .trainerClass = TRAINER_CLASS_PICNICKER,
