@@ -431,23 +431,23 @@ Route9_EventScript_ItemBurnHeal::
 	end
 
 RockTunnel_1F_EventScript_ItemRepel::
-	finditem ITEM_REPEL
+	finditem ITEM_KINGS_ROCK
 	end
 
 RockTunnel_1F_EventScript_ItemPearl::
-	finditem ITEM_PEARL
+	finditem ITEM_TM53
 	end
 
 RockTunnel_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_LEAF_STONE
 	end
 
 RockTunnel_B1F_EventScript_ItemRevive::
-	finditem ITEM_REVIVE
+	finditem ITEM_TM29
 	end
 
 RockTunnel_B1F_EventScript_ItemMaxEther::
-	finditem ITEM_MAX_ETHER
+	finditem ITEM_TM26
 	end
 
 SilphCo_8F_EventScript_ItemIron::

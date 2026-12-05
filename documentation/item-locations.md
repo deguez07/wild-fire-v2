@@ -49,8 +49,8 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Deep Sea Tooth | Route 9 | — |
 | Dragon Scale | S.S. Anne B1F Room 5<br>Six Island Water Path<br>Trainer Tower (prize) | — |
 | Fire Stone | Mt. Ember Exterior<br>Mt. Ember Exterior (hidden)<br>S.S. Anne B1F Room 2 | Celadon City Dept. Store 4F |
-| King's Rock | Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
-| Leaf Stone | Safari Zone Center (hidden) | Celadon City Dept. Store 4F |
+| King's Rock | Rock Tunnel 1F<br>Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
+| Leaf Stone | Rock Tunnel 1F<br>Safari Zone Center (hidden) | Celadon City Dept. Store 4F |
 | Metal Coat | Five Island Memorial Pillar<br>S.S. Anne Kitchen<br>Trainer Tower (prize) | — |
 | Moon Stone | Mt. Moon 1F<br>Mt. Moon B2F (hidden)<br>Pokémon Mansion 1F (hidden)<br>Rocket Hideout B2F<br>S.S. Anne 1F Room 2<br>Two Island Joyful Game Corner (gift) | — |
 | Sun Stone | S.S. Anne 2F Room 2<br>Six Island Ruin Valley | — |
@@ -103,17 +103,17 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Black Flute | Safari Zone East | — |
 | Blue Flute | Safari Zone North | — |
 | Blue Shard | — | — |
-| Escape Rope | Pokémon Mansion 1F<br>Pokémon Tower 3F<br>Rock Tunnel 1F<br>Rocket Hideout B1F<br>Route 11 (hidden)<br>Silph Co. 4F | Cinnabar Island Mart<br>Four Island Mart<br>Lavender Town Mart<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart) |
+| Escape Rope | Pokémon Mansion 1F<br>Pokémon Tower 3F<br>Rocket Hideout B1F<br>Route 11 (hidden)<br>Silph Co. 4F | Cinnabar Island Mart<br>Four Island Mart<br>Lavender Town Mart<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart) |
 | Fluffy Tail | — | — |
 | Green Shard | — | — |
 | Heart Scale | Seven Island Tanoby Ruins (hidden, respawns) ×4 | — |
 | Max Repel | One Island Kindle Road<br>Three Island Bond Bridge (hidden) | Cerulean City Mart<br>Cinnabar Island Mart<br>Four Island Mart<br>Fuchsia City Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart)<br>Vermilion City Mart |
 | Nugget | Cerulean Cave 1F<br>Five Island Resort Gorgeous (reward)<br>Pokémon Tower 5F<br>Rocket Hideout B3F (hidden)<br>Route 24 (gift)<br>Safari Zone Center<br>Safari Zone East<br>Saffron City Copycat's House 2F (hidden)<br>Seafoam Islands B3F (hidden)<br>Seven Island Sevault Canyon<br>Silph Co. 8F (hidden)<br>Three Island Dunsparce Tunnel (gift)<br>Three Island Dunsparce Tunnel (hidden) | — |
-| Pearl | Five Island Resort Gorgeous (reward)<br>Five Island Rocket Warehouse<br>Four Island (hidden, respawns)<br>One Island Treasure Beach (hidden, respawns) ×2<br>Rock Tunnel 1F<br>Route 21 North (hidden, respawns)<br>Seven Island Trainer Tower (hidden, respawns)<br>Three Island Bond Bridge (hidden, respawns) | — |
+| Pearl | Five Island Resort Gorgeous (reward)<br>Five Island Rocket Warehouse<br>Four Island (hidden, respawns)<br>One Island Treasure Beach (hidden, respawns) ×2<br>Route 21 North (hidden, respawns)<br>Seven Island Trainer Tower (hidden, respawns)<br>Three Island Bond Bridge (hidden, respawns) | — |
 | Poké Doll | — | Celadon City Dept. Store 4F |
 | Red Flute | — | — |
 | Red Shard | — | — |
-| Repel | Rock Tunnel 1F | Pewter City Mart |
+| Repel | — | Pewter City Mart |
 | Shoal Salt | — | — |
 | Shoal Shell | — | — |
 | Star Piece | Five Island Resort Gorgeous (hidden, respawns)<br>Five Island Resort Gorgeous (reward)<br>Four Island<br>Mt. Moon B2F<br>One Island Treasure Beach (hidden, respawns)<br>Safari Zone West<br>Six Island Outcast Island (hidden, respawns) | — |
@@ -145,14 +145,14 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Lava Cookie | S.S. Anne Exterior (hidden) | Two Island (mart) |
 | Lemonade | — | Celadon City Dept. Store Roof (vending machine)<br>Two Island (mart) |
 | Max Elixir | Cerulean Cave 1F<br>Power Plant (hidden)<br>Route 17 (hidden)<br>Route 23 (hidden)<br>Seven Island Sevault Canyon<br>Three Island Berry Forest | — |
-| Max Ether | Rock Tunnel B1F<br>Rocket Hideout B4F<br>Route 10 (hidden)<br>Route 23 (hidden)<br>Three Island Berry Forest<br>Vermilion City (hidden) | — |
+| Max Ether | Rocket Hideout B4F<br>Route 10 (hidden)<br>Route 23 (hidden)<br>Three Island Berry Forest<br>Vermilion City (hidden) | — |
 | Max Potion | Five Island Meadow<br>Pokémon Mansion 3F<br>Power Plant<br>Silph Co. 9F (hidden) | Four Island Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Seven Island Mart<br>Six Island Mart<br>Trainer Tower Lobby (mart) |
 | Max Revive | Cerulean Cave B1F<br>Five Island Lost Cave Room 13<br>Fuchsia City (hidden)<br>Route 17 (hidden)<br>Silph Co. 4F<br>Victory Road 3F | — |
 | Moomoo Milk | — | Two Island (mart) |
 | Parlyze Heal | Route 2<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | Celadon City Dept. Store 2F<br>Lavender Town Mart<br>Pewter City Mart<br>Viridian City Mart |
 | Potion | Player's PC (new game)<br>Route 1 (gift)<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns)<br>Viridian Forest (hidden) | Cerulean City Mart<br>Pewter City Mart<br>Viridian City Mart |
 | Revival Herb | — | Cerulean City House 5 (Berry Powder exchange) |
-| Revive | Rock Tunnel B1F<br>Safari Zone West (hidden)<br>Seafoam Islands B1F<br>Silph Co. 11F (hidden)<br>Two Island | Celadon City Dept. Store 2F<br>Cinnabar Island Mart<br>Four Island Mart<br>Fuchsia City Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Lavender Town Mart<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart)<br>Vermilion City Mart |
+| Revive | Safari Zone West (hidden)<br>Seafoam Islands B1F<br>Silph Co. 11F (hidden)<br>Two Island | Celadon City Dept. Store 2F<br>Cinnabar Island Mart<br>Four Island Mart<br>Fuchsia City Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Lavender Town Mart<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart)<br>Vermilion City Mart |
 | Sacred Ash | Navel Rock Summit (hidden) | — |
 | Soda Pop | — | Celadon City Dept. Store Roof (vending machine)<br>Two Island (mart) |
 | Super Potion | Rocket Hideout B2F<br>Route 10 (hidden) | Celadon City Dept. Store 2F<br>Cerulean City Mart<br>Fuchsia City Mart<br>Lavender Town Mart<br>Pewter City Mart<br>Vermilion City Mart<br>Viridian City Mart |
@@ -245,7 +245,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Focus Band | Mt. Moon 1F | — |
 | Green Scarf | — | — |
 | Hard Stone | — | — |
-| King's Rock | Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
+| King's Rock | Rock Tunnel 1F<br>Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
 | Lax Incense | Five Island Lost Cave Room 11 | — |
 | Leftovers | Route 12 (hidden)<br>Route 16 (hidden)<br>Viridian Forest | — |
 | Light Ball | Mt. Moon 1F | — |
@@ -343,10 +343,10 @@ Mart stock in Viridian, Pewter, Cerulean, and Vermilion is also tracked in [`ava
 | TM23 | — | Celadon City Game Corner Prize Room (coins)<br>Cerulean City Mart |
 | TM24 | — | Celadon City Game Corner Prize Room (coins) |
 | TM25 | Power Plant<br>Route 24 | Vermilion City Mart |
-| TM26 | Route 11<br>Viridian City Gym (gift) | — |
+| TM26 | Rock Tunnel B1F<br>Route 11<br>Viridian City Gym (gift) | — |
 | TM27 | Route 12 North Entrance 2F (gift) | Viridian City Mart |
 | TM28 | Cerulean City (gift) | Celadon City Dept. Store 2F<br>Pewter City Mart |
-| TM29 | Saffron City Mr. Psychic's House (gift) | — |
+| TM29 | Rock Tunnel B1F<br>Saffron City Mr. Psychic's House (gift) | — |
 | TM30 | — | Celadon City Game Corner Prize Room (coins) |
 | TM31 | — | Celadon City Dept. Store 2F<br>Cerulean City Mart |
 | TM32 | — | Viridian City Mart |
@@ -370,6 +370,7 @@ Mart stock in Viridian, Pewter, Cerulean, and Vermilion is also tracked in [`ava
 | TM50 | Victory Road 3F | — |
 | TM51 | — | Cerulean City Mart |
 | TM52 | — | Cerulean City Mart |
+| TM53 | Rock Tunnel 1F | — |
 | TM55 | — | Cerulean City Mart |
 | TM56 | — | Cerulean City Mart |
 | TM58 | — | Cerulean City Mart |
