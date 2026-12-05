@@ -842,14 +842,33 @@ void BattleUseFunc_PokeBallEtc(u8 taskId)
         DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_BoxFull, Task_ReturnToBagFromContextMenu);
 }
 
+// Wild Fire: the player can't use healing, PP-restoring or battle-effect
+// items during trainer battles. Opposing trainers can still use theirs.
+static bool8 TryBlockItemUseInTrainerBattle(u8 taskId)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return FALSE;
+
+    StringExpandPlaceholders(gStringVar4, gText_ItemsCantBeUsedInTrainerBattles);
+    if (GetPocketByItemId(gSpecialVar_ItemId) == POCKET_BERRY_POUCH)
+        DisplayItemMessageInBerryPouch(taskId, FONT_NORMAL, gStringVar4, Task_BerryPouch_DestroyDialogueWindowAndRefreshListMenu);
+    else
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, gStringVar4, Task_ReturnToBagFromContextMenu);
+    return TRUE;
+}
+
 void BattleUseFunc_PokeFlute(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     Bag_BeginCloseWin0Animation();
     ItemMenu_StartFadeToExitCallback(taskId);
 }
 
 void BattleUseFunc_StatBooster(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     if (ExecuteTableBasedItemEffect(&gPlayerParty[gBattlerPartyIndexes[gBattlerInMenuId]], gSpecialVar_ItemId, gBattlerPartyIndexes[gBattlerInMenuId], 0))
         DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_WontHaveEffect, Task_ReturnToBagFromContextMenu);
     else
@@ -897,6 +916,8 @@ static void ItemUse_SwitchToPartyMenuInBattle(u8 taskId)
 
 void BattleUseFunc_Medicine(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     gItemUseCB = ItemUseCB_MedicineStep;
     ItemUse_SwitchToPartyMenuInBattle(taskId);
 }
@@ -910,6 +931,8 @@ static void BattleUseFunc_SacredAsh(u8 taskId)
 
 void BattleUseFunc_Ether(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     gItemUseCB = ItemUseCB_TryRestorePP;
     ItemUse_SwitchToPartyMenuInBattle(taskId);
 }
