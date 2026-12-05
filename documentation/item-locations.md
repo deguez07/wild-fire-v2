@@ -173,9 +173,9 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 
 | Item | Overworld locations | Buying locations |
 |------|---------------------|------------------|
-| Dome Fossil | Mt. Moon B2F (gift) | — |
-| Helix Fossil | Mt. Moon B2F (gift) | — |
-| Old Amber | Pewter City Museum 1F (gift) | — |
+| Dome Fossil | Mt. Moon B2F (gift) | Celadon City Game Corner Prize Room (coins) |
+| Helix Fossil | Mt. Moon B2F (gift) | Celadon City Game Corner Prize Room (coins) |
+| Old Amber | Pewter City Museum 1F (gift)<br>Route 4 | Celadon City Game Corner Prize Room (coins) |
 
 ## Berries
 
@@ -230,54 +230,54 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Item | Overworld locations | Buying locations |
 |------|---------------------|------------------|
 | Amulet Coin | Route 16 North Entrance 2F (gift)<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
-| Black Belt | — | — |
-| Black Glasses | Rocket Hideout B3F | — |
+| Black Belt | — | Celadon City Game Corner Prize Room (coins) |
+| Black Glasses | Rocket Hideout B3F | Celadon City Game Corner Prize Room (coins) |
 | Blue Scarf | — | — |
-| BrightPowder | Trainer Tower (prize) | — |
+| BrightPowder | Trainer Tower (prize) | Celadon City Game Corner Prize Room (coins) |
 | Charcoal | — | Celadon City Game Corner Prize Room (coins) |
-| Choice Band | Trainer Tower (prize)<br>Viridian Forest | — |
-| Cleanse Tag | Pokémon Tower 5F | — |
+| Choice Band | Trainer Tower (prize)<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
+| Cleanse Tag | Pokémon Tower 5F | Celadon City Game Corner Prize Room (coins) |
 | Deep Sea Scale | Route 9 | — |
 | Deep Sea Tooth | Route 9 | — |
 | Dragon Fang | — | — |
 | Exp. Share | — | — |
-| Everstone | — | — |
-| Focus Band | Mt. Moon 1F | — |
+| Everstone | — | Celadon City Game Corner Prize Room (coins) |
+| Focus Band | Mt. Moon 1F | Celadon City Game Corner Prize Room (coins) |
 | Green Scarf | — | — |
-| Hard Stone | — | — |
+| Hard Stone | — | Celadon City Game Corner Prize Room (coins) |
 | King's Rock | Rock Tunnel 1F<br>Seven Island Sevault Canyon<br>Trainer Tower (prize) | — |
-| Lax Incense | Five Island Lost Cave Room 11 | — |
+| Lax Incense | Five Island Lost Cave Room 11 | Celadon City Game Corner Prize Room (coins) |
 | Leftovers | Route 12 (hidden)<br>Route 16 (hidden)<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
 | Light Ball | Mt. Moon 1F | Celadon City Game Corner Prize Room (coins) |
-| Lucky Egg | Route 4<br>Safari Zone East<br>Safari Zone West<br>Viridian City | Celadon City Game Corner Prize Room (coins) |
-| Lucky Punch | Mt. Moon B2F<br>Seven Island Sevault Canyon House | — |
+| Lucky Egg | Safari Zone East<br>Safari Zone West<br>Viridian City | Celadon City Game Corner Prize Room (coins) |
+| Lucky Punch | Mt. Moon B2F<br>Seven Island Sevault Canyon House | Celadon City Game Corner Prize Room (coins) |
 | Macho Brace | Viridian City Gym (hidden) | Celadon City Game Corner Prize Room (coins) |
-| Magnet | — | — |
-| Mental Herb | Trainer Tower (prize) | — |
+| Magnet | — | Celadon City Game Corner Prize Room (coins) |
+| Mental Herb | Trainer Tower (prize) | Celadon City Game Corner Prize Room (coins) |
 | Metal Coat | Five Island Memorial Pillar<br>S.S. Anne Kitchen<br>Trainer Tower (prize) | — |
-| Metal Powder | Mt. Moon B2F | — |
+| Metal Powder | Mt. Moon B2F | Celadon City Game Corner Prize Room (coins) |
 | Miracle Seed | — | Celadon City Game Corner Prize Room (coins) |
 | Mystic Water | — | Celadon City Game Corner Prize Room (coins) |
-| Never-Melt Ice | Four Island Icefall Cave B1F | — |
+| Never-Melt Ice | Four Island Icefall Cave B1F | Celadon City Game Corner Prize Room (coins) |
 | Pink Scarf | — | — |
-| Poison Barb | — | — |
-| Quick Claw | Safari Zone North | — |
+| Poison Barb | — | Celadon City Game Corner Prize Room (coins) |
+| Quick Claw | Safari Zone North | Celadon City Game Corner Prize Room (coins) |
 | Red Scarf | — | — |
-| Scope Lens | Trainer Tower (prize) | — |
-| Sea Incense | Five Island Lost Cave Room 12 | — |
-| Sharp Beak | — | — |
+| Scope Lens | Trainer Tower (prize) | Celadon City Game Corner Prize Room (coins) |
+| Sea Incense | Five Island Lost Cave Room 12 | Celadon City Game Corner Prize Room (coins) |
+| Sharp Beak | — | Celadon City Game Corner Prize Room (coins) |
 | Shell Bell | Mt. Moon 1F<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
-| Silk Scarf | Five Island Lost Cave Room 10 | — |
-| SilverPowder | — | — |
+| Silk Scarf | Five Island Lost Cave Room 10 | Celadon City Game Corner Prize Room (coins) |
+| SilverPowder | — | Celadon City Game Corner Prize Room (coins) |
 | Smoke Ball | Safari Zone East | Celadon City Game Corner Prize Room (coins) |
-| Soft Sand | — | — |
-| Soothe Bell | Pokémon Tower 7F (hidden) | — |
+| Soft Sand | — | Celadon City Game Corner Prize Room (coins) |
+| Soothe Bell | Pokémon Tower 7F (hidden) | Celadon City Game Corner Prize Room (coins) |
 | Soul Dew | — | Celadon City Game Corner Prize Room (coins) |
-| Spell Tag | — | — |
-| Stick | Mt. Moon B2F | — |
-| Thick Club | Mt. Moon 1F | — |
-| TwistedSpoon | — | — |
-| White Herb | Trainer Tower (prize) | — |
+| Spell Tag | — | Celadon City Game Corner Prize Room (coins) |
+| Stick | Mt. Moon B2F | Celadon City Game Corner Prize Room (coins) |
+| Thick Club | Mt. Moon 1F | Celadon City Game Corner Prize Room (coins) |
+| TwistedSpoon | — | Celadon City Game Corner Prize Room (coins) |
+| White Herb | Trainer Tower (prize) | Celadon City Game Corner Prize Room (coins) |
 | Yellow Scarf | — | — |
 
 ## Other Items (not on the Serebii page)
@@ -302,6 +302,8 @@ Items obtainable in Wild Fire that the Serebii list does not cover (vitamins, ex
 | PP Max | Two Island Cape Brink (hidden) | Celadon City Game Corner Prize Room (coins) |
 | Dream Mail | — | Six Island Mart |
 | Retro Mail | — | Celadon City Dept. Store 4F |
+| Root Fossil | — | Celadon City Game Corner Prize Room (coins) |
+| Claw Fossil | — | Celadon City Game Corner Prize Room (coins) |
 | Bicycle | Cerulean City Bike Shop (gift) | — |
 | Exp. Share V2 | Route 4 Pokémon Center 1F (gift) | — |
 | Flashlight | Route 2 East Building (gift) | — |

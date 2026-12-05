@@ -1267,6 +1267,17 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_GAME_CORNER_PRIZES_1:
+    case LISTMENU_GAME_CORNER_PRIZES_2:
+        task->data[0] = 7;
+        task->data[1] = (gSpecialVar_0x8004 == LISTMENU_GAME_CORNER_PRIZES_1 ? 21 : 20) + 1;
+        task->data[2] = 29; // Clamped to the right edge so the coins box stays visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1276,7 +1287,51 @@ void ListMenu(void)
     }
 }
 
-static const u8 *const sListMenuLabels[][17] = {
+// Game Corner prize lists (price on the right, sorted by name)
+static const u8 sPrizeLabelA_0[] = _("AMULET COIN{CLEAR_TO 0x58}{FONT_SMALL}5,000");
+static const u8 sPrizeLabelA_1[] = _("BLACK BELT{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_2[] = _("BLACKGLASSES{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_3[] = _("BRIGHTPOWDER{CLEAR_TO 0x58}{FONT_SMALL}5,000");
+static const u8 sPrizeLabelA_4[] = _("CHARCOAL{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+static const u8 sPrizeLabelA_5[] = _("CHOICE BAND{CLEAR_TO 0x58}{FONT_SMALL}5,000");
+static const u8 sPrizeLabelA_6[] = _("CLEANSE TAG{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+static const u8 sPrizeLabelA_7[] = _("EVERSTONE{CLEAR_TO 0x58}{FONT_SMALL}800");
+static const u8 sPrizeLabelA_8[] = _("FOCUS BAND{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelA_9[] = _("HARD STONE{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_10[] = _("LAX INCENSE{CLEAR_TO 0x58}{FONT_SMALL}2,000");
+static const u8 sPrizeLabelA_11[] = _("LEFTOVERS{CLEAR_TO 0x58}{FONT_SMALL}4,000");
+static const u8 sPrizeLabelA_12[] = _("LIGHT BALL{CLEAR_TO 0x58}{FONT_SMALL}7,000");
+static const u8 sPrizeLabelA_13[] = _("LUCKY EGG{CLEAR_TO 0x58}{FONT_SMALL}6,000");
+static const u8 sPrizeLabelA_14[] = _("LUCKY PUNCH{CLEAR_TO 0x58}{FONT_SMALL}2,000");
+static const u8 sPrizeLabelA_15[] = _("MACHO BRACE{CLEAR_TO 0x58}{FONT_SMALL}7,500");
+static const u8 sPrizeLabelA_16[] = _("MAGNET{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_17[] = _("MENTAL HERB{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelA_18[] = _("METAL POWDER{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelA_19[] = _("MIRACLE SEED{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+static const u8 sPrizeLabelA_20[] = _("MYSTIC WATER{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+
+static const u8 sPrizeLabelB_0[] = _("NEVERMELTICE{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_1[] = _("POISON BARB{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_2[] = _("PP MAX{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_3[] = _("QUICK CLAW{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelB_4[] = _("SCOPE LENS{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelB_5[] = _("SEA INCENSE{CLEAR_TO 0x58}{FONT_SMALL}2,000");
+static const u8 sPrizeLabelB_6[] = _("SHARP BEAK{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_7[] = _("SHELL BELL{CLEAR_TO 0x58}{FONT_SMALL}4,000");
+static const u8 sPrizeLabelB_8[] = _("SILK SCARF{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_9[] = _("SILVERPOWDER{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_10[] = _("SMOKE BALL{CLEAR_TO 0x58}{FONT_SMALL}800");
+static const u8 sPrizeLabelB_11[] = _("SOFT SAND{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_12[] = _("SOOTHE BELL{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_13[] = _("SOUL DEW{CLEAR_TO 0x58}{FONT_SMALL}8,000");
+static const u8 sPrizeLabelB_14[] = _("SPELL TAG{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_15[] = _("STICK{CLEAR_TO 0x58}{FONT_SMALL}3,500");
+static const u8 sPrizeLabelB_16[] = _("THICK CLUB{CLEAR_TO 0x58}{FONT_SMALL}3,500");
+static const u8 sPrizeLabelB_17[] = _("TWISTEDSPOON{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_18[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}800");
+static const u8 sPrizeLabelB_19[] = _("YELLOW FLUTE{CLEAR_TO 0x58}{FONT_SMALL}1,600");
+
+static const u8 *const sListMenuLabels[][22] = {
     [LISTMENU_BADGES] = 
     {
         gText_BoulderBadge,
@@ -1347,6 +1402,55 @@ static const u8 *const sListMenuLabels[][17] = {
         gText_Rooftop,
         gText_B1F,
         gOtherText_Exit,
+    },
+    [LISTMENU_GAME_CORNER_PRIZES_1] =
+    {
+        sPrizeLabelA_0,
+        sPrizeLabelA_1,
+        sPrizeLabelA_2,
+        sPrizeLabelA_3,
+        sPrizeLabelA_4,
+        sPrizeLabelA_5,
+        sPrizeLabelA_6,
+        sPrizeLabelA_7,
+        sPrizeLabelA_8,
+        sPrizeLabelA_9,
+        sPrizeLabelA_10,
+        sPrizeLabelA_11,
+        sPrizeLabelA_12,
+        sPrizeLabelA_13,
+        sPrizeLabelA_14,
+        sPrizeLabelA_15,
+        sPrizeLabelA_16,
+        sPrizeLabelA_17,
+        sPrizeLabelA_18,
+        sPrizeLabelA_19,
+        sPrizeLabelA_20,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_GAME_CORNER_PRIZES_2] =
+    {
+        sPrizeLabelB_0,
+        sPrizeLabelB_1,
+        sPrizeLabelB_2,
+        sPrizeLabelB_3,
+        sPrizeLabelB_4,
+        sPrizeLabelB_5,
+        sPrizeLabelB_6,
+        sPrizeLabelB_7,
+        sPrizeLabelB_8,
+        sPrizeLabelB_9,
+        sPrizeLabelB_10,
+        sPrizeLabelB_11,
+        sPrizeLabelB_12,
+        sPrizeLabelB_13,
+        sPrizeLabelB_14,
+        sPrizeLabelB_15,
+        sPrizeLabelB_16,
+        sPrizeLabelB_17,
+        sPrizeLabelB_18,
+        sPrizeLabelB_19,
+        gText_NoThanks_2,
     },
     [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerMenuTypes
     {

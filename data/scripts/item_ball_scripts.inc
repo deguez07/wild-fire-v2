@@ -51,7 +51,7 @@ MtMoon_B2F_EventScript_ItemTM46::
 	end
 
 Route4_EventScript_ItemTM05::
-	finditem ITEM_LUCKY_EGG
+	finditem ITEM_OLD_AMBER
 	end
 
 Route24_EventScript_ItemTM45::

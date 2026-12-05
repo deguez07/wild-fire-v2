@@ -1,5 +1,20 @@
+.equ HELIX_FOSSIL, 1
+.equ DOME_FOSSIL,  2
+.equ OLD_AMBER,    3
+.equ ROOT_FOSSIL,  4
+.equ CLAW_FOSSIL,  5
+
 SafariZone_West_RestHouse_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, SafariZone_West_RestHouse_OnTransition
 	.byte 0
+
+SafariZone_West_RestHouse_OnTransition::
+	call_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1, SafariZone_West_RestHouse_EventScript_ReadyFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_ReadyFossil::
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 2
+	return
 
 SafariZone_West_RestHouse_EventScript_Man::
 	msgbox SafariZone_West_Text_StatusMakesMonsEasierToCatch, MSGBOX_NPC
@@ -11,4 +26,240 @@ SafariZone_West_RestHouse_EventScript_Scientist::
 
 SafariZone_West_RestHouse_EventScript_CooltrainerF::
 	msgbox SafariZone_West_Text_HikedLotsDidntSeeMonIWanted, MSGBOX_NPC
+	end
+
+SafariZone_West_RestHouse_EventScript_FossilScientist::
+	lock
+	faceplayer
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 2, SafariZone_West_RestHouse_EventScript_GiveRevivedMon
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1, SafariZone_West_RestHouse_EventScript_FossilStillReviving
+	checkitem ITEM_HELIX_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_West_RestHouse_EventScript_OfferFossils
+	checkitem ITEM_DOME_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_West_RestHouse_EventScript_OfferFossils
+	checkitem ITEM_OLD_AMBER
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_West_RestHouse_EventScript_OfferFossils
+	checkitem ITEM_ROOT_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_West_RestHouse_EventScript_OfferFossils
+	checkitem ITEM_CLAW_FOSSIL
+	goto_if_eq VAR_RESULT, TRUE, SafariZone_West_RestHouse_EventScript_OfferFossils
+	msgbox SafariZone_West_Text_HaveYouAFossilForMe
+	goto SafariZone_West_RestHouse_EventScript_DontShowFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_OfferFossils::
+	msgbox SafariZone_West_Text_HaveYouAFossilForMe
+	goto SafariZone_West_RestHouse_EventScript_OfferHelix
+	end
+
+SafariZone_West_RestHouse_EventScript_DontShowFossil::
+	msgbox SafariZone_West_Text_NoIsTooBad
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_OfferHelix::
+	checkitem ITEM_HELIX_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, SafariZone_West_RestHouse_EventScript_OfferDome
+	goto SafariZone_West_RestHouse_EventScript_ShowHelixFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_ShowHelixFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_OMANYTE
+	bufferitemname STR_VAR_2, ITEM_HELIX_FOSSIL
+	msgbox SafariZone_West_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_OfferDome
+	msgbox SafariZone_West_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_HELIX_FOSSIL
+	msgbox SafariZone_West_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, HELIX_FOSSIL
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_OfferDome::
+	checkitem ITEM_DOME_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, SafariZone_West_RestHouse_EventScript_OfferAmber
+	goto SafariZone_West_RestHouse_EventScript_ShowDomeFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_ShowDomeFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_KABUTO
+	bufferitemname STR_VAR_2, ITEM_DOME_FOSSIL
+	msgbox SafariZone_West_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_OfferAmber
+	msgbox SafariZone_West_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_DOME_FOSSIL
+	msgbox SafariZone_West_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, DOME_FOSSIL
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_OfferAmber::
+	checkitem ITEM_OLD_AMBER
+	goto_if_eq VAR_RESULT, FALSE, SafariZone_West_RestHouse_EventScript_OfferRoot
+	goto SafariZone_West_RestHouse_EventScript_ShowAmberFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_ShowAmberFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_AERODACTYL
+	bufferitemname STR_VAR_2, ITEM_OLD_AMBER
+	msgbox SafariZone_West_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_OfferRoot
+	msgbox SafariZone_West_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_OLD_AMBER
+	msgbox SafariZone_West_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, OLD_AMBER
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_OfferRoot::
+	checkitem ITEM_ROOT_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, SafariZone_West_RestHouse_EventScript_OfferClaw
+	goto SafariZone_West_RestHouse_EventScript_ShowRootFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_ShowRootFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_LILEEP
+	bufferitemname STR_VAR_2, ITEM_ROOT_FOSSIL
+	msgbox SafariZone_West_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_OfferClaw
+	msgbox SafariZone_West_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_ROOT_FOSSIL
+	msgbox SafariZone_West_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ROOT_FOSSIL
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_OfferClaw::
+	checkitem ITEM_CLAW_FOSSIL
+	goto_if_eq VAR_RESULT, FALSE, SafariZone_West_RestHouse_EventScript_DeclineReviveFossil
+	goto SafariZone_West_RestHouse_EventScript_ShowClawFossil
+	end
+
+SafariZone_West_RestHouse_EventScript_ShowClawFossil::
+	bufferspeciesname STR_VAR_1, SPECIES_ANORITH
+	bufferitemname STR_VAR_2, ITEM_CLAW_FOSSIL
+	msgbox SafariZone_West_Text_ThatFossilIsOfMonMakeItLiveAgain, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_DeclineReviveFossil
+	msgbox SafariZone_West_Text_HandedFossilToWeirdDoctor
+	textcolor NPC_TEXT_COLOR_MALE
+	removeitem ITEM_CLAW_FOSSIL
+	msgbox SafariZone_West_Text_TakesTimeGoForWalk
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 1
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, CLAW_FOSSIL
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_DeclineReviveFossil::
+	msgbox SafariZone_West_Text_YouComeAgain
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_FossilStillReviving::
+	msgbox SafariZone_West_Text_TakesTimeGoForWalk
+	release
+	end
+
+SafariZone_West_RestHouse_EventScript_GiveRevivedMon::
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, HELIX_FOSSIL, SafariZone_West_RestHouse_EventScript_GiveOmanyte
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, DOME_FOSSIL, SafariZone_West_RestHouse_EventScript_GiveKabuto
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, OLD_AMBER, SafariZone_West_RestHouse_EventScript_GiveAerodactyl
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, ROOT_FOSSIL, SafariZone_West_RestHouse_EventScript_GiveLileep
+	goto_if_eq VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_WHICH_FOSSIL, CLAW_FOSSIL, SafariZone_West_RestHouse_EventScript_GiveAnorith
+	end
+
+SafariZone_West_RestHouse_EventScript_GiveOmanyte::
+	setvar VAR_TEMP_1, SPECIES_OMANYTE
+	bufferspeciesname STR_VAR_1, SPECIES_OMANYTE
+	msgbox SafariZone_West_Text_FossilMonBackToLife
+	givemon SPECIES_OMANYTE, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	setflag FLAG_REVIVED_HELIX
+	goto_if_eq VAR_RESULT, 0, SafariZone_West_RestHouse_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, SafariZone_West_RestHouse_EventScript_NicknameMonPC
+	end
+
+SafariZone_West_RestHouse_EventScript_GiveKabuto::
+	setvar VAR_TEMP_1, SPECIES_KABUTO
+	bufferspeciesname STR_VAR_1, SPECIES_KABUTO
+	msgbox SafariZone_West_Text_FossilMonBackToLife
+	givemon SPECIES_KABUTO, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	setflag FLAG_REVIVED_DOME
+	goto_if_eq VAR_RESULT, 0, SafariZone_West_RestHouse_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, SafariZone_West_RestHouse_EventScript_NicknameMonPC
+	end
+
+SafariZone_West_RestHouse_EventScript_GiveAerodactyl::
+	setvar VAR_TEMP_1, SPECIES_AERODACTYL
+	bufferspeciesname STR_VAR_1, SPECIES_AERODACTYL
+	msgbox SafariZone_West_Text_FossilMonBackToLife
+	givemon SPECIES_AERODACTYL, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	setflag FLAG_REVIVED_AMBER
+	goto_if_eq VAR_RESULT, 0, SafariZone_West_RestHouse_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, SafariZone_West_RestHouse_EventScript_NicknameMonPC
+	end
+
+SafariZone_West_RestHouse_EventScript_GiveLileep::
+	setvar VAR_TEMP_1, SPECIES_LILEEP
+	bufferspeciesname STR_VAR_1, SPECIES_LILEEP
+	msgbox SafariZone_West_Text_FossilMonBackToLife
+	givemon SPECIES_LILEEP, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, 0, SafariZone_West_RestHouse_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, SafariZone_West_RestHouse_EventScript_NicknameMonPC
+	end
+
+SafariZone_West_RestHouse_EventScript_GiveAnorith::
+	setvar VAR_TEMP_1, SPECIES_ANORITH
+	bufferspeciesname STR_VAR_1, SPECIES_ANORITH
+	msgbox SafariZone_West_Text_FossilMonBackToLife
+	givemon SPECIES_ANORITH, 5
+	goto_if_eq VAR_RESULT, 2, EventScript_NoMoreRoomForPokemon
+	goto_if_eq VAR_RESULT, 0, SafariZone_West_RestHouse_EventScript_NicknameMonParty
+	goto_if_eq VAR_RESULT, 1, SafariZone_West_RestHouse_EventScript_NicknameMonPC
+	end
+
+SafariZone_West_RestHouse_EventScript_NicknameMonParty::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_LEVEL_UP
+	message SafariZone_West_Text_ReceivedMonFromDoctor
+	waitmessage
+	waitfanfare
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 0
+	msgbox Text_GiveNicknameToThisMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_EndGiveMon
+	call EventScript_GetGiftMonPartySlot
+	call EventScript_ChangePokemonNickname
+	goto SafariZone_West_RestHouse_EventScript_EndGiveMon
+	end
+
+SafariZone_West_RestHouse_EventScript_NicknameMonPC::
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	playfanfare MUS_LEVEL_UP
+	message SafariZone_West_Text_ReceivedMonFromDoctor
+	waitmessage
+	waitfanfare
+	setvar VAR_MAP_SCENE_CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM_REVIVE_STATE, 0
+	msgbox Text_GiveNicknameToThisMon, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, SafariZone_West_RestHouse_EventScript_MonSentToPC
+	call EventScript_NameReceivedBoxMon
+	goto SafariZone_West_RestHouse_EventScript_MonSentToPC
+	end
+
+SafariZone_West_RestHouse_EventScript_MonSentToPC::
+	call EventScript_TransferredToPC
+	goto SafariZone_West_RestHouse_EventScript_EndGiveMon
+	end
+
+SafariZone_West_RestHouse_EventScript_EndGiveMon::
+	release
 	end

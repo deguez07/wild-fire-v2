@@ -34,7 +34,6 @@
 #define MULTICHOICE_GAME_CORNER_COIN_PURCHASE_COUNTER          27
 #define MULTICHOICE_EXCELLENT_NOT_SO_BAD                       28
 #define MULTICHOICE_RIGHT_LEFT                                 29
-#define MULTICHOICE_GAME_CORNER_TMPRIZES                       30
 #define MULTICHOICE_DEPT_STORE_ELEVATOR                        31
 #define MULTICHOICE_THIRSTY_GIRL_FRESH_WATER                   32
 #define MULTICHOICE_THIRSTY_GIRL_SODA_POP                      33
@@ -45,7 +44,6 @@
 #define MULTICHOICE_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE 38
 #define MULTICHOICE_TRADE_CENTER_COLOSSEUM                     39
 #define MULTICHOICE_LINK_WIRELESS                              40
-#define MULTICHOICE_GAME_CORNER_BATTLE_ITEM_PRIZES             41
 #define MULTICHOICE_ROCKET_HIDEOUT_ELEVATOR                    42
 #define MULTICHOICE_LINKED_DIRECT_UNION                        43
 #define MULTICHOICE_ISLAND_23                                  44
@@ -85,6 +83,8 @@
 #define HIDDEN_POWER_MENU_CANCEL           16
 
 #define LISTMENU_NATURES                   8
+#define LISTMENU_GAME_CORNER_PRIZES_1      9
+#define LISTMENU_GAME_CORNER_PRIZES_2      10
 
 // Nature list: 25 natures in alphabetical order (indexes 0-24), then CANCEL
 #define NATURE_MENU_CANCEL                 25
