@@ -81,3 +81,18 @@ RockTunnel_1F_Text_RouteSign::
     .string "ROCK TUNNEL\n"
     .string "CERULEAN CITY - LAVENDER TOWN$"
 
+RockTunnel_1F_Text_AshtonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_1F_Text_LeahNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_1F_Text_DanaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RockTunnel_1F_Text_LennyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

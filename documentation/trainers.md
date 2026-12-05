@@ -889,3 +889,23 @@ that nature boosts. Rematches (VS Seeker) use the same team. Moves are not from 
 | Brice (`TRAINER_HIKER_BRICE`) | 51 | Rhydon (Adamant), Flygon (Lonely), Crobat, Aggron (Adamant) |
 | Caitlin (`TRAINER_PICNICKER_CAITLIN`) | 51 | Tentacruel (Quiet), Starmie (Modest), Blaziken (Mild), Venusaur (Brave) |
 | Alan (`TRAINER_HIKER_ALAN`) | 52 | Kingler (Brave), Wailord (Modest), Metagross (Lonely), Tauros (Adamant) |
+
+## Rock Tunnel
+
+Eleven trainers (1F and B1F) are double battles at AI level 7, with 31 IVs (Hidden Power IVs where
+a type is set), max happiness, and 252 EVs in the stat their nature boosts. Ariana, Eric, Oliver
+and Lucas are unchanged.
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Ashton (`TRAINER_POKEMANIAC_ASHTON`) | 52 | Nidoking, Vaporeon, Espeon, Omastar (all Modest) |
+| Winston (`TRAINER_POKEMANIAC_WINSTON`) | 53 | Nidoqueen (Adamant), Flygon (Jolly), Steelix (Adamant), Armaldo (Adamant) |
+| Martha (`TRAINER_PICNICKER_MARTHA`) | 53 | Scizor (Adamant), Vaporeon, Lanturn, Jolteon (Modest) |
+| Steve (`TRAINER_POKEMANIAC_STEVE`) | 54 | Houndoom, Sceptile, Charizard (Modest), Salamence (Adamant) |
+| Allen (`TRAINER_HIKER_ALLEN`) | 54 | Aerodactyl (Timid, Rock Head), Crobat (Adamant), Metagross (Adamant), Blaziken (Lonely) |
+| Lenny (`TRAINER_HIKER_LENNY`) | 55 | Aggron (Adamant), Tyranitar (Adamant), Heracross (Jolly), Swampert (Quiet) |
+| Sofia (`TRAINER_PICNICKER_SOFIA`) | 55 | Snorlax (Adamant), Slaking (Adamant), Gengar (Timid), Tauros (Jolly) |
+| Dudley (`TRAINER_HIKER_DUDLEY`) | 56 | Tyranitar (Jolly), Gyarados (Adamant), Golem (Adamant), Dusclops (Adamant) |
+| Cooper (`TRAINER_POKEMANIAC_COOPER`) | 56 | Wobbuffet (Bold), Typhlosion (Timid), Sceptile (Timid), Blastoise (Quiet) |
+| Leah (`TRAINER_PICNICKER_LEAH`) | 57 | Milotic (Modest), Scizor (Adamant), Jolteon (Modest), Dugtrio (Jolly) |
+| Dana (`TRAINER_PICNICKER_DANA`) | 57 | Snorlax (Adamant), Alakazam (Modest), Gengar (Modest), Metagross (Adamant) |
