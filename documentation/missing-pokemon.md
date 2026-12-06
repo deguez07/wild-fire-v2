@@ -2,21 +2,17 @@
 
 Pokémon that are not yet obtainable in the wild, meaning they don't appear in [`pokemon-locations.md`](pokemon-locations.md). Sorted by capture rate, highest first.
 
-Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 7, Route 8, Route 9, Rock Tunnel (1F, B1F), Route 11, Route 12, Route 16, Pokémon Tower (3F–7F), Diglett's Cave, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
+Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 7, Route 8, Route 9, Route 10, Rock Tunnel (1F, B1F), Route 11, Route 12, Route 16, Celadon City, Pokémon Tower (3F–7F), Diglett's Cave, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
 
 Capture rates come from the `gen3` database (`pokemons` table) and don't include this hack's changes in `../src/data/pokemon/species_info.h`.
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 220
+Total missing: 210
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
 | 278 | Wingull | 190 |
-| 313 | Volbeat | 150 |
-| 314 | Illumise | 150 |
-| 11 | Metapod | 120 |
-| 14 | Kakuna | 120 |
 | 17 | Pidgeotto | 120 |
 | 188 | Skiploom | 120 |
 | 192 | Sunflora | 120 |
@@ -24,7 +20,6 @@ Total missing: 220
 | 231 | Phanpy | 120 |
 | 266 | Silcoon | 120 |
 | 268 | Cascoon | 120 |
-| 271 | Lombre | 120 |
 | 274 | Nuzleaf | 120 |
 | 281 | Kirlia | 120 |
 | 288 | Vigoroth | 120 |
@@ -32,7 +27,6 @@ Total missing: 220
 | 294 | Loudred | 120 |
 | 309 | Electrike | 120 |
 | 329 | Vibrava | 120 |
-| 364 | Sealeo | 120 |
 | 64 | Kadabra | 100 |
 | 22 | Fearow | 90 |
 | 24 | Arbok | 90 |
@@ -72,16 +66,12 @@ Total missing: 220
 | 101 | Electrode | 60 |
 | 110 | Weezing | 60 |
 | 112 | Rhydon | 60 |
-| 121 | Starmie | 60 |
 | 203 | Girafarig | 60 |
 | 207 | Gligar | 60 |
 | 215 | Sneasel | 60 |
 | 217 | Ursaring | 60 |
-| 222 | Corsola | 60 |
 | 232 | Donphan | 60 |
 | 301 | Delcatty | 60 |
-| 319 | Sharpedo | 60 |
-| 321 | Wailord | 60 |
 | 326 | Grumpig | 60 |
 | 332 | Cacturne | 60 |
 | 350 | Milotic | 60 |

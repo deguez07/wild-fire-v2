@@ -251,6 +251,29 @@ Encounter rate: 7. The data is identical for FireRed and LeafGreen.
 | Piloswine | 53    | 25%          |
 | Tyrogue   | 53    | 25%          |
 
+## Route 10 (`MAP_ROUTE10`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Volbeat  | 49    | 25%          |
+| Illumise | 49    | 25%          |
+| Metapod  | 49    | 25%          |
+| Kakuna   | 49    | 25%          |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Lombre   | 50    | 100%   |
+| Good Rod  | Sharpedo | 50    | 100%   |
+| Super Rod | Wailord  | 50    | 100%   |
+
 ## Route 11 (`MAP_ROUTE11`)
 
 ### Grass (land encounters)
@@ -622,3 +645,15 @@ These are global changes to `../src/data/pokemon/species_info.h`, so they apply 
 | Squirtle   | 45               | 200              |
 
 Trapinch remains at 255, Carvanha at 225, and Corphish at 205.
+
+## Celadon City (`MAP_CELADON_CITY`)
+
+### Fishing
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen. Surfing (water) encounters are not listed.
+
+| Rod       | Pokémon | Level | Chance |
+|-----------|---------|-------|--------|
+| Old Rod   | Sealeo  | 69    | 100%   |
+| Good Rod  | Starmie | 69    | 100%   |
+| Super Rod | Corsola | 69    | 100%   |
