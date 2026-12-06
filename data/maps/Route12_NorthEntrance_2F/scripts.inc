@@ -1,3 +1,6 @@
+.equ POKERUS_REQUIRED_CAUGHT_MONS, 150
+.equ POKERUS_PRICE, 7500
+
 Route12_NorthEntrance_2F_MapScripts::
 	.byte 0
 
@@ -39,5 +42,89 @@ Route12_NorthEntrance_2F_EventScript_NoRoomForTM27::
 
 Route12_NorthEntrance_2F_EventScript_ExplainTM27::
 	msgbox Route12_NorthEntrance_2F_Text_ExplainTM27
+	release
+	end
+
+@ Infects a party mon with POKéRUS for a fee
+Route12_NorthEntrance_2F_EventScript_PokerusAide::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	buffernumberstring STR_VAR_1, POKERUS_REQUIRED_CAUGHT_MONS
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, GetPokedexCount
+	buffernumberstring STR_VAR_3, VAR_0x8006
+	goto_if_lt VAR_0x8006, POKERUS_REQUIRED_CAUGHT_MONS, Route12_NorthEntrance_2F_EventScript_PokerusHaventCaughtEnough
+	msgbox Route12_NorthEntrance_2F_Text_PokerusExplanation
+	showmoneybox 0, 0
+	msgbox Route12_NorthEntrance_2F_Text_PokerusOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route12_NorthEntrance_2F_EventScript_PokerusDecline
+	checkmoney POKERUS_PRICE
+	goto_if_eq VAR_RESULT, FALSE, Route12_NorthEntrance_2F_EventScript_PokerusNotEnoughMoney
+	hidemoneybox
+	goto Route12_NorthEntrance_2F_EventScript_PokerusChooseMon
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusChooseMon::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusWhichMon
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Route12_NorthEntrance_2F_EventScript_PokerusCancel
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, Route12_NorthEntrance_2F_EventScript_PokerusCantInfectEgg
+	copyvar VAR_0x8007, VAR_0x8004
+	special InfectMonWithPokerus
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	goto_if_eq VAR_RESULT, POKERUS_INFECT_ALREADY_HAD, Route12_NorthEntrance_2F_EventScript_PokerusAlreadyHad
+	goto_if_ne VAR_RESULT, POKERUS_INFECT_DONE, Route12_NorthEntrance_2F_EventScript_PokerusFailed
+	showmoneybox 0, 0
+	removemoney POKERUS_PRICE
+	playse SE_SHOP
+	updatemoneybox
+	waitse
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Route12_NorthEntrance_2F_Text_PokerusPaidMoney
+	call EventScript_RestorePrevTextColor
+	msgbox Route12_NorthEntrance_2F_Text_PokerusInfected
+	hidemoneybox
+	release
+	end
+
+@ Not charged; back to the party menu so another mon can be picked
+Route12_NorthEntrance_2F_EventScript_PokerusAlreadyHad::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusAlreadyHad
+	goto Route12_NorthEntrance_2F_EventScript_PokerusChooseMon
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusFailed::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusFailed
+	release
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusCantInfectEgg::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusCantInfectEgg
+	goto Route12_NorthEntrance_2F_EventScript_PokerusChooseMon
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusHaventCaughtEnough::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusHaventCaughtEnough
+	release
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusNotEnoughMoney::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusNotEnoughMoney
+	hidemoneybox
+	release
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusCancel::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusComeBack
+	release
+	end
+
+Route12_NorthEntrance_2F_EventScript_PokerusDecline::
+	msgbox Route12_NorthEntrance_2F_Text_PokerusComeBack
+	hidemoneybox
 	release
 	end
