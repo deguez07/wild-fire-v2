@@ -135,7 +135,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Elixir | Pokémon Mansion B1F (hidden)<br>Pokémon Tower 4F<br>Power Plant<br>Route 25 (hidden)<br>Silph Co. 5F (hidden)<br>Six Island Water Path | — |
 | EnergyPowder | — | Cerulean City House 5 (Berry Powder exchange) |
 | Energy Root | — | Cerulean City House 5 (Berry Powder exchange) |
-| Ether | Celadon City<br>Mt. Moon B2F (hidden)<br>One Island Kindle Road<br>Route 25 (hidden)<br>Route 9 (hidden)<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | — |
+| Ether | Mt. Moon B2F (hidden)<br>One Island Kindle Road<br>Route 25 (hidden)<br>Route 9 (hidden)<br>Underground Path East West Tunnel (hidden, respawns)<br>Underground Path North South Tunnel (hidden, respawns) | — |
 | Fresh Water | — | Celadon City Dept. Store Roof (vending machine)<br>Two Island (mart) |
 | Full Heal | Silph Co. 4F<br>Three Island Berry Forest<br>Victory Road 2F | Celadon City Dept. Store 2F<br>Cerulean City Mart<br>Cinnabar Island Mart<br>Four Island Mart<br>Fuchsia City Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Lavender Town Mart<br>Saffron City Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart)<br>Vermilion City Mart |
 | Full Restore | Cerulean Cave 1F<br>Cerulean Cave 2F<br>Four Island Icefall Cave B1F<br>Pokémon Mansion B1F<br>Route 17 (hidden)<br>Route 23 (hidden)<br>Six Island Ruin Valley<br>Three Island (gift)<br>Victory Road 1F (hidden) | Celadon City Dept. Store 2F<br>Four Island Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Seven Island Mart<br>Six Island Mart<br>Trainer Tower Lobby (mart) |
@@ -183,32 +183,32 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 |------|---------------------|------------------|
 | Aguav Berry | Pokémon Jump (link minigame) | Celadon City Dept. Store 5F |
 | Apicot Berry | — | Celadon City Dept. Store 5F |
-| Aspear Berry | Route 23 (hidden)<br>Six Island Water Path (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Aspear Berry | Route 23 (hidden)<br>Route 7 (hidden)<br>Six Island Water Path (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Belue Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
 | Bluk Berry | Dodrio Berry Picking (link minigame)<br>Five Island Memorial Pillar (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Cheri Berry | Route 10 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Seven Island Sevault Canyon (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
-| Chesto Berry | S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Chesto Berry | Route 10 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Cornn Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
 | Durin Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
 | Enigma Berry | — | — |
 | Figy Berry | Pokémon Jump (link minigame) | Celadon City Dept. Store 5F |
 | Ganlon Berry | — | Celadon City Dept. Store 5F |
 | Grepa Berry | Dodrio Berry Picking (link minigame)<br>Route 6 (hidden) | Celadon City Dept. Store 5F |
-| Hondew Berry | Dodrio Berry Picking (link minigame)<br>Route 25 (hidden) | Celadon City Dept. Store 5F |
+| Hondew Berry | Dodrio Berry Picking (link minigame)<br>Route 10 (hidden)<br>Route 25 (hidden) | Celadon City Dept. Store 5F |
 | Iapapa Berry | Pokémon Jump (link minigame)<br>Three Island Berry Forest (gift) | Celadon City Dept. Store 5F |
 | Kelpsy Berry | Dodrio Berry Picking (link minigame)<br>Route 24 (hidden) | Celadon City Dept. Store 5F |
 | Lansat Berry | — | Celadon City Dept. Store 5F |
-| Leppa Berry | Pokémon Jump (link minigame)<br>Route 23 (hidden)<br>Route 3 (hidden)<br>Route 8 (hidden)<br>Six Island (hidden) | Celadon City Dept. Store 5F |
+| Leppa Berry | Pokémon Jump (link minigame)<br>Route 23 (hidden)<br>Route 3 (hidden)<br>Six Island (hidden) | Celadon City Dept. Store 5F |
 | Liechi Berry | — | Celadon City Dept. Store 5F |
 | Lum Berry | Pokémon Jump (link minigame)<br>Route 23 (hidden)<br>Route 4 (hidden)<br>Route 8 (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Mago Berry | Pokémon Jump (link minigame) | Celadon City Dept. Store 5F |
 | Magost Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
-| Nanab Berry | Dodrio Berry Picking (link minigame)<br>Route 10 (hidden)<br>Seven Island Trainer Tower (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Nanab Berry | Dodrio Berry Picking (link minigame)<br>Seven Island Trainer Tower (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Nomel Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
 | Oran Berry | Six Island Water Path (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Pamtre Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
-| Pecha Berry | S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
-| Persim Berry | Route 10 (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Pecha Berry | Route 8 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Persim Berry | Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Petaya Berry | — | Celadon City Dept. Store 5F |
 | Pinap Berry | Dodrio Berry Picking (link minigame)<br>Route 14 (hidden)<br>Six Island Water Path (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Pomeg Berry | Dodrio Berry Picking (link minigame)<br>Route 4 (hidden) | Celadon City Dept. Store 5F |
@@ -222,7 +222,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Starf Berry | — | Celadon City Dept. Store 5F |
 | Tamato Berry | Dodrio Berry Picking (link minigame)<br>Route 9 (hidden) | Celadon City Dept. Store 5F |
 | Watmel Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
-| Wepear Berry | Dodrio Berry Picking (link minigame)<br>Route 7 (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Wepear Berry | Dodrio Berry Picking (link minigame)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Wiki Berry | Pokémon Jump (link minigame) | Celadon City Dept. Store 5F |
 
 ## Hold Items
@@ -299,7 +299,7 @@ Items obtainable in Wild Fire that the Serebii list does not cover (vitamins, ex
 | Rare Candy | Cerulean City (hidden)<br>Five Island Lost Cave Room 14<br>Five Island Resort Gorgeous (reward)<br>Fuchsia City Warden's House<br>Mt. Moon 1F<br>Pokémon Mansion 3F (hidden)<br>Pokémon Tower 6F<br>Rocket Hideout B3F<br>Route 12 (hidden)<br>Route 17 (hidden)<br>Route 6 (hidden)<br>Route 9 (hidden)<br>Silph Co. 10F<br>Two Island Cape Brink (hidden)<br>Victory Road 1F | — |
 | PP Up | Celadon City (hidden)<br>Cerulean Cave 2F<br>Five Island Meadow<br>Rocket Hideout B1F (hidden)<br>Route 13 (hidden)<br>Route 17 (hidden)<br>Silph Co. 5F (hidden)<br>Six Island Outcast Island<br>Three Island (hidden) | Cerulean City House 5 (Berry Powder exchange) |
 | Zinc | Pokémon Mansion 2F<br>Route 14 (hidden)<br>Silph Co. 11F<br>Silph Co. 7F (hidden)<br>Three Island<br>Trainer Tower (prize) | Celadon City Dept. Store 5F<br>Cerulean City House 5 (Berry Powder exchange) |
-| PP Max | Two Island Cape Brink (hidden) | Celadon City Game Corner Prize Room (coins) |
+| PP Max | Celadon City<br>Two Island Cape Brink (hidden) | Celadon City Game Corner Prize Room (coins) |
 | Dream Mail | — | Six Island Mart |
 | Root Fossil | — | Celadon City Game Corner Prize Room (coins) |
 | Claw Fossil | — | Celadon City Game Corner Prize Room (coins) |
