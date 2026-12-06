@@ -151,6 +151,15 @@ the AI's own guess, made from what it has seen before you choose.
 | 7 | Rival | `TRAINER_RIVAL_SS_ANNE_BULBASAUR` | SSAnne_2F_Corridor |
 | 7 | Rival | `TRAINER_RIVAL_SS_ANNE_CHARMANDER` | SSAnne_2F_Corridor |
 | 7 | Rival | `TRAINER_RIVAL_SS_ANNE_SQUIRTLE` | SSAnne_2F_Corridor |
+| 7 | Rematch of BEAUTY_SHEILA | `TRAINER_BEAUTY_SHEILA_2` | (VS Seeker) |
+| 7 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_2` | (VS Seeker) |
+| 7 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_3` | (VS Seeker) |
+| 7 | Trainer | `TRAINER_BEAUTY_LOLA` | Route13 |
+| 7 | Trainer | `TRAINER_BEAUTY_SHEILA` | Route13 |
+| 7 | Trainer | `TRAINER_BIKER_JARED` | Route13 |
+| 7 | Trainer | `TRAINER_BIRD_KEEPER_PERRY` | Route13 |
+| 7 | Trainer | `TRAINER_BIRD_KEEPER_ROBERT` | Route13 |
+| 7 | Trainer | `TRAINER_PICNICKER_GWEN` | Route13 |
 | 6 | Gym leader | `TRAINER_LEADER_BROCK` | PewterCity_Gym |
 | 6 | Gym leader | `TRAINER_LEADER_MISTY` | CeruleanCity_Gym |
 | 6 | Gym trainer | `TRAINER_BLACK_BELT_ATSUSHI` | ViridianCity_Gym |
@@ -332,7 +341,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Gym trainer | `TRAINER_TAMER_EDGAR` | FuchsiaCity_Gym |
 | 5 | Gym trainer | `TRAINER_TAMER_PHIL` | FuchsiaCity_Gym |
 | 5 | Rematch of BEAUTY_GRACE | `TRAINER_BEAUTY_GRACE_2` | (VS Seeker) |
-| 5 | Rematch of BEAUTY_SHEILA | `TRAINER_BEAUTY_SHEILA_2` | (VS Seeker) |
 | 5 | Rematch of BIKER_JAREN | `TRAINER_BIKER_JAREN_2` | (VS Seeker) |
 | 5 | Rematch of BIKER_JAXON | `TRAINER_BIKER_JAXON_2` | (VS Seeker) |
 | 5 | Rematch of BIKER_LUKAS | `TRAINER_BIKER_LUKAS_2` | (VS Seeker) |
@@ -345,8 +353,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Rematch of BIRD_KEEPER_JACOB | `TRAINER_BIRD_KEEPER_JACOB_3` | (VS Seeker) |
 | 5 | Rematch of BIRD_KEEPER_MARLON | `TRAINER_BIRD_KEEPER_MARLON_2` | (VS Seeker) |
 | 5 | Rematch of BIRD_KEEPER_MARLON | `TRAINER_BIRD_KEEPER_MARLON_3` | (VS Seeker) |
-| 5 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_2` | (VS Seeker) |
-| 5 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_3` | (VS Seeker) |
 | 5 | Rematch of CAMPER_CHRIS | `TRAINER_CAMPER_CHRIS_2` | (VS Seeker) |
 | 5 | Rematch of CAMPER_CHRIS | `TRAINER_CAMPER_CHRIS_3` | (VS Seeker) |
 | 5 | Rematch of CAMPER_CHRIS | `TRAINER_CAMPER_CHRIS_4` | (VS Seeker) |
@@ -477,16 +483,13 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Rematch of YOUNGSTER_YASU | `TRAINER_YOUNGSTER_YASU_2` | (VS Seeker) |
 | 4 | Rematch of YOUNGSTER_YASU | `TRAINER_YOUNGSTER_YASU_3` | (VS Seeker) |
 | 4 | Trainer | `TRAINER_BEAUTY_GRACE` | Route15 |
-| 4 | Trainer | `TRAINER_BEAUTY_LOLA` | Route13 |
 | 4 | Trainer | `TRAINER_BEAUTY_OLIVIA` | Route15 |
-| 4 | Trainer | `TRAINER_BEAUTY_SHEILA` | Route13 |
 | 4 | Trainer | `TRAINER_BIKER_ALEX` | Route15 |
 | 4 | Trainer | `TRAINER_BIKER_BILLY` | Route17 |
 | 4 | Trainer | `TRAINER_BIKER_ERNEST` | Route15 |
 | 4 | Trainer | `TRAINER_BIKER_GERALD` | Route14 |
 | 4 | Trainer | `TRAINER_BIKER_HIDEO` | Route16 |
 | 4 | Trainer | `TRAINER_BIKER_ISAAC` | Route14 |
-| 4 | Trainer | `TRAINER_BIKER_JARED` | Route13 |
 | 4 | Trainer | `TRAINER_BIKER_JAREN` | Route8 |
 | 4 | Trainer | `TRAINER_BIKER_JAXON` | Route17 |
 | 4 | Trainer | `TRAINER_BIKER_LAO` | Route16 |
@@ -506,9 +509,7 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_JACOB` | Route18 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_MARLON` | Route14 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_MITCH` | Route14 |
-| 4 | Trainer | `TRAINER_BIRD_KEEPER_PERRY` | Route13 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_RAMIRO` | Route18 |
-| 4 | Trainer | `TRAINER_BIRD_KEEPER_ROBERT` | Route13 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_WILTON` | Route18 |
 | 4 | Trainer | `TRAINER_BUG_CATCHER_BRENT` | Route9 |
 | 4 | Trainer | `TRAINER_BUG_CATCHER_CONNER` | Route9 |
@@ -561,7 +562,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_PICNICKER_CAROL` | Route10 |
 | 4 | Trainer | `TRAINER_PICNICKER_CELIA` | Route15 |
 | 4 | Trainer | `TRAINER_PICNICKER_DANA` | RockTunnel_1F |
-| 4 | Trainer | `TRAINER_PICNICKER_GWEN` | Route13 |
 | 4 | Trainer | `TRAINER_PICNICKER_HEIDI` | Route10 |
 | 4 | Trainer | `TRAINER_PICNICKER_KINDRA` | Route15 |
 | 4 | Trainer | `TRAINER_PICNICKER_LEAH` | RockTunnel_1F |

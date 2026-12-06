@@ -175,7 +175,7 @@ Route12_EventScript_ItemIron::
 	end
 
 Route15_EventScript_ItemTM18::
-	finditem ITEM_TM18
+	finditem ITEM_SCOPE_LENS
 	end
 
 SafariZone_Center_EventScript_ItemNugget::

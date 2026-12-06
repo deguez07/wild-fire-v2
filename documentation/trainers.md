@@ -980,6 +980,19 @@ max happiness and purposeful EV spreads. All moves are set explicitly and listed
 |---------|-------|------|
 | Grunt (`TRAINER_TEAM_ROCKET_GRUNT_7`) | 65 | Tyranitar (Adamant, Leftovers): Rock Slide / Earthquake / Crunch / Protect<br>Crobat (Jolly, Lum Berry): Sludge Bomb / Aerial Ace / Shadow Ball / Protect<br>Weezing (Impish, Leftovers): Sludge Bomb / Will-O-Wisp / Pain Split / Protect<br>Absol (Adamant, Scope Lens): Swords Dance / Return / Shadow Ball / Rock Slide |
 
+## Route 13
+
+The six trainers below are double battles at AI level 7, with 31 IVs, max happiness, and purposeful EV spreads. Rematches use the same team. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Biker Jared (`TRAINER_BIKER_JARED`) | 75 | Crobat (Jolly, Lum Berry): Aerial Ace / Poison Fang / Confuse Ray / Protect<br>Weezing (Adamant, Leftovers): Sludge Bomb / Shadow Ball / Will-O-Wisp / Protect<br>Arcanine (Naive, Salac Berry): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Houndoom (Timid, Leftovers): Fire Blast / Crunch / Will-O-Wisp / Protect |
+| Beauty Lola (`TRAINER_BEAUTY_LOLA`) | 75 | Milotic (Modest, Leftovers): Surf / Ice Beam / Recover / Protect<br>Gardevoir (Timid, Lum Berry): Psychic / Thunderbolt / Will-O-Wisp / Protect<br>Bellossom (Bold, Leftovers): Giga Drain / Sleep Powder / Sunny Day / Protect<br>Delcatty (Jolly, Silk Scarf): Helping Hand / Return / Thunder Wave / Protect |
+| Beauty Sheila (`TRAINER_BEAUTY_SHEILA`) | 75 | Ninetales (Timid, Leftovers): Flamethrower / Heat Wave / Will-O-Wisp / Protect<br>Vileplume (Modest, Leftovers): Giga Drain / Sleep Powder / Sludge Bomb / Protect<br>Wigglytuff (Modest, Lum Berry): Hyper Voice / Shadow Ball / Ice Beam / Protect<br>Tropius (Bold, Sitrus Berry): Solar Beam / Aerial Ace / Leech Seed / Protect |
+| Bird Keeper Perry (`TRAINER_BIRD_KEEPER_PERRY`) | 75 | Skarmory (Impish, Leftovers): Drill Peck / Toxic / Spikes / Protect<br>Pidgeot (Jolly, Lum Berry): Aerial Ace / Return / Quick Attack / Protect<br>Swellow (Jolly, Salac Berry): Aerial Ace / Return / Quick Attack / Protect<br>Salamence (Adamant, Leftovers): Dragon Claw / Fly / Earthquake / Protect |
+| Bird Keeper Robert (`TRAINER_BIRD_KEEPER_ROBERT`) | 75 | Gyarados (Adamant, Lum Berry): Waterfall / Return / Earthquake / Protect<br>Aerodactyl (Jolly, Salac Berry): Rock Slide / Earthquake / Aerial Ace / Protect<br>Altaria (Adamant, Leftovers): Dragon Claw / Aerial Ace / Fire Blast / Protect<br>Dodrio (Jolly, Leftovers): Drill Peck / Return / Quick Attack / Protect |
+| Picnicker Gwen (`TRAINER_PICNICKER_GWEN`) | 75 | Granbull (Adamant, Leftovers): Return / Earthquake / Rock Slide / Protect<br>Ampharos (Modest, Leftovers): Thunderbolt / Thunder Wave / Fire Punch / Protect<br>Venusaur (Modest, Leftovers): Giga Drain / Sleep Powder / Sludge Bomb / Protect<br>Miltank (Adamant, Leftovers): Helping Hand / Return / Body Slam / Protect |
+
 ## Route 16
 
 Young Couple Lea & Jed is a double battle at AI level 7, with 31 IVs, max happiness and purposeful

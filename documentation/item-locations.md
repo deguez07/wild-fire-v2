@@ -192,7 +192,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Durin Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
 | Enigma Berry | — | — |
 | Figy Berry | Pokémon Jump (link minigame) | Celadon City Dept. Store 5F |
-| Ganlon Berry | — | Celadon City Dept. Store 5F |
+| Ganlon Berry | Route 14 (hidden) | Celadon City Dept. Store 5F |
 | Grepa Berry | Dodrio Berry Picking (link minigame)<br>Route 6 (hidden) | Celadon City Dept. Store 5F |
 | Hondew Berry | Dodrio Berry Picking (link minigame)<br>Route 10 (hidden)<br>Route 25 (hidden) | Celadon City Dept. Store 5F |
 | Iapapa Berry | Pokémon Jump (link minigame)<br>Three Island Berry Forest (gift) | Celadon City Dept. Store 5F |
@@ -210,7 +210,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Pecha Berry | Route 8 (hidden)<br>S.S. Anne Kitchen (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Persim Berry | Route 23 (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Petaya Berry | — | Celadon City Dept. Store 5F |
-| Pinap Berry | Dodrio Berry Picking (link minigame)<br>Route 14 (hidden)<br>Six Island Water Path (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
+| Pinap Berry | Dodrio Berry Picking (link minigame)<br>Six Island Water Path (hidden)<br>Three Island Berry Forest (hidden, respawns) | Celadon City Dept. Store 5F |
 | Pomeg Berry | Dodrio Berry Picking (link minigame)<br>Route 4 (hidden) | Celadon City Dept. Store 5F |
 | Qualot Berry | Dodrio Berry Picking (link minigame)<br>Route 25 (hidden) | Celadon City Dept. Store 5F |
 | Rabuta Berry | Dodrio Berry Picking (link minigame) | Celadon City Dept. Store 5F |
@@ -263,7 +263,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Poison Barb | Pokémon Tower 5F | Celadon City Game Corner Prize Room (coins) |
 | Quick Claw | Safari Zone North | Celadon City Game Corner Prize Room (coins) |
 | Red Scarf | Pokémon Tower 6F | — |
-| Scope Lens | Trainer Tower (prize) | Celadon City Game Corner Prize Room (coins) |
+| Scope Lens | Route 15<br>Trainer Tower (prize) | Celadon City Game Corner Prize Room (coins) |
 | Sea Incense | Five Island Lost Cave Room 12 | Celadon City Game Corner Prize Room (coins) |
 | Sharp Beak | — | Celadon City Game Corner Prize Room (coins) |
 | Shell Bell | Mt. Moon 1F<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
@@ -336,7 +336,7 @@ Mart stock in Viridian, Pewter, Cerulean, and Vermilion is also tracked in [`ava
 | TM15 | — | Cerulean City Mart |
 | TM16 | Celadon City Dept. Store Roof (gift for a drink) | Pewter City Mart |
 | TM17 | Power Plant | Viridian City Mart |
-| TM18 | Route 15 | Pewter City Mart |
+| TM18 | — | Pewter City Mart |
 | TM19 | Celadon City Gym (gift) | Pewter City Mart |
 | TM20 | Celadon City Dept. Store Roof (gift for a drink) | Viridian City Mart |
 | TM21 | — | Viridian City Mart |
