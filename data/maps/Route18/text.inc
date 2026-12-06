@@ -38,3 +38,15 @@ Route18_Text_CyclingRoadSign::
     .string "CYCLING ROAD\n"
     .string "No pedestrians permitted!$"
 
+
+Route18_Text_WiltonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route18_Text_RamiroNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route18_Text_JacobNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

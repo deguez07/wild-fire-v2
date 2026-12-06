@@ -17,6 +17,10 @@ FuchsiaCity_Gym_Text_KogaDefeat::
     .string "Here!\n"
     .string "Take the SOULBADGE!$"
 
+FuchsiaCity_Gym_Text_KogaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "face my ninja arts.$"
+
 FuchsiaCity_Gym_Text_KogaPostBattle::
     .string "When afflicted by TOXIC, a POKéMON\n"
     .string "suffers more and more.\p"

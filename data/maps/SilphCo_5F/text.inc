@@ -79,3 +79,11 @@ SilphCo_5F_Text_RocketBossLookingForStrongMons::
     .string "strong POKéMON.\p"
     .string "I hope our PRESIDENT managed to\n"
     .string "avoid trouble…$"
+
+SilphCo_5F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SilphCo_5F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

@@ -2,16 +2,25 @@ CeladonCity_Gym_MapScripts::
 	.byte 0
 
 CeladonCity_Gym_EventScript_Erika::
-	famechecker FAMECHECKER_ERIKA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	trainerbattle_double TRAINER_LEADER_ERIKA, CeladonCity_Gym_Text_ErikaIntro, CeladonCity_Gym_Text_ErikaDefeat, CeladonCity_Gym_Text_ErikaNotEnoughMons, CeladonCity_Gym_EventScript_DefeatedErika, NO_MUSIC
+	famechecker FAMECHECKER_ERIKA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_ErikaRematch
 	goto_if_unset FLAG_GOT_TM19_FROM_ERIKA, CeladonCity_Gym_EventScript_GiveTM19
 	famechecker FAMECHECKER_ERIKA, 4
 	msgbox CeladonCity_Gym_Text_ErikaPostBattle
 	release
 	end
 
+CeladonCity_Gym_EventScript_ErikaRematch::
+	trainerbattle_rematch_double TRAINER_LEADER_ERIKA, CeladonCity_Gym_Text_ErikaIntro, CeladonCity_Gym_Text_ErikaDefeat, CeladonCity_Gym_Text_ErikaNotEnoughMons
+	msgbox CeladonCity_Gym_Text_ErikaPostBattle
+	release
+	end
+
 CeladonCity_Gym_EventScript_DefeatedErika::
 	famechecker FAMECHECKER_ERIKA, 1
+	famechecker FAMECHECKER_ERIKA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	clearflag FLAG_HIDE_FAME_CHECKER_ERIKA_JOURNALS
 	setflag FLAG_DEFEATED_ERIKA
 	setflag FLAG_BADGE04_GET
@@ -36,38 +45,87 @@ CeladonCity_Gym_EventScript_NoRoomForTM19::
 
 CeladonCity_Gym_EventScript_Kay::
 	trainerbattle_double TRAINER_LASS_KAY, CeladonCity_Gym_Text_KayIntro, CeladonCity_Gym_Text_KayDefeat, CeladonCity_Gym_Text_KayNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_KayRematch
+	msgbox CeladonCity_Gym_Text_KayPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_KayRematch::
+	trainerbattle_rematch_double TRAINER_LASS_KAY, CeladonCity_Gym_Text_KayIntro, CeladonCity_Gym_Text_KayDefeat, CeladonCity_Gym_Text_KayNotEnoughMons
 	msgbox CeladonCity_Gym_Text_KayPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_Gym_EventScript_Lisa::
 	trainerbattle_double TRAINER_LASS_LISA, CeladonCity_Gym_Text_LisaIntro, CeladonCity_Gym_Text_LisaDefeat, CeladonCity_Gym_Text_LisaNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_LisaRematch
 	famechecker FAMECHECKER_ERIKA, 2
+	msgbox CeladonCity_Gym_Text_LisaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_LisaRematch::
+	trainerbattle_rematch_double TRAINER_LASS_LISA, CeladonCity_Gym_Text_LisaIntro, CeladonCity_Gym_Text_LisaDefeat, CeladonCity_Gym_Text_LisaNotEnoughMons
 	msgbox CeladonCity_Gym_Text_LisaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_Gym_EventScript_Tina::
 	trainerbattle_double TRAINER_PICNICKER_TINA, CeladonCity_Gym_Text_TinaIntro, CeladonCity_Gym_Text_TinaDefeat, CeladonCity_Gym_Text_TinaNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_TinaRematch
+	msgbox CeladonCity_Gym_Text_TinaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_TinaRematch::
+	trainerbattle_rematch_double TRAINER_PICNICKER_TINA, CeladonCity_Gym_Text_TinaIntro, CeladonCity_Gym_Text_TinaDefeat, CeladonCity_Gym_Text_TinaNotEnoughMons
 	msgbox CeladonCity_Gym_Text_TinaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_Gym_EventScript_Bridget::
 	trainerbattle_double TRAINER_BEAUTY_BRIDGET, CeladonCity_Gym_Text_BridgetIntro, CeladonCity_Gym_Text_BridgetDefeat, CeladonCity_Gym_Text_BridgetNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_BridgetRematch
+	msgbox CeladonCity_Gym_Text_BridgetPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_BridgetRematch::
+	trainerbattle_rematch_double TRAINER_BEAUTY_BRIDGET, CeladonCity_Gym_Text_BridgetIntro, CeladonCity_Gym_Text_BridgetDefeat, CeladonCity_Gym_Text_BridgetNotEnoughMons
 	msgbox CeladonCity_Gym_Text_BridgetPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_Gym_EventScript_Tamia::
 	trainerbattle_double TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat, CeladonCity_Gym_Text_TamiaNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_TamiaRematch
 	famechecker FAMECHECKER_ERIKA, 3
+	msgbox CeladonCity_Gym_Text_TamiaPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_TamiaRematch::
+	trainerbattle_rematch_double TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat, CeladonCity_Gym_Text_TamiaNotEnoughMons
 	msgbox CeladonCity_Gym_Text_TamiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_Gym_EventScript_Lori::
 	trainerbattle_double TRAINER_BEAUTY_LORI, CeladonCity_Gym_Text_LoriIntro, CeladonCity_Gym_Text_LoriDefeat, CeladonCity_Gym_Text_LoriNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_LoriRematch
+	msgbox CeladonCity_Gym_Text_LoriPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_LoriRematch::
+	trainerbattle_rematch_double TRAINER_BEAUTY_LORI, CeladonCity_Gym_Text_LoriIntro, CeladonCity_Gym_Text_LoriDefeat, CeladonCity_Gym_Text_LoriNotEnoughMons
 	msgbox CeladonCity_Gym_Text_LoriPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 CeladonCity_Gym_EventScript_Mary::
 	trainerbattle_double TRAINER_COOLTRAINER_MARY, CeladonCity_Gym_Text_MaryIntro, CeladonCity_Gym_Text_MaryDefeat, CeladonCity_Gym_Text_MaryNotEnoughMons
+	specialvar VAR_RESULT, ShouldTryRematchBattle
+	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_MaryRematch
+	msgbox CeladonCity_Gym_Text_MaryPostBattle, MSGBOX_AUTOCLOSE
+	end
+
+CeladonCity_Gym_EventScript_MaryRematch::
+	trainerbattle_rematch_double TRAINER_COOLTRAINER_MARY, CeladonCity_Gym_Text_MaryIntro, CeladonCity_Gym_Text_MaryDefeat, CeladonCity_Gym_Text_MaryNotEnoughMons
 	msgbox CeladonCity_Gym_Text_MaryPostBattle, MSGBOX_AUTOCLOSE
 	end
 

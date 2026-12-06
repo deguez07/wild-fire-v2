@@ -937,7 +937,7 @@ All moves are set explicitly (not level-up defaults) and listed below; Hidden Po
 |---------|-------|------|
 | Julia (`TRAINER_LASS_JULIA`) | 58 | Ninetales (Timid, Lum Berry): Sunny Day / Heat Wave / Will-O-Wisp / Protect<br>Bellossom (Modest, Leftovers): Solar Beam / Sleep Powder / Moonlight / Protect<br>Clefable (Modest, Leftovers): Follow Me / Thunderbolt / Ice Beam / Protect<br>Raichu (Timid, Salac Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect |
 | Rich (`TRAINER_GAMER_RICH`) | 58 | Arcanine (Naive, Lum Berry): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Porygon2 (Modest, Leftovers): Thunderbolt / Ice Beam / Recover / Protect<br>Electrode (Timid, Salac Berry): Thunderbolt / Hidden Power (Ice) / Explosion / Protect<br>Weezing (Modest, Leftovers): Sludge Bomb / Flamethrower / Will-O-Wisp / Protect |
-| Glenn (`TRAINER_SUPER_NERD_GLENN`) | 59 | Claydol (Modest, Leftovers): Psychic / Ice Beam / Earthquake / Protect<br>Metagross (Adamant, Leftovers): Meteor Mash / Earthquake / Explosion / Protect<br>Muk (Adamant, Leftovers): Sludge Bomb / Brick Break / Shadow Punch / Protect<br>Alakazam (Timid, Lum Berry): Psychic / Shadow Ball / Hidden Power (Fire) / Protect |
+| Glenn (`TRAINER_SUPER_NERD_GLENN`) | 59 | Claydol (Modest, Leftovers): Psychic / Ice Beam / Earthquake / Protect<br>Metagross (Adamant, Leftovers): Meteor Mash / Earthquake / Explosion / Protect<br>Muk (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Brick Break / Shadow Punch / Protect<br>Alakazam (Timid, Lum Berry): Psychic / Shadow Ball / Hidden Power (Fire) / Protect |
 | Eli & Anne (`TRAINER_TWINS_ELI_ANNE`) | 59 | Espeon (Timid, Lum Berry): Psychic / Shadow Ball / Hidden Power (Fire) / Protect<br>Umbreon (Careful, Leftovers): Moonlight / Toxic / Helping Hand / Protect<br>Jolteon (Timid, Salac Berry): Thunderbolt / Hidden Power (Ice) / Thunder Wave / Protect<br>Vaporeon (Modest, Leftovers): Surf / Ice Beam / Helping Hand / Protect |
 | Stan (`TRAINER_GAMER_STAN`) | 60 | Lanturn (Modest, Leftovers): Surf / Thunderbolt / Ice Beam / Protect<br>Magneton (Modest, Lum Berry): Thunderbolt / Thunder Wave / Hidden Power (Fire) / Protect<br>Snorlax (Adamant, Leftovers): Return / Shadow Ball / Rock Slide / Protect<br>Skarmory (Impish, Sturdy, Leftovers): Drill Peck / Steel Wing / Toxic / Protect |
 | Paige (`TRAINER_LASS_PAIGE`) | 60 | Kangaskhan (Jolly, Lum Berry): Fake Out / Return / Brick Break / Protect<br>Gardevoir (Modest, Leftovers): Psychic / Thunderbolt / Will-O-Wisp / Protect<br>Milotic (Modest, Leftovers): Surf / Ice Beam / Recover / Protect<br>Blissey (Bold, Leftovers): Seismic Toss / Softboiled / Thunder Wave / Protect |
@@ -947,6 +947,32 @@ All moves are set explicitly (not level-up defaults) and listed below; Hidden Po
 | Aidan (`TRAINER_SUPER_NERD_AIDAN`) | 62 | Gengar (Timid, Salac Berry): Thunderbolt / Ice Punch / Hidden Power (Fighting) / Will-O-Wisp<br>Scizor (Adamant, Leftovers): Steel Wing / Return / Aerial Ace / Protect<br>Crobat (Jolly, Lum Berry): Sludge Bomb / Air Cutter / Shadow Ball / Protect<br>Dusclops (Impish, Leftovers): Shadow Ball / Will-O-Wisp / Pain Split / Protect |
 | Ricardo (`TRAINER_BIKER_RICARDO`) | 63 | Houndoom (Timid, Flash Fire, Charcoal): Flamethrower / Crunch / Sunny Day / Protect<br>Mightyena (Jolly, Lum Berry): Return / Shadow Ball / Crunch / Protect<br>Typhlosion (Timid, Salac Berry): Fire Blast / Thunder Punch / Hidden Power (Water) / Protect<br>Tyranitar (Naive, Leftovers): Rock Slide / Crunch / Flamethrower / Protect |
 | Jaren (`TRAINER_BIKER_JAREN`) | 63 | Salamence (Naive, Lum Berry): Dragon Claw / Earthquake / Rock Slide / Fire Blast<br>Flygon (Jolly, Leftovers): Earthquake / Rock Slide / Return / Protect<br>Gyarados (Adamant, Leftovers): Dragon Dance / Return / Earthquake / Surf<br>Charizard (Timid, Salac Berry): Heat Wave / Dragon Claw / Hidden Power (Grass) / Protect |
+
+## Saffron City Dojo
+
+The four black belts are double battles at AI level 8 (level 76); Master Koichi is AI level 9 (level 78) and
+may use a semi-legendary (Raikou). 31 IVs (Hidden Power IVs where a type is set), max happiness, purposeful EV spreads.
+All five are rematchable with the VS Seeker using the same team. All moves are set explicitly; Hidden Power type in parentheses.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Hitoshi (`TRAINER_BLACK_BELT_HITOSHI`) | 76 | Medicham (Jolly, Lum Berry): Fake Out / Hi Jump Kick / Ice Punch / Protect<br>Poliwrath (Modest, Leftovers): Surf / Brick Break / Ice Beam / Protect<br>Blaziken (Naive, Charcoal): Flamethrower / Brick Break / Rock Slide / Protect<br>Hariyama (Adamant, Black Belt): Cross Chop / Rock Slide / Return / Protect |
+| Hideki (`TRAINER_BLACK_BELT_HIDEKI`) | 76 | Breloom (Jolly, Leftovers): Spore / Brick Break / Return / Protect<br>Heracross (Adamant, Salac Berry): Megahorn / Brick Break / Rock Slide / Protect<br>Snorlax (Adamant, Leftovers): Return / Shadow Ball / Brick Break / Protect<br>Scizor (Adamant, Lum Berry): Steel Wing / Aerial Ace / Return / Protect |
+| Aaron (`TRAINER_BLACK_BELT_AARON`) | 76 | Primeape (Jolly, Lum Berry): Cross Chop / Return / Rock Slide / Protect<br>Kangaskhan (Adamant, Leftovers): Fake Out / Return / Brick Break / Protect<br>Swampert (Modest, Leftovers): Muddy Water / Ice Beam / Rock Slide / Protect<br>Ursaring (Adamant, Black Belt): Return / Brick Break / Crunch / Protect |
+| Mike (`TRAINER_BLACK_BELT_MIKE`) | 76 | Hitmontop (Adamant, Lum Berry): Helping Hand / Brick Break / Rock Slide / Protect<br>Gengar (Timid, Salac Berry): Shadow Ball / Thunderbolt / Ice Punch / Will-O-Wisp<br>Gyarados (Adamant, Leftovers): Dragon Dance / Return / Earthquake / Protect<br>Machamp (Adamant, Black Belt): Cross Chop / Rock Slide / Return / Protect |
+| Master Koichi (`TRAINER_BLACK_BELT_KOICHI`) | 78 | Hitmontop (Adamant, Leftovers): Helping Hand / Brick Break / Return / Protect<br>Hitmonchan (Adamant, Salac Berry): Mach Punch / Ice Punch / Thunder Punch / Protect<br>Hitmonlee (Jolly, Lum Berry): Hi Jump Kick / Rock Slide / Brick Break / Protect<br>Raikou (Timid, Leftovers): Thunderbolt / Crunch / Hidden Power (Ice) / Protect |
+
+## Saffron City Gym
+
+The seven trainers other than Sabrina are single battles at AI level 5 and level 80, with their original species and default moves.
+Sabrina is a double battle at AI level 10 (level 82) and uses three legendaries (Jirachi, Celebi, Mew), with Mew as the ace in the last slot.
+31 IVs, max happiness, purposeful EV spreads. All moves are set explicitly; Hidden Power type in parentheses.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Sabrina (`TRAINER_LEADER_SABRINA`) | 82 | Alakazam (Timid, Twisted Spoon): Psychic / Shadow Ball / Hidden Power (Fire) / Protect<br>Jirachi (Modest, Leftovers): Psychic / Thunderbolt / Helping Hand / Protect<br>Celebi (Modest, Sitrus Berry): Psychic / Giga Drain / Recover / Protect<br>Gengar (Timid, Salac Berry): Shadow Ball / Thunderbolt / Hypnosis / Protect<br>Espeon (Timid, Focus Band): Psychic / Shadow Ball / Calm Mind / Protect<br>Mew (Timid, Lum Berry): Psychic / Fire Blast / Ice Beam / Protect |
+| Johan, Tyron, Cameron, Preston (Psychics) | 80 | Default parties, level raised |
+| Amanda, Stacy, Tasha (Channelers) | 80 | Default parties, level raised |
 
 ## Celadon City Gym
 
@@ -993,7 +1019,54 @@ The six trainers below are double battles at AI level 7, with 31 IVs, max happin
 | Bird Keeper Robert (`TRAINER_BIRD_KEEPER_ROBERT`) | 75 | Gyarados (Adamant, Lum Berry): Waterfall / Return / Earthquake / Protect<br>Aerodactyl (Jolly, Salac Berry): Rock Slide / Earthquake / Aerial Ace / Protect<br>Altaria (Adamant, Leftovers): Dragon Claw / Aerial Ace / Fire Blast / Protect<br>Dodrio (Jolly, Leftovers): Drill Peck / Return / Quick Attack / Protect |
 | Picnicker Gwen (`TRAINER_PICNICKER_GWEN`) | 75 | Granbull (Adamant, Leftovers): Return / Earthquake / Rock Slide / Protect<br>Ampharos (Modest, Leftovers): Thunderbolt / Thunder Wave / Fire Punch / Protect<br>Venusaur (Modest, Leftovers): Giga Drain / Sleep Powder / Sludge Bomb / Protect<br>Miltank (Adamant, Leftovers): Helping Hand / Return / Body Slam / Protect |
 
+## Route 14
+
+The trainers below are double battles at AI level 7, with 31 IVs, max happiness and purposeful EV spreads. Levels rise by 1 every three trainers from north to south (75, 76, 77, 78; Kiri & Jan share one team and count as two trainers). Rematches use the same teams. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Bird Keeper Carter (`TRAINER_BIRD_KEEPER_CARTER`) | 75 | Charizard (Modest, Charcoal): Flamethrower / Aerial Ace / Dragon Claw / Protect<br>Xatu (Timid, Leftovers): Psychic / Aerial Ace / Confuse Ray / Protect<br>Fearow (Jolly, Sharp Beak): Drill Peck / Return / Quick Attack / Protect<br>Mantine (Bold, Leftovers): Surf / Ice Beam / Aerial Ace / Protect |
+| Bird Keeper Mitch (`TRAINER_BIRD_KEEPER_MITCH`) | 75 | Dragonite (Adamant, Lum Berry): Dragon Claw / Aerial Ace / Rock Slide / Protect<br>Crobat (Jolly, Sharp Beak): Aerial Ace / Sludge Bomb / Confuse Ray / Protect<br>Pelipper (Modest, Mystic Water): Surf / Ice Beam / Toxic / Protect<br>Tropius (Bold, Leftovers): Giga Drain / Aerial Ace / Leech Seed / Protect |
+| Bird Keeper Beck (`TRAINER_BIRD_KEEPER_BECK`) | 75 | Salamence (Adamant, Leftovers): Dragon Claw / Aerial Ace / Rock Slide / Protect<br>Noctowl (Calm, Leftovers): Psychic / Aerial Ace / Hypnosis / Protect<br>Pidgeot (Jolly, Salac Berry): Aerial Ace / Return / Quick Attack / Protect<br>Togetic (Bold, Leftovers): Aerial Ace / Shadow Ball / Thunder Wave / Protect |
+| Bird Keeper Marlon (`TRAINER_BIRD_KEEPER_MARLON`) | 76 | Gyarados (Adamant, Lum Berry): Waterfall / Return / Rock Slide / Protect<br>Flygon (Adamant, Leftovers): Earthquake / Dragon Claw / Rock Slide / Protect<br>Scyther (Jolly, Silver Powder): Aerial Ace / Brick Break / Quick Attack / Protect<br>Ninjask (Jolly, Salac Berry): Aerial Ace / Return / Double Team / Protect |
+| Biker Isaac (`TRAINER_BIKER_ISAAC`) | 76 | Arcanine (Naive, Lum Berry): Flamethrower / Extreme Speed / Crunch / Protect<br>Weezing (Modest, Leftovers): Sludge Bomb / Fire Blast / Shadow Ball / Protect<br>Tyranitar (Adamant, Leftovers): Rock Slide / Crunch / Thunder Wave / Protect<br>Mightyena (Jolly, Silk Scarf): Crunch / Return / Shadow Ball / Protect |
+| Biker Malik (`TRAINER_BIKER_MALIK`) | 76 | Manectric (Timid, Salac Berry): Thunderbolt / Crunch / Thunder Wave / Protect<br>Houndoom (Timid, Flash Fire, Charcoal): Fire Blast / Crunch / Will O Wisp / Protect<br>Muk (Adamant, Sitrus Berry): Sludge Bomb / Brick Break / Fire Punch / Protect<br>Electrode (Timid, Leftovers): Thunderbolt / Thunder Wave / Light Screen / Protect |
+| Bird Keeper Donald (`TRAINER_BIRD_KEEPER_DONALD`) | 77 | Dodrio (Jolly, Salac Berry): Drill Peck / Return / Rock Slide / Protect<br>Altaria (Adamant, Leftovers): Dragon Claw / Aerial Ace / Earthquake / Protect<br>Masquerain (Modest, Leftovers): Surf / Ice Beam / Aerial Ace / Protect<br>Swellow (Jolly, Sharp Beak): Aerial Ace / Return / Quick Attack / Protect |
+| Biker Gerald (`TRAINER_BIKER_GERALD`) | 77 | Nidoking (Naive, Lum Berry): Sludge Bomb / Megahorn / Ice Beam / Thunderbolt<br>Nidoqueen (Adamant, Leftovers): Sludge Bomb / Rock Slide / Superpower / Protect<br>Magmar (Timid, Charcoal): Flamethrower / Thunder Punch / Cross Chop / Protect<br>Electabuzz (Timid, Magnet): Thunderbolt / Ice Punch / Cross Chop / Protect |
+| Biker Lukas (`TRAINER_BIKER_LUKAS`) | 77 | Arbok (Adamant, Leftovers): Sludge Bomb / Rock Slide / Glare / Protect<br>Crobat (Jolly, Sharp Beak): Aerial Ace / Sludge Bomb / Confuse Ray / Protect<br>Sneasel (Jolly, Scope Lens): Fake Out / Return / Shadow Ball / Protect<br>Gengar (Timid, Salac Berry): Shadow Ball / Thunderbolt / Will O Wisp / Protect |
+| Bird Keeper Benny (`TRAINER_BIRD_KEEPER_BENNY`) | 78 | Skarmory (Impish, Leftovers): Drill Peck / Steel Wing / Toxic / Protect<br>Aerodactyl (Jolly, Lum Berry): Rock Slide / Earthquake / Aerial Ace / Protect<br>Altaria (Adamant, Sitrus Berry): Dragon Claw / Earthquake / Aerial Ace / Protect<br>Pidgeot (Jolly, Sharp Beak): Aerial Ace / Return / Quick Attack / Protect |
+| Twins Kiri & Jan (`TRAINER_TWINS_KIRI_JAN`) | 78 | Plusle (Timid, Salac Berry): Thunderbolt / Helping Hand / Encore / Protect<br>Minun (Timid, Leftovers): Thunderbolt / Helping Hand / Thunder Wave / Protect<br>Ninetales (Timid, Charcoal): Flamethrower / Will O Wisp / Confuse Ray / Protect<br>Delcatty (Jolly, Silk Scarf): Return / Shadow Ball / Double Edge / Protect |
+
+## Route 15
+
+The trainers below are double battles at AI level 7, with 31 IVs, max happiness and purposeful EV spreads. Levels rise by 1 every three trainers from east to west (78, 79, 80, 81; Ron & Mya share one team and count as two trainers). Rematches use the same teams. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Picnicker Yazmin (`TRAINER_PICNICKER_YAZMIN`) | 81 | Vileplume (Modest, Leftovers): Giga Drain / Sludge Bomb / Sleep Powder / Protect<br>Clefable (Calm, Leftovers): Helping Hand / Thunderbolt / Ice Beam / Protect<br>Snorlax (Adamant, Sitrus Berry): Return / Shadow Ball / Brick Break / Protect<br>Tangela (Bold, Leftovers): Giga Drain / Sleep Powder / Stun Spore / Protect |
+| Picnicker Celia (`TRAINER_PICNICKER_CELIA`) | 81 | Raichu (Timid, Salac Berry): Thunderbolt / Surf / Thunder Wave / Protect<br>Kangaskhan (Adamant, Silk Scarf): Fake Out / Return / Brick Break / Protect<br>Ninetales (Timid, Charcoal): Flamethrower / Will O Wisp / Shadow Ball / Protect<br>Wigglytuff (Modest, Leftovers): Thunderbolt / Ice Beam / Helping Hand / Protect |
+| Bird Keeper Edwin (`TRAINER_BIRD_KEEPER_EDWIN`) | 81 | Pidgeot (Jolly, Sharp Beak): Aerial Ace / Return / Quick Attack / Protect<br>Dodrio (Jolly, Salac Berry): Drill Peck / Return / Swords Dance / Protect<br>Skarmory (Impish, Leftovers): Drill Peck / Steel Wing / Toxic / Protect<br>Aerodactyl (Jolly, Lum Berry): Rock Slide / Earthquake / Aerial Ace / Protect |
+| Bird Keeper Chester (`TRAINER_BIRD_KEEPER_CHESTER`) | 80 | Gyarados (Adamant, Lum Berry): Waterfall / Return / Earthquake / Protect<br>Crobat (Jolly, Scope Lens): Aerial Ace / Sludge Bomb / Confuse Ray / Protect<br>Swellow (Jolly, Salac Berry): Aerial Ace / Return / Quick Attack / Protect<br>Altaria (Adamant, Leftovers): Dragon Claw / Earthquake / Aerial Ace / Protect |
+| Crush Kin Ron & Mya (`TRAINER_CRUSH_KIN_RON_MYA`) | 80 | Hitmontop (Adamant, Leftovers): Helping Hand / Mach Punch / Return / Protect<br>Hitmonchan (Adamant, Lum Berry): Mach Punch / Ice Punch / Thunder Punch / Protect<br>Hitmonlee (Jolly, Liechi Berry): Hi Jump Kick / Rock Slide / Return / Protect<br>Machamp (Adamant, Sitrus Berry): Cross Chop / Rock Slide / Fire Punch / Protect |
+| Picnicker Kindra (`TRAINER_PICNICKER_KINDRA`) | 79 | Meganium (Bold, Leftovers): Giga Drain / Light Screen / Helping Hand / Protect<br>Bellossom (Modest, Sitrus Berry): Giga Drain / Sleep Powder / Moonlight / Protect<br>Exeggutor (Modest, Leftovers): Psychic / Giga Drain / Sleep Powder / Protect<br>Blissey (Bold, Leftovers): Seismic Toss / Helping Hand / Soft Boiled / Protect |
+| Beauty Olivia (`TRAINER_BEAUTY_OLIVIA`) | 79 | Gardevoir (Timid, Leftovers): Psychic / Thunderbolt / Will O Wisp / Protect<br>Milotic (Bold, Leftovers): Surf / Ice Beam / Recover / Protect<br>Venusaur (Modest, Miracle Seed): Giga Drain / Sludge Bomb / Sleep Powder / Protect<br>Delcatty (Jolly, Silk Scarf): Fake Out / Return / Shadow Ball / Protect |
+| Picnicker Becky (`TRAINER_PICNICKER_BECKY`) | 79 | Ampharos (Modest, Leftovers): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect<br>Persian (Jolly, Silk Scarf): Fake Out / Return / Shadow Ball / Protect<br>Lapras (Modest, Leftovers): Surf / Ice Beam / Thunderbolt / Protect<br>Slowbro (Bold, Sitrus Berry): Surf / Psychic / Thunder Wave / Protect |
+| Beauty Grace (`TRAINER_BEAUTY_GRACE`) | 78 | Ludicolo (Modest, Leftovers): Surf / Giga Drain / Ice Beam / Protect<br>Jynx (Timid, Lum Berry): Ice Beam / Psychic / Lovely Kiss / Protect<br>Pidgeot (Timid, Sharp Beak): Aerial Ace / Return / Quick Attack / Protect<br>Wigglytuff (Modest, Leftovers): Return / Shadow Ball / Fire Blast / Protect |
+| Biker Alex (`TRAINER_BIKER_ALEX`) | 78 | Weezing (Modest, Leftovers): Sludge Bomb / Thunderbolt / Will O Wisp / Protect<br>Muk (Adamant, Sitrus Berry): Sludge Bomb / Brick Break / Shadow Ball / Protect<br>Arcanine (Naive, Salac Berry): Flamethrower / Extreme Speed / Iron Tail / Protect<br>Tyranitar (Adamant, Leftovers): Rock Slide / Crunch / Fire Punch / Protect |
+| Biker Ernest (`TRAINER_BIKER_ERNEST`) | 78 | Electabuzz (Timid, Magnet): Thunderbolt / Ice Punch / Cross Chop / Protect<br>Magmar (Timid, Charcoal): Flamethrower / Thunder Punch / Cross Chop / Protect<br>Houndoom (Timid, Salac Berry): Fire Blast / Crunch / Will O Wisp / Protect<br>Mightyena (Jolly, Leftovers): Crunch / Return / Iron Tail / Protect |
+
 ## Route 16
+
+Bikers and Cue Balls are double battles at AI level 7, with 31 IVs, max happiness and purposeful EV spreads. Rematches (VS Seeker) use the same teams. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Biker Lao (`TRAINER_BIKER_LAO`) | 68 | Mightyena (Adamant, Leftovers): Return / Shadow Ball / Yawn / Protect<br>Electabuzz (Timid, Magnet): Thunderbolt / Ice Punch / Follow Me / Protect<br>Weezing (Adamant, Leftovers): Sludge Bomb / Shadow Ball / Will-O-Wisp / Protect<br>Houndoom (Timid, Flash Fire, Charcoal): Fire Blast / Crunch / Will-O-Wisp / Protect |
+| Biker Hideo (`TRAINER_BIKER_HIDEO`) | 68 | Arcanine (Naive, Lum Berry): Flamethrower / Extreme Speed / Crunch / Protect<br>Muk (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Brick Break / Shadow Punch / Protect<br>Crobat (Jolly, Sharp Beak): Aerial Ace / Sludge Bomb / Confuse Ray / Protect<br>Magmar (Modest, Charcoal): Flamethrower / Thunder Punch / Follow Me / Protect |
+| Biker Ruben (`TRAINER_BIKER_RUBEN`) | 68 | Arbok (Adamant, Leftovers): Sludge Bomb / Rock Slide / Glare / Protect<br>Typhlosion (Modest, Leftovers): Flamethrower / Thunder Punch / Swift / Protect<br>Manectric (Timid, Salac Berry): Thunderbolt / Crunch / Thunder Wave / Protect<br>Sneasel (Jolly, Scope Lens): Fake Out / Return / Shadow Ball / Protect |
+| Cue Ball Koji (`TRAINER_CUE_BALL_KOJI`) | 68 | Hariyama (Adamant, Leftovers): Fake Out / Cross Chop / Rock Slide / Protect<br>Machamp (Adamant, Lum Berry): Cross Chop / Rock Slide / Fire Punch / Protect<br>Hitmontop (Adamant, Leftovers): Helping Hand / Mach Punch / Return / Protect<br>Poliwrath (Adamant, Leftovers): Brick Break / Waterfall / Hypnosis / Protect |
+| Cue Ball Luke (`TRAINER_CUE_BALL_LUKE`) | 68 | Medicham (Jolly, Black Belt): Fake Out / Hi Jump Kick / Shadow Ball / Protect<br>Heracross (Adamant, Guts, Liechi Berry): Megahorn / Brick Break / Rock Slide / Protect<br>Primeape (Adamant, Leftovers): Cross Chop / Helping Hand / Return / Protect<br>Nidoking (Naive, Lum Berry): Sludge Bomb / Megahorn / Ice Beam / Thunderbolt |
+| Cue Ball Camron (`TRAINER_CUE_BALL_CAMRON`) | 68 | Breloom (Adamant, Leftovers): Spore / Brick Break / Return / Protect<br>Blaziken (Naive, Salac Berry): Blaze Kick / Sky Uppercut / Rock Slide / Protect<br>Hitmonlee (Jolly, Scope Lens): Hi Jump Kick / Return / Rock Slide / Protect<br>Nidoqueen (Adamant, Leftovers): Helping Hand / Sludge Bomb / Rock Slide / Superpower |
 
 Young Couple Lea & Jed is a double battle at AI level 7, with 31 IVs, max happiness and purposeful
 EV spreads. Rematches (VS Seeker) use the same team. All moves are set explicitly and listed below.
@@ -1001,6 +1074,33 @@ EV spreads. Rematches (VS Seeker) use the same team. All moves are set explicitl
 | Trainer | Level | Team (nature, [non-default ability,] item: moves) |
 |---------|-------|------|
 | Lea & Jed (`TRAINER_YOUNG_COUPLE_LEA_JED`) | 65 | Tauros (Jolly, Silk Scarf): Return / Earthquake / Iron Tail / Protect<br>Miltank (Impish, Leftovers): Body Slam / Helping Hand / Milk Drink / Protect<br>Nidoking (Naive, Lum Berry): Earthquake / Megahorn / Ice Beam / Thunderbolt<br>Nidoqueen (Adamant, Leftovers): Sludge Bomb / Rock Slide / Superpower / Protect |
+
+## Route 17
+
+The ten trainers below are double battles at AI level 7, with 31 IVs, max happiness, and purposeful EV spreads. Levels rise by 1 every three trainers from north to south (69, 70, 71, 72). Rematches use the same team. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Cue Ball Isaiah (`TRAINER_CUE_BALL_ISAIAH`) | 69 | Machamp (Adamant, Leftovers): Cross Chop / Rock Slide / Earthquake / Protect<br>Hariyama (Adamant, Sitrus Berry): Fake Out / Cross Chop / Rock Slide / Protect<br>Heracross (Jolly, Salac Berry): Megahorn / Brick Break / Rock Slide / Protect<br>Poliwrath (Modest, Leftovers): Surf / Brick Break / Ice Beam / Protect |
+| Biker Virgil (`TRAINER_BIKER_VIRGIL`) | 69 | Weezing (Modest, Leftovers): Sludge Bomb / Fire Blast / Will-O-Wisp / Protect<br>Electabuzz (Timid, Lum Berry): Thunderbolt / Ice Punch / Cross Chop / Protect<br>Magmar (Timid, Salac Berry): Flamethrower / Thunder Punch / Cross Chop / Protect<br>Mightyena (Jolly, Leftovers): Crunch / Return / Iron Tail / Protect |
+| Cue Ball Raul (`TRAINER_CUE_BALL_RAUL`) | 69 | Primeape (Jolly, Salac Berry): Cross Chop / Return / Rock Slide / Protect<br>Blaziken (Naive, Lum Berry): Flamethrower / Brick Break / Rock Slide / Protect<br>Medicham (Jolly, Leftovers): Hi Jump Kick / Ice Punch / Rock Slide / Protect<br>Hitmonlee (Jolly, Sitrus Berry): Hi Jump Kick / Rock Slide / Earthquake / Protect |
+| Biker Billy (`TRAINER_BIKER_BILLY`) | 70 | Muk (Adamant, Leftovers): Sludge Bomb / Brick Break / Fire Punch / Protect<br>Manectric (Timid, Lum Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect<br>Houndoom (Timid, Salac Berry): Fire Blast / Crunch / Will-O-Wisp / Protect<br>Tyranitar (Adamant, Leftovers): Rock Slide / Crunch / Earthquake / Protect |
+| Biker Nikolas (`TRAINER_BIKER_NIKOLAS`) | 70 | Electrode (Timid, Salac Berry): Thunderbolt / Explosion / Taunt / Protect<br>Ampharos (Modest, Leftovers): Thunderbolt / Thunder Wave / Fire Punch / Protect<br>Flygon (Jolly, Lum Berry): Earthquake / Dragon Claw / Rock Slide / Protect<br>Gengar (Timid, Sitrus Berry): Shadow Ball / Thunderbolt / Will-O-Wisp / Protect |
+| Cue Ball Jamal (`TRAINER_CUE_BALL_JAMAL`) | 70 | Hitmonchan (Adamant, Lum Berry): Ice Punch / Thunder Punch / Fire Punch / Protect<br>Hitmontop (Adamant, Leftovers): Earthquake / Rock Slide / Helping Hand / Protect<br>Breloom (Adamant, Sitrus Berry): Spore / Brick Break / Bullet Seed / Protect<br>Nidoking (Timid, Leftovers): Earthquake / Sludge Bomb / Ice Beam / Protect |
+| Cue Ball Zeek (`TRAINER_CUE_BALL_ZEEK`) | 71 | Machamp (Adamant, Leftovers): Cross Chop / Rock Slide / Earthquake / Protect<br>Nidoqueen (Modest, Sitrus Berry): Earthquake / Sludge Bomb / Ice Beam / Protect<br>Heracross (Jolly, Lum Berry): Megahorn / Brick Break / Earthquake / Protect<br>Hitmontop (Jolly, Salac Berry): Earthquake / Rock Slide / Helping Hand / Protect |
+| Cue Ball Corey (`TRAINER_CUE_BALL_COREY`) | 71 | Primeape (Jolly, Lum Berry): Cross Chop / Return / Rock Slide / Protect<br>Tauros (Jolly, Salac Berry): Return / Earthquake / Iron Tail / Protect<br>Hariyama (Adamant, Leftovers): Fake Out / Cross Chop / Rock Slide / Protect<br>Rhydon (Adamant, Sitrus Berry): Earthquake / Rock Slide / Megahorn / Protect |
+| Biker Jaxon (`TRAINER_BIKER_JAXON`) | 71 | Arbok (Jolly, Lum Berry): Sludge Bomb / Earthquake / Rock Slide / Protect<br>Swalot (Modest, Leftovers): Sludge Bomb / Ice Beam / Shadow Ball / Protect<br>Crobat (Jolly, Salac Berry): Aerial Ace / Poison Fang / Confuse Ray / Protect<br>Skarmory (Impish, Sitrus Berry): Drill Peck / Toxic / Spikes / Protect |
+| Biker William (`TRAINER_BIKER_WILLIAM`) | 72 | Salamence (Naive, Leftovers): Dragon Claw / Fire Blast / Earthquake / Protect<br>Charizard (Timid, Lum Berry): Flamethrower / Aerial Ace / Rock Slide / Protect<br>Arcanine (Naive, Salac Berry): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Gyarados (Adamant, Sitrus Berry): Waterfall / Earthquake / Return / Protect |
+
+## Route 18
+
+The three trainers below are double battles at AI level 7, with 31 IVs, max happiness, and purposeful EV spreads. Rematches use the same team. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Bird Keeper Wilton (`TRAINER_BIRD_KEEPER_WILTON`) | 72 | Fearow (Jolly, Salac Berry): Drill Peck / Return / Quick Attack / Protect<br>Xatu (Modest, Leftovers): Psychic / Aerial Ace / Toxic / Protect<br>Crobat (Jolly, Lum Berry): Aerial Ace / Poison Fang / Confuse Ray / Protect<br>Ampharos (Modest, Sitrus Berry): Thunderbolt / Thunder Wave / Fire Punch / Protect |
+| Bird Keeper Ramiro (`TRAINER_BIRD_KEEPER_RAMIRO`) | 72 | Charizard (Timid, Lum Berry): Flamethrower / Aerial Ace / Rock Slide / Protect<br>Flygon (Jolly, Leftovers): Earthquake / Dragon Claw / Rock Slide / Protect<br>Togetic (Modest, Sitrus Berry): Thunder Wave / Aerial Ace / Fire Blast / Protect<br>Pelipper (Modest, Salac Berry): Surf / Ice Beam / Aerial Ace / Protect |
+| Bird Keeper Jacob (`TRAINER_BIRD_KEEPER_JACOB`) | 72 | Murkrow (Jolly, Salac Berry): Drill Peck / Thief / Taunt / Protect<br>Scizor (Adamant, Leftovers): Silver Wind / Swords Dance / Aerial Ace / Protect<br>Dragonite (Adamant, Lum Berry): Dragon Claw / Aerial Ace / Earthquake / Protect<br>Gengar (Timid, Sitrus Berry): Shadow Ball / Thunderbolt / Will-O-Wisp / Protect |
 
 ## Pokémon Tower
 
@@ -1053,3 +1153,59 @@ The Rocket Grunts are double battles at AI level 7, with 31 IVs, max happiness a
 | Grunt 10 (`TRAINER_TEAM_ROCKET_GRUNT_17`) | 69 | Metagross (Adamant, Leftovers): Meteor Mash / Earthquake / Rock Slide / Protect<br>Alakazam (Timid, Leftovers): Psychic / Shadow Ball / Fire Punch / Protect<br>Gengar (Timid, Leftovers): Shadow Ball / Thunderbolt / Hypnosis / Protect<br>Venusaur (Modest, Leftovers): Solar Beam / Sleep Powder / Sludge Bomb / Protect |
 | Grunt 11 (`TRAINER_TEAM_ROCKET_GRUNT_18`) | 69 | Steelix (Adamant, Leftovers): Earthquake / Rock Slide / Explosion / Protect<br>Charizard (Timid, Charcoal): Flamethrower / Aerial Ace / Dragon Claw / Protect<br>Jolteon (Timid, Leftovers): Thunderbolt / Shadow Ball / Thunder Wave / Protect<br>Slowbro (Bold, Leftovers): Surf / Psychic / Thunder Wave / Protect |
 | Giovanni (`TRAINER_BOSS_GIOVANNI`) | 71 | Tyranitar (Adamant, Leftovers): Dragon Dance / Rock Slide / Earthquake / Hidden Power (Bug)<br>Skarmory (Careful, Leftovers): Spikes / Roar / Protect / Drill Peck<br>Blissey (Modest, Leftovers): Thunderbolt / Calm Mind / Ice Beam / Soft-Boiled<br>Metagross (Adamant, Leftovers): Explosion / Protect / Meteor Mash / Earthquake<br>Salamence (Mild, Leftovers): Dragon Claw / Brick Break / Hidden Power (Grass) / Flamethrower<br>Claydol (Adamant, Leftovers): Earthquake / Psychic / Explosion / Rapid Spin |
+
+## Silph Co.
+
+### Rival Terry (`TRAINER_RIVAL_SILPH_SQUIRTLE` / `_BULBASAUR` / `_CHARMANDER`) - 7F, level 80
+
+Double battle at AI level 9 (the last party slot, Aerodactyl, is the ace), 31 IVs (Hidden Power IVs where a type is set), max friendship. All three starter variants share `sParty_RivalSilph`; the battle is scripted with `trainerbattle_no_intro`. Smeargle's moves are Sketched (the trainer-teams checker reports them as illegal).
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Rival Terry | 80 | Smeargle (Timid, Salac Berry): Explosion / Spikes / Spore / Will-O-Wisp<br>Tyranitar (Adamant, Leftovers): Dragon Dance / Rock Slide / Earthquake / Double-Edge<br>Swampert (Timid, Salac Berry): Substitute / Endeavor / Hydro Pump / Roar<br>Metagross (Rash, Leftovers): Psychic / Hidden Power (Fire) / Meteor Mash / Explosion<br>Gengar (Timid, Leftovers): Fire Punch / Hidden Power (Grass) / Will-O-Wisp / Explosion<br>Aerodactyl (Jolly, Liechi Berry): Double-Edge / Earthquake / Substitute / Rock Slide |
+
+### Rocket Grunts
+
+Double battles with 31 IVs (Hidden Power IVs where a type is set), max happiness and purposeful EV spreads. The two grunts that cannot be avoided (Grunt 28 guards the only corridor to the Card Key on 5F; Grunt 41 stands between the 7F warp pad and Giovanni on 11F) are level 79 at AI level 8, with the ace in the last slot. The other grunts are AI level 7, listed floor by floor from 2F, starting at level 74 and gaining one level every three trainers. All moves are set explicitly; Hidden Power type in parentheses.
+
+| Trainer | Floor | Level | AI | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|-------|----|------|
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_23` | 2F | 74 | 7 | Arbok (Adamant, Leftovers): Earthquake / Sludge Bomb / Glare / Protect<br>Weezing (Impish, Leftovers): Sludge Bomb / Will-O-Wisp / Pain Split / Protect<br>Houndoom (Timid, Flash Fire, Charcoal): Flamethrower / Crunch / Hidden Power (Grass) / Protect<br>Muk (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Brick Break / Explosion / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_24` | 2F | 74 | 7 | Kangaskhan (Adamant, Silk Scarf): Fake Out / Return / Shadow Ball / Protect<br>Crobat (Jolly, Sharp Beak): Aerial Ace / Sludge Bomb / Confuse Ray / Protect<br>Ursaring (Adamant, Leftovers): Double-Edge / Earthquake / Brick Break / Protect<br>Porygon2 (Modest, Leftovers): Thunderbolt / Ice Beam / Recover / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_25` | 3F | 74 | 7 | Ninetales (Timid, Charcoal): Sunny Day / Heat Wave / Will-O-Wisp / Protect<br>Shiftry (Naive, Miracle Seed): Fake Out / Solar Beam / Hidden Power (Fire) / Explosion<br>Vileplume (Modest, Leftovers): Solar Beam / Sleep Powder / Hidden Power (Fire) / Protect<br>Magmar (Timid, Lum Berry): Follow Me / Fire Blast / Thunder Punch / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_26` | 4F | 75 | 7 | Tentacruel (Timid, Leftovers): Rain Dance / Surf / Ice Beam / Protect<br>Ludicolo (Modest, Lum Berry): Fake Out / Surf / Giga Drain / Ice Beam<br>Kingdra (Modest, Mystic Water): Surf / Hydro Pump / Ice Beam / Protect<br>Electrode (Timid, Static, Magnet): Thunder / Rain Dance / Explosion / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_27` | 4F | 75 | 7 | Hariyama (Adamant, Leftovers): Fake Out / Cross Chop / Rock Slide / Protect<br>Gengar (Timid, Leftovers): Thunderbolt / Ice Punch / Hypnosis / Protect<br>Golem (Adamant, Leftovers): Earthquake / Rock Slide / Explosion / Protect<br>Cacturne (Modest, Leftovers): Giga Drain / Faint Attack / Thunder Punch / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_29` | 5F | 75 | 7 | Electabuzz (Timid, Magnet): Follow Me / Thunderbolt / Ice Punch / Protect<br>Snorlax (Adamant, Thick Fat, Leftovers): Curse / Return / Shadow Ball / Protect<br>Nidoking (Naive, Lum Berry): Earthquake / Megahorn / Ice Beam / Flamethrower<br>Swalot (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Yawn / Explosion / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_30` | 6F | 76 | 7 | Medicham (Jolly, Black Belt): Fake Out / Hi Jump Kick / Rock Slide / Protect<br>Dodrio (Jolly, Early Bird, Sharp Beak): Drill Peck / Double-Edge / Quick Attack / Protect<br>Rhydon (Adamant, Leftovers): Earthquake / Rock Slide / Megahorn / Protect<br>Sharpedo (Modest, Mystic Water): Surf / Crunch / Ice Beam / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_31` | 6F | 76 | 7 | Persian (Jolly, Silk Scarf): Fake Out / Return / Iron Tail / Protect<br>Absol (Adamant, Scope Lens): Swords Dance / Double-Edge / Shadow Ball / Protect<br>Lapras (Modest, Leftovers): Surf / Ice Beam / Thunderbolt / Protect<br>Magneton (Modest, Sturdy, Magnet): Thunderbolt / Hidden Power (Fire) / Thunder Wave / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_33` | 7F | 76 | 7 | Tauros (Jolly, Silk Scarf): Double-Edge / Earthquake / Iron Tail / Protect<br>Flygon (Jolly, Lum Berry): Earthquake / Rock Slide / Dragon Claw / Protect<br>Machamp (Adamant, Leftovers): Cross Chop / Rock Slide / Earthquake / Protect<br>Vaporeon (Bold, Leftovers): Surf / Ice Beam / Wish / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_35` | 7F | 77 | 7 | Breloom (Jolly, Lum Berry): Spore / Mach Punch / Sky Uppercut / Protect<br>Salamence (Naive, Leftovers): Dragon Claw / Flamethrower / Rock Slide / Protect<br>Gyarados (Adamant, Lum Berry): Dragon Dance / Double-Edge / Earthquake / Protect<br>Raichu (Timid, Magnet): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_34` | 7F | 77 | 7 | Sableye (Careful, Leftovers): Fake Out / Shadow Ball / Recover / Protect<br>Heracross (Jolly, Guts, Lum Berry): Megahorn / Brick Break / Rock Slide / Protect<br>Marowak (Adamant, Lightning Rod, Thick Club): Earthquake / Rock Slide / Double-Edge / Protect<br>Cloyster (Rash, Leftovers): Surf / Ice Beam / Explosion / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_32` | 8F | 77 | 7 | Mightyena (Adamant, Silk Scarf): Return / Shadow Ball / Yawn / Protect<br>Exeggutor (Modest, Leftovers): Psychic / Giga Drain / Sleep Powder / Protect<br>Slowbro (Bold, Own Tempo, Leftovers): Surf / Ice Beam / Thunder Wave / Protect<br>Seviper (Naughty, Poison Barb): Sludge Bomb / Earthquake / Crunch / Flamethrower |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_36` | 8F | 78 | 7 | Dragonite (Adamant, Lum Berry): Dragon Dance / Earthquake / Double-Edge / Protect<br>Claydol (Sassy, Leftovers): Earthquake / Psychic / Explosion / Protect<br>Houndoom (Modest, Flash Fire, Lum Berry): Flamethrower / Crunch / Will-O-Wisp / Protect<br>Scizor (Adamant, Leftovers): Swords Dance / Steel Wing / Silver Wind / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_37` | 9F | 78 | 7 | Metagross (Adamant, Leftovers): Meteor Mash / Earthquake / Explosion / Protect<br>Gengar (Timid, Lum Berry): Thunderbolt / Ice Punch / Will-O-Wisp / Protect<br>Lanturn (Modest, Leftovers): Surf / Thunderbolt / Ice Beam / Protect<br>Nidoqueen (Naughty, Leftovers): Earthquake / Sludge Bomb / Ice Beam / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_38` | 9F | 78 | 7 | Dugtrio (Jolly, Arena Trap, Soft Sand): Earthquake / Rock Slide / Aerial Ace / Protect<br>Fearow (Jolly, Sharp Beak): Drill Peck / Double-Edge / Quick Attack / Protect<br>Granbull (Adamant, Leftovers): Return / Earthquake / Thunder Wave / Protect<br>Victreebel (Naughty, Leftovers): Sludge Bomb / Giga Drain / Sleep Powder / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_39` | 10F | 79 | 7 | Steelix (Adamant, Leftovers): Earthquake / Rock Slide / Explosion / Protect<br>Weezing (Bold, Leftovers): Flamethrower / Thunderbolt / Will-O-Wisp / Protect<br>Blissey (Bold, Serene Grace, Leftovers): Seismic Toss / Thunder Wave / Ice Beam / Soft-Boiled<br>Milotic (Bold, Leftovers): Surf / Ice Beam / Recover / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_40` | 11F | 79 | 7 | Hitmontop (Adamant, Leftovers): Hi Jump Kick / Rock Slide / Helping Hand / Protect<br>Alakazam (Timid, Inner Focus, Twisted Spoon): Psychic / Fire Punch / Thunder Punch / Protect<br>Kingdra (Modest, Leftovers): Hydro Pump / Ice Beam / Icy Wind / Protect<br>Muk (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Fire Punch / Curse / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_28` (mandatory) | 5F | 79 | 8 | Arcanine (Naive, Lum Berry): Flamethrower / Extreme Speed / Hidden Power (Grass) / Protect<br>Gengar (Timid, Leftovers): Thunderbolt / Ice Punch / Will-O-Wisp / Explosion<br>Crobat (Jolly, Lum Berry): Aerial Ace / Sludge Bomb / Taunt / Protect<br>Tyranitar (Adamant, Lum Berry): Dragon Dance / Rock Slide / Earthquake / Protect |
+| Grunt `TRAINER_TEAM_ROCKET_GRUNT_41` (mandatory) | 11F | 79 | 8 | Kangaskhan (Jolly, Silk Scarf): Fake Out / Double-Edge / Shadow Ball / Protect<br>Houndoom (Timid, Flash Fire, Charcoal): Flamethrower / Crunch / Hidden Power (Grass) / Protect<br>Nidoking (Naive, Leftovers): Earthquake / Sludge Bomb / Ice Beam / Thunderbolt<br>Salamence (Naive, Lum Berry): Dragon Dance / Dragon Claw / Earthquake / Flamethrower |
+
+### Giovanni (`TRAINER_BOSS_GIOVANNI_2`) - 11F, level 81
+
+Double battle at AI level 10 (the last party slot, Starmie, is the ace), 31 IVs (Hidden Power IVs where a type is set). Scripted with `trainerbattle_no_intro`.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Giovanni | 81 | Skarmory (Careful, Leftovers): Spikes / Roar / Toxic / Protect<br>Jolteon (Timid, Leftovers): Thunderbolt / Thunder Wave / Hidden Power (Grass) / Baton Pass<br>Tyranitar (Adamant, Leftovers): Focus Punch / Earthquake / Hidden Power (Bug) / Rock Slide<br>Gengar (Hasty, Leftovers): Ice Punch / Fire Punch / Hidden Power (Grass) / Explosion<br>Metagross (Adamant, Choice Band): Meteor Mash / Earthquake / Rock Slide / Explosion<br>Starmie (Timid, Natural Cure, Leftovers): Hydro Pump / Thunderbolt / Ice Beam / Psychic |
+
+## Fuchsia City Gym
+
+Gym trainers (Phil, Edgar, Kirk, Shawn, Kayden, Nate) keep their original teams, singles and AI, with every Pokémon raised to level 82.
+
+### Koga (`TRAINER_LEADER_KOGA`) - level 84
+
+Double battle at AI level 9 (the last party slot, Suicune, is the ace), 31 IVs. Team is built around Regirock and Suicune. Rematches reuse the same team.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Koga | 84 | Weezing (Adamant, Lum Berry): Sludge Bomb / Shadow Ball / Will-O-Wisp / Protect<br>Regirock (Adamant, Leftovers): Earthquake / Rock Slide / Brick Break / Protect<br>Crobat (Jolly, Sharp Beak): Sludge Bomb / Aerial Ace / Shadow Ball / Protect<br>Metagross (Adamant, Leftovers): Meteor Mash / Shadow Ball / Ice Punch / Protect<br>Gengar (Timid, Salac Berry): Thunderbolt / Psychic / Giga Drain / Protect<br>Suicune (Modest, Mystic Water): Surf / Ice Beam / Calm Mind / Protect |

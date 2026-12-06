@@ -154,3 +154,43 @@ Route14_Text_JanPostBattle::
 Route14_Text_JanNotEnoughMons::
     .string "JAN: You want to battle?\n"
     .string "You don't have enough POKéMON.$"
+
+Route14_Text_CarterNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_MitchNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_BeckNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_MarlonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_IsaacNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_MalikNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_DonaldNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_GeraldNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_LukasNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_BennyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

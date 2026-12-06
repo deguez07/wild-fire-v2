@@ -152,3 +152,43 @@ Route15_Text_RonNotEnoughMons::
     .string "RON: Did you want to battle with\n"
     .string "my sister and me?\p"
     .string "You need two POKéMON, then.$"
+
+Route15_Text_YazminNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_CeliaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_EdwinNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_ChesterNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_KindraNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_OliviaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_BeckyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_GraceNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_AlexNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route15_Text_ErnestNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
