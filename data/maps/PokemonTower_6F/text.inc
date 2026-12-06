@@ -41,3 +41,14 @@ PokemonTower_6F_Text_MothersSpiritWasCalmed::
     .string "The mother's spirit was calmed.\p"
     .string "It departed to the afterlife…$"
 
+PokemonTower_6F_Text_AngelicaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_6F_Text_JenniferNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_6F_Text_EmiliaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

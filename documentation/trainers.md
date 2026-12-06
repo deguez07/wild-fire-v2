@@ -989,9 +989,42 @@ EV spreads. Rematches (VS Seeker) use the same team. All moves are set explicitl
 |---------|-------|------|
 | Lea & Jed (`TRAINER_YOUNG_COUPLE_LEA_JED`) | 65 | Tauros (Jolly, Silk Scarf): Return / Earthquake / Iron Tail / Protect<br>Miltank (Impish, Leftovers): Body Slam / Helping Hand / Milk Drink / Protect<br>Nidoking (Naive, Lum Berry): Earthquake / Megahorn / Ice Beam / Thunderbolt<br>Nidoqueen (Adamant, Leftovers): Sludge Bomb / Rock Slide / Superpower / Protect |
 
+## Pokémon Tower
+
+### Rival Terry (`TRAINER_RIVAL_POKEMON_TOWER_SQUIRTLE` / `_BULBASAUR` / `_CHARMANDER`) - all level 70
+
+Double battle at AI level 9 (the last party slot, Dragonite, is the ace), 31 IVs, max friendship. All three starter variants share the same team; the battle is scripted with `trainerbattle_no_intro`, which follows the trainer flag.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Rival Terry | 70 | Alakazam (Timid, Lum Berry): Psychic / Shadow Ball / Hidden Power (Fighting) / Protect<br>Venusaur (Modest, Sitrus Berry): Giga Drain / Sludge Bomb / Sleep Powder / Protect<br>Charizard (Timid, Charcoal): Flamethrower / Hidden Power (Grass) / Dragon Claw / Protect<br>Blastoise (Modest, Leftovers): Hydro Pump / Ice Beam / Toxic / Protect<br>Snorlax (Adamant, Leftovers): Return / Brick Break / Yawn / Protect<br>Dragonite (Timid, Dragon Fang): Dragon Claw / Ice Beam / Flamethrower / Protect |
+
+### Channelers and Rocket Grunts
+
+Double battles at AI level 7, with 31 IVs (Hidden Power IVs where a type is set), max happiness and purposeful EV spreads. Listed floor by floor in the order the player walks into them, starting at level 69 and gaining one level every three trainers. All moves are set explicitly and listed below; Hidden Power type in parentheses.
+
+| Trainer | Floor | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|-------|------|
+| Patricia (`TRAINER_CHANNELER_PATRICIA`) | 3F | 69 | Mr. Mime (Modest, Leftovers): Fake Out / Follow Me / Psychic / Thunderbolt<br>Gengar (Timid, Magnet): Thunderbolt / Ice Punch / Hypnosis / Protect<br>Dusclops (Bold, Leftovers): Will-O-Wisp / Night Shade / Pain Split / Protect<br>Houndoom (Timid, Flash Fire, Charcoal): Flamethrower / Crunch / Taunt / Protect |
+| Carly (`TRAINER_CHANNELER_CARLY`) | 3F | 69 | Sableye (Careful, Leftovers): Fake Out / Night Shade / Helping Hand / Recover<br>Alakazam (Timid, Inner Focus, Twisted Spoon): Psychic / Fire Punch / Ice Punch / Protect<br>Misdreavus (Modest, Leftovers): Calm Mind / Thunderbolt / Pain Split / Protect<br>Marowak (Adamant, Thick Club): Earthquake / Rock Slide / Double-Edge / Protect |
+| Hope (`TRAINER_CHANNELER_HOPE`) | 3F | 69 | Jynx (Timid, Never-Melt Ice): Fake Out / Lovely Kiss / Ice Beam / Psychic<br>Banette (Adamant, Spell Tag): Shadow Ball / Return / Will-O-Wisp / Protect<br>Xatu (Timid, Early Bird, Leftovers): Psychic / Giga Drain / Confuse Ray / Protect<br>Absol (Jolly, Lum Berry): Swords Dance / Shadow Ball / Return / Protect |
+| Laurel (`TRAINER_CHANNELER_LAUREL`) | 4F | 70 | Claydol (Adamant, Leftovers): Earthquake / Rock Slide / Explosion / Protect<br>Misdreavus (Timid, Leftovers): Thunderbolt / Thunder Wave / Pain Split / Protect<br>Slowbro (Modest, Own Tempo, Leftovers): Surf / Ice Beam / Yawn / Protect<br>Umbreon (Calm, Leftovers): Toxic / Helping Hand / Moonlight / Protect |
+| Jody (`TRAINER_CHANNELER_JODY`) | 4F | 70 | Medicham (Jolly, Black Belt): Fake Out / Hi Jump Kick / Rock Slide / Shadow Ball<br>Shedinja (Adamant, Lum Berry): Shadow Ball / Silver Wind / Aerial Ace / Protect<br>Exeggutor (Modest, Leftovers): Psychic / Giga Drain / Sleep Powder / Protect<br>Mightyena (Adamant, Leftovers): Return / Shadow Ball / Yawn / Protect |
+| Paula (`TRAINER_CHANNELER_PAULA`) | 4F | 70 | Gardevoir (Modest, Trace, Lum Berry): Psychic / Thunderbolt / Will-O-Wisp / Protect<br>Dusclops (Calm, Leftovers): Icy Wind / Night Shade / Pain Split / Protect<br>Starmie (Timid, Natural Cure, Leftovers): Surf / Thunderbolt / Ice Beam / Recover<br>Marowak (Adamant, Lightning Rod, Thick Club): Bonemerang / Rock Slide / Swords Dance / Protect |
+| Ruth (`TRAINER_CHANNELER_RUTH`) | 5F | 71 | Sableye (Adamant, Leftovers): Fake Out / Shadow Ball / Helping Hand / Protect<br>Gengar (Timid, Lum Berry): Thunderbolt / Ice Punch / Giga Drain / Explosion<br>Slowking (Modest, Own Tempo, Leftovers): Surf / Psychic / Flamethrower / Protect<br>Umbreon (Careful, Leftovers): Helping Hand / Confuse Ray / Moonlight / Protect |
+| Tammy (`TRAINER_CHANNELER_TAMMY`) | 5F | 71 | Shiftry (Naive, Early Bird, Lum Berry): Fake Out / Shadow Ball / Brick Break / Explosion<br>Espeon (Timid, Leftovers): Psychic / Hidden Power (Fire) / Calm Mind / Protect<br>Banette (Adamant, Leftovers): Shadow Ball / Return / Helping Hand / Destiny Bond<br>Misdreavus (Timid, Sitrus Berry): Thunderbolt / Psychic / Confuse Ray / Protect |
+| Karina (`TRAINER_CHANNELER_KARINA`) | 5F | 71 | Marowak (Adamant, Lightning Rod, Thick Club): Earthquake / Rock Slide / Swords Dance / Protect<br>Crobat (Jolly, Sharp Beak): Sludge Bomb / Aerial Ace / Shadow Ball / Protect<br>Hypno (Modest, Leftovers): Hypnosis / Psychic / Ice Punch / Protect<br>Banette (Adamant, Lum Berry): Shadow Ball / Return / Thunder Wave / Protect |
+| Janae (`TRAINER_CHANNELER_JANAE`) | 5F | 72 | Ninetales (Timid, Charcoal): Sunny Day / Heat Wave / Hypnosis / Protect<br>Exeggutor (Modest, Miracle Seed): Solar Beam / Psychic / Sleep Powder / Protect<br>Dusclops (Impish, Leftovers): Will-O-Wisp / Night Shade / Sunny Day / Protect<br>Houndoom (Modest, Flash Fire, Lum Berry): Flamethrower / Crunch / Solar Beam / Protect |
+| Angelica (`TRAINER_CHANNELER_ANGELICA`) | 6F | 72 | Solrock (Adamant, Hard Stone): Rock Slide / Earthquake / Explosion / Protect<br>Lunatone (Modest, Leftovers): Psychic / Ice Beam / Hypnosis / Protect<br>Shedinja (Adamant, Lum Berry): Shadow Ball / Silver Wind / Toxic / Protect<br>Misdreavus (Timid, Leftovers): Thunderbolt / Psychic / Thunder Wave / Protect |
+| Jennifer (`TRAINER_CHANNELER_JENNIFER`) | 6F | 72 | Gengar (Timid, Leftovers): Thunderbolt / Psychic / Will-O-Wisp / Protect<br>Metagross (Adamant, Metal Coat): Meteor Mash / Earthquake / Explosion / Protect<br>Jynx (Timid, Lum Berry): Ice Beam / Psychic / Lovely Kiss / Protect<br>Ninetales (Timid, Leftovers): Flamethrower / Will-O-Wisp / Confuse Ray / Protect |
+| Emilia (`TRAINER_CHANNELER_EMILIA`) | 6F | 73 | Medicham (Jolly, Lum Berry): Fake Out / Hi Jump Kick / Shadow Ball / Detect<br>Alakazam (Timid, Inner Focus, Leftovers): Calm Mind / Psychic / Thunder Punch / Protect<br>Gengar (Timid, Salac Berry): Hypnosis / Thunderbolt / Ice Punch / Destiny Bond<br>Dusclops (Relaxed, Leftovers): Will-O-Wisp / Icy Wind / Night Shade / Pain Split |
+| Grunt 1 (`TRAINER_TEAM_ROCKET_GRUNT_19`) | 7F | 73 | Tauros (Jolly, Choice Band): Return / Earthquake / Rock Tomb / Iron Tail<br>Crobat (Jolly, Lum Berry): Sludge Bomb / Aerial Ace / Taunt / Protect<br>Muk (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Shadow Punch / Brick Break / Protect<br>Absol (Adamant, Scope Lens): Shadow Ball / Return / Rock Slide / Protect |
+| Grunt 2 (`TRAINER_TEAM_ROCKET_GRUNT_20`) | 7F | 73 | Weezing (Impish, Leftovers): Sludge Bomb / Will-O-Wisp / Pain Split / Protect<br>Nidoqueen (Naughty, Leftovers): Earthquake / Sludge Bomb / Ice Beam / Protect<br>Ursaring (Adamant, Lum Berry): Return / Brick Break / Rock Slide / Protect<br>Seviper (Naughty, Poison Barb): Sludge Bomb / Earthquake / Crunch / Flamethrower |
+| Grunt 3 (`TRAINER_TEAM_ROCKET_GRUNT_21`) | 7F | 74 | Granbull (Adamant, Leftovers): Return / Rock Slide / Thunder Wave / Protect<br>Houndoom (Timid, Flash Fire, Black Glasses): Flamethrower / Crunch / Will-O-Wisp / Protect<br>Zangoose (Jolly, Silk Scarf): Swords Dance / Return / Shadow Ball / Brick Break<br>Victreebel (Naughty, Leftovers): Sleep Powder / Sludge Bomb / Giga Drain / Protect |
+
 ## Rocket Hideout
 
-The Rocket Grunts are double battles at AI level 7, with 31 IVs, max happiness and purposeful EV spreads, listed in order of appearance (level +1 every three trainers). All moves are set explicitly and listed below. Giovanni is a single battle at AI level 10 using the MixMence Claydol TSS team.
+The Rocket Grunts are double battles at AI level 7, with 31 IVs, max happiness and purposeful EV spreads, listed in order of appearance (level +1 every three trainers). All moves are set explicitly and listed below. Giovanni is a double battle at AI level 10 using the MixMence Claydol TSS team.
 
 | Trainer | Level | Team (nature, [non-default ability,] item: moves) |
 |---------|-------|------|
