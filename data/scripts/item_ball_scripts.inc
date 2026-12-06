@@ -103,19 +103,19 @@ RocketHideout_B1F_EventScript_ItemHyperPotion::
 	end
 
 RocketHideout_B2F_EventScript_ItemXSpeed::
-	finditem ITEM_X_SPEED
+	finditem ITEM_BLACK_BELT
 	end
 
 RocketHideout_B2F_EventScript_ItemMoonStone::
-	finditem ITEM_MOON_STONE
+	finditem ITEM_BLUE_SCARF
 	end
 
 RocketHideout_B2F_EventScript_ItemTM12::
-	finditem ITEM_TM12
+	finditem ITEM_BRIGHT_POWDER
 	end
 
 RocketHideout_B2F_EventScript_ItemSuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_CHARCOAL
 	end
 
 RocketHideout_B3F_EventScript_ItemRareCandy::
@@ -123,39 +123,39 @@ RocketHideout_B3F_EventScript_ItemRareCandy::
 	end
 
 RocketHideout_B3F_EventScript_ItemTM21::
-	finditem ITEM_TM21
+	finditem ITEM_DRAGON_FANG
 	end
 
 RocketHideout_B4F_EventScript_ItemTM49::
-	finditem ITEM_TM49
+	finditem ITEM_HARD_STONE
 	end
 
 RocketHideout_B4F_EventScript_ItemMaxEther::
-	finditem ITEM_MAX_ETHER
+	finditem ITEM_EVERSTONE
 	end
 
 RocketHideout_B4F_EventScript_ItemCalcium::
-	finditem ITEM_CALCIUM
+	finditem ITEM_GREEN_SCARF
 	end
 
 PokemonTower_3F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_MAGNET
 	end
 
 PokemonTower_4F_EventScript_ItemElixir::
-	finditem ITEM_ELIXIR
+	finditem ITEM_MIRACLE_SEED
 	end
 
 PokemonTower_4F_EventScript_ItemAwakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_PINK_SCARF
 	end
 
 PokemonTower_4F_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_MYSTIC_WATER
 	end
 
 PokemonTower_5F_EventScript_ItemNugget::
-	finditem ITEM_NUGGET
+	finditem ITEM_POISON_BARB
 	end
 
 PokemonTower_6F_EventScript_ItemRareCandy::
@@ -163,7 +163,7 @@ PokemonTower_6F_EventScript_ItemRareCandy::
 	end
 
 PokemonTower_6F_EventScript_ItemXAccuracy::
-	finditem ITEM_X_ACCURACY
+	finditem ITEM_RED_SCARF
 	end
 
 Route12_EventScript_ItemTM48::
