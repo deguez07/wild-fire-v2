@@ -5390,7 +5390,10 @@ static void Cmd_getmoneyreward(void)
     {
         moneyReward = ComputeWhiteOutMoneyLoss();
     }
-    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 5, moneyReward);
+    // The text buffer only renders up to MAX_MONEY_DIGITS digits correctly
+    if (moneyReward > MAX_MONEY)
+        moneyReward = MAX_MONEY;
+    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, moneyReward);
     if (moneyReward)
         gBattlescriptCurrInstr += 5;
     else
@@ -7080,7 +7083,9 @@ static void Cmd_givepaydaymoney(void)
         u32 bonusMoney = gPaydayMoney * gBattleStruct->moneyMultiplier;
         AddMoney(&gSaveBlock1Ptr->money, bonusMoney);
 
-        PREPARE_HWORD_NUMBER_BUFFER(gBattleTextBuff1, 5, bonusMoney)
+        if (bonusMoney > MAX_MONEY)
+            bonusMoney = MAX_MONEY;
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, bonusMoney);
 
         BattleScriptPush(gBattlescriptCurrInstr + 1);
         gBattlescriptCurrInstr = BattleScript_PrintPayDayMoneyString;

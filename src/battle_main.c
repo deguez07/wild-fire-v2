@@ -456,7 +456,7 @@ const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] =
 // This is a factor in how much money you get for beating a trainer.
 const struct TrainerMoney gTrainerMoneyTable[] =
 {
-    {TRAINER_CLASS_LEADER, 25},
+    {TRAINER_CLASS_LEADER, 50},
     {TRAINER_CLASS_ELITE_FOUR, 25},
     {TRAINER_CLASS_PKMN_PROF, 25},
     {TRAINER_CLASS_RIVAL_EARLY, 10},
@@ -469,7 +469,7 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_PICNICKER, 5},
     {TRAINER_CLASS_SUPER_NERD, 6},
     {TRAINER_CLASS_FISHERMAN, 14},
-    {TRAINER_CLASS_TEAM_ROCKET, 8},
+    {TRAINER_CLASS_TEAM_ROCKET, 15},
     {TRAINER_CLASS_LASS, 4},
     {TRAINER_CLASS_BEAUTY, 18},
     {TRAINER_CLASS_BLACK_BELT, 6},
@@ -559,7 +559,7 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_OLD_COUPLE, 10},
     {TRAINER_CLASS_AQUA_ADMIN, 10},
     {TRAINER_CLASS_AQUA_LEADER, 20},
-    {TRAINER_CLASS_BOSS, 25},
+    {TRAINER_CLASS_BOSS, 50},
     { 0xFF, 5},
 };
 

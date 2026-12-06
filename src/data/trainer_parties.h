@@ -5702,7 +5702,7 @@ static const struct TrainerMonNoItemDefaultMoves sParty_ScientistIvan[] = {
 static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     {
         .iv = 255,
-        .lvl = 70,
+        .lvl = 71,
         .species = SPECIES_TYRANITAR,
         .heldItem = ITEM_LEFTOVERS,
         .moves = {MOVE_DRAGON_DANCE, MOVE_ROCK_SLIDE, MOVE_EARTHQUAKE, MOVE_HIDDEN_POWER},
@@ -5712,7 +5712,7 @@ static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     },
     {
         .iv = 255,
-        .lvl = 70,
+        .lvl = 71,
         .species = SPECIES_SKARMORY,
         .heldItem = ITEM_LEFTOVERS,
         .moves = {MOVE_SPIKES, MOVE_ROAR, MOVE_PROTECT, MOVE_DRILL_PECK},
@@ -5721,7 +5721,7 @@ static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     },
     {
         .iv = 255,
-        .lvl = 70,
+        .lvl = 71,
         .species = SPECIES_BLISSEY,
         .heldItem = ITEM_LEFTOVERS,
         .moves = {MOVE_THUNDERBOLT, MOVE_CALM_MIND, MOVE_ICE_BEAM, MOVE_SOFT_BOILED},
@@ -5730,7 +5730,7 @@ static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     },
     {
         .iv = 255,
-        .lvl = 70,
+        .lvl = 71,
         .species = SPECIES_METAGROSS,
         .heldItem = ITEM_LEFTOVERS,
         .moves = {MOVE_EXPLOSION, MOVE_PROTECT, MOVE_METEOR_MASH, MOVE_EARTHQUAKE},
@@ -5739,7 +5739,7 @@ static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     },
     {
         .iv = 255,
-        .lvl = 70,
+        .lvl = 71,
         .species = SPECIES_SALAMENCE,
         .heldItem = ITEM_LEFTOVERS,
         .moves = {MOVE_DRAGON_CLAW, MOVE_BRICK_BREAK, MOVE_HIDDEN_POWER, MOVE_FLAMETHROWER},
@@ -5749,7 +5749,7 @@ static const struct TrainerMonItemCustomMoves sParty_BossGiovanni[] = {
     },
     {
         .iv = 255,
-        .lvl = 70,
+        .lvl = 71,
         .species = SPECIES_CLAYDOL,
         .heldItem = ITEM_LEFTOVERS,
         .moves = {MOVE_EARTHQUAKE, MOVE_PSYCHIC, MOVE_EXPLOSION, MOVE_RAPID_SPIN},

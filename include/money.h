@@ -3,6 +3,9 @@
 
 #include "global.h"
 
+#define MAX_MONEY 999999
+#define MAX_MONEY_DIGITS 6
+
 u32 GetMoney(u32 *moneyPtr);
 void SetMoney(u32 *moneyPtr, u32 newValue);
 bool8 IsEnoughMoney(u32 *moneyPtr, u32 cost);

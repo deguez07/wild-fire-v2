@@ -3479,7 +3479,7 @@ const struct Trainer gTrainers[] = {
         .trainerName = _("GIOVANNI"),
         .items = {},
         .doubleBattle = FALSE,
-        .aiFlags = AI_LEVEL(7),
+        .aiFlags = AI_LEVEL(10),
         .party = ITEM_CUSTOM_MOVES(sParty_BossGiovanni),
     },
     [TRAINER_BOSS_GIOVANNI_2] = {
