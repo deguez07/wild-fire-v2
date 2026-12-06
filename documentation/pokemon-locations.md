@@ -213,16 +213,6 @@ Encounter rate: 21. The data is identical for FireRed and LeafGreen.
 | Growlithe | 47    | 25%          |
 | Ponyta    | 47    | 25%          |
 
-### Fishing
-
-Encounter rate: 20. The data is identical for FireRed and LeafGreen.
-
-| Rod       | Pokémon    | Level | Chance |
-|-----------|------------|-------|--------|
-| Old Rod   | Psyduck    | 49    | 100%   |
-| Good Rod  | Slowking   | 49    | 100%   |
-| Super Rod | Tentacruel | 49    | 100%   |
-
 ## Rock Tunnel 1F (`MAP_ROCK_TUNNEL_1F`)
 
 ### Grass (land encounters)

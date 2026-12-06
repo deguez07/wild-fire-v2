@@ -8,11 +8,12 @@ Capture rates come from the `gen3` database (`pokemons` table) and don't include
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 210
+Total missing: 213
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
 | 278 | Wingull | 190 |
+| 54 | Psyduck | 190 |
 | 17 | Pidgeotto | 120 |
 | 188 | Skiploom | 120 |
 | 192 | Sunflora | 120 |
@@ -60,7 +61,9 @@ Total missing: 210
 | 284 | Masquerain | 75 |
 | 317 | Swalot | 75 |
 | 362 | Glalie | 75 |
+| 199 | Slowking | 70 |
 | 185 | Sudowoodo | 65 |
+| 73 | Tentacruel | 60 |
 | 78 | Rapidash | 60 |
 | 82 | Magneton | 60 |
 | 101 | Electrode | 60 |
