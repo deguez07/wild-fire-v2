@@ -568,13 +568,18 @@ All are rematchable with the VS Seeker (see `sRematches` in `src/vs_seeker.c`); 
 
 ## Route 10
 
-Picnicker Heidi is a double battle at AI level 7, with 31 IVs (Hidden Power IVs where a type is set),
+The six trainers are double battles at AI level 7, with 31 IVs (Hidden Power IVs where a type is set),
 max happiness, and purposeful EV spreads. Rematches use the same team. All moves are set explicitly
 and listed below; Hidden Power type in parentheses.
 
 | Trainer | Level | Team (nature, [non-default ability,] item: moves) |
 |---------|-------|------|
 | Heidi (`TRAINER_PICNICKER_HEIDI`) | 52 | Clefable (Modest, Leftovers): Follow Me / Ice Beam / Fire Blast / Protect<br>Raichu (Timid, Salac Berry): Thunderbolt / Thunder Wave / Hidden Power (Ice) / Protect<br>Wigglytuff (Modest, Lum Berry): Hyper Voice / Shadow Ball / Ice Beam / Protect<br>Delcatty (Jolly, Silk Scarf): Helping Hand / Return / Thunder Wave / Protect |
+| Carol (`TRAINER_PICNICKER_CAROL`) | 57 | Pidgeot (Jolly, Lum Berry): Aerial Ace / Return / Quick Attack / Protect<br>Ninetales (Timid, Leftovers): Flamethrower / Heat Wave / Will-O-Wisp / Protect<br>Vileplume (Modest, Leftovers): Solar Beam / Sleep Powder / Sludge Bomb / Protect<br>Snorlax (Adamant, Leftovers): Return / Shadow Ball / Brick Break / Protect |
+| Herman (`TRAINER_POKEMANIAC_HERMAN`) | 57 | Kangaskhan (Jolly, Lum Berry): Fake Out / Return / Brick Break / Protect<br>Lapras (Modest, Leftovers): Surf / Ice Beam / Thunderbolt / Protect<br>Aerodactyl (Jolly, Salac Berry): Rock Slide / Earthquake / Aerial Ace / Protect<br>Slowking (Modest, Leftovers): Surf / Psychic / Fire Blast / Protect |
+| Mark (`TRAINER_POKEMANIAC_MARK`) | 57 | Dragonite (Adamant, Lum Berry): Dragon Claw / Fire Punch / Thunder Punch / Protect<br>Rhydon (Adamant, Leftovers): Earthquake / Rock Slide / Megahorn / Protect<br>Tyranitar (Naive, Leftovers): Rock Slide / Crunch / Flamethrower / Protect<br>Kabutops (Adamant, Salac Berry): Waterfall / Rock Slide / Aerial Ace / Protect |
+| Clark (`TRAINER_HIKER_CLARK`) | 57 | Golem (Adamant, Leftovers): Rock Slide / Earthquake / Explosion / Protect<br>Claydol (Modest, Leftovers): Psychic / Ice Beam / Earthquake / Protect<br>Machamp (Adamant, Lum Berry): Cross Chop / Rock Slide / Ice Punch / Protect<br>Steelix (Adamant, Leftovers): Earthquake / Rock Slide / Iron Tail / Protect |
+| Trent (`TRAINER_HIKER_TRENT`) | 57 | Hitmontop (Adamant, Lum Berry): Mach Punch / Rock Slide / Return / Protect<br>Aggron (Adamant, Leftovers): Iron Tail / Rock Slide / Earthquake / Protect<br>Hariyama (Adamant, Leftovers): Cross Chop / Rock Slide / Helping Hand / Protect<br>Marowak (Jolly, Thick Club): Earthquake / Rock Slide / Fire Blast / Protect |
 
 ## Route 11
 

@@ -7,6 +7,10 @@ Route10_Text_MarkDefeat::
     .string "Humph.\n"
     .string "I'm not angry!$"
 
+Route10_Text_MarkNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
 Route10_Text_MarkPostBattle::
     .string "I have more rare POKéMON at home!$"
 
@@ -17,6 +21,10 @@ Route10_Text_ClarkDefeat::
     .string "Ha-haha!\n"
     .string "Not laughing!\l"
     .string "Ha-hay fever! Haha-ha-choo!$"
+
+Route10_Text_ClarkNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
 
 Route10_Text_ClarkPostBattle::
     .string "Haha-ha-choo!\n"
@@ -30,6 +38,10 @@ Route10_Text_HermanIntro::
 Route10_Text_HermanDefeat::
     .string "Oh, no!\n"
     .string "My POKéMON!$"
+
+Route10_Text_HermanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
 
 Route10_Text_HermanPostBattle::
     .string "I don't like you.\n"
@@ -61,6 +73,10 @@ Route10_Text_TrentIntro::
 Route10_Text_TrentDefeat::
     .string "That cleared my head!$"
 
+Route10_Text_TrentNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
 Route10_Text_TrentPostBattle::
     .string "I feel bloated on mountain air!$"
 
@@ -71,6 +87,10 @@ Route10_Text_CarolIntro::
 Route10_Text_CarolDefeat::
     .string "I'm too tired.\n"
     .string "I wasn't up for it.$"
+
+Route10_Text_CarolNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
 
 Route10_Text_CarolPostBattle::
     .string "The POKéMON here in the mountains\n"
