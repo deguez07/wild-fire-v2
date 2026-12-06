@@ -29,6 +29,7 @@ CeladonCity_DepartmentStore_4F_Items::
 	.2byte ITEM_DEEP_SEA_SCALE
 	.2byte ITEM_DEEP_SEA_TOOTH
 	.2byte ITEM_DRAGON_SCALE
+	.2byte ITEM_DRAGON_FANG
 	.2byte ITEM_FIRE_STONE
 	.2byte ITEM_KINGS_ROCK
 	.2byte ITEM_LEAF_STONE

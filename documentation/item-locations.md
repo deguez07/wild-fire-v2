@@ -239,7 +239,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Cleanse Tag | Pokémon Tower 5F | Celadon City Game Corner Prize Room (coins) |
 | Deep Sea Scale | Route 9 | Celadon City Dept. Store 4F |
 | Deep Sea Tooth | Route 9 | Celadon City Dept. Store 4F |
-| Dragon Fang | Rocket Hideout B3F | — |
+| Dragon Fang | Rocket Hideout B3F | Celadon City Dept. Store 4F |
 | Exp. Share | — | — |
 | Everstone | Rocket Hideout B4F | Celadon City Game Corner Prize Room (coins) |
 | Focus Band | Mt. Moon 1F | Celadon City Game Corner Prize Room (coins) |
