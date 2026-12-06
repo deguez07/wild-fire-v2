@@ -75,7 +75,7 @@ Route12_NorthEntrance_2F_EventScript_PokerusChooseMon::
 	goto_if_eq VAR_RESULT, TRUE, Route12_NorthEntrance_2F_EventScript_PokerusCantInfectEgg
 	copyvar VAR_0x8007, VAR_0x8004
 	special InfectMonWithPokerus
-	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	bufferpartymonnick STR_VAR_2, VAR_0x8007
 	goto_if_eq VAR_RESULT, POKERUS_INFECT_ALREADY_HAD, Route12_NorthEntrance_2F_EventScript_PokerusAlreadyHad
 	goto_if_ne VAR_RESULT, POKERUS_INFECT_DONE, Route12_NorthEntrance_2F_EventScript_PokerusFailed
 	showmoneybox 0, 0

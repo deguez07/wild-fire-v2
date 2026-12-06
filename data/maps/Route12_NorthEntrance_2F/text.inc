@@ -72,13 +72,13 @@ Route12_NorthEntrance_2F_Text_PokerusPaidMoney::
 
 Route12_NorthEntrance_2F_Text_PokerusInfected::
     .string "All done!\p"
-    .string "{STR_VAR_1} is now infected with\n"
+    .string "{STR_VAR_2} is now infected with\n"
     .string "POKéRUS!\p"
     .string "Look for the POKéRUS icon in the\n"
     .string "party and the status screen.$"
 
 Route12_NorthEntrance_2F_Text_PokerusAlreadyHad::
-    .string "Hm? {STR_VAR_1} is already\n"
+    .string "Hm? {STR_VAR_2} is already\n"
     .string "infected, or has already had\l"
     .string "POKéRUS.\p"
     .string "It can't catch it again. Let's\n"
