@@ -2796,3 +2796,39 @@ void ChangeMonNature(void)
     else
         gSpecialVar_Result = NATURE_CHANGE_FAILED;
 }
+
+// Infects party mon VAR_0x8004 with a random POKéRUS strain.
+// Sets VAR_RESULT to POKERUS_INFECT_DONE, POKERUS_INFECT_ALREADY_HAD (the mon
+// is infected or already cured, so it can't catch it again) or POKERUS_INFECT_FAILED.
+void InfectMonWithPokerus(void)
+{
+    struct Pokemon *mon;
+    u8 strain;
+    u8 daysRemaining;
+    u8 pokerusValue;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+    {
+        gSpecialVar_Result = POKERUS_INFECT_FAILED;
+        return;
+    }
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+
+    if (GetMonData(mon, MON_DATA_POKERUS, NULL) != 0)
+    {
+        gSpecialVar_Result = POKERUS_INFECT_ALREADY_HAD;
+        return;
+    }
+
+    // Upper nibble is the strain (never 0), lower nibble is the days left
+    strain = (Random() % 15) + 1;
+    daysRemaining = (strain % 4) + 1;
+    pokerusValue = (strain << 4) | daysRemaining;
+    SetMonData(mon, MON_DATA_POKERUS, &pokerusValue);
+
+    if (GetMonData(mon, MON_DATA_POKERUS, NULL) == pokerusValue)
+        gSpecialVar_Result = POKERUS_INFECT_DONE;
+    else
+        gSpecialVar_Result = POKERUS_INFECT_FAILED;
+}

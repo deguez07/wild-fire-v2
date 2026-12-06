@@ -454,4 +454,5 @@ gSpecials::
 	def_special CreateEnemyEventMon
 	def_special SetMonHiddenPowerIVs
 	def_special ChangeMonNature
+	def_special InfectMonWithPokerus
 gSpecialsEnd::

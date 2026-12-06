@@ -94,6 +94,11 @@
 #define NATURE_CHANGE_ALREADY_HAS          1
 #define NATURE_CHANGE_FAILED               2
 
+// Results of the InfectMonWithPokerus special
+#define POKERUS_INFECT_DONE                0
+#define POKERUS_INFECT_ALREADY_HAD         1
+#define POKERUS_INFECT_FAILED              2
+
 // Std String Ids
 #define STDSTRING_COOL              0
 #define STDSTRING_BEAUTY            1
