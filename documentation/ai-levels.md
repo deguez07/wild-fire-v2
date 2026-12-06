@@ -356,7 +356,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Rematch of CUE_BALL_CAMRON | `TRAINER_CUE_BALL_CAMRON_2` | (VS Seeker) |
 | 5 | Rematch of CUE_BALL_COREY | `TRAINER_CUE_BALL_COREY_2` | (VS Seeker) |
 | 5 | Rematch of CUE_BALL_ISAIAH | `TRAINER_CUE_BALL_ISAIAH_2` | (VS Seeker) |
-| 5 | Rematch of FISHERMAN_ELLIOT | `TRAINER_FISHERMAN_ELLIOT_2` | (VS Seeker) |
 | 5 | Rematch of GAMER_RICH | `TRAINER_GAMER_RICH_2` | (VS Seeker) |
 | 5 | Rematch of HIKER_JEREMY | `TRAINER_HIKER_JEREMY_2` | (VS Seeker) |
 | 5 | Rematch of HIKER_TRENT | `TRAINER_HIKER_TRENT_2` | (VS Seeker) |
@@ -368,18 +367,12 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Rematch of PICNICKER_BECKY | `TRAINER_PICNICKER_BECKY_2` | (VS Seeker) |
 | 5 | Rematch of PICNICKER_BECKY | `TRAINER_PICNICKER_BECKY_3` | (VS Seeker) |
 | 5 | Rematch of PICNICKER_BECKY | `TRAINER_PICNICKER_BECKY_4` | (VS Seeker) |
-| 5 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_2` | (VS Seeker) |
-| 5 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_3` | (VS Seeker) |
-| 5 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_4` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_HERMAN | `TRAINER_POKEMANIAC_HERMAN_2` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_HERMAN | `TRAINER_POKEMANIAC_HERMAN_3` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_MARK | `TRAINER_POKEMANIAC_MARK_2` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_MARK | `TRAINER_POKEMANIAC_MARK_3` | (VS Seeker) |
-| 5 | Rematch of ROCKER_LUCA | `TRAINER_ROCKER_LUCA_2` | (VS Seeker) |
 | 5 | Rematch of SUPER_NERD_GLENN | `TRAINER_SUPER_NERD_GLENN_2` | (VS Seeker) |
 | 5 | Rematch of TWINS_ELI_ANNE | `TRAINER_TWINS_ELI_ANNE_2` | (VS Seeker) |
-| 5 | Rematch of YOUNG_COUPLE_GIA_JES | `TRAINER_YOUNG_COUPLE_GIA_JES_2` | (VS Seeker) |
-| 5 | Rematch of YOUNG_COUPLE_GIA_JES | `TRAINER_YOUNG_COUPLE_GIA_JES_3` | (VS Seeker) |
 | 5 | Trainer | `TRAINER_AROMA_LADY_NIKKI` | ThreeIsland_BondBridge |
 | 5 | Trainer | `TRAINER_AROMA_LADY_VIOLET` | ThreeIsland_BondBridge |
 | 5 | Trainer | `TRAINER_BIKER_GOON` | ThreeIsland |
@@ -516,13 +509,11 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_PERRY` | Route13 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_RAMIRO` | Route18 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_ROBERT` | Route13 |
-| 4 | Trainer | `TRAINER_BIRD_KEEPER_SEBASTIAN` | Route13 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_WILTON` | Route18 |
 | 4 | Trainer | `TRAINER_BUG_CATCHER_BRENT` | Route9 |
 | 4 | Trainer | `TRAINER_BUG_CATCHER_CONNER` | Route9 |
 | 4 | Trainer | `TRAINER_CAMPER_CHRIS` | Route9 |
 | 4 | Trainer | `TRAINER_CAMPER_DREW` | Route9 |
-| 4 | Trainer | `TRAINER_CAMPER_JUSTIN` | Route12 |
 | 4 | Trainer | `TRAINER_CHANNELER_ANGELICA` | PokemonTower_6F |
 | 4 | Trainer | `TRAINER_CHANNELER_CARLY` | PokemonTower_3F |
 | 4 | Trainer | `TRAINER_CHANNELER_EMILIA` | PokemonTower_6F |
@@ -545,11 +536,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_CUE_BALL_LUKE` | Route16 |
 | 4 | Trainer | `TRAINER_CUE_BALL_RAUL` | Route17 |
 | 4 | Trainer | `TRAINER_CUE_BALL_ZEEK` | Route17 |
-| 4 | Trainer | `TRAINER_FISHERMAN_ANDREW` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_CHIP` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_ELLIOT` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_HANK` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_NED` | Route12 |
 | 4 | Trainer | `TRAINER_GAMER_RICH` | Route8 |
 | 4 | Trainer | `TRAINER_GAMER_STAN` | Route8 |
 | 4 | Trainer | `TRAINER_HIKER_ALAN` | Route9 |
@@ -569,7 +555,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_LASS_MEGAN` | Route8 |
 | 4 | Trainer | `TRAINER_LASS_PAIGE` | Route8 |
 | 4 | Trainer | `TRAINER_PICNICKER_ALICIA` | Route9 |
-| 4 | Trainer | `TRAINER_PICNICKER_ALMA` | Route13 |
 | 4 | Trainer | `TRAINER_PICNICKER_ARIANA` | RockTunnel_1F |
 | 4 | Trainer | `TRAINER_PICNICKER_BECKY` | Route15 |
 | 4 | Trainer | `TRAINER_PICNICKER_CAITLIN` | Route9 |
@@ -582,8 +567,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_PICNICKER_LEAH` | RockTunnel_1F |
 | 4 | Trainer | `TRAINER_PICNICKER_MARTHA` | RockTunnel_B1F |
 | 4 | Trainer | `TRAINER_PICNICKER_SOFIA` | RockTunnel_B1F |
-| 4 | Trainer | `TRAINER_PICNICKER_SUSIE` | Route13 |
-| 4 | Trainer | `TRAINER_PICNICKER_VALERIE` | Route13 |
 | 4 | Trainer | `TRAINER_PICNICKER_YAZMIN` | Route15 |
 | 4 | Trainer | `TRAINER_POKEMANIAC_ASHTON` | RockTunnel_1F |
 | 4 | Trainer | `TRAINER_POKEMANIAC_COOPER` | RockTunnel_B1F |
@@ -591,7 +574,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_POKEMANIAC_MARK` | Route10 |
 | 4 | Trainer | `TRAINER_POKEMANIAC_STEVE` | RockTunnel_B1F |
 | 4 | Trainer | `TRAINER_POKEMANIAC_WINSTON` | RockTunnel_B1F |
-| 4 | Trainer | `TRAINER_ROCKER_LUCA` | Route12 |
 | 4 | Trainer | `TRAINER_SCIENTIST_BEAU` | SilphCo_5F |
 | 4 | Trainer | `TRAINER_SCIENTIST_CONNOR` | SilphCo_2F |
 | 4 | Trainer | `TRAINER_SCIENTIST_ED` | SilphCo_9F |
@@ -641,7 +623,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_TEAM_ROCKET_GRUNT_9` | RocketHideout_B1F |
 | 4 | Trainer | `TRAINER_TWINS_ELI_ANNE` | Route8 |
 | 4 | Trainer | `TRAINER_TWINS_KIRI_JAN` | Route14 |
-| 4 | Trainer | `TRAINER_YOUNG_COUPLE_GIA_JES` | Route12 |
 | 4 | Trainer | `TRAINER_YOUNG_COUPLE_LEA_JED` | Route16 |
 | 3 | Gym trainer | `TRAINER_CAMPER_LIAM` | PewterCity_Gym |
 | 3 | Trainer | `TRAINER_BUG_CATCHER_CALE` | Route24 |
@@ -714,6 +695,25 @@ the AI's own guess, made from what it has seen before you choose.
 | 3 | Trainer | `TRAINER_YOUNGSTER_TIMMY` | Route24 |
 | 3 | Trainer | `TRAINER_YOUNGSTER_TYLER` | SSAnne_1F_Room2 |
 | 3 | Trainer | `TRAINER_YOUNGSTER_YASU` | Route11 |
+| 3 | Rematch of FISHERMAN_ELLIOT | `TRAINER_FISHERMAN_ELLIOT_2` | (VS Seeker) |
+| 3 | Rematch of ROCKER_LUCA | `TRAINER_ROCKER_LUCA_2` | (VS Seeker) |
+| 3 | Rematch of BEAUTY_GIA | `TRAINER_BEAUTY_GIA_2` | (VS Seeker) |
+| 3 | Rematch of BEAUTY_GIA | `TRAINER_BEAUTY_GIA_3` | (VS Seeker) |
+| 3 | Trainer | `TRAINER_CAMPER_JUSTIN` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_ANDREW` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_CHIP` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_ELLIOT` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_HANK` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_NED` | Route12 |
+| 3 | Trainer | `TRAINER_ROCKER_LUCA` | Route12 |
+| 3 | Trainer | `TRAINER_BEAUTY_GIA` | Route12 |
+| 3 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_2` | (VS Seeker) |
+| 3 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_3` | (VS Seeker) |
+| 3 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_4` | (VS Seeker) |
+| 3 | Trainer | `TRAINER_BIRD_KEEPER_SEBASTIAN` | Route13 |
+| 3 | Trainer | `TRAINER_PICNICKER_ALMA` | Route13 |
+| 3 | Trainer | `TRAINER_PICNICKER_SUSIE` | Route13 |
+| 3 | Trainer | `TRAINER_PICNICKER_VALERIE` | Route13 |
 | 2 | Trainer | `TRAINER_BUG_CATCHER_ANTHONY` | ViridianForest |
 | 2 | Trainer | `TRAINER_BUG_CATCHER_CHARLIE` | ViridianForest |
 | 2 | Trainer | `TRAINER_BUG_CATCHER_DOUG` | ViridianForest |

@@ -489,7 +489,7 @@
 #define TRAINER_GENTLEMAN_LAMAR                  483
 #define TRAINER_TWINS_ELI_ANNE                   484
 #define TRAINER_COOL_COUPLE_RAY_TYRA             485
-#define TRAINER_YOUNG_COUPLE_GIA_JES             486
+#define TRAINER_BEAUTY_GIA             486
 #define TRAINER_TWINS_KIRI_JAN                   487
 #define TRAINER_CRUSH_KIN_RON_MYA                488
 #define TRAINER_YOUNG_COUPLE_LEA_JED             489
@@ -709,8 +709,8 @@
 #define TRAINER_PAINTER_RAYNA_2                  703
 #define TRAINER_YOUNGSTER_DESTIN_2               704
 #define TRAINER_PKMN_BREEDER_ALIZE_2             705
-#define TRAINER_YOUNG_COUPLE_GIA_JES_2           706
-#define TRAINER_YOUNG_COUPLE_GIA_JES_3           707
+#define TRAINER_BEAUTY_GIA_2           706
+#define TRAINER_BEAUTY_GIA_3           707
 #define TRAINER_BIRD_KEEPER_MILO_2               708
 #define TRAINER_BIRD_KEEPER_CHAZ_2               709
 #define TRAINER_BIRD_KEEPER_HAROLD_2             710

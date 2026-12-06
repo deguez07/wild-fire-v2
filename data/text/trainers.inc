@@ -268,14 +268,9 @@ Route12_Text_AndrewRematchIntro::
 	.string "You'll never know unless you beat\n"
 	.string "me!$"
 
-Route12_Text_JesRematchIntro::
-	.string "JES: I'll win here today and\n"
-	.string "propose to my GIA.$"
-
 Route12_Text_GiaRematchIntro::
-	.string "GIA: Hey, JES…\n"
-	.string "I've been waiting a long time now.\p"
-	.string "If we win today, I'll marry you!$"
+	.string "GIA: Back for more?\p"
+	.string "My RAICHU are stronger now!$"
 
 Route13_Text_SebastianRematchIntro::
 	.string "My bird POKéMON remember you!$"
