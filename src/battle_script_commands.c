@@ -3118,6 +3118,40 @@ static void Cmd_jumpiftype(void)
         gBattlescriptCurrInstr += 7;
 }
 
+// EVs take effect immediately: after a party mon gains EVs, recalculate its
+// stats and, if it is on the field, copy them into its battle struct and
+// redraw its healthbox. A transformed mon keeps its copied stats; only its
+// HP and max HP (which Transform doesn't copy) are refreshed.
+static void ApplyEVGainToStats(u8 monId)
+{
+    struct Pokemon *mon = &gPlayerParty[monId];
+    u8 battler;
+
+    CalculateMonStats(mon);
+
+    for (battler = B_POSITION_PLAYER_LEFT; battler < MAX_BATTLERS_COUNT; battler += 2)
+    {
+        if (battler != B_POSITION_PLAYER_LEFT && !(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+            break;
+        if (gBattlerPartyIndexes[battler] != monId
+         || (gAbsentBattlerFlags & gBitTable[battler])
+         || gBattleMons[battler].hp == 0)
+            continue;
+
+        gBattleMons[battler].hp = GetMonData(mon, MON_DATA_HP);
+        gBattleMons[battler].maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+        if (!(gBattleMons[battler].status2 & STATUS2_TRANSFORMED))
+        {
+            gBattleMons[battler].attack = GetMonData(mon, MON_DATA_ATK);
+            gBattleMons[battler].defense = GetMonData(mon, MON_DATA_DEF);
+            gBattleMons[battler].speed = GetMonData(mon, MON_DATA_SPEED);
+            gBattleMons[battler].spAttack = GetMonData(mon, MON_DATA_SPATK);
+            gBattleMons[battler].spDefense = GetMonData(mon, MON_DATA_SPDEF);
+        }
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_ALL);
+    }
+}
+
 static void Cmd_getexp(void)
 {
     u16 item;
@@ -3219,6 +3253,13 @@ static void Cmd_getexp(void)
             }
             else if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_LEVEL) == MAX_LEVEL)
             {
+                // No exp at level 100, but EVs are still gained (and applied at once).
+                // Only mons that took part earn EVs; neither Exp. Share shares them.
+                if ((gBattleStruct->sentInPokes & 1) && GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HP))
+                {
+                    MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
+                    ApplyEVGainToStats(gBattleStruct->expGetterMonId);
+                }
                 *(&gBattleStruct->sentInPokes) >>= 1;
                 gBattleScripting.getexpState = 5;
                 gBattleMoveDamage = 0; // used for exp
@@ -3288,7 +3329,12 @@ static void Cmd_getexp(void)
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 5, gBattleMoveDamage);
 
                     PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
-                    MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
+                    // Only mons that took part earn EVs; neither Exp. Share shares them.
+                    if (gBattleStruct->sentInPokes & 1)
+                    {
+                        MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
+                        ApplyEVGainToStats(gBattleStruct->expGetterMonId);
+                    }
                 }
                 gBattleStruct->sentInPokes >>= 1;
                 gBattleScripting.getexpState++;
