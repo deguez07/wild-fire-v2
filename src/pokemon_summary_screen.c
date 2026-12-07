@@ -89,6 +89,8 @@ static void PokeSum_Setup_SetVBlankCallback(void);
 static void PokeSum_FinishSetup(void);
 static void BufferMonInfo(void);
 static void BufferMonSkills(void);
+static void BufferMonSkillsStatStrings(void);
+static void PokeSum_SetSkillsStatsDisplayMode(u8 mode);
 static void BufferMonMoves(void);
 static u8 StatusToAilment(u32 status);
 static void BufferMonMoveI(u8);
@@ -173,7 +175,7 @@ struct PokemonSummaryScreenData
         u8 ALIGNED(4) genderSymbolStrBuf[3];
         u8 ALIGNED(4) levelStrBuf[7];
         u8 ALIGNED(4) curHpStrBuf[9];
-        u8 ALIGNED(4) statValueStrBufs[5][5];
+        u8 ALIGNED(4) statValueStrBufs[5][6]; // fits "29/31"
 
         u8 ALIGNED(4) moveCurPpStrBufs[5][11];
         u8 ALIGNED(4) moveMaxPpStrBufs[5][11];
@@ -242,6 +244,14 @@ struct PokemonSummaryScreenData
 
     u8 ALIGNED(4) lastPageFlipDirection; /* 0x3300 */
     u8 ALIGNED(4) unk3304; /* 0x3304 */
+    u8 ALIGNED(4) statsDisplayMode;
+};
+
+enum
+{
+    PSS_STATS_DISPLAY_STATS,
+    PSS_STATS_DISPLAY_IVS,
+    PSS_STATS_DISPLAY_EVS,
 };
 
 struct Struct203B144
@@ -1190,6 +1200,20 @@ static void Task_InputHandler_Info(u8 taskId)
                     sMonSummaryScreen->curPageIndex++;
                     sMonSummaryScreen->state3270 = PSS_STATE3270_FLIPPAGES;
                 }
+                else if (sMonSummaryScreen->curPageIndex == PSS_PAGE_SKILLS)
+                {
+                    PokeSum_SetSkillsStatsDisplayMode(PSS_STATS_DISPLAY_STATS);
+                }
+                return;
+            }
+            else if (JOY_NEW(SELECT_BUTTON) && sMonSummaryScreen->curPageIndex == PSS_PAGE_SKILLS)
+            {
+                PokeSum_SetSkillsStatsDisplayMode(PSS_STATS_DISPLAY_IVS);
+                return;
+            }
+            else if (JOY_NEW(START_BUTTON) && sMonSummaryScreen->curPageIndex == PSS_PAGE_SKILLS)
+            {
+                PokeSum_SetSkillsStatsDisplayMode(PSS_STATS_DISPLAY_EVS);
                 return;
             }
             else if (JOY_NEW(B_BUTTON))
@@ -2148,16 +2172,62 @@ static void BufferMonInfo(void)
 #define GetNumberRightAlign63(x) (63 - StringLength((x)) * 6)
 #define GetNumberRightAlign27(x) (27 - StringLength((x)) * 6)
 
-static void BufferMonSkills(void)
+static const u8 sSkillsIvDataIds[] =
+{
+    MON_DATA_HP_IV, MON_DATA_ATK_IV, MON_DATA_DEF_IV, MON_DATA_SPATK_IV, MON_DATA_SPDEF_IV, MON_DATA_SPEED_IV
+};
+
+static const u8 sSkillsEvDataIds[] =
+{
+    MON_DATA_HP_EV, MON_DATA_ATK_EV, MON_DATA_DEF_EV, MON_DATA_SPATK_EV, MON_DATA_SPDEF_EV, MON_DATA_SPEED_EV
+};
+
+// Formats an IV as "29/31" or an EV as a plain number.
+static void BufferSkillsIvOrEvString(u8 *dest, u8 dataId)
+{
+    u8 tempStr[4];
+    u16 value = GetMonData(&sMonSummaryScreen->currentMon, dataId);
+
+    if (sMonSummaryScreen->statsDisplayMode == PSS_STATS_DISPLAY_IVS)
+    {
+        ConvertIntToDecimalStringN(dest, value, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(dest, gText_Slash);
+        ConvertIntToDecimalStringN(tempStr, MAX_PER_STAT_IVS, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(dest, tempStr);
+    }
+    else
+    {
+        ConvertIntToDecimalStringN(dest, value, STR_CONV_MODE_LEFT_ALIGN, 3);
+    }
+}
+
+// Fills the HP/stat strings on the skills page according to statsDisplayMode
+// (A: stats, SELECT: IVs, START: EVs).
+static void BufferMonSkillsStatStrings(void)
 {
     u8 tempStr[20];
-    u8 level;
-    u16 type;
-    u16 species;
     u16 hp;
     u16 statValue;
-    u32 exp;
-    u32 expToNextLevel;
+
+    if (sMonSummaryScreen->statsDisplayMode != PSS_STATS_DISPLAY_STATS)
+    {
+        const u8 *dataIds = (sMonSummaryScreen->statsDisplayMode == PSS_STATS_DISPLAY_IVS) ? sSkillsIvDataIds : sSkillsEvDataIds;
+
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.curHpStrBuf, dataIds[0]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_ATK], dataIds[1]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_DEF], dataIds[2]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPA], dataIds[3]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPD], dataIds[4]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE], dataIds[5]);
+
+        sMonSkillsPrinterXpos->curHpStr = GetNumberRightAlign63(sMonSummaryScreen->summary.curHpStrBuf);
+        sMonSkillsPrinterXpos->atkStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_ATK]);
+        sMonSkillsPrinterXpos->defStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_DEF]);
+        sMonSkillsPrinterXpos->spAStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPA]);
+        sMonSkillsPrinterXpos->spDStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPD]);
+        sMonSkillsPrinterXpos->speStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE]);
+        return;
+    }
 
     hp = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_HP);
     ConvertIntToDecimalStringN(sMonSummaryScreen->summary.curHpStrBuf, hp, STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -2213,6 +2283,30 @@ static void BufferMonSkills(void)
         ConvertIntToDecimalStringN(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE], statValue, STR_CONV_MODE_LEFT_ALIGN, 3);
         sMonSkillsPrinterXpos->speStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE]);
     }
+}
+
+// Redraws the skills page HP/stat column as stats, IVs or EVs.
+static void PokeSum_SetSkillsStatsDisplayMode(u8 mode)
+{
+    if (sMonSummaryScreen->statsDisplayMode == mode || sMonSummaryScreen->isEgg)
+        return;
+
+    PlaySE(SE_SELECT);
+    sMonSummaryScreen->statsDisplayMode = mode;
+    BufferMonSkillsStatStrings();
+    PokeSum_PrintRightPaneText();
+    CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], 2);
+}
+
+static void BufferMonSkills(void)
+{
+    u8 level;
+    u16 type;
+    u16 species;
+    u32 exp;
+    u32 expToNextLevel;
+
+    BufferMonSkillsStatStrings();
 
     exp = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_EXP);
     ConvertIntToDecimalStringN(sMonSummaryScreen->summary.expPointsStrBuf, exp, STR_CONV_MODE_LEFT_ALIGN, 7);
