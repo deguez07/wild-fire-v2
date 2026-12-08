@@ -19,6 +19,7 @@
 #include "battle_script_commands.h"
 #include "reshow_battle_screen.h"
 #include "constants/battle_anim.h"
+#include "constants/battle_move_effects.h"
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
@@ -1425,14 +1426,28 @@ static void MoveSelectionDisplayPpNumber(void)
 static void MoveSelectionDisplayMoveType(void)
 {
     u8 *txtPtr;
+    u8 type;
     struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+    u16 move = moveInfo->moves[gMoveSelectionCursor[gActiveBattler]];
+
+    // Hidden Power shows the type the battler's IVs give it, as Cmd_hiddenpowercalc does.
+    if (gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+    {
+        struct BattlePokemon *mon = &gBattleMons[gActiveBattler];
+        type = GetHiddenPowerTypeFromIVs(mon->hpIV, mon->attackIV, mon->defenseIV,
+                                         mon->speedIV, mon->spAttackIV, mon->spDefenseIV);
+    }
+    else
+    {
+        type = gBattleMoves[move].type;
+    }
 
     txtPtr = StringCopy(gDisplayedStringBattle, gText_MoveInterfaceType);
     *txtPtr++ = EXT_CTRL_CODE_BEGIN;
     *txtPtr++ = 6;
     *txtPtr++ = 1;
     txtPtr = StringCopy(txtPtr, gText_MoveInterfaceDynamicColors);
-    StringCopy(txtPtr, gTypeNames[gBattleMoves[moveInfo->moves[gMoveSelectionCursor[gActiveBattler]]].type]);
+    StringCopy(txtPtr, gTypeNames[type]);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MOVE_TYPE);
 }
 

@@ -2162,6 +2162,76 @@ void CalculateMonStats(struct Pokemon *mon)
     SetMonData(mon, MON_DATA_HP, &currentHP);
 }
 
+// Hidden Power's type and power from the six IVs, by the same formula as
+// Cmd_hiddenpowercalc.
+u8 GetHiddenPowerTypeFromIVs(u8 hp, u8 atk, u8 def, u8 speed, u8 spAtk, u8 spDef)
+{
+    s32 typeBits, type;
+
+    typeBits = ((hp & 1) << 0)
+             | ((atk & 1) << 1)
+             | ((def & 1) << 2)
+             | ((speed & 1) << 3)
+             | ((spAtk & 1) << 4)
+             | ((spDef & 1) << 5);
+
+    // Skips Normal (+ 1) and ??? (the increment below).
+    type = ((NUMBER_OF_MON_TYPES - 3) * typeBits) / 63 + 1;
+    if (type >= TYPE_MYSTERY)
+        type++;
+    return type;
+}
+
+u8 GetHiddenPowerPowerFromIVs(u8 hp, u8 atk, u8 def, u8 speed, u8 spAtk, u8 spDef)
+{
+    s32 powerBits;
+
+    powerBits = ((hp & 2) >> 1)
+              | ((atk & 2) << 0)
+              | ((def & 2) << 1)
+              | ((speed & 2) << 2)
+              | ((spAtk & 2) << 3)
+              | ((spDef & 2) << 4);
+
+    return (40 * powerBits) / 63 + 30;
+}
+
+u8 GetMonHiddenPowerType(struct Pokemon *mon)
+{
+    return GetHiddenPowerTypeFromIVs(GetMonData(mon, MON_DATA_HP_IV),
+                                     GetMonData(mon, MON_DATA_ATK_IV),
+                                     GetMonData(mon, MON_DATA_DEF_IV),
+                                     GetMonData(mon, MON_DATA_SPEED_IV),
+                                     GetMonData(mon, MON_DATA_SPATK_IV),
+                                     GetMonData(mon, MON_DATA_SPDEF_IV));
+}
+
+u8 GetMonHiddenPowerPower(struct Pokemon *mon)
+{
+    return GetHiddenPowerPowerFromIVs(GetMonData(mon, MON_DATA_HP_IV),
+                                      GetMonData(mon, MON_DATA_ATK_IV),
+                                      GetMonData(mon, MON_DATA_DEF_IV),
+                                      GetMonData(mon, MON_DATA_SPEED_IV),
+                                      GetMonData(mon, MON_DATA_SPATK_IV),
+                                      GetMonData(mon, MON_DATA_SPDEF_IV));
+}
+
+// The type and power a menu shows for a move of this mon: Hidden Power's
+// depend on the mon's IVs, every other move's on gBattleMoves.
+u8 GetMonMoveDisplayType(struct Pokemon *mon, u16 move)
+{
+    if (gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+        return GetMonHiddenPowerType(mon);
+    return gBattleMoves[move].type;
+}
+
+u8 GetMonMoveDisplayPower(struct Pokemon *mon, u16 move)
+{
+    if (gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+        return GetMonHiddenPowerPower(mon);
+    return gBattleMoves[move].power;
+}
+
 // IV spreads for each Hidden Power type. Every IV is 30 or 31, so Hidden Power
 // always has 70 base power. Each spread has as many 31s as the type allows;
 // when two spreads tie, Attack gets the 30.
