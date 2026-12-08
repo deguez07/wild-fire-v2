@@ -223,27 +223,27 @@ SafariZone_West_EventScript_ItemMaxRevive::
 	end
 
 SilphCo_3F_EventScript_ItemHyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_SHARP_BEAK
 	end
 
 SilphCo_4F_EventScript_ItemMaxRevive::
-	finditem ITEM_MAX_REVIVE
+	finditem ITEM_SOFT_SAND
 	end
 
 SilphCo_4F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_SOUL_DEW
 	end
 
 SilphCo_4F_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+	finditem ITEM_SILVER_POWDER
 	end
 
 SilphCo_5F_EventScript_ItemProtein::
-	finditem ITEM_PROTEIN
+	finditem ITEM_TWISTED_SPOON
 	end
 
 SilphCo_5F_EventScript_ItemTM01::
-	finditem ITEM_TM01
+	finditem ITEM_WHITE_HERB
 	end
 
 SilphCo_5F_EventScript_ItemCardKey::
@@ -255,7 +255,7 @@ SilphCo_6F_EventScript_ItemHPUp::
 	end
 
 SilphCo_6F_EventScript_ItemXSpecial::
-	finditem ITEM_X_SPECIAL
+	finditem ITEM_YELLOW_SCARF
 	end
 
 SilphCo_7F_EventScript_ItemCalcium::
@@ -271,7 +271,7 @@ SilphCo_10F_EventScript_ItemCarbos::
 	end
 
 SilphCo_10F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM24
 	end
 
 SilphCo_10F_EventScript_ItemRareCandy::
@@ -667,5 +667,5 @@ SevenIsland_SevaultCanyon_House_EventScript_ItemLuckyPunch::
 	end
 
 SilphCo_4F_EventScript_ItemTM41::
-	finditem ITEM_TM41
+	finditem ITEM_SPELL_TAG
 	end
