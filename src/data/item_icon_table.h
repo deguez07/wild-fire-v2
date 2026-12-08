@@ -406,6 +406,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_KYOGRE_BOAT]    = {gItemIcon_KyogreBoat, gItemIconPalette_KyogreBoat},
     [ITEM_IRON_GLOVES]    = {gItemIcon_IronGloves, gItemIconPalette_IronGloves},
     [ITEM_AQUA_ASCENDER]  = {gItemIcon_AquaAscender, gItemIconPalette_AquaAscender},
+    [ITEM_EXP_BOOSTER]    = {gItemIcon_ExpBooster, gItemIconPalette_ExpBooster},
     // Return to field arrow
     [ITEMS_COUNT]         = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

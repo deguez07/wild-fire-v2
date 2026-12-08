@@ -455,4 +455,7 @@ gSpecials::
 	def_special SetMonHiddenPowerIVs
 	def_special ChangeMonNature
 	def_special InfectMonWithPokerus
+	def_special ChooseMonForAbilityChange
+	def_special BufferMonAbilityChange
+	def_special ChangeMonAbility
 gSpecialsEnd::

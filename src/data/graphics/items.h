@@ -423,6 +423,8 @@ const u32 gItemIconPalette_IronGloves[] = INCBIN_U32("graphics/items/icon_palett
 
 const u32 gItemIcon_AquaAscender[] = INCBIN_U32("graphics/items/icons/aqua_ascender.4bpp.lz");
 const u32 gItemIconPalette_AquaAscender[] = INCBIN_U32("graphics/items/icon_palettes/aqua_ascender.gbapal.lz");
+const u32 gItemIcon_ExpBooster[] = INCBIN_U32("graphics/items/icons/exp_booster.4bpp.lz");
+const u32 gItemIconPalette_ExpBooster[] = INCBIN_U32("graphics/items/icon_palettes/exp_booster.gbapal.lz");
 
 const u32 gItemIcon_QuickClaw[] = INCBIN_U32("graphics/items/icons/quick_claw.4bpp.lz");
 const u32 gItemIconPalette_QuickClaw[] = INCBIN_U32("graphics/items/icon_palettes/quick_claw.gbapal.lz");

@@ -71,7 +71,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Fame Checker | Cerulean City (gift) | — |
 | Gold Teeth | Safari Zone West | — |
 | Good Rod | Viridian City House (gift) | — |
-| Itemfinder | — | — |
+| Itemfinder | Route 16 North Entrance 2F (gift) | — |
 | Lift Key | Rocket Hideout B4F (gift) | — |
 | Meteorite | One Island Pokémon Center 1F (gift) | — |
 | MysticTicket | Mystery Gift event | — |
@@ -229,7 +229,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 
 | Item | Overworld locations | Buying locations |
 |------|---------------------|------------------|
-| Amulet Coin | Route 16 North Entrance 2F (gift)<br>Viridian Forest | Celadon City Game Corner Prize Room (coins) |
+| Amulet Coin | Viridian Forest | Celadon City Game Corner Prize Room (coins) |
 | Black Belt | Rocket Hideout B2F | Celadon City Game Corner Prize Room (coins) |
 | Black Glasses | Rocket Hideout B3F | Celadon City Game Corner Prize Room (coins) |
 | Blue Scarf | Rocket Hideout B2F | — |
@@ -312,6 +312,7 @@ Items obtainable in Wild Fire that the Serebii list does not cover (vitamins, ex
 | Kyogre Boat | Safari Zone Secret House (gift) | — |
 | Iron Gloves | One Island Kindle Road Ember Spa (gift) | — |
 | Aqua Ascender | Four Island Icefall Cave 1F | — |
+| Exp. Booster | Route 15 West Entrance 2F (gift) | — |
 
 ## TMs
 

@@ -2832,3 +2832,51 @@ void InfectMonWithPokerus(void)
     else
         gSpecialVar_Result = POKERUS_INFECT_FAILED;
 }
+
+// TRUE if the species has a second, different ability the mon could switch to
+bool8 CanMonChangeAbility(struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FALSE;
+
+    return gSpeciesInfo[species].abilities[1] != ABILITY_NONE
+        && gSpeciesInfo[species].abilities[1] != gSpeciesInfo[species].abilities[0];
+}
+
+// Buffers party mon VAR_0x8004's nickname in STR_VAR_1, its current ability in
+// STR_VAR_2 and the ability it would change to in STR_VAR_3.
+void BufferMonAbilityChange(void)
+{
+    struct Pokemon *mon;
+    u16 species;
+    u8 abilityNum;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gAbilityNames[GetAbilityBySpecies(species, abilityNum)]);
+    StringCopy(gStringVar3, gAbilityNames[GetAbilityBySpecies(species, !abilityNum)]);
+}
+
+// Switches party mon VAR_0x8004 to its species' other ability
+void ChangeMonAbility(void)
+{
+    struct Pokemon *mon;
+    u8 abilityNum;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    if (!CanMonChangeAbility(mon))
+        return;
+
+    abilityNum = !GetMonData(mon, MON_DATA_ABILITY_NUM);
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+}

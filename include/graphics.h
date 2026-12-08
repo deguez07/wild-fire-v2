@@ -3083,6 +3083,8 @@ extern const u32 gItemIcon_IronGloves[];
 extern const u32 gItemIconPalette_IronGloves[];
 extern const u32 gItemIcon_AquaAscender[];
 extern const u32 gItemIconPalette_AquaAscender[];
+extern const u32 gItemIcon_ExpBooster[];
+extern const u32 gItemIconPalette_ExpBooster[];
 extern const u32 gItemIcon_QuickClaw[];
 extern const u32 gItemIconPalette_QuickClaw[];
 extern const u32 gItemIcon_SootheBell[];

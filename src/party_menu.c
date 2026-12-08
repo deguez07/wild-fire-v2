@@ -14,6 +14,7 @@
 #include "evolution_scene.h"
 #include "field_effect.h"
 #include "field_player_avatar.h"
+#include "field_specials.h"
 #include "field_fadetransition.h"
 #include "field_weather.h"
 #include "fieldmap.h"
@@ -189,6 +190,7 @@ static void PartyPaletteBufferCopy(u8 offset);
 static void DisplayPartyPokemonDataForMultiBattle(u8 slot);
 static void DisplayPartyPokemonDataForChooseMultiple(u8 slot);
 static bool8 DisplayPartyPokemonDataForMoveTutorOrEvolutionItem(u8 slot);
+static void DisplayPartyPokemonDescriptionData(u8 slot, u8 stringId);
 static void DisplayPartyPokemonData(u8 slot);
 static void DisplayPartyPokemonDataForWirelessMinigame(u8 slot);
 static void LoadPartyBoxPalette(struct PartyMenuBox *menuBox, u8 palFlags);
@@ -760,6 +762,8 @@ static void RenderPartyMenuBox(u8 slot)
                 DisplayPartyPokemonDataForChooseMultiple(slot);
             else if (gPartyMenu.menuType == PARTY_MENU_TYPE_MINIGAME)
                 DisplayPartyPokemonDataForWirelessMinigame(slot);
+            else if (gPartyMenu.menuType == PARTY_MENU_TYPE_ABILITY_CHANGE && !CanMonChangeAbility(&gPlayerParty[slot]))
+                DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_NO_USE);
             else if (!DisplayPartyPokemonDataForMoveTutorOrEvolutionItem(slot))
                 DisplayPartyPokemonData(slot);
             if (gPartyMenu.menuType == PARTY_MENU_TYPE_MULTI_SHOWCASE)
@@ -1194,6 +1198,11 @@ static void HandleChooseMonSelection(u8 taskId, s8 *slotPtr)
             SwitchSelectedMons(taskId);
             break;
         case PARTY_ACTION_CHOOSE_AND_CLOSE:
+            if (gPartyMenu.menuType == PARTY_MENU_TYPE_ABILITY_CHANGE && !CanMonChangeAbility(&gPlayerParty[*slotPtr]))
+            {
+                PlaySE(SE_FAILURE);
+                break;
+            }
             PlaySE(SE_SELECT);
             gSpecialVar_0x8004 = *slotPtr;
             if (gPartyMenu.menuType == PARTY_MENU_TYPE_MOVE_RELEARNER)

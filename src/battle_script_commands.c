@@ -3292,6 +3292,9 @@ static void Cmd_getexp(void)
 
                     if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
                         gBattleMoveDamage = (gBattleMoveDamage * 150) / 100;
+                    // Exp. Booster key item in the bag doubles all exp
+                    if (CheckBagHasItem(ITEM_EXP_BOOSTER, 1) && !(gBattleTypeFlags & BATTLE_TYPE_POKEDUDE))
+                        gBattleMoveDamage *= 2;
                     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                         gBattleMoveDamage = (gBattleMoveDamage * 150) / 100;
                     if (IsTradedMon(&gPlayerParty[gBattleStruct->expGetterMonId])
