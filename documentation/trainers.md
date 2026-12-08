@@ -964,15 +964,20 @@ All five are rematchable with the VS Seeker using the same team. All moves are s
 
 ## Saffron City Gym
 
-The seven trainers other than Sabrina are single battles at AI level 5 and level 80, with their original species and default moves.
-Sabrina is a double battle at AI level 10 (level 82) and uses three legendaries (Jirachi, Celebi, Mew), with Mew as the ace in the last slot.
-31 IVs, max happiness, purposeful EV spreads. All moves are set explicitly; Hidden Power type in parentheses.
+All eight are double battles. The seven trainers other than Sabrina are AI level 7, level 80, with 4 Pokémon each.
+Sabrina is AI level 10 (level 82), has 6 Pokémon and uses three legendaries (Jirachi, Celebi, Mew), with Mew as the ace in the last slot.
+31 IVs (Hidden Power IVs where a type is set), max happiness, purposeful EV spreads. All moves are set explicitly; Hidden Power type in parentheses.
 
 | Trainer | Level | Team (nature, item: moves) |
 |---------|-------|------|
 | Sabrina (`TRAINER_LEADER_SABRINA`) | 82 | Alakazam (Timid, Twisted Spoon): Psychic / Shadow Ball / Hidden Power (Fire) / Protect<br>Jirachi (Modest, Leftovers): Psychic / Thunderbolt / Helping Hand / Protect<br>Celebi (Modest, Sitrus Berry): Psychic / Giga Drain / Recover / Protect<br>Gengar (Timid, Salac Berry): Shadow Ball / Thunderbolt / Hypnosis / Protect<br>Espeon (Timid, Focus Band): Psychic / Shadow Ball / Calm Mind / Protect<br>Mew (Timid, Lum Berry): Psychic / Fire Blast / Ice Beam / Protect |
-| Johan, Tyron, Cameron, Preston (Psychics) | 80 | Default parties, level raised |
-| Amanda, Stacy, Tasha (Channelers) | 80 | Default parties, level raised |
+| Johan (`TRAINER_PSYCHIC_JOHAN`) | 80 | Mr. Mime (Calm, Leftovers): Fake Out / Follow Me / Psychic / Protect<br>Alakazam (Timid, Twisted Spoon): Psychic / Ice Punch / Fire Punch / Protect<br>Slowking (Modest, Own Tempo, Lum Berry): Surf / Psychic / Ice Beam / Protect<br>Exeggutor (Modest, Sitrus Berry): Psychic / Giga Drain / Sleep Powder / Protect |
+| Tyron (`TRAINER_PSYCHIC_TYRON`) | 80 | Medicham (Jolly, Lum Berry): Fake Out / Brick Break / Rock Slide / Protect<br>Gardevoir (Timid, Leftovers): Psychic / Thunderbolt / Will-O-Wisp / Protect<br>Starmie (Timid, Natural Cure, Mystic Water): Surf / Thunderbolt / Ice Beam / Protect<br>Grumpig (Modest, Sitrus Berry): Psychic / Icy Wind / Calm Mind / Protect |
+| Cameron (`TRAINER_PSYCHIC_CAMERON`) | 80 | Claydol (Adamant, Leftovers): Earthquake / Psychic / Rock Slide / Protect<br>Xatu (Timid, Lum Berry): Psychic / Drill Peck / Thunder Wave / Protect<br>Slowbro (Modest, Own Tempo, Sitrus Berry): Surf / Psychic / Ice Beam / Protect<br>Girafarig (Timid, Twisted Spoon): Psychic / Thunderbolt / Crunch / Protect |
+| Preston (`TRAINER_PSYCHIC_PRESTON`) | 80 | Jynx (Timid, Never Melt Ice): Fake Out / Ice Beam / Psychic / Lovely Kiss<br>Hypno (Calm, Leftovers): Psychic / Thunder Wave / Reflect / Protect<br>Starmie (Timid, Natural Cure, Petaya Berry): Surf / Psychic / Thunderbolt / Protect<br>Metagross (Adamant, Choice Band): Meteor Mash / Earthquake / Rock Slide / Explosion |
+| Amanda (`TRAINER_CHANNELER_AMANDA`) | 80 | Sableye (Adamant, Leftovers): Fake Out / Shadow Ball / Helping Hand / Recover<br>Gengar (Timid, Spell Tag): Thunderbolt / Ice Punch / Will-O-Wisp / Protect<br>Dusclops (Adamant, Sitrus Berry): Shadow Ball / Rock Slide / Will-O-Wisp / Protect<br>Misdreavus (Timid, Lum Berry): Psychic / Thunderbolt / Calm Mind / Protect |
+| Stacy (`TRAINER_CHANNELER_STACY`) | 80 | Crobat (Jolly, Lum Berry): Sludge Bomb / Aerial Ace / Taunt / Protect<br>Banette (Adamant, Spell Tag): Shadow Ball / Helping Hand / Will-O-Wisp / Protect<br>Umbreon (Calm, Leftovers): Faint Attack / Helping Hand / Moonlight / Protect<br>Gengar (Timid, Salac Berry): Psychic / Thunderbolt / Giga Drain / Protect |
+| Tasha (`TRAINER_CHANNELER_TASHA`) | 80 | Ninetales (Timid, Charcoal): Heat Wave / Will-O-Wisp / Hypnosis / Protect<br>Dusclops (Impish, Leftovers): Shadow Ball / Ice Beam / Pain Split / Protect<br>Shedinja (Adamant, Lum Berry): Shadow Ball / Silver Wind / Aerial Ace / Protect<br>Misdreavus (Timid, Sitrus Berry): Shadow Ball / Thunderbolt / Psychic / Protect |
 
 ## Celadon City Gym
 
@@ -1200,7 +1205,17 @@ Double battle at AI level 10 (the last party slot, Starmie, is the ace), 31 IVs 
 
 ## Fuchsia City Gym
 
-Gym trainers (Phil, Edgar, Kirk, Shawn, Kayden, Nate) keep their original teams, singles and AI, with every Pokémon raised to level 82.
+The six gym trainers are double battles at AI level 7, level 82, with 4 Pokémon each, 31 IVs, max happiness and purposeful EV spreads.
+Rematches reuse the same team. All moves are set explicitly.
+
+| Trainer | Level | Team (nature, [non-default ability,] item: moves) |
+|---------|-------|------|
+| Phil (`TRAINER_TAMER_PHIL`) | 82 | Arbok (Adamant, Lum Berry): Sludge Bomb / Rock Slide / Glare / Protect<br>Salamence (Naive, Dragon Fang): Dragon Claw / Flamethrower / Rock Slide / Protect<br>Sandslash (Adamant, Soft Sand): Earthquake / Rock Slide / Swords Dance / Protect<br>Ursaring (Adamant, Silk Scarf): Return / Brick Break / Rock Slide / Protect |
+| Edgar (`TRAINER_TAMER_EDGAR`) | 82 | Kangaskhan (Jolly, Silk Scarf): Fake Out / Return / Shadow Ball / Protect<br>Arcanine (Timid, Charcoal): Flamethrower / Extreme Speed / Helping Hand / Protect<br>Nidoking (Jolly, Lum Berry): Earthquake / Sludge Bomb / Megahorn / Protect<br>Flygon (Jolly, Leftovers): Earthquake / Rock Slide / Dragon Claw / Protect |
+| Kirk (`TRAINER_JUGGLER_KIRK`) | 82 | Electrode (Timid, Lum Berry): Thunderbolt / Thunder Wave / Taunt / Protect<br>Hypno (Calm, Leftovers): Psychic / Hypnosis / Reflect / Protect<br>Weezing (Modest, Sitrus Berry): Sludge Bomb / Flamethrower / Will-O-Wisp / Protect<br>Alakazam (Timid, Twisted Spoon): Psychic / Ice Punch / Thunder Punch / Protect |
+| Shawn (`TRAINER_JUGGLER_SHAWN`) | 82 | Xatu (Timid, Lum Berry): Psychic / Drill Peck / Thunder Wave / Protect<br>Muk (Adamant, Sticky Hold, Leftovers): Sludge Bomb / Brick Break / Shadow Punch / Protect<br>Chimecho (Calm, Sitrus Berry): Psychic / Icy Wind / Light Screen / Protect<br>Exeggutor (Modest, Petaya Berry): Psychic / Giga Drain / Sleep Powder / Protect |
+| Kayden (`TRAINER_JUGGLER_KAYDEN`) | 82 | Lunatone (Modest, Twisted Spoon): Psychic / Ice Beam / Hypnosis / Protect<br>Solrock (Adamant, Hard Stone): Rock Slide / Earthquake / Explosion / Protect<br>Slowbro (Modest, Own Tempo, Leftovers): Surf / Psychic / Ice Beam / Protect<br>Hypno (Calm, Lum Berry): Psychic / Fire Punch / Thunder Punch / Protect |
+| Nate (`TRAINER_JUGGLER_NATE`) | 82 | Mr. Mime (Calm, Leftovers): Fake Out / Follow Me / Psychic / Protect<br>Gengar (Timid, Spell Tag): Thunderbolt / Ice Punch / Will-O-Wisp / Protect<br>Claydol (Adamant, Soft Sand): Earthquake / Psychic / Rock Slide / Protect<br>Slowking (Modest, Own Tempo, Sitrus Berry): Surf / Psychic / Flamethrower / Protect |
 
 ### Koga (`TRAINER_LEADER_KOGA`) - level 84
 

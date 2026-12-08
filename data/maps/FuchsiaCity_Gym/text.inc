@@ -157,3 +157,27 @@ FuchsiaCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+
+FuchsiaCity_Gym_Text_PhilNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_EdgarNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_KirkNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_ShawnNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_KaydenNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_NateNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

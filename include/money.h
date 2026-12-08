@@ -3,8 +3,8 @@
 
 #include "global.h"
 
-#define MAX_MONEY 999999
-#define MAX_MONEY_DIGITS 6
+#define MAX_MONEY 9999999
+#define MAX_MONEY_DIGITS 7
 
 u32 GetMoney(u32 *moneyPtr);
 void SetMoney(u32 *moneyPtr, u32 newValue);

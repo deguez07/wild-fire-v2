@@ -74,9 +74,9 @@ void PrintMoneyAmountInMoneyBox(u8 windowId, int amount, u8 speed)
     u8 *txtPtr;
     s32 strLength;
 
-    ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 6);
+    ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
 
-    strLength = 6 - StringLength(gStringVar1);
+    strLength = MAX_MONEY_DIGITS - StringLength(gStringVar1);
     txtPtr = gStringVar4;
 
     while (strLength-- != 0)
@@ -91,12 +91,13 @@ void PrintMoneyAmount(u8 windowId, u8 x, u8 y, int amount, u8 speed)
     u8 *txtPtr;
     s32 strLength;
 
-    ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, 6);
+    ConvertIntToDecimalStringN(gStringVar1, amount, STR_CONV_MODE_LEFT_ALIGN, MAX_MONEY_DIGITS);
 
+    // Prices are padded to 6 characters to keep the original menu layouts
     strLength = 6 - StringLength(gStringVar1);
     txtPtr = gStringVar4;
 
-    while (strLength-- != 0)
+    while (strLength-- > 0)
         *(txtPtr++) = 0;
 
     StringExpandPlaceholders(txtPtr, gText_PokedollarVar1);
