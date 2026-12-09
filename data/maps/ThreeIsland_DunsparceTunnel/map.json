@@ -182,7 +182,7 @@
       "elevation": 0,
       "item": "ITEM_NUGGET",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_DUNSPARCE_TUNNEL_NUGGET",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     }
   ]

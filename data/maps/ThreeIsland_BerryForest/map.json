@@ -273,9 +273,9 @@
       "x": 31,
       "y": 25,
       "elevation": 3,
-      "item": "ITEM_RAZZ_BERRY",
+      "item": "ITEM_LIECHI_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAZZ_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -283,9 +283,9 @@
       "x": 15,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_BLUK_BERRY",
+      "item": "ITEM_LANSAT_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -293,9 +293,9 @@
       "x": 25,
       "y": 24,
       "elevation": 3,
-      "item": "ITEM_NANAB_BERRY",
+      "item": "ITEM_POMEG_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_NANAB_BERRY",
-      "quantity": 1,
+      "quantity": 100,
       "underfoot": false
     },
     {
@@ -303,9 +303,9 @@
       "x": 11,
       "y": 24,
       "elevation": 3,
-      "item": "ITEM_WEPEAR_BERRY",
+      "item": "ITEM_HONDEW_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY",
-      "quantity": 1,
+      "quantity": 100,
       "underfoot": false
     },
     {
@@ -313,9 +313,9 @@
       "x": 37,
       "y": 18,
       "elevation": 3,
-      "item": "ITEM_ORAN_BERRY",
+      "item": "ITEM_GANLON_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -323,9 +323,9 @@
       "x": 14,
       "y": 23,
       "elevation": 3,
-      "item": "ITEM_CHERI_BERRY",
+      "item": "ITEM_KELPSY_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY",
-      "quantity": 1,
+      "quantity": 100,
       "underfoot": false
     },
     {
@@ -333,9 +333,9 @@
       "x": 47,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_CHESTO_BERRY",
+      "item": "ITEM_PETAYA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -343,9 +343,9 @@
       "x": 7,
       "y": 30,
       "elevation": 3,
-      "item": "ITEM_PECHA_BERRY",
+      "item": "ITEM_TAMATO_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY",
-      "quantity": 1,
+      "quantity": 100,
       "underfoot": false
     },
     {
@@ -353,9 +353,9 @@
       "x": 16,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_RAWST_BERRY",
+      "item": "ITEM_APICOT_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -363,9 +363,9 @@
       "x": 25,
       "y": 6,
       "elevation": 3,
-      "item": "ITEM_ASPEAR_BERRY",
+      "item": "ITEM_LEPPA_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -373,9 +373,9 @@
       "x": 46,
       "y": 32,
       "elevation": 3,
-      "item": "ITEM_PERSIM_BERRY",
+      "item": "ITEM_LUM_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -383,9 +383,9 @@
       "x": 43,
       "y": 16,
       "elevation": 3,
-      "item": "ITEM_PINAP_BERRY",
+      "item": "ITEM_SALAC_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -393,9 +393,9 @@
       "x": 8,
       "y": 5,
       "elevation": 3,
-      "item": "ITEM_LUM_BERRY",
+      "item": "ITEM_SITRUS_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_LUM_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     }
   ]
