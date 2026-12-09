@@ -16,6 +16,10 @@ ViridianCity_Gym_Text_GiovanniDefeat::
     .string "As proof, here is the EARTHBADGE!\n"
     .string "{PAUSE_MUSIC}{PLAY_BGM}{MUS_OBTAIN_BADGE}{PAUSE 0xFE}{PAUSE 0x56}{RESUME_MUSIC}$"
 
+ViridianCity_Gym_Text_GiovanniNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
 ViridianCity_Gym_Text_GiovanniPostBattle::
     .string "Having lost in this fashion, \n"
     .string "I can't face my followers.\l"
@@ -169,3 +173,34 @@ ViridianCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+ViridianCity_Gym_Text_JasonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_ColeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_AtsushiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_KiyoNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_TakashiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_SamuelNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_YujiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ViridianCity_Gym_Text_WarrenNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

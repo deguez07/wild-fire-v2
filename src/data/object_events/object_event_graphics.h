@@ -127,6 +127,7 @@ const u16 gObjectEventPic_Registeel[] = INCBIN_U16("graphics/object_events/pics/
 const u16 gObjectEventPic_Jirachi[] = INCBIN_U16("graphics/object_events/pics/pokemon/jirachi.4bpp");
 const u16 gObjectEventPic_Latios[] = INCBIN_U16("graphics/object_events/pics/pokemon/latios.4bpp");
 const u16 gObjectEventPic_Latias[] = INCBIN_U16("graphics/object_events/pics/pokemon/latias.4bpp");
+const u16 gObjectEventPic_Regirock[] = INCBIN_U16("graphics/object_events/pics/pokemon/regirock.4bpp");
 const u16 gObjectEventPic_Mewtwo[] = INCBIN_U16("graphics/object_events/pics/pokemon/mewtwo.4bpp");
 const u16 gObjectEventPic_Mew[] = INCBIN_U16("graphics/object_events/pics/pokemon/mew.4bpp");
 const u16 gObjectEventPic_Entei[] = INCBIN_U16("graphics/object_events/pics/pokemon/entei.4bpp");

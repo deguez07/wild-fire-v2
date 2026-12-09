@@ -1564,6 +1564,18 @@ static const struct SpriteFrameImage sPicTable_Latias[] = {
     overworld_frame(gObjectEventPic_Latias, 4, 4, 1),
 };
 
+static const struct SpriteFrameImage sPicTable_Regirock[] = {
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Regirock, 4, 4, 0),
+};
+
 static const struct SpriteFrameImage sPicTable_DeoxysD[] = {
     overworld_frame(gObjectEventPic_DeoxysD, 4, 4, 0),
     overworld_frame(gObjectEventPic_DeoxysD, 4, 4, 0),
@@ -1685,15 +1697,15 @@ static const struct SpriteFrameImage sPicTable_HoOh[] = {
 };
 
 static const struct SpriteFrameImage sPicTable_Celebi[] = {
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
-    overworld_frame(gObjectEventPic_Celebi, 2, 2, 0),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 0),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 1),
+    overworld_frame(gObjectEventPic_Celebi, 4, 4, 1),
 };
 
 static const struct SpriteFrameImage sPicTable_Cubone[] = {

@@ -383,6 +383,8 @@ void StartLegendaryBattle(void)
     case SPECIES_ENTEI:
     case SPECIES_LATIOS:
     case SPECIES_LATIAS:
+    case SPECIES_CELEBI:
+    case SPECIES_REGIROCK:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_LEGEND);
         break;
     default:

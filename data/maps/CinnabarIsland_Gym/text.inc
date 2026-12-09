@@ -13,6 +13,10 @@ CinnabarIsland_Gym_Text_BlaineDefeat::
     .string "Not even ashes remain!\p"
     .string "You have earned the VOLCANOBADGE.$"
 
+CinnabarIsland_Gym_Text_BlaineNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "face my flames!$"
+
 CinnabarIsland_Gym_Text_FireBlastIsUltimateFireMove::
     .string "FIRE BLAST is the ultimate fire\n"
     .string "technique.\p"
@@ -189,3 +193,30 @@ CinnabarIsland_Gym_Text_SorryBadCall::
     .string "Sorry!\n"
     .string "Bad call!$"
 
+CinnabarIsland_Gym_Text_ErikNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CinnabarIsland_Gym_Text_AveryNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CinnabarIsland_Gym_Text_DerekNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CinnabarIsland_Gym_Text_ZacNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CinnabarIsland_Gym_Text_QuinnNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CinnabarIsland_Gym_Text_RamonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+CinnabarIsland_Gym_Text_DustyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

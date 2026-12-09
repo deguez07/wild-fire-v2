@@ -1,10 +1,62 @@
 ThreeIsland_BerryForest_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, ThreeIsland_BerryForest_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, ThreeIsland_BerryForest_OnTransition
 	.byte 0
+
+ThreeIsland_BerryForest_OnResume::
+	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, ThreeIsland_BerryForest_EventScript_TryRemoveStaticMon
+	end
+
+ThreeIsland_BerryForest_EventScript_TryRemoveStaticMon::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_Return
+	removeobject VAR_LAST_TALKED
+	return
 
 ThreeIsland_BerryForest_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_THREE_ISLAND_BERRY_FOREST
 	setescapewarp MAP_THREE_ISLAND_BOND_BRIDGE, 12, 6
+	call_if_unset FLAG_FOUGHT_CELEBI, ThreeIsland_BerryForest_EventScript_ShowCelebi
+	end
+
+ThreeIsland_BerryForest_EventScript_ShowCelebi::
+	clearflag FLAG_HIDE_CELEBI
+	return
+
+ThreeIsland_BerryForest_EventScript_Celebi::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	setwildbattle SPECIES_CELEBI, 85
+	waitse
+	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
+	message Text_Gyaoo
+	waitmessage
+	waitmoncry
+	delay 10
+	playbgm MUS_ENCOUNTER_GYM_LEADER, 0
+	waitbuttonpress
+	setflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	special StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, ThreeIsland_BerryForest_EventScript_DefeatedCelebi
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, ThreeIsland_BerryForest_EventScript_RanFromCelebi
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, ThreeIsland_BerryForest_EventScript_RanFromCelebi
+	setflag FLAG_FOUGHT_CELEBI
+	release
+	end
+
+ThreeIsland_BerryForest_EventScript_DefeatedCelebi::
+	setflag FLAG_FOUGHT_CELEBI
+	goto EventScript_RemoveStaticMon
+	end
+
+ThreeIsland_BerryForest_EventScript_RanFromCelebi::
+	setvar VAR_0x8004, SPECIES_CELEBI
+	goto EventScript_MonFlewAway
 	end
 
 ThreeIsland_BerryForest_EventScript_Lostelle::

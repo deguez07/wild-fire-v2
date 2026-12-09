@@ -145,3 +145,14 @@ MtEmber_Exterior_Text_JocelynPostBattle::
     .string "The way you battle, it reminds me\n"
     .string "of the guy who dumped me…$"
 
+MtEmber_Exterior_Text_LoganNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+MtEmber_Exterior_Text_BethNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+MtEmber_Exterior_Text_JocelynNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

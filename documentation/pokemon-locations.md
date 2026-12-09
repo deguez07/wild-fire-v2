@@ -1139,6 +1139,45 @@ Encounter rate: 20. The data is identical for FireRed and LeafGreen.
 | Good Rod  | Whiscash | 88    | 100%   |
 | Super Rod | Wooper   | 88    | 100%   |
 
+## Victory Road 1F (`MAP_VICTORY_ROAD_1F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Ampharos | 92    | 25%          |
+| Stantler | 92    | 25%          |
+| Smeargle | 92    | 25%          |
+| Pupitar  | 92    | 25%          |
+
+## Victory Road 2F (`MAP_VICTORY_ROAD_2F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Gardevoir | 92    | 25%          |
+| Slaking   | 92    | 25%          |
+| Exploud   | 92    | 25%          |
+| Sableye   | 92    | 25%          |
+
+## Victory Road 3F (`MAP_VICTORY_ROAD_3F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Manectric | 92    | 25%          |
+| Shelgon   | 92    | 25%          |
+| Ditto     | 92    | 25%          |
+| Blissey   | 92    | 25%          |
+
 ## Power Plant (`MAP_POWER_PLANT`)
 
 ### Grass (land encounters)

@@ -212,10 +212,10 @@
 #define FLAG_FOUGHT_LATIOS 0x0C2
 #define FLAG_HIDE_LATIAS 0x0C3
 #define FLAG_FOUGHT_LATIAS 0x0C4
-#define FLAG_0x0C5               0x0C5
-#define FLAG_0x0C6               0x0C6
-#define FLAG_0x0C7               0x0C7
-#define FLAG_0x0C8               0x0C8
+#define FLAG_HIDE_CELEBI 0x0C5
+#define FLAG_FOUGHT_CELEBI 0x0C6
+#define FLAG_HIDE_REGIROCK 0x0C7
+#define FLAG_FOUGHT_REGIROCK 0x0C8
 #define FLAG_0x0C9               0x0C9
 #define FLAG_0x0CA               0x0CA
 #define FLAG_0x0CB               0x0CB

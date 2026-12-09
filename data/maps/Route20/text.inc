@@ -118,3 +118,43 @@ Route20_Text_MistyTrainsHere::
     .string "are common sights in these parts.\p"
     .string "They say that MISTY of the\n"
     .string "CERULEAN GYM trains here.$"
+
+Route20_Text_BarryNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_DeanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_DarrinNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_TiffanyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_NoraNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_MelissaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_ShirleyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_RogerNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_MissyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route20_Text_IreneNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

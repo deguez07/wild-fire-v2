@@ -4,32 +4,12 @@ ThreeIsland_DunsparceTunnel_MapScripts::
 
 ThreeIsland_DunsparceTunnel_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_THREE_ISLAND_DUNSPARCE_TUNNEL
-	call_if_set FLAG_POSTGAME_UNLOCKED, ThreeIsland_DunsparceTunnel_EventScript_SetLayoutDugOut
-	call_if_unset FLAG_POSTGAME_UNLOCKED, ThreeIsland_DunsparceTunnel_EventScript_MoveProspectorToWall
 	end
-
-ThreeIsland_DunsparceTunnel_EventScript_SetLayoutDugOut::
-	setmaplayoutindex LAYOUT_THREE_ISLAND_DUNSPARCE_TUNNEL_DUG_OUT
-	return
-
-ThreeIsland_DunsparceTunnel_EventScript_MoveProspectorToWall::
-	setobjectxyperm LOCALID_PROSPECTOR, 6, 3
-	setobjectmovementtype LOCALID_PROSPECTOR, MOVEMENT_TYPE_FACE_RIGHT
-	return
 
 ThreeIsland_DunsparceTunnel_EventScript_Prospector::
 	lock
 	faceplayer
 	goto_if_set FLAG_GOT_NUGGET_FROM_DUNSPARCE_TUNNEL, ThreeIsland_DunsparceTunnel_EventScript_ProspectorAlreadyGaveNugget
-	goto_if_set FLAG_POSTGAME_UNLOCKED, ThreeIsland_DunsparceTunnel_EventScript_ProspectorStruckGold
-	msgbox ThreeIsland_DunsparceTunnel_Text_ProspectingForGold
-	closemessage
-	applymovement LOCALID_PROSPECTOR, Common_Movement_FaceOriginalDirection
-	waitmovement 0
-	release
-	end
-
-ThreeIsland_DunsparceTunnel_EventScript_ProspectorStruckGold::
 	msgbox ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou
 	giveitem ITEM_NUGGET
 	goto_if_eq VAR_RESULT, FALSE, ThreeIsland_DunsparceTunnel_EventScript_NoRoomForNugget

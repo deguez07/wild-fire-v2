@@ -1,16 +1,8 @@
-ThreeIsland_DunsparceTunnel_Text_ProspectingForGold::
-    .string "Hey, there!\n"
-    .string "How's it going?\p"
-    .string "What am I doing here, you ask?\n"
-    .string "Why, I'm prospecting for gold!\p"
-    .string "When I strike it rich, I'm buying\n"
-    .string "a house in KANTO.$"
-
 ThreeIsland_DunsparceTunnel_Text_StruckGoldThisIsForYou::
     .string "Hey, there! How's it going?\n"
     .string "Did you hear? I've struck gold!\p"
-    .string "You remembered that I was\n"
-    .string "prospecting, didn't you?\p"
+    .string "I dug this whole tunnel looking\n"
+    .string "for it, and it finally paid off!\p"
     .string "You can't begin to imagine just\n"
     .string "how happy I am.\p"
     .string "So, I'll show you!\n"

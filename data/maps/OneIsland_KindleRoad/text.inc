@@ -162,3 +162,46 @@ OneIsland_KindleRoad_Text_EmberSpaSign::
     .string "Light the Fire in Your Heart!\n"
     .string "EMBER SPA$"
 
+OneIsland_KindleRoad_Text_MariaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_AbigailNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_FinnNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_GarrettNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_TommyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_SharonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_TanyaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_SheaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_HughNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_BryceNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+OneIsland_KindleRoad_Text_ClaireNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
