@@ -919,6 +919,226 @@ Encounter rate: 10. The data is identical for FireRed and LeafGreen.
 | Good Rod  | Vaporeon  | 85    | 100%   |
 | Super Rod | Lapras    | 85    | 100%   |
 
+## One Island Treasure Beach (`MAP_ONE_ISLAND_TREASURE_BEACH`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Scyther  | 86    | 25%          |
+| Mr. Mime | 86    | 25%          |
+| Pinsir   | 86    | 25%          |
+| Tauros   | 86    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Flygon  | 86    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Feraligatr | 86    | 100%   |
+| Good Rod  | Blastoise  | 86    | 100%   |
+| Super Rod | Swampert   | 86    | 100%   |
+
+## One Island Kindle Road (`MAP_ONE_ISLAND_KINDLE_ROAD`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Cacturne   | 87    | 25%          |
+| Vileplume  | 87    | 25%          |
+| Machamp    | 87    | 25%          |
+| Victreebel | 87    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Altaria | 87    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Gyarados | 87    | 100%   |
+| Good Rod  | Milotic  | 87    | 100%   |
+| Super Rod | Starmie  | 87    | 100%   |
+
+## Mt. Ember Exterior (`MAP_MT_EMBER_EXTERIOR`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Golem     | 88    | 25%          |
+| Onix      | 88    | 25%          |
+| Aipom     | 88    | 25%          |
+| Heracross | 88    | 25%          |
+
+## Mt. Ember Summit Path 1F (`MAP_MT_EMBER_SUMMIT_PATH_1F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Ninetales  | 88    | 25%          |
+| Arcanine   | 88    | 25%          |
+| Rapidash   | 88    | 25%          |
+| Charmeleon | 88    | 25%          |
+
+## Mt. Ember Summit Path 2F (`MAP_MT_EMBER_SUMMIT_PATH_2F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Magmar     | 88    | 25%          |
+| Flareon    | 88    | 25%          |
+| Quilava    | 88    | 25%          |
+| Typhlosion | 88    | 25%          |
+
+## Mt. Ember Summit Path 3F (`MAP_MT_EMBER_SUMMIT_PATH_3F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Houndoom  | 88    | 25%          |
+| Combusken | 88    | 25%          |
+| Blaziken  | 88    | 25%          |
+| Metang    | 88    | 25%          |
+
+## Two Island Cape Brink (`MAP_TWO_ISLAND_CAPE_BRINK`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Exeggutor  | 88    | 25%          |
+| Hitmonlee  | 88    | 25%          |
+| Hitmonchan | 88    | 25%          |
+| Hitmontop  | 88    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Skarmory | 88    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Dragonair | 88    | 100%   |
+| Good Rod  | Slowpoke  | 88    | 100%   |
+| Super Rod | Slowking  | 88    | 100%   |
+
+## Three Island Port (`MAP_THREE_ISLAND_PORT`)
+
+### Grass (land encounters)
+
+Encounter rate: 1. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Tyranitar | 90    | 25%          |
+| Aggron    | 90    | 25%          |
+| Salamence | 90    | 25%          |
+| Scizor    | 90    | 25%          |
+
+## Three Island Bond Bridge (`MAP_THREE_ISLAND_BOND_BRIDGE`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Bayleef   | 89    | 25%          |
+| Meganium  | 89    | 25%          |
+| Bellossom | 89    | 25%          |
+| Grovyle   | 89    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Lunatone | 89    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Kingdra  | 89    | 100%   |
+| Good Rod  | Huntail  | 89    | 100%   |
+| Super Rod | Gorebyss | 89    | 100%   |
+
+## Three Island Berry Forest (`MAP_THREE_ISLAND_BERRY_FOREST`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Sceptile | 88    | 25%          |
+| Shiftry  | 88    | 25%          |
+| Clefable | 88    | 25%          |
+| Mawile   | 88    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Solrock | 88    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Lanturn  | 88    | 100%   |
+| Good Rod  | Whiscash | 88    | 100%   |
+| Super Rod | Wooper   | 88    | 100%   |
+
 ## Power Plant (`MAP_POWER_PLANT`)
 
 ### Grass (land encounters)
