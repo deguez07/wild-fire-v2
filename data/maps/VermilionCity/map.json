@@ -210,6 +210,27 @@
       "elevation": 0,
       "dest_map": "MAP_VERMILION_CITY_GYM",
       "dest_warp_id": "1"
+    },
+    {
+      "x": 12,
+      "y": 35,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_EXTERIOR",
+      "dest_warp_id": "5"
+    },
+    {
+      "x": 13,
+      "y": 35,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_EXTERIOR",
+      "dest_warp_id": "6"
+    },
+    {
+      "x": 14,
+      "y": 35,
+      "elevation": 3,
+      "dest_map": "MAP_SSANNE_EXTERIOR",
+      "dest_warp_id": "7"
     }
   ],
   "coord_events": [

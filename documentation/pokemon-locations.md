@@ -647,3 +647,15 @@ Encounter rate: 10. The data is identical for FireRed and LeafGreen. Surfing (wa
 | Old Rod   | Sealeo  | 69    | 100%   |
 | Good Rod  | Starmie | 69    | 100%   |
 | Super Rod | Corsola | 69    | 100%   |
+
+## S.S. Anne Exterior (`MAP_SSANNE_EXTERIOR`)
+
+### Fishing
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen. Surfing (water) encounters are not listed.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Slowking   | 45    | 100%   |
+| Good Rod  | Milotic    | 45    | 100%   |
+| Super Rod | Tentacruel | 45    | 100%   |

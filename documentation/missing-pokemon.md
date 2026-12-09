@@ -2,13 +2,13 @@
 
 Pokémon that are not yet obtainable in the wild, meaning they don't appear in [`pokemon-locations.md`](pokemon-locations.md). Sorted by capture rate, highest first.
 
-Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 7, Route 8, Route 9, Route 10, Rock Tunnel (1F, B1F), Route 11, Route 12, Route 16, Celadon City, Pokémon Tower (3F–7F), Diglett's Cave, Route 24, Route 25, and the Safari Zone (Center, East, North, West). Surf encounters are not counted yet.
+Areas covered so far: Pallet Town, Route 1, Viridian City, Route 22, Viridian Forest, Route 2, Route 3, Mt. Moon (1F, B1F, B2F), Route 4, Cerulean City, Route 5, Route 6, Route 7, Route 8, Route 9, Route 10, Rock Tunnel (1F, B1F), Route 11, Route 12, Route 16, Celadon City, Pokémon Tower (3F–7F), Diglett's Cave, Route 24, Route 25, the Safari Zone (Center, East, North, West), and S.S. Anne Exterior. Surf encounters are not counted yet.
 
 Capture rates come from the `gen3` database (`pokemons` table) and don't include this hack's changes in `../src/data/pokemon/species_info.h`.
 
 > **Keep in sync:** when a Pokémon is added to [`pokemon-locations.md`](pokemon-locations.md), remove it from this list and update the total. When one is removed from there, add it back here in capture-rate order.
 
-Total missing: 213
+Total missing: 210
 
 | # | Pokémon | Capture rate |
 |---|---------|--------------|
@@ -61,9 +61,7 @@ Total missing: 213
 | 284 | Masquerain | 75 |
 | 317 | Swalot | 75 |
 | 362 | Glalie | 75 |
-| 199 | Slowking | 70 |
 | 185 | Sudowoodo | 65 |
-| 73 | Tentacruel | 60 |
 | 78 | Rapidash | 60 |
 | 82 | Magneton | 60 |
 | 101 | Electrode | 60 |
@@ -77,7 +75,6 @@ Total missing: 213
 | 301 | Delcatty | 60 |
 | 326 | Grumpig | 60 |
 | 332 | Cacturne | 60 |
-| 350 | Milotic | 60 |
 | 367 | Huntail | 60 |
 | 368 | Gorebyss | 60 |
 | 40 | Wigglytuff | 50 |
