@@ -57,3 +57,14 @@ FiveIsland_Meadow_Text_Rocket3PostBattle::
     .string "You won't be able to get in without\n"
     .string "the passwords anyway.$"
 
+FiveIsland_Meadow_Text_Rocket1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_Meadow_Text_Rocket2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_Meadow_Text_Rocket3NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

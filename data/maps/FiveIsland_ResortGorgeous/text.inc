@@ -91,3 +91,30 @@ FiveIsland_ResortGorgeous_Text_SelphyThanksYouMayGoNow::
 FiveIsland_ResortGorgeous_Text_SelphysHouse::
     .string "SELPHY'S HOUSE$"
 
+FiveIsland_ResortGorgeous_Text_DaisyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_ResortGorgeous_Text_CelinaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_ResortGorgeous_Text_RaynaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_ResortGorgeous_Text_JackiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_ResortGorgeous_Text_GillianNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_ResortGorgeous_Text_DestinNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_ResortGorgeous_Text_TobyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

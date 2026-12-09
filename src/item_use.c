@@ -810,7 +810,8 @@ void FieldUseFunc_VsSeeker(u8 taskId)
     if ((gMapHeader.mapType != MAP_TYPE_ROUTE
       && gMapHeader.mapType != MAP_TYPE_TOWN
       && gMapHeader.mapType != MAP_TYPE_CITY
-      && !IsVsSeekerAllowedUndergroundMap())
+      && !IsVsSeekerAllowedUndergroundMap()
+      && !CurrentMapHasVsSeekerRematches())
      || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_EMBER_EXTERIOR)
       && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_EMBER_EXTERIOR)
        || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_THREE_ISLAND_BERRY_FOREST)

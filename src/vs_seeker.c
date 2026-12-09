@@ -59,8 +59,8 @@ typedef enum
 struct RematchData
 {
     u16 trainerIdxs[MAX_REMATCH_PARTIES];
-    u16 mapGroup; // unused
-    u16 mapNum; // unused
+    u16 mapGroup; // lets the VS Seeker be used on this map (see CurrentMapHasVsSeekerRematches)
+    u16 mapNum;
 };
 
 struct VsSeekerTrainerInfo
@@ -111,7 +111,7 @@ static int GetRematchIdx(const struct RematchData * vsSeekerData, u16 trainerFla
 static bool32 IsThisTrainerRematchable(u32 localId);
 static void ClearAllTrainerRematchStates(void);
 static bool8 IsTrainerVisibleOnScreen(struct VsSeekerTrainerInfo * trainerInfo);
-static u8 GetNextAvailableRematchTrainer(const struct RematchData * vsSeekerData, u16 trainerFlagNo, u8 * idxPtr);
+static u8 GetNextAvailableRematchTrainer(const struct RematchData * vsSeekerData, u16 trainerFlagNo, u16 * idxPtr);
 static u8 GetRematchableTrainerLocalId(void);
 static void StartTrainerObjectMovementScript(struct VsSeekerTrainerInfo * trainerInfo, const u8 * script);
 static u8 GetCurVsSeekerResponse(s32 vsSeekerIdx, u16 trainerIdx);
@@ -892,6 +892,21 @@ void MapResetTrainerRematches(u16 mapGroup, u16 mapNum)
     ResetMovementOfRematchableTrainers();
 }
 
+// Lets the VS Seeker work on indoor and underground maps (gyms, caves, etc.)
+// that have trainers registered in sRematches.
+bool8 CurrentMapHasVsSeekerRematches(void)
+{
+    s32 i;
+
+    for (i = 0; i < NELEMS(sRematches); i++)
+    {
+        if (sRematches[i].mapGroup == gSaveBlock1Ptr->location.mapGroup
+         && sRematches[i].mapNum == gSaveBlock1Ptr->location.mapNum)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void ResetMovementOfRematchableTrainers(void)
 {
     u8 i;
@@ -1065,7 +1080,7 @@ static u8 GetVsSeekerResponseInArea(const struct RematchData * vsSeekerData)
     u16 trainerIdx = 0;
     u16 rval = 0;
     u8 rematchTrainerIdx;
-    u8 unusedIdx = 0;
+    u16 unusedIdx = 0;
     u8 response = 0;
     s32 vsSeekerIdx = 0;
 
@@ -1268,7 +1283,7 @@ static int LookupVsSeekerOpponentInArray(const struct RematchData * array, u16 t
 
 int GetRematchTrainerId(u16 trainerId)
 {
-    u8 i;
+    u16 i;
     u8 j;
     j = GetNextAvailableRematchTrainer(sRematches, trainerId, &i);
     if (!j)
@@ -1427,7 +1442,8 @@ static bool8 IsTrainerVisibleOnScreen(struct VsSeekerTrainerInfo * trainerInfo)
     return FALSE;
 }
 
-static u8 GetNextAvailableRematchTrainer(const struct RematchData * vsSeekerData, u16 trainerFlagNo, u8 * idxPtr)
+// sRematches has more than 255 entries, so its index must not be a u8.
+static u8 GetNextAvailableRematchTrainer(const struct RematchData * vsSeekerData, u16 trainerFlagNo, u16 * idxPtr)
 {
     int i, j;
 
@@ -1456,7 +1472,7 @@ static u8 GetNextAvailableRematchTrainer(const struct RematchData * vsSeekerData
 
 static u8 GetRematchableTrainerLocalId(void)
 {
-    u8 idx;
+    u16 idx;
     u8 i;
 
     for (i = 0; sVsSeeker->trainerInfo[i].localId != NO_REMATCH_LOCALID; i++)
@@ -1499,7 +1515,7 @@ static u8 GetCurVsSeekerResponse(s32 vsSeekerIdx, u16 trainerIdx)
 
 static void StartAllRespondantIdleMovements(void)
 {
-    u8 dummy = 0;
+    u16 dummy = 0;
     s32 i;
     s32 j;
 

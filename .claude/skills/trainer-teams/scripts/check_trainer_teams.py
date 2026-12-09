@@ -247,6 +247,8 @@ def check_trainer(const, ls, info, trainers_text, parties_text):
 
     scripts = battle_scripts(const)
     for path, macro in scripts:
+        if macro == "trainerbattle_no_intro":
+            continue  # scripted fight: single/double comes from the trainer's doubleBattle flag (battle_main.c)
         is_double = "double" in macro
         if (tr["double"] == "TRUE") != is_double:
             errors.append(f"{path} uses {macro} but doubleBattle = {tr['double']}")
@@ -256,6 +258,8 @@ def check_trainer(const, ls, info, trainers_text, parties_text):
     # Rematch entries (TRAINER_X_2, _3, ...) must share the base trainer's team and battle setup.
     for n in range(2, 10):
         rc = f"{const}_{n}"
+        if rc not in read("src/vs_seeker.c"):
+            continue  # a distinct trainer that merely has a _N name (e.g. ROCKET_ADMIN_2), not a rematch
         rt = load_trainer(trainers_text, rc)
         if not rt:
             continue
@@ -323,6 +327,8 @@ def check_trainer(const, ls, info, trainers_text, parties_text):
                 if mv == "MOVE_NONE":
                     continue
                 src = ls.sources(sp, mv, lvl)
+                if not src and sp.endswith("SMEARGLE") and mv not in ("MOVE_SKETCH", "MOVE_STRUGGLE"):
+                    src = ["Sketch"]  # Smeargle can Sketch any move
                 if not src:
                     errors.append(f"{tag}: cannot learn {mv}")
                 elif all("[above team level]" in s for s in src):
