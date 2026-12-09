@@ -381,6 +381,8 @@ void StartLegendaryBattle(void)
     case SPECIES_REGISTEEL:
     case SPECIES_JIRACHI:
     case SPECIES_ENTEI:
+    case SPECIES_LATIOS:
+    case SPECIES_LATIAS:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_LEGEND);
         break;
     default:

@@ -158,8 +158,10 @@
 #define OBJ_EVENT_GFX_REGICE 152
 #define OBJ_EVENT_GFX_REGISTEEL 153
 #define OBJ_EVENT_GFX_JIRACHI 154
+#define OBJ_EVENT_GFX_LATIOS 155
+#define OBJ_EVENT_GFX_LATIAS 156
 
-#define NUM_OBJ_EVENT_GFX     155
+#define NUM_OBJ_EVENT_GFX     157
 
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.

@@ -208,10 +208,10 @@
 #define FLAG_FOUGHT_JIRACHI 0x0BE
 #define FLAG_HIDE_ENTEI 0x0BF
 #define FLAG_FOUGHT_ENTEI 0x0C0
-#define FLAG_0x0C1               0x0C1
-#define FLAG_0x0C2               0x0C2
-#define FLAG_0x0C3               0x0C3
-#define FLAG_0x0C4               0x0C4
+#define FLAG_HIDE_LATIOS 0x0C1
+#define FLAG_FOUGHT_LATIOS 0x0C2
+#define FLAG_HIDE_LATIAS 0x0C3
+#define FLAG_FOUGHT_LATIAS 0x0C4
 #define FLAG_0x0C5               0x0C5
 #define FLAG_0x0C6               0x0C6
 #define FLAG_0x0C7               0x0C7
