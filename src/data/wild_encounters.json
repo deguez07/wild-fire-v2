@@ -23393,29 +23393,29 @@
             "encounter_rate": 1,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 20,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 20,
-                "max_level": 35,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               }
             ]
           },
@@ -23423,54 +23423,54 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_DRAGONAIR"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_DRAGONAIR"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_HORSEA"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_VAPOREON"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_VAPOREON"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_HORSEA"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_VAPOREON"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_HORSEA"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_SHELLDER"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_GYARADOS"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_SEADRA"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_PSYDUCK"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               }
             ]
           }
@@ -23482,29 +23482,29 @@
             "encounter_rate": 1,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 20,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 20,
-                "max_level": 35,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_TENTACOOL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               },
               {
-                "min_level": 35,
-                "max_level": 40,
-                "species": "SPECIES_TENTACRUEL"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_SHEDINJA"
               }
             ]
           },
@@ -23512,54 +23512,54 @@
             "encounter_rate": 10,
             "mons": [
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_DRAGONAIR"
               },
               {
-                "min_level": 5,
-                "max_level": 5,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_DRAGONAIR"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_KRABBY"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_VAPOREON"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_MAGIKARP"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_VAPOREON"
               },
               {
-                "min_level": 5,
-                "max_level": 15,
-                "species": "SPECIES_KRABBY"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_VAPOREON"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_KRABBY"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_STARYU"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 15,
-                "max_level": 25,
-                "species": "SPECIES_GYARADOS"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_KINGLER"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               },
               {
-                "min_level": 25,
-                "max_level": 35,
-                "species": "SPECIES_SLOWPOKE"
+                "min_level": 85,
+                "max_level": 85,
+                "species": "SPECIES_LAPRAS"
               }
             ]
           }

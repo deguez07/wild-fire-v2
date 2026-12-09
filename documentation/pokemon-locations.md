@@ -899,6 +899,26 @@ Encounter rate: 5. The data is identical for FireRed and LeafGreen.
 | Magby    | 84    | 25%          |
 | Smoochum | 84    | 25%          |
 
+## One Island (`MAP_ONE_ISLAND`)
+
+### Surfing
+
+Encounter rate: 1. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Shedinja | 85    | 100%         |
+
+### Fishing
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Dragonair | 85    | 100%   |
+| Good Rod  | Vaporeon  | 85    | 100%   |
+| Super Rod | Lapras    | 85    | 100%   |
+
 ## Power Plant (`MAP_POWER_PLANT`)
 
 ### Grass (land encounters)
