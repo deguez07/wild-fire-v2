@@ -111,21 +111,21 @@
     },
     {
       "x": 21,
-      "y": 5,
+      "y": 6,
       "elevation": 3,
       "dest_map": "MAP_VERMILION_CITY",
       "dest_warp_id": "10"
     },
     {
       "x": 22,
-      "y": 5,
+      "y": 6,
       "elevation": 3,
       "dest_map": "MAP_VERMILION_CITY",
       "dest_warp_id": "11"
     },
     {
       "x": 23,
-      "y": 5,
+      "y": 6,
       "elevation": 3,
       "dest_map": "MAP_VERMILION_CITY",
       "dest_warp_id": "12"
