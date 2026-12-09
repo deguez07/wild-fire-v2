@@ -9,10 +9,10 @@ SeafoamIslands_B4F_MapScripts::
 	.byte 0
 
 SeafoamIslands_B4F_OnResume::
-	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, SeafoamIslands_B4F_EventScript_TryRemoveArticuno
+	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, SeafoamIslands_B4F_EventScript_TryRemoveStaticMon
 	end
 
-SeafoamIslands_B4F_EventScript_TryRemoveArticuno::
+SeafoamIslands_B4F_EventScript_TryRemoveStaticMon::
 	specialvar VAR_RESULT, GetBattleOutcome
 	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_Return
 	removeobject VAR_LAST_TALKED
@@ -20,6 +20,7 @@ SeafoamIslands_B4F_EventScript_TryRemoveArticuno::
 
 SeafoamIslands_B4F_OnTransition::
 	call_if_unset FLAG_FOUGHT_ARTICUNO, SeafoamIslands_B4F_EventScript_ShowArticuno
+	call_if_unset FLAG_FOUGHT_REGICE, SeafoamIslands_B4F_EventScript_ShowRegice
 	call_if_unset FLAG_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_CheckStoppedCurrent
 	call_if_set FLAG_STOPPED_SEAFOAM_B4F_CURRENT, SeafoamIslands_B4F_EventScript_SetNoCurrentLayout
 	end
@@ -41,6 +42,10 @@ SeafoamIslands_B4F_EventScript_SetNoCurrentLayout::
 
 SeafoamIslands_B4F_EventScript_ShowArticuno::
 	clearflag FLAG_HIDE_ARTICUNO
+	return
+
+SeafoamIslands_B4F_EventScript_ShowRegice::
+	clearflag FLAG_HIDE_REGICE
 	return
 
 SeafoamIslands_B4F_OnLoad::
@@ -156,7 +161,7 @@ SeafoamIslands_B4F_EventScript_Articuno::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_ARTICUNO, 50
+	setwildbattle SPECIES_ARTICUNO, 85
 	waitse
 	playmoncry SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo
@@ -184,6 +189,42 @@ SeafoamIslands_B4F_EventScript_DefeatedArticuno::
 
 SeafoamIslands_B4F_EventScript_RanFromArticuno::
 	setvar VAR_0x8004, SPECIES_ARTICUNO
+	goto EventScript_MonFlewAway
+	end
+
+SeafoamIslands_B4F_EventScript_Regice::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	setwildbattle SPECIES_REGICE, 85
+	waitse
+	playmoncry SPECIES_REGICE, CRY_MODE_ENCOUNTER
+	message Text_Gyaoo
+	waitmessage
+	waitmoncry
+	delay 10
+	playbgm MUS_ENCOUNTER_GYM_LEADER, 0
+	waitbuttonpress
+	setflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	special StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, SeafoamIslands_B4F_EventScript_DefeatedRegice
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, SeafoamIslands_B4F_EventScript_RanFromRegice
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, SeafoamIslands_B4F_EventScript_RanFromRegice
+	setflag FLAG_FOUGHT_REGICE
+	release
+	end
+
+SeafoamIslands_B4F_EventScript_DefeatedRegice::
+	setflag FLAG_FOUGHT_REGICE
+	goto EventScript_RemoveStaticMon
+	end
+
+SeafoamIslands_B4F_EventScript_RanFromRegice::
+	setvar VAR_0x8004, SPECIES_REGICE
 	goto EventScript_MonFlewAway
 	end
 

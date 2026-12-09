@@ -1,12 +1,28 @@
 MtEmber_Exterior_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, MtEmber_Exterior_OnResume
 	map_script MAP_SCRIPT_ON_TRANSITION, MtEmber_Exterior_OnTransition
 	map_script MAP_SCRIPT_ON_LOAD, MtEmber_Exterior_OnLoad
 	.byte 0
 
+MtEmber_Exterior_OnResume::
+	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, MtEmber_Exterior_EventScript_TryRemoveStaticMon
+	end
+
+MtEmber_Exterior_EventScript_TryRemoveStaticMon::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_Return
+	removeobject VAR_LAST_TALKED
+	return
+
 MtEmber_Exterior_OnTransition::
 	setworldmapflag FLAG_WORLD_MAP_MT_EMBER_EXTERIOR
 	call_if_eq VAR_MAP_SCENE_MT_EMBER_EXTERIOR, 2, MtEmber_Exterior_EventScript_RocketsFaceDown
+	call_if_unset FLAG_FOUGHT_ENTEI, MtEmber_Exterior_EventScript_ShowEntei
 	end
+
+MtEmber_Exterior_EventScript_ShowEntei::
+	clearflag FLAG_HIDE_ENTEI
+	return
 
 MtEmber_Exterior_EventScript_RocketsFaceDown::
 	setobjectmovementtype LOCALID_MT_EMBER_GRUNT1, MOVEMENT_TYPE_FACE_DOWN
@@ -20,6 +36,42 @@ MtEmber_Exterior_OnLoad::
 MtEmber_Exterior_EventScript_OpenCave::
 	setmetatile 42, 39, METATILE_MtEmber_CaveEntrance, 0
 	return
+
+MtEmber_Exterior_EventScript_Entei::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	setwildbattle SPECIES_ENTEI, 85
+	waitse
+	playmoncry SPECIES_ENTEI, CRY_MODE_ENCOUNTER
+	message Text_Gyaoo
+	waitmessage
+	waitmoncry
+	delay 10
+	playbgm MUS_ENCOUNTER_GYM_LEADER, 0
+	waitbuttonpress
+	setflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	special StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, MtEmber_Exterior_EventScript_DefeatedEntei
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, MtEmber_Exterior_EventScript_RanFromEntei
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, MtEmber_Exterior_EventScript_RanFromEntei
+	setflag FLAG_FOUGHT_ENTEI
+	release
+	end
+
+MtEmber_Exterior_EventScript_DefeatedEntei::
+	setflag FLAG_FOUGHT_ENTEI
+	goto EventScript_RemoveStaticMon
+	end
+
+MtEmber_Exterior_EventScript_RanFromEntei::
+	setvar VAR_0x8004, SPECIES_ENTEI
+	goto EventScript_MonFlewAway
+	end
 
 MtEmber_Exterior_EventScript_Grunt1::
 	lock
