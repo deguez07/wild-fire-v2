@@ -82,6 +82,7 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	waitmovement 0
 	msgbox PalletTown_ProfessorOaksLab_Text_OakLegendariesInSeviiIslands
 	setflag FLAG_POSTGAME_UNLOCKED
+	call PalletTown_ProfessorOaksLab_EventScript_PostgameBriefing
 	msgbox PalletTown_ProfessorOaksLab_Text_RivalIllCompleteThePokedex
 	closemessage
 	playbgm MUS_RIVAL_EXIT, 0
@@ -94,6 +95,22 @@ PalletTown_ProfessorOaksLab_EventScript_NationalDexScene::
 	setvar VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8
 	releaseall
 	end
+
+PalletTown_ProfessorOaksLab_EventScript_PostgameBriefing::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTicketsForYou
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
+	setflag FLAG_RECEIVED_MYSTIC_TICKET
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedMysticTicket, ITEM_MYSTIC_TICKET
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
+	setflag FLAG_RECEIVED_AURORA_TICKET
+	giveitem_msg PalletTown_ProfessorOaksLab_Text_ReceivedAuroraTicket, ITEM_AURORA_TICKET
+	call EventScript_RestorePrevTextColor
+	msgbox PalletTown_ProfessorOaksLab_Text_OakNeedRainbowPass
+	setflag FLAG_HIDE_CERULEAN_CAVE_GUARD
+	msgbox PalletTown_ProfessorOaksLab_Text_OakCeruleanCaveOpen
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTimeMachineCompleteDex
+	return
 
 PalletTown_ProfessorOaksLab_EventScript_NationalDexSceneRivalEnterNorth::
 	setobjectxyperm LOCALID_OAKS_LAB_RIVAL, 5, 10
@@ -880,20 +897,9 @@ PalletTown_ProfessorOaksLab_Movement_VerticalPacing:
 PalletTown_ProfessorOaksLab_EventScript_TryStartNationalDexScene::
 	call PokedexRating_EventScript_RateInPerson
 	closemessage
-	goto_if_unset FLAG_WORLD_MAP_ONE_ISLAND, PalletTown_ProfessorOaksLab_EventScript_DontStartNationalDexScene
-	goto_if_lt VAR_0x8009, 150, PalletTown_ProfessorOaksLab_EventScript_NotEnoughMonsForPostgame
 	delay 30
 	msgbox PalletTown_ProfessorOaksLab_Text_OakFavorToAskYouPlayer
 	goto PalletTown_ProfessorOaksLab_EventScript_NationalDexScene
-	end
-
-PalletTown_ProfessorOaksLab_EventScript_DontStartNationalDexScene::
-	release
-	end
-
-PalletTown_ProfessorOaksLab_EventScript_NotEnoughMonsForPostgame::
-	msgbox PalletTown_ProfessorOaksLab_Text_OakCatch150ThenComeBack
-	release
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_CheckIfPlayerNeedsBalls::

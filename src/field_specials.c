@@ -1328,7 +1328,7 @@ static const u8 sPrizeLabelB_14[] = _("SPELL TAG{CLEAR_TO 0x58}{FONT_SMALL}1,500
 static const u8 sPrizeLabelB_15[] = _("STICK{CLEAR_TO 0x58}{FONT_SMALL}3,500");
 static const u8 sPrizeLabelB_16[] = _("THICK CLUB{CLEAR_TO 0x58}{FONT_SMALL}3,500");
 static const u8 sPrizeLabelB_17[] = _("TWISTEDSPOON{CLEAR_TO 0x58}{FONT_SMALL}1,500");
-static const u8 sPrizeLabelB_18[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}800");
+static const u8 sPrizeLabelB_18[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}100");
 static const u8 sPrizeLabelB_19[] = _("YELLOW FLUTE{CLEAR_TO 0x58}{FONT_SMALL}1,600");
 
 static const u8 *const sListMenuLabels[][22] = {

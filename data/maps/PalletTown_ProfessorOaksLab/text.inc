@@ -365,8 +365,41 @@ PalletTown_ProfessorOaksLab_Text_OakLegendariesInSeviiIslands::
     .string "Be sure to record everything you\n"
     .string "find in your POKéDEX!$"
 
-PalletTown_ProfessorOaksLab_Text_OakCatch150ThenComeBack::
-    .string "Once you've caught 150 kinds of\n"
-    .string "POKéMON, come and see me.\p"
-    .string "There's an important favor I'd\n"
-    .string "like to ask of you then.$"
+PalletTown_ProfessorOaksLab_Text_OakTicketsForYou::
+    .string "OAK: Now then, as a reward for\n"
+    .string "becoming CHAMPION, I have two\l"
+    .string "special gifts for you.\p"
+    .string "Please, take these.$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedMysticTicket::
+    .string "{PLAYER} received the MYSTIC TICKET!$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedAuroraTicket::
+    .string "{PLAYER} received the AURORA TICKET!$"
+
+PalletTown_ProfessorOaksLab_Text_OakNeedRainbowPass::
+    .string "OAK: These tickets will take you\n"
+    .string "to NAVEL ROCK and BIRTH ISLAND.\p"
+    .string "But first you must obtain the\n"
+    .string "RAINBOW PASS, or the ferry from\l"
+    .string "VERMILION won't carry you there.\p"
+    .string "Look for it in the SEVII ISLANDS,\n"
+    .string "starting on ONE ISLAND.$"
+
+PalletTown_ProfessorOaksLab_Text_OakCeruleanCaveOpen::
+    .string "OAK: And one more thing.\p"
+    .string "I've had word from the POKéMON\n"
+    .string "LEAGUE that CERULEAN CAVE is now\l"
+    .string "open to you.\p"
+    .string "Powerful POKéMON are said to\n"
+    .string "dwell deep within it.\p"
+    .string "Do be careful, {PLAYER}.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTimeMachineCompleteDex::
+    .string "OAK: Finally, {PLAYER}.\p"
+    .string "I am building a TIME MACHINE, but\n"
+    .string "I can't finish it by myself.\p"
+    .string "Once you have completed your\n"
+    .string "POKéDEX, come and look for me.\p"
+    .string "Your data will help me complete\n"
+    .string "my TIME MACHINE!$"

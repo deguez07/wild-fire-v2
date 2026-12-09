@@ -424,7 +424,7 @@ CeladonCity_GameCorner_PrizeRoom_EventScript_TwistedSpoon::
 
 CeladonCity_GameCorner_PrizeRoom_EventScript_WhiteHerb::
 	setvar VAR_TEMP_1, ITEM_WHITE_HERB
-	setvar VAR_TEMP_2, 800
+	setvar VAR_TEMP_2, 100
 	goto CeladonCity_GameCorner_PrizeRoom_EventScript_ConfirmPrizeItem
 	end
 

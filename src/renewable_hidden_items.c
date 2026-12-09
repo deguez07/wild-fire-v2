@@ -9,7 +9,8 @@ struct RenewableHiddenItemData
 {
     s8 mapGroup;
     s8 mapNum;
-    u8 filler[2];
+    bool8 respawnAll; // If TRUE, every listed item respawns on each refresh instead of one random tier
+    u8 filler;
     u8 rare[MAX_HIDDEN_ITEMS_PER_GROUP];     // 10%
     u8 uncommon[MAX_HIDDEN_ITEMS_PER_GROUP]; // 30%
     u8 common[MAX_HIDDEN_ITEMS_PER_GROUP];   // 60%
@@ -228,32 +229,33 @@ static const struct RenewableHiddenItemData sRenewableHiddenItems[] = {
     {
         .mapGroup = MAP_GROUP(MAP_THREE_ISLAND_BERRY_FOREST),
         .mapNum = MAP_NUM(MAP_THREE_ISLAND_BERRY_FOREST),
+        .respawnAll = TRUE, // All 13 berry spots come back together; tiers below just hold the list
         .rare = {
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAZZ_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_NANAB_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY),
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY),
+        },
+        .uncommon = {
+            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY),
             HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_LUM_BERRY),
-        },
-        .uncommon = {
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_BLUK_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_WEPEAR_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ORAN_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHERI_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_ASPEAR_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PERSIM_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PINAP_BERRY),
+            NO_ITEM,
+            NO_ITEM,
             NO_ITEM
         },
         .common = {
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAZZ_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_NANAB_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_CHESTO_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_PECHA_BERRY),
-            HIDDEN_ID(FLAG_HIDDEN_ITEM_THREE_ISLAND_BERRY_FOREST_RAWST_BERRY),
+            NO_ITEM,
+            NO_ITEM,
+            NO_ITEM,
+            NO_ITEM,
+            NO_ITEM,
             NO_ITEM,
             NO_ITEM,
             NO_ITEM
@@ -592,6 +594,19 @@ static void SampleRenewableItemFlags(void)
 
     for (i = 0; i < ARRAY_COUNT(sRenewableHiddenItems); i++)
     {
+        if (sRenewableHiddenItems[i].respawnAll)
+        {
+            for (j = 0; j < MAX_HIDDEN_ITEMS_PER_GROUP; j++)
+            {
+                if (sRenewableHiddenItems[i].rare[j] != NO_ITEM)
+                    FlagClear(FLAG_HIDDEN_ITEMS_START + sRenewableHiddenItems[i].rare[j]);
+                if (sRenewableHiddenItems[i].uncommon[j] != NO_ITEM)
+                    FlagClear(FLAG_HIDDEN_ITEMS_START + sRenewableHiddenItems[i].uncommon[j]);
+                if (sRenewableHiddenItems[i].common[j] != NO_ITEM)
+                    FlagClear(FLAG_HIDDEN_ITEMS_START + sRenewableHiddenItems[i].common[j]);
+            }
+            continue;
+        }
         rval = Random() % 100;
         if (rval >= 90)
             flags = sRenewableHiddenItems[i].rare;

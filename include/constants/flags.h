@@ -190,7 +190,7 @@
 #define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0x0AE
 
 // Unused?
-#define FLAG_POSTGAME_UNLOCKED   0x0AF // Set by Prof. Oak after the Hall of Fame once 150 Pokemon are caught
+#define FLAG_POSTGAME_UNLOCKED   0x0AF // Set by Prof. Oak after the first Hall of Fame
 #define FLAG_GOT_EXP_SHARE_V2_FROM_OAKS_AIDE 0x0B0
 #define FLAG_GOT_ITEMFINDER_FROM_OAKS_AIDE 0x0B1
 #define FLAG_GOT_EXP_BOOSTER_FROM_OAKS_AIDE 0x0B2
