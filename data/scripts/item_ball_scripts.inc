@@ -367,35 +367,35 @@ VictoryRoad_3F_EventScript_ItemTM50::
 	end
 
 CeruleanCave_1F_EventScript_ItemMaxElixir::
-	finditem ITEM_MAX_ELIXIR
+	finditem ITEM_PP_MAX
 	end
 
 CeruleanCave_1F_EventScript_ItemNugget::
-	finditem ITEM_NUGGET
+	finditem ITEM_TM13
 	end
 
 CeruleanCave_1F_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_TM02
 	end
 
 CeruleanCave_2F_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_TM24
 	end
 
 CeruleanCave_2F_EventScript_ItemPPUp::
-	finditem ITEM_PP_UP
+	finditem ITEM_TM29
 	end
 
 CeruleanCave_2F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM26
 	end
 
 CeruleanCave_B1F_EventScript_ItemMaxRevive::
-	finditem ITEM_MAX_REVIVE
+	finditem ITEM_TM30
 	end
 
 CeruleanCave_B1F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM35
 	end
 
 FuchsiaCity_WardensHouse_EventScript_ItemRareCandy::

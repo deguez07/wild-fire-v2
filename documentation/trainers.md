@@ -1355,11 +1355,6 @@ These trainers are all double battles at AI level 3 with six copies of one speci
 | Ruin Maniac Benjamin (`TRAINER_RUIN_MANIAC_BENJAMIN`) | 100 | Swampert ×6: Hidden Power (random) |
 | Cooltrainer Michelle (`TRAINER_COOLTRAINER_MICHELLE`) | 100 | Swampert ×6: Hidden Power (random) |
 | Cooltrainer Leroy (`TRAINER_COOLTRAINER_LEROY`) | 100 | Swampert ×6: Hidden Power (random) |
-
-### Tanoby Ruins
-
-| Trainer | Level | Team |
-|---------|-------|------|
 | Gentleman Clifford (`TRAINER_GENTLEMAN_CLIFFORD`) | 100 | Exeggutor ×6: Hidden Power (random) |
 | Ruin Maniac Brandon (`TRAINER_RUIN_MANIAC_BRANDON`) | 100 | Exeggutor ×6: Hidden Power (random) |
 | Painter Edna (`TRAINER_PAINTER_EDNA`) | 100 | Exeggutor ×6: Hidden Power (random) |

@@ -579,14 +579,14 @@ the AI's own guess, made from what it has seen before you choose.
 | 3 | Post-game trainer | `TRAINER_COOLTRAINER_NYA` | SevenIsland_SevaultCanyon |
 | 3 | Post-game trainer | `TRAINER_CRUSH_GIRL_CYNDY` | SevenIsland_SevaultCanyon |
 | 3 | Post-game trainer | `TRAINER_FISHERMAN_TYLOR` | SixIsland_OutcastIsland |
-| 3 | Post-game trainer | `TRAINER_GENTLEMAN_CLIFFORD` | SevenIsland_TanobyRuins |
+| 3 | Post-game trainer | `TRAINER_GENTLEMAN_CLIFFORD` | SevenIsland_SevaultCanyon |
 | 3 | Post-game trainer | `TRAINER_GENTLEMAN_JON` | SevenIsland_SevaultCanyon_Entrance |
 | 3 | Post-game trainer | `TRAINER_HIKER_EARL` | SixIsland_WaterPath |
 | 3 | Post-game trainer | `TRAINER_JUGGLER_EDWARD` | SixIsland_WaterPath |
 | 3 | Post-game trainer | `TRAINER_JUGGLER_MASON` | SevenIsland_SevaultCanyon_Entrance |
 | 3 | Post-game trainer | `TRAINER_LASS_DALIA` | SixIsland_PatternBush |
 | 3 | Post-game trainer | `TRAINER_LASS_JOANA` | SixIsland_PatternBush |
-| 3 | Post-game trainer | `TRAINER_PAINTER_EDNA` | SevenIsland_TanobyRuins |
+| 3 | Post-game trainer | `TRAINER_PAINTER_EDNA` | SevenIsland_SevaultCanyon |
 | 3 | Post-game trainer | `TRAINER_PICNICKER_MARCY` | SixIsland_PatternBush |
 | 3 | Post-game trainer | `TRAINER_PKMN_BREEDER_ALLISON` | SixIsland_PatternBush |
 | 3 | Post-game trainer | `TRAINER_PKMN_BREEDER_BETHANY` | SixIsland_PatternBush |
@@ -596,7 +596,7 @@ the AI's own guess, made from what it has seen before you choose.
 | 3 | Post-game trainer | `TRAINER_PKMN_RANGER_NICOLAS` | SevenIsland_SevaultCanyon_Entrance |
 | 3 | Post-game trainer | `TRAINER_PSYCHIC_JACLYN` | SixIsland_GreenPath |
 | 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_BENJAMIN` | SevenIsland_SevaultCanyon |
-| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_BRANDON` | SevenIsland_TanobyRuins |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_BRANDON` | SevenIsland_SevaultCanyon |
 | 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_FOSTER` | SixIsland_RuinValley |
 | 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_LARRY` | SixIsland_RuinValley |
 | 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_LAYTON` | SixIsland_PatternBush |
