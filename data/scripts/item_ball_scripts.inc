@@ -519,11 +519,11 @@ SeafoamIslands_B4F_EventScript_ItemUltraBall::
 	end
 
 FourIsland_EventScript_ItemStarPiece::
-	finditem ITEM_STAR_PIECE
+	finditem ITEM_RARE_CANDY
 	end
 
 FourIsland_EventScript_ItemStardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_RARE_CANDY
 	end
 
 OneIsland_KindleRoad_EventScript_ItemEther::
@@ -539,11 +539,11 @@ OneIsland_KindleRoad_EventScript_ItemCarbos::
 	end
 
 FiveIsland_Meadow_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_RARE_CANDY
 	end
 
 FiveIsland_Meadow_EventScript_ItemPPUp::
-	finditem ITEM_PP_UP
+	finditem ITEM_PP_MAX
 	end
 
 FiveIsland_MemorialPillar_EventScript_ItemMetalCoat::
@@ -551,11 +551,11 @@ FiveIsland_MemorialPillar_EventScript_ItemMetalCoat::
 	end
 
 SixIsland_OutcastIsland_EventScript_ItemPPUp::
-	finditem ITEM_PP_UP
+	finditem ITEM_PP_MAX
 	end
 
 SixIsland_WaterPath_EventScript_ItemElixir::
-	finditem ITEM_ELIXIR
+	finditem ITEM_RARE_CANDY
 	end
 
 SixIsland_WaterPath_EventScript_ItemDragonScale::
@@ -563,15 +563,15 @@ SixIsland_WaterPath_EventScript_ItemDragonScale::
 	end
 
 SixIsland_RuinValley_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_RARE_CANDY
 	end
 
 SixIsland_RuinValley_EventScript_ItemHPUp::
-	finditem ITEM_HP_UP
+	finditem ITEM_RARE_CANDY
 	end
 
 SixIsland_RuinValley_EventScript_ItemSunStone::
-	finditem ITEM_SUN_STONE
+	finditem ITEM_RARE_CANDY
 	end
 
 SevenIsland_SevaultCanyon_EventScript_ItemKingsRock::
@@ -611,7 +611,7 @@ MtEmber_Exterior_EventScript_ItemDireHit::
 	end
 
 FourIsland_IcefallCave_1F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_RARE_CANDY
 	end
 
 FourIsland_IcefallCave_1F_EventScript_ItemAquaAscender::
@@ -619,7 +619,7 @@ FourIsland_IcefallCave_1F_EventScript_ItemAquaAscender::
 	end
 
 FourIsland_IcefallCave_B1F_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_RARE_CANDY
 	end
 
 FourIsland_IcefallCave_B1F_EventScript_ItemNeverMeltIce::
@@ -627,7 +627,7 @@ FourIsland_IcefallCave_B1F_EventScript_ItemNeverMeltIce::
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemBigPearl::
-	finditem ITEM_BIG_PEARL
+	finditem ITEM_RARE_CANDY
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemTM36::
@@ -635,7 +635,7 @@ FiveIsland_RocketWarehouse_EventScript_ItemTM36::
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemPearl::
-	finditem ITEM_PEARL
+	finditem ITEM_RARE_CANDY
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemUpGrade::

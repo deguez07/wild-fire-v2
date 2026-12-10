@@ -189,9 +189,9 @@
       "x": 15,
       "y": 76,
       "elevation": 3,
-      "item": "ITEM_ASPEAR_BERRY",
+      "item": "ITEM_KELPSY_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ASPEAR_BERRY",
-      "quantity": 1,
+      "quantity": 100,
       "underfoot": false
     },
     {
@@ -199,9 +199,9 @@
       "x": 3,
       "y": 8,
       "elevation": 3,
-      "item": "ITEM_ORAN_BERRY",
+      "item": "ITEM_SITRUS_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_ORAN_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -209,9 +209,9 @@
       "x": 13,
       "y": 63,
       "elevation": 3,
-      "item": "ITEM_PINAP_BERRY",
+      "item": "ITEM_POMEG_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_SIX_ISLAND_WATER_PATH_PINAP_BERRY",
-      "quantity": 1,
+      "quantity": 100,
       "underfoot": false
     },
     {

@@ -160,7 +160,7 @@
       "elevation": 3,
       "item": "ITEM_NEST_BALL",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_NEST_BALL",
-      "quantity": 1,
+      "quantity": 70,
       "underfoot": false
     },
     {
@@ -170,7 +170,7 @@
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -180,7 +180,7 @@
       "elevation": 3,
       "item": "ITEM_STAR_PIECE",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STAR_PIECE",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {
@@ -190,7 +190,7 @@
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_FIVE_ISLAND_RESORT_GORGEOUS_STARDUST_2",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     },
     {

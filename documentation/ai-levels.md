@@ -121,14 +121,14 @@ the AI's own guess, made from what it has seen before you choose.
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_BULBASAUR` | PokemonLeague_ChampionsRoom |
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_CHARMANDER` | PokemonLeague_ChampionsRoom |
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_SQUIRTLE` | PokemonLeague_ChampionsRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA_2` | PokemonLeague_AgathasRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO_2` | PokemonLeague_BrunosRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_LANCE_2` | PokemonLeague_LancesRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_LORELEI_2` | PokemonLeague_LoreleisRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA` | PokemonLeague_AgathasRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA_2` | PokemonLeague_AgathasRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO` | PokemonLeague_BrunosRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO_2` | PokemonLeague_BrunosRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_LANCE` | PokemonLeague_LancesRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_LANCE_2` | PokemonLeague_LancesRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_LORELEI` | PokemonLeague_LoreleisRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_LORELEI_2` | PokemonLeague_LoreleisRoom |
 | 8 | Boss | `TRAINER_BOSS_GIOVANNI_2` | SilphCo_11F |
 | 8 | Boss | `TRAINER_LEADER_GIOVANNI` | ViridianCity_Gym |
 | 8 | Gym leader | `TRAINER_LEADER_BLAINE` | CinnabarIsland_Gym |
