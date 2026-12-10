@@ -1,2 +1,58 @@
 FiveIsland_LostCave_Room14_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, FiveIsland_LostCave_Room14_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, FiveIsland_LostCave_Room14_OnTransition
 	.byte 0
+
+FiveIsland_LostCave_Room14_OnResume::
+	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, FiveIsland_LostCave_Room14_EventScript_TryRemoveStaticMon
+	end
+
+FiveIsland_LostCave_Room14_EventScript_TryRemoveStaticMon::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_Return
+	removeobject VAR_LAST_TALKED
+	return
+
+FiveIsland_LostCave_Room14_OnTransition::
+	call_if_unset FLAG_FOUGHT_GROUDON, FiveIsland_LostCave_Room14_EventScript_ShowGroudon
+	end
+
+FiveIsland_LostCave_Room14_EventScript_ShowGroudon::
+	clearflag FLAG_HIDE_GROUDON
+	return
+
+FiveIsland_LostCave_Room14_EventScript_Groudon::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	setwildbattle SPECIES_GROUDON, 90
+	waitse
+	playmoncry SPECIES_GROUDON, CRY_MODE_ENCOUNTER
+	message Text_Gyaoo
+	waitmessage
+	waitmoncry
+	delay 10
+	playbgm MUS_ENCOUNTER_GYM_LEADER, 0
+	waitbuttonpress
+	setflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	special StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, FiveIsland_LostCave_Room14_EventScript_DefeatedGroudon
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FiveIsland_LostCave_Room14_EventScript_RanFromGroudon
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FiveIsland_LostCave_Room14_EventScript_RanFromGroudon
+	setflag FLAG_FOUGHT_GROUDON
+	release
+	end
+
+FiveIsland_LostCave_Room14_EventScript_DefeatedGroudon::
+	setflag FLAG_FOUGHT_GROUDON
+	goto EventScript_RemoveStaticMon
+	end
+
+FiveIsland_LostCave_Room14_EventScript_RanFromGroudon::
+	setvar VAR_0x8004, SPECIES_GROUDON
+	goto EventScript_MonFlewAway
+	end

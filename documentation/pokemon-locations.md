@@ -1139,6 +1139,376 @@ Encounter rate: 20. The data is identical for FireRed and LeafGreen.
 | Good Rod  | Whiscash | 88    | 100%   |
 | Super Rod | Wooper   | 88    | 100%   |
 
+## Four Island (`MAP_FOUR_ISLAND`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Chimecho | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Lapras   | 90    | 100%   |
+| Good Rod  | Cloyster | 90    | 100%   |
+| Super Rod | Dewgong  | 90    | 100%   |
+
+## Five Island (`MAP_FIVE_ISLAND`)
+
+### Surfing
+
+Encounter rate: 1. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Pidgeotto | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Kingler    | 90    | 100%   |
+| Good Rod  | Tentacruel | 90    | 100%   |
+| Super Rod | Poliwrath  | 90    | 100%   |
+
+## Five Island Meadow (`MAP_FIVE_ISLAND_MEADOW`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Charizard | 90    | 25%          |
+| Venusaur  | 90    | 25%          |
+| Blastoise | 90    | 25%          |
+| Pikachu   | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Noctowl | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Azumarill | 90    | 100%   |
+| Good Rod  | Vaporeon  | 90    | 100%   |
+| Super Rod | Starmie   | 90    | 100%   |
+
+## Five Island Memorial Pillar (`MAP_FIVE_ISLAND_MEMORIAL_PILLAR`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Typhlosion | 90    | 25%          |
+| Feraligatr | 90    | 25%          |
+| Meganium   | 90    | 25%          |
+| Houndoom   | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Tropius | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Politoed   | 90    | 100%   |
+| Good Rod  | Golduck    | 90    | 100%   |
+| Super Rod | Tentacruel | 90    | 100%   |
+
+## Five Island Water Labyrinth (`MAP_FIVE_ISLAND_WATER_LABYRINTH`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Surskit | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Crawdaunt | 90    | 100%   |
+| Good Rod  | Sharpedo  | 90    | 100%   |
+| Super Rod | Ludicolo  | 90    | 100%   |
+
+## Five Island Resort Gorgeous (`MAP_FIVE_ISLAND_RESORT_GORGEOUS`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Swellow | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Relicanth | 90    | 100%   |
+| Good Rod  | Milotic   | 90    | 100%   |
+| Super Rod | Whiscash  | 90    | 100%   |
+
+## Five Island Lost Cave Room 1 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM1`)
+
+### Grass (land encounters)
+
+Encounter rate: 1. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Raichu  | 60    | 100%         |
+
+## Five Island Lost Cave Room 2 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM2`)
+
+### Grass (land encounters)
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Beautifly | 60    | 100%         |
+
+## Five Island Lost Cave Room 3 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM3`)
+
+### Grass (land encounters)
+
+Encounter rate: 3. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Dustox  | 60    | 100%         |
+
+## Five Island Lost Cave Room 4 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM4`)
+
+### Grass (land encounters)
+
+Encounter rate: 4. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Blissey | 60    | 100%         |
+
+## Five Island Lost Cave Room 5 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM5`)
+
+### Grass (land encounters)
+
+Encounter rate: 5. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Golem   | 60    | 100%         |
+
+## Five Island Lost Cave Room 6 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM6`)
+
+### Grass (land encounters)
+
+Encounter rate: 6. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Victreebel | 60    | 100%         |
+
+## Five Island Lost Cave Room 7 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM7`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Salamence | 60    | 100%         |
+
+## Five Island Lost Cave Room 8 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM8`)
+
+### Grass (land encounters)
+
+Encounter rate: 8. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Dragonite | 60    | 100%         |
+
+## Five Island Lost Cave Room 9 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM9`)
+
+### Grass (land encounters)
+
+Encounter rate: 9. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Tyranitar | 60    | 100%         |
+
+## Five Island Lost Cave Room 10 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM10`)
+
+### Grass (land encounters)
+
+Encounter rate: 10. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Metagross | 60    | 100%         |
+
+## Five Island Lost Cave Room 11 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM11`)
+
+### Grass (land encounters)
+
+Encounter rate: 5. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Aggron  | 60    | 100%         |
+
+## Five Island Lost Cave Room 12 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM12`)
+
+### Grass (land encounters)
+
+Encounter rate: 5. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Blissey | 70    | 100%         |
+
+## Five Island Lost Cave Room 13 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM13`)
+
+### Grass (land encounters)
+
+Encounter rate: 5. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Blissey | 80    | 100%         |
+
+## Five Island Lost Cave Room 14 (`MAP_FIVE_ISLAND_LOST_CAVE_ROOM14`)
+
+### Grass (land encounters)
+
+Encounter rate: 5. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Blissey | 90    | 100%         |
+
+## Four Island Icefall Cave Entrance (`MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Porygon2 | 90    | 25%          |
+| Castform | 90    | 25%          |
+| Banette  | 90    | 25%          |
+| Jynx     | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Murkrow | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Slowpoke | 90    | 100%   |
+| Good Rod  | Slowbro  | 90    | 100%   |
+| Super Rod | Slowking | 90    | 100%   |
+
+## Four Island Icefall Cave 1F (`MAP_FOUR_ISLAND_ICEFALL_CAVE_1F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Absol     | 90    | 25%          |
+| Snorlax   | 90    | 25%          |
+| Steelix   | 90    | 25%          |
+| Metagross | 90    | 25%          |
+
+## Four Island Icefall Cave Back (`MAP_FOUR_ISLAND_ICEFALL_CAVE_BACK`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Glalie    | 90    | 25%          |
+| Delibird  | 90    | 25%          |
+| Piloswine | 90    | 25%          |
+| Sneasel   | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Salamence | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon | Level | Chance |
+|-----------|---------|-------|--------|
+| Old Rod   | Sealeo  | 90    | 100%   |
+| Good Rod  | Dewgong | 90    | 100%   |
+| Super Rod | Walrein | 90    | 100%   |
+
+## Four Island Icefall Cave B1F (`MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F`)
+
+### Grass (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Steelix   | 90    | 25%          |
+| Aggron    | 90    | 25%          |
+| Metagross | 90    | 25%          |
+| Metang    | 90    | 25%          |
+
 ## Victory Road 1F (`MAP_VICTORY_ROAD_1F`)
 
 ### Grass (land encounters)

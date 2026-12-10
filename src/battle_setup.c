@@ -385,6 +385,9 @@ void StartLegendaryBattle(void)
     case SPECIES_LATIAS:
     case SPECIES_CELEBI:
     case SPECIES_REGIROCK:
+    case SPECIES_RAYQUAZA:
+    case SPECIES_KYOGRE:
+    case SPECIES_GROUDON:
         CreateBattleStartTask(B_TRANSITION_BLUR, MUS_VS_LEGEND);
         break;
     default:

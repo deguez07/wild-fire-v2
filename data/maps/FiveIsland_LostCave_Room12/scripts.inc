@@ -1,2 +1,58 @@
 FiveIsland_LostCave_Room12_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, FiveIsland_LostCave_Room12_OnResume
+	map_script MAP_SCRIPT_ON_TRANSITION, FiveIsland_LostCave_Room12_OnTransition
 	.byte 0
+
+FiveIsland_LostCave_Room12_OnResume::
+	call_if_set FLAG_SYS_SPECIAL_WILD_BATTLE, FiveIsland_LostCave_Room12_EventScript_TryRemoveStaticMon
+	end
+
+FiveIsland_LostCave_Room12_EventScript_TryRemoveStaticMon::
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_ne VAR_RESULT, B_OUTCOME_CAUGHT, EventScript_Return
+	removeobject VAR_LAST_TALKED
+	return
+
+FiveIsland_LostCave_Room12_OnTransition::
+	call_if_unset FLAG_FOUGHT_RAYQUAZA, FiveIsland_LostCave_Room12_EventScript_ShowRayquaza
+	end
+
+FiveIsland_LostCave_Room12_EventScript_ShowRayquaza::
+	clearflag FLAG_HIDE_RAYQUAZA
+	return
+
+FiveIsland_LostCave_Room12_EventScript_Rayquaza::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	setwildbattle SPECIES_RAYQUAZA, 90
+	waitse
+	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
+	message Text_Gyaoo
+	waitmessage
+	waitmoncry
+	delay 10
+	playbgm MUS_ENCOUNTER_GYM_LEADER, 0
+	waitbuttonpress
+	setflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	special StartLegendaryBattle
+	waitstate
+	clearflag FLAG_SYS_SPECIAL_WILD_BATTLE
+	specialvar VAR_RESULT, GetBattleOutcome
+	goto_if_eq VAR_RESULT, B_OUTCOME_WON, FiveIsland_LostCave_Room12_EventScript_DefeatedRayquaza
+	goto_if_eq VAR_RESULT, B_OUTCOME_RAN, FiveIsland_LostCave_Room12_EventScript_RanFromRayquaza
+	goto_if_eq VAR_RESULT, B_OUTCOME_PLAYER_TELEPORTED, FiveIsland_LostCave_Room12_EventScript_RanFromRayquaza
+	setflag FLAG_FOUGHT_RAYQUAZA
+	release
+	end
+
+FiveIsland_LostCave_Room12_EventScript_DefeatedRayquaza::
+	setflag FLAG_FOUGHT_RAYQUAZA
+	goto EventScript_RemoveStaticMon
+	end
+
+FiveIsland_LostCave_Room12_EventScript_RanFromRayquaza::
+	setvar VAR_0x8004, SPECIES_RAYQUAZA
+	goto EventScript_MonFlewAway
+	end
