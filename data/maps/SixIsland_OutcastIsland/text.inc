@@ -23,31 +23,28 @@ SixIsland_OutcastIsland_Text_TylorPostBattle::
     .string "catching something, though.$"
 
 SixIsland_OutcastIsland_Text_MymoIntro::
-    .string "Gasp… Gasp…\p"
-    .string "I swam here from SIX ISLE PORT\n"
-    .string "in one go.$"
+    .string "I came all the way out here to\n"
+    .string "train on this little island.$"
 
 SixIsland_OutcastIsland_Text_MymoDefeat::
-    .string "Gasp…\n"
-    .string "Gasp…$"
+    .string "Hmm…\n"
+    .string "I need to train harder.$"
 
 SixIsland_OutcastIsland_Text_MymoPostBattle::
-    .string "I'm only at the halfway point…\n"
-    .string "I'm beat…$"
+    .string "Nobody bothers you out here.\n"
+    .string "It's the perfect place to train.$"
 
 SixIsland_OutcastIsland_Text_NicoleIntro::
-    .string "It's not so easy sending POKéMON\n"
-    .string "out while swimming, you know?$"
+    .string "Want to see what a real\n"
+    .string "COOLTRAINER can do?$"
 
 SixIsland_OutcastIsland_Text_NicoleDefeat::
-    .string "I didn't lose to you at swimming.\n"
-    .string "This doesn't bother me.$"
+    .string "I didn't see that coming.\n"
+    .string "You're good.$"
 
 SixIsland_OutcastIsland_Text_NicolePostBattle::
-    .string "Are you headed for the island up\n"
-    .string "past here?\p"
-    .string "I didn't see anything interesting\n"
-    .string "there.$"
+    .string "This island is quiet, but the\n"
+    .string "TRAINERS out here are tough.$"
 
 SixIsland_OutcastIsland_Text_AvaIntro::
     .string "AVA: Let's have a two-on-two\n"
@@ -83,3 +80,7 @@ SixIsland_OutcastIsland_Text_GebNotEnoughMons::
     .string "GEB: Please battle against me and\n"
     .string "my sister!\p"
     .string "…Oh, you don't have two POKéMON?$"
+
+SixIsland_OutcastIsland_Text_RocketNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

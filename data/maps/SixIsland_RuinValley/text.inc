@@ -68,6 +68,10 @@ SixIsland_RuinValley_Text_DarylDefeat::
     .string "Oh, the heartbreak of losing so\n"
     .string "easily to you!$"
 
+SixIsland_RuinValley_Text_DarylNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "climb with me.$"
+
 SixIsland_RuinValley_Text_DarylPostBattle::
     .string "Experience the joy of climbing!$"
 
@@ -78,6 +82,10 @@ SixIsland_RuinValley_Text_HectorIntro::
 SixIsland_RuinValley_Text_HectorDefeat::
     .string "You don't need to be so pushy.\n"
     .string "I'll be happy to tell you.$"
+
+SixIsland_RuinValley_Text_HectorNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
 
 SixIsland_RuinValley_Text_HectorPostBattle::
     .string "The door to the ruins…\n"

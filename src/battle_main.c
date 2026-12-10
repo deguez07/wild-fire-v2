@@ -69,6 +69,13 @@ static void CB2_InitBattleInternal(void);
 static void CB2_PreInitMultiBattle(void);
 static void CB2_HandleStartMultiBattle(void);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+static u8 GetTrainerMonFixedIV(u16 iv)
+{
+    if (iv == TRAINER_IV_RANDOM)
+        return USE_RANDOM_IVS;
+    return iv * MAX_PER_STAT_IVS / 255;
+}
+
 static void SetTrainerMonEVs(struct Pokemon *mon, const u8 *evs);
 static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum);
 static void SetTrainerMonHiddenPower(struct Pokemon *mon, u8 type);
@@ -1631,7 +1638,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
@@ -1647,7 +1654,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
@@ -1669,7 +1676,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
@@ -1687,7 +1694,7 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
                 CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
                 SetTrainerMonEVs(&party[i], partyData[i].evs);
                 SetTrainerMonAbility(&party[i], partyData[i].abilityNum);

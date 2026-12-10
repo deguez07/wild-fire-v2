@@ -295,11 +295,11 @@ def check_trainer(const, ls, info, trainers_text, parties_text):
         iv = field(e, "iv")
         hp_type = field(e, "hiddenPowerType")
         moves = re.findall(r"MOVE_\w+", field(e, "moves") or "")
-        if "MOVE_HIDDEN_POWER" in moves and not hp_type:
-            errors.append(f"{tag}: knows Hidden Power but has no .hiddenPowerType")
+        if "MOVE_HIDDEN_POWER" in moves and not hp_type and iv != "TRAINER_IV_RANDOM":
+            errors.append(f"{tag}: knows Hidden Power but has no .hiddenPowerType (or .iv = TRAINER_IV_RANDOM)")
         if hp_type and "MOVE_HIDDEN_POWER" not in moves:
             warns.append(f"{tag}: .hiddenPowerType set without Hidden Power")
-        if not hp_type and iv != "255":
+        if not hp_type and iv not in ("255", "TRAINER_IV_RANDOM"):
             warns.append(f"{tag}: .iv = {iv} (255 = 31 in every stat)")
 
         # nature / ability / item

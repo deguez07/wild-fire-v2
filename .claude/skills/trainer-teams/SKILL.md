@@ -208,7 +208,9 @@ not honour and any checker warnings left on purpose.
 ## Notes
 
 - `.iv` is scaled: `255` → 31, `0` → 0. `.hiddenPowerType` overrides it with
-  30/31 IVs that give the type (and max power).
+  30/31 IVs that give the type (and max power). `.iv = TRAINER_IV_RANDOM`
+  rolls random IVs each battle (so a Hidden Power user's type is random); it
+  needs no `.hiddenPowerType`.
 - `TRAINER_NATURE(n)` and `TRAINER_FRIENDSHIP(n)` add 1 internally; always use
   the macros, never raw numbers.
 - A species with a single ability ignores `.abilityNum = 1` (the checker flags

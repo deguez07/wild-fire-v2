@@ -154,3 +154,50 @@ SixIsland_PatternBush_Text_LaytonPostBattle::
     .string "What could be the cause of such\n"
     .string "a phenomenon?$"
 
+SixIsland_PatternBush_Text_BethanyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_AllisonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_GarretNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_JonahNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_VanceNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_NashNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_CordellNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_DaliaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_JoanaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_RileyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_MarcyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SixIsland_PatternBush_Text_LaytonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

@@ -1280,6 +1280,15 @@ The Team Rocket Grunt is a six-Pokémon double battle at AI level 7, with 31 IVs
 |---------|-------|------|
 | Team Rocket Grunt Grunt (`TRAINER_TEAM_ROCKET_GRUNT_45`) | 95 | Persian (Jolly, Silk Scarf): Fake Out / Return / Aerial Ace / Protect<br>Nidoking (Modest, Sitrus Berry): Sludge Bomb / Ice Beam / Thunderbolt / Protect<br>Tyranitar (Adamant, Leftovers): Rock Slide / Crunch / Brick Break / Protect<br>Gyarados (Jolly, Lum Berry): Return / Earthquake / Thunder Wave / Protect<br>Electrode (Timid, Salac Berry): Thunderbolt / Explosion / Taunt / Protect<br>Arcanine (Adamant, Leftovers): Extreme Speed / Flamethrower / Crunch / Protect |
 
+## Ruin Valley
+
+Daryl and Hector are level 95 double battles at AI level 7, with 31 IVs, max happiness, and purposeful EV spreads. Rematches use the same teams. All moves are set explicitly and listed below.
+
+| Trainer | Level | Team (nature, item: moves) |
+|---------|-------|------|
+| Daryl (`TRAINER_HIKER_DARYL`) | 95 | Tyranitar (Adamant, Leftovers): Rock Slide / Crunch / Fire Punch / Protect<br>Machamp (Adamant, Leftovers): Cross Chop / Rock Slide / Ice Punch / Protect<br>Aggron (Adamant, Leftovers): Rock Slide / Iron Tail / Ice Punch / Protect<br>Golem (Adamant, Choice Band): Rock Slide / Earthquake / Explosion / Fire Punch |
+| Hector (`TRAINER_POKEMANIAC_HECTOR`) | 95 | Kangaskhan (Adamant, Silk Scarf): Fake Out / Return / Earthquake / Protect<br>Aerodactyl (Jolly, Lum Berry): Rock Slide / Aerial Ace / Dragon Claw / Protect<br>Dragonite (Adamant, Leftovers): Dragon Claw / Earthquake / Ice Punch / Protect<br>Lapras (Modest, Leftovers): Surf / Ice Beam / Thunderbolt / Protect |
+
 ## Five Island
 
 The Meadow, Memorial Pillar, Water Labyrinth and Resort Gorgeous trainers (the Rocket Warehouse and Lost Cave are not included) are all level 95 double battles at AI level 7, with 31 IVs, max happiness, and purposeful EV spreads. Rematches use the same team. All moves are set explicitly and listed below.
@@ -1317,6 +1326,95 @@ The Meadow, Memorial Pillar, Water Labyrinth and Resort Gorgeous trainers (the R
 | Lady Gillian (`TRAINER_LADY_GILLIAN`) | 95 | Ampharos (Modest, Sitrus Berry): Thunderbolt / Thunder Wave / Fire Punch / Protect<br>Delcatty (Jolly, Silk Scarf): Return / Thunder Wave / Shadow Ball / Protect<br>Milotic (Bold, Leftovers): Surf / Ice Beam / Toxic / Protect<br>Gardevoir (Timid, Lum Berry): Psychic / Thunderbolt / Will O Wisp / Protect |
 | Youngster Destin (`TRAINER_YOUNGSTER_DESTIN`) | 95 | Raticate (Jolly, Silk Scarf): Return / Quick Attack / Shadow Ball / Protect<br>Pidgeot (Jolly, Sharp Beak): Aerial Ace / Return / Quick Attack / Protect<br>Raichu (Timid, Lum Berry): Thunderbolt / Thunder Wave / Hidden Power (Water) / Protect<br>Venusaur (Modest, Leftovers): Giga Drain / Sleep Powder / Sludge Bomb / Protect |
 | Swimmer Toby (`TRAINER_SWIMMER_MALE_TOBY`) | 95 | Tentacruel (Timid, Salac Berry): Surf / Sludge Bomb / Ice Beam / Protect<br>Starmie (Timid, Mystic Water): Surf / Ice Beam / Thunderbolt / Protect<br>Sharpedo (Naughty, Sitrus Berry): Crunch / Surf / Ice Beam / Protect<br>Poliwrath (Adamant, Leftovers): Brick Break / Surf / Ice Punch / Protect |
+
+## Six and Seven Island training trainers
+
+These trainers are all double battles at AI level 3 with six copies of one species, each knowing only Hidden Power. IVs are random each battle (`.iv = TRAINER_IV_RANDOM`), so Hidden Power's type and power change every time; EVs are 0, natures come from the name hash, and no items are held. Every trainer can be rematched with the VS Seeker and uses the same team. Samir, Denise, Mymo and Nicole are Cooltrainers (their constants keep the old Swimmer names). Eve/Jon and Lex/Nya are separate trainers.
+
+### Sevault Canyon Entrance
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Juggler Mason (`TRAINER_JUGGLER_MASON`) | 100 | Ho-Oh ×6: Hidden Power (random) |
+| Pkmn Ranger Nicolas (`TRAINER_PKMN_RANGER_NICOLAS`) | 100 | Ho-Oh ×6: Hidden Power (random) |
+| Pkmn Ranger Madeline (`TRAINER_PKMN_RANGER_MADELINE`) | 100 | Ho-Oh ×6: Hidden Power (random) |
+| Beauty Eve (`TRAINER_BEAUTY_EVE`) | 100 | Rayquaza ×6: Hidden Power (random) |
+| Gentleman Jon (`TRAINER_GENTLEMAN_JON`) | 100 | Rayquaza ×6: Hidden Power (random) |
+| Aroma Lady Miah (`TRAINER_AROMA_LADY_MIAH`) | 100 | Rayquaza ×6: Hidden Power (random) |
+
+### Sevault Canyon
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Tamer Evan (`TRAINER_TAMER_EVAN`) | 100 | Tyranitar ×6: Hidden Power (random) |
+| Cooltrainer Lex (`TRAINER_COOLTRAINER_LEX`) | 100 | Tyranitar ×6: Hidden Power (random) |
+| Cooltrainer Nya (`TRAINER_COOLTRAINER_NYA`) | 100 | Tyranitar ×6: Hidden Power (random) |
+| Pkmn Ranger Jackson (`TRAINER_PKMN_RANGER_JACKSON`) | 100 | Gyarados ×6: Hidden Power (random) |
+| Pkmn Ranger Katelyn (`TRAINER_PKMN_RANGER_KATELYN`) | 100 | Gyarados ×6: Hidden Power (random) |
+| Crush Girl Cyndy (`TRAINER_CRUSH_GIRL_CYNDY`) | 100 | Gyarados ×6: Hidden Power (random) |
+| Ruin Maniac Benjamin (`TRAINER_RUIN_MANIAC_BENJAMIN`) | 100 | Swampert ×6: Hidden Power (random) |
+| Cooltrainer Michelle (`TRAINER_COOLTRAINER_MICHELLE`) | 100 | Swampert ×6: Hidden Power (random) |
+| Cooltrainer Leroy (`TRAINER_COOLTRAINER_LEROY`) | 100 | Swampert ×6: Hidden Power (random) |
+
+### Tanoby Ruins
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Gentleman Clifford (`TRAINER_GENTLEMAN_CLIFFORD`) | 100 | Exeggutor ×6: Hidden Power (random) |
+| Ruin Maniac Brandon (`TRAINER_RUIN_MANIAC_BRANDON`) | 100 | Exeggutor ×6: Hidden Power (random) |
+| Painter Edna (`TRAINER_PAINTER_EDNA`) | 100 | Exeggutor ×6: Hidden Power (random) |
+
+### Water Path
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Twins Miu & Mia (`TRAINER_TWINS_MIU_MIA`) | 100 | Aggron ×6: Hidden Power (random) |
+| Aroma Lady Rose (`TRAINER_AROMA_LADY_ROSE`) | 100 | Aggron ×6: Hidden Power (random) |
+| Cooltrainer Samir (`TRAINER_SWIMMER_MALE_SAMIR`) | 100 | Aggron ×6: Hidden Power (random) |
+| Juggler Edward (`TRAINER_JUGGLER_EDWARD`) | 100 | Rhydon ×6: Hidden Power (random) |
+| Cooltrainer Denise (`TRAINER_SWIMMER_FEMALE_DENISE`) | 100 | Rhydon ×6: Hidden Power (random) |
+| Hiker Earl (`TRAINER_HIKER_EARL`) | 100 | Rhydon ×6: Hidden Power (random) |
+
+### Ruin Valley
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Ruin Maniac Larry (`TRAINER_RUIN_MANIAC_LARRY`) | 100 | Heracross ×6: Hidden Power (random) |
+| Ruin Maniac Stanly (`TRAINER_RUIN_MANIAC_STANLY`) | 100 | Heracross ×6: Hidden Power (random) |
+| Ruin Maniac Foster (`TRAINER_RUIN_MANIAC_FOSTER`) | 100 | Heracross ×6: Hidden Power (random) |
+
+### Outcast Island
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Team Rocket Grunt (`TRAINER_TEAM_ROCKET_GRUNT_46`) | 100 | Scizor ×6: Hidden Power (random) |
+| Fisherman Tylor (`TRAINER_FISHERMAN_TYLOR`) | 100 | Scizor ×6: Hidden Power (random) |
+| Sis and Bro Ava & Geb (`TRAINER_SIS_AND_BRO_AVA_GEB`) | 100 | Scizor ×6: Hidden Power (random) |
+
+### Green Path
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Cooltrainer Mymo (`TRAINER_SWIMMER_MALE_MYMO`) | 100 | Mewtwo ×6: Hidden Power (random) |
+| Cooltrainer Nicole (`TRAINER_SWIMMER_FEMALE_NICOLE`) | 100 | Mewtwo ×6: Hidden Power (random) |
+| Psychic Jaclyn (`TRAINER_PSYCHIC_JACLYN`) | 100 | Mewtwo ×6: Hidden Power (random) |
+
+### Pattern Bush
+
+| Trainer | Level | Team |
+|---------|-------|------|
+| Bug Catcher Jonah (`TRAINER_BUG_CATCHER_JONAH`) | 100 | Blaziken ×6: Hidden Power (random) |
+| Pkmn Breeder Allison (`TRAINER_PKMN_BREEDER_ALLISON`) | 100 | Blaziken ×6: Hidden Power (random) |
+| Camper Riley (`TRAINER_CAMPER_RILEY`) | 100 | Blaziken ×6: Hidden Power (random) |
+| Bug Catcher Vance (`TRAINER_BUG_CATCHER_VANCE`) | 100 | Blissey ×6: Hidden Power (random) |
+| Ruin Maniac Layton (`TRAINER_RUIN_MANIAC_LAYTON`) | 100 | Blissey ×6: Hidden Power (random) |
+| Picnicker Marcy (`TRAINER_PICNICKER_MARCY`) | 100 | Blissey ×6: Hidden Power (random) |
+| Youngster Cordell (`TRAINER_YOUNGSTER_CORDELL`) | 85 | Blissey ×6: Hidden Power (random) |
+| Lass Dalia (`TRAINER_LASS_DALIA`) | 85 | Blissey ×6: Hidden Power (random) |
+| Bug Catcher Garret (`TRAINER_BUG_CATCHER_GARRET`) | 85 | Blissey ×6: Hidden Power (random) |
+| Youngster Nash (`TRAINER_YOUNGSTER_NASH`) | 70 | Blissey ×6: Hidden Power (random) |
+| Pkmn Breeder Bethany (`TRAINER_PKMN_BREEDER_BETHANY`) | 70 | Blissey ×6: Hidden Power (random) |
+| Lass Joana (`TRAINER_LASS_JOANA`) | 70 | Blissey ×6: Hidden Power (random) |
 
 ## Lost Cave
 

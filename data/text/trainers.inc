@@ -845,13 +845,12 @@ SixIsland_OutcastIsland_Text_TylorRematchIntro::
 	.string "A battle'd be a change of pace!$"
 
 SixIsland_OutcastIsland_Text_MymoRematchIntro::
-	.string "Gasp… Gasp…\p"
-	.string "I swam here from SIX ISLAND's port\n"
-	.string "in one go again.$"
+	.string "I've been training on this island\n"
+	.string "since last time. Let's battle!$"
 
 SixIsland_OutcastIsland_Text_NicoleRematchIntro::
-	.string "You always come along while I'm\n"
-	.string "swimming.$"
+	.string "You came back to this island\n"
+	.string "just to battle me again?$"
 
 SixIsland_OutcastIsland_Text_AvaRematchIntro::
 	.string "AVA: Let's have another\n"
@@ -876,7 +875,7 @@ SixIsland_WaterPath_Text_EdwardRematchIntro::
 
 SixIsland_WaterPath_Text_SamirRematchIntro::
 	.string "What, you're sick of seeing\n"
-	.string "SWIMMERS like me?\p"
+	.string "COOLTRAINERS like me?\p"
 	.string "Aww, don't be hatin'!\n"
 	.string "Battle with me again.$"
 
@@ -942,12 +941,12 @@ SevenIsland_SevaultCanyon_Entrance_Text_MadelineRematchIntro::
 	.string "POKéMON!$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_EveRematchIntro::
-	.string "EVE: I'll team up with JON and\n"
-	.string "battle together again.$"
+	.string "EVE: I'll battle on my own\n"
+	.string "again. JON, watch me!$"
 
 SevenIsland_SevaultCanyon_Entrance_Text_JonRematchIntro::
-	.string "JON: When I'm with EVE, it feels\n"
-	.string "like we could never lose, not ever.$"
+	.string "JON: With EVE watching, I could\n"
+	.string "never lose, not ever.$"
 
 SevenIsland_SevaultCanyon_Text_CyndyRematchIntro::
 	.string "Let's have another battle.\n"
@@ -978,12 +977,12 @@ SevenIsland_SevaultCanyon_Text_MichelleRematchIntro::
 	.string "Absolutely not!$"
 
 SevenIsland_SevaultCanyon_Text_LexRematchIntro::
-	.string "LEX: My darling NYA, together\n"
-	.string "we will win for certain!$"
+	.string "LEX: NYA, watch closely again.\n"
+	.string "This time I'll win for certain!$"
 
 SevenIsland_SevaultCanyon_Text_NyaRematchIntro::
-	.string "NYA: I won't drag down my mentor\n"
-	.string "LEX! We're going to win!$"
+	.string "NYA: I won't let my mentor LEX\n"
+	.string "down! I'm going to win!$"
 
 SevenIsland_TanobyRuins_Text_BrandonRematchIntro::
 	.string "Have you discovered anything about\n"
@@ -1000,3 +999,107 @@ SevenIsland_TanobyRuins_Text_EdnaRematchIntro::
 SevenIsland_TanobyRuins_Text_CliffordRematchIntro::
 	.string "Today, in addition to our lesson,\n"
 	.string "we came to see the chamber again.$"
+
+SixIsland_OutcastIsland_Text_TylorNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_OutcastIsland_Text_MymoNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_OutcastIsland_Text_NicoleNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_GreenPath_Text_JaclynNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_WaterPath_Text_RoseNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_WaterPath_Text_EdwardNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_WaterPath_Text_SamirNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_WaterPath_Text_DeniseNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_WaterPath_Text_EarlNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_RuinValley_Text_StanlyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_RuinValley_Text_FosterNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SixIsland_RuinValley_Text_LarryNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Entrance_Text_MiahNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Entrance_Text_MasonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Entrance_Text_NicolasNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Entrance_Text_MadelineNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Text_CyndyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Text_EvanNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Text_JacksonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Text_KatelynNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Text_LeroyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_SevaultCanyon_Text_MichelleNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_TanobyRuins_Text_BrandonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_TanobyRuins_Text_BenjaminNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_TanobyRuins_Text_EdnaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SevenIsland_TanobyRuins_Text_CliffordNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

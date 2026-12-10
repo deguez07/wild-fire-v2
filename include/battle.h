@@ -75,6 +75,11 @@ enum {
 // to 0, which also gives max.
 #define TRAINER_FRIENDSHIP(friendship) ((u8)((friendship) + 1))
 
+// .iv is 0-255 (scaled to 0-31 in every stat). TRAINER_IV_RANDOM rolls each IV
+// at random every time the party is created, so a Hidden Power user's type and
+// power change from battle to battle.
+#define TRAINER_IV_RANDOM 256
+
 // Trainer EVs: always check that each Pokemon's `evs` total is 510 or less
 // (MAX_TOTAL_EVS). The game does not enforce this for trainer parties.
 struct TrainerMonNoItemDefaultMoves
