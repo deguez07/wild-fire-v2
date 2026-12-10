@@ -1421,6 +1421,218 @@ Encounter rate: 5. The data is identical for FireRed and LeafGreen.
 |---------|-------|--------------|
 | Blissey | 90    | 100%         |
 
+## Six Island Water Path (`MAP_SIX_ISLAND_WATER_PATH`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Alakazam  | 90    | 25%          |
+| Gengar    | 90    | 25%          |
+| Gardevoir | 90    | 25%          |
+| Houndoom  | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Skarmory | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Milotic  | 90    | 100%   |
+| Good Rod  | Gorebyss | 90    | 100%   |
+| Super Rod | Huntail  | 90    | 100%   |
+
+## Six Island Green Path (`MAP_SIX_ISLAND_GREEN_PATH`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Noctowl | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Octillery | 90    | 100%   |
+| Good Rod  | Carvanha  | 90    | 100%   |
+| Super Rod | Mantine   | 90    | 100%   |
+
+## Six Island Pattern Bush (`MAP_SIX_ISLAND_PATTERN_BUSH`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Heracross | 90    | 25%          |
+| Scyther   | 90    | 25%          |
+| Scizor    | 90    | 25%          |
+| Pinsir    | 90    | 25%          |
+
+## Six Island Outcast Island (`MAP_SIX_ISLAND_OUTCAST_ISLAND`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Jumpluff | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Blastoise  | 90    | 100%   |
+| Good Rod  | Feraligatr | 90    | 100%   |
+| Super Rod | Swampert   | 90    | 100%   |
+
+## Six Island Altering Cave (`MAP_SIX_ISLAND_ALTERING_CAVE`)
+
+### Grass (land encounters)
+
+Encounter rate: 5 in FireRed, 7 in LeafGreen. All nine daily table variants use the same data.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Cacturne | 90    | 25%          |
+| Snorlax  | 90    | 25%          |
+| Slaking  | 90    | 25%          |
+| Ursaring | 90    | 25%          |
+
+## Six Island Ruin Valley (`MAP_SIX_ISLAND_RUIN_VALLEY`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Magmar     | 90    | 25%          |
+| Electabuzz | 90    | 25%          |
+| Golem      | 90    | 25%          |
+| Machamp    | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Flygon  | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Politoed  | 90    | 100%   |
+| Good Rod  | Milotic   | 90    | 100%   |
+| Super Rod | Poliwrath | 90    | 100%   |
+
+## Seven Island Trainer Tower (`MAP_SEVEN_ISLAND_TRAINER_TOWER`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Ninjask | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Milotic  | 90    | 100%   |
+| Good Rod  | Slowking | 90    | 100%   |
+| Super Rod | Starmie  | 90    | 100%   |
+
+## Seven Island Sevault Canyon Entrance (`MAP_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Larvitar  | 90    | 25%          |
+| Tyranitar | 90    | 25%          |
+| Banette   | 90    | 25%          |
+| Dusclops  | 90    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Pidgey  | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon | Level | Chance |
+|-----------|---------|-------|--------|
+| Old Rod   | Poliwag | 90    | 100%   |
+| Good Rod  | Psyduck | 90    | 100%   |
+| Super Rod | Krabby  | 90    | 100%   |
+
+## Seven Island Sevault Canyon (`MAP_SEVEN_ISLAND_SEVAULT_CANYON`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Bagon    | 90    | 25%          |
+| Pupitar  | 90    | 25%          |
+| Dratini  | 90    | 25%          |
+| Beldum   | 90    | 25%          |
+
+## Seven Island Tanoby Ruins (`MAP_SEVEN_ISLAND_TANOBY_RUINS`)
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Charizard | 90    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Clamperl | 90    | 100%   |
+| Good Rod  | Gorebyss | 90    | 100%   |
+| Super Rod | Kingdra  | 90    | 100%   |
+
 ## Four Island Icefall Cave Entrance (`MAP_FOUR_ISLAND_ICEFALL_CAVE_ENTRANCE`)
 
 ### Grass (land encounters)
