@@ -54,17 +54,19 @@ VermilionCity_EventScript_FerrySailor::
 	release
 	end
 
+@ The ticket in the bag is the source of truth; the ship flags are re-synced
+@ from it so saves that hold a ticket without the flag still work.
 VermilionCity_EventScript_CheckHasMysticTicket::
-	goto_if_unset FLAG_ENABLE_SHIP_NAVEL_ROCK, EventScript_SetResultFalse
 	checkitem ITEM_MYSTIC_TICKET
 	goto_if_eq VAR_RESULT, FALSE, EventScript_SetResultFalse
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
 	goto EventScript_SetResultTrue
 	end
 
 VermilionCity_EventScript_CheckHasAuroraTicket::
-	goto_if_unset FLAG_ENABLE_SHIP_BIRTH_ISLAND, EventScript_SetResultFalse
 	checkitem ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, FALSE, EventScript_SetResultFalse
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
 	goto EventScript_SetResultTrue
 	end
 
