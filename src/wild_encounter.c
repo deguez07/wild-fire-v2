@@ -223,12 +223,22 @@ static bool8 UnlockedTanobyOrAreNotInTanoby(void)
     return FALSE;
 }
 
+// The chambers are consecutive maps, from Monean to Viapois
+static bool8 IsInTanobyChamber(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER)
+        && gSaveBlock1Ptr->location.mapNum >= MAP_NUM(MAP_SEVEN_ISLAND_TANOBY_RUINS_MONEAN_CHAMBER)
+        && gSaveBlock1Ptr->location.mapNum <= MAP_NUM(MAP_SEVEN_ISLAND_TANOBY_RUINS_VIAPOIS_CHAMBER);
+}
+
 static void GenerateWildMon(u16 species, u8 level, u8 slot)
 {
     u32 personality;
     s8 chamber;
     ZeroEnemyPartyMons();
-    if (species != SPECIES_UNOWN)
+    // sUnownLetterSlots only covers the Tanoby chambers. Anywhere else (Route 6),
+    // Unown gets a random personality, and so a random letter, like any other species.
+    if (species != SPECIES_UNOWN || !IsInTanobyChamber())
     {
         CreateMonWithNature(&gEnemyParty[0], species, level, USE_RANDOM_IVS, Random() % NUM_NATURES);
     }

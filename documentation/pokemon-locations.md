@@ -2,6 +2,8 @@
 
 Source: `../src/data/wild_encounters.json`
 
+All 386 Pokémon can be obtained in this hack. 354 appear in the wild tables below. The other 32 are covered in [Fixed encounters](#fixed-encounters), [Gifts, fossils and in-game trades](#gifts-fossils-and-in-game-trades), and [Only by evolving or breeding](#only-by-evolving-or-breeding).
+
 > **Keep in sync:** when you add a Pokémon here, remove it from [`missing-pokemon.md`](missing-pokemon.md). When a Pokémon is no longer listed here, add it back there (sorted by capture rate) and update its total.
 
 ## Route 1 (`MAP_ROUTE1`)
@@ -55,10 +57,10 @@ Encounter rate: 21. The data is identical for FireRed and LeafGreen.
 
 | Pokémon    | Level | Total chance |
 |------------|-------|--------------|
-| Oddish     | 17    | 25%          |
-| Bellsprout | 17    | 25%          |
-| Mareep     | 17    | 25%          |
-| Pikachu    | 17    | 25%          |
+| Oddish     | 17    | 34%          |
+| Bellsprout | 17    | 34%          |
+| Mareep     | 17    | 16%          |
+| Pikachu    | 17    | 16%          |
 
 ## Mt. Moon 1F (`MAP_MT_MOON_1F`)
 
@@ -68,10 +70,10 @@ Encounter rate: 7. The data is identical for FireRed and LeafGreen.
 
 | Pokémon | Level | Total chance |
 |---------|-------|--------------|
-| Numel | 20 | 25% |
-| Spinda | 20 | 25% |
-| Baltoy | 20 | 25% |
-| Swinub | 20 | 25% |
+| Numel | 20 | 34% |
+| Spinda | 20 | 34% |
+| Baltoy | 20 | 16% |
+| Swinub | 20 | 16% |
 
 ## Mt. Moon B1F (`MAP_MT_MOON_B1F`)
 
@@ -81,10 +83,10 @@ Encounter rate: 5. The data is identical for FireRed and LeafGreen.
 
 | Pokémon | Level | Total chance |
 |---------|-------|--------------|
-| Kecleon | 21 | 25% |
-| Magnemite | 21 | 25% |
-| Cubone | 21 | 25% |
-| Duskull | 21 | 25% |
+| Kecleon | 21 | 34% |
+| Magnemite | 21 | 34% |
+| Cubone | 21 | 16% |
+| Duskull | 21 | 16% |
 
 ## Mt. Moon B2F (`MAP_MT_MOON_B2F`)
 
@@ -94,10 +96,10 @@ Encounter rate: 7. The data is identical for FireRed and LeafGreen.
 
 | Pokémon | Level | Total chance |
 |---------|-------|--------------|
-| Aron | 22 | 25% |
-| Clefairy | 22 | 25% |
-| Snubbull | 22 | 25% |
-| Dunsparce | 22 | 25% |
+| Aron | 22 | 34% |
+| Clefairy | 22 | 34% |
+| Snubbull | 22 | 16% |
+| Dunsparce | 22 | 16% |
 
 ## Route 4 (`MAP_ROUTE4`)
 
@@ -177,6 +179,8 @@ Encounter rate: 21. The data is identical for FireRed and LeafGreen.
 | Gulpin    | 38    | 25%          |
 | Shuppet   | 38    | 25%          |
 | Taillow   | 38    | 25%          |
+
+Unown here can be any of the 28 letters, at random. In the Tanoby Ruins chambers, the letter depends on the chamber.
 
 ### Fishing
 
@@ -2034,3 +2038,341 @@ Encounter rate: 10. The data is identical for FireRed and LeafGreen. Surfing (wa
 | Old Rod   | Slowking   | 45    | 100%   |
 | Good Rod  | Milotic    | 45    | 100%   |
 | Super Rod | Tentacruel | 45    | 100%   |
+
+## Route 17 (`MAP_ROUTE17`)
+
+### Grass (land encounters)
+
+Encounter rate: 21. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Doduo    | 24-28 | 35%          |
+| Spearow  | 20-22 | 30%          |
+| Raticate | 25-29 | 25%          |
+| Rattata  | 22    | 5%           |
+| Fearow   | 25-27 | 5%           |
+
+## Fuchsia City (`MAP_FUCHSIA_CITY`)
+
+### Surfing
+
+Encounter rate: 1. FireRed data, which is what this hack builds; LeafGreen differs.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Psyduck | 20-40 | 100%         |
+
+### Fishing
+
+Encounter rate: 10. FireRed data, which is what this hack builds; LeafGreen differs.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Magikarp | 5     | 100%   |
+| Good Rod  | Goldeen  | 5-15  | 60%    |
+| Good Rod  | Magikarp | 5-15  | 20%    |
+| Good Rod  | Poliwag  | 5-15  | 20%    |
+| Super Rod | Goldeen  | 15-25 | 40%    |
+| Super Rod | Seaking  | 20-30 | 40%    |
+| Super Rod | Gyarados | 15-25 | 15%    |
+| Super Rod | Psyduck  | 15-35 | 5%     |
+
+## Cinnabar Island (`MAP_CINNABAR_ISLAND`)
+
+### Surfing
+
+Encounter rate: 1. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Tentacool | 5-40  | 100%         |
+
+### Fishing
+
+Encounter rate: 10. FireRed data, which is what this hack builds; LeafGreen differs.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Magikarp | 5     | 100%   |
+| Good Rod  | Horsea   | 5-15  | 60%    |
+| Good Rod  | Magikarp | 5-15  | 20%    |
+| Good Rod  | Krabby   | 5-15  | 20%    |
+| Super Rod | Horsea   | 15-25 | 40%    |
+| Super Rod | Shellder | 15-25 | 40%    |
+| Super Rod | Gyarados | 15-25 | 15%    |
+| Super Rod | Seadra   | 25-35 | 4%     |
+| Super Rod | Psyduck  | 25-35 | 1%     |
+
+## Cerulean Cave 1F (`MAP_CERULEAN_CAVE_1F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Tyranitar | 95    | 25%          |
+| Salamence | 95    | 25%          |
+| Metagross | 95    | 25%          |
+| Aggron    | 95    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Dragonite | 95    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon    | Level | Chance |
+|-----------|------------|-------|--------|
+| Old Rod   | Swampert   | 95    | 100%   |
+| Good Rod  | Feraligatr | 95    | 100%   |
+| Super Rod | Blastoise  | 95    | 100%   |
+
+## Cerulean Cave 2F (`MAP_CERULEAN_CAVE_2F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon   | Level | Total chance |
+|-----------|-------|--------------|
+| Charizard | 95    | 25%          |
+| Venusaur  | 95    | 25%          |
+| Blaziken  | 95    | 25%          |
+| Sceptile  | 95    | 25%          |
+
+## Cerulean Cave B1F (`MAP_CERULEAN_CAVE_B1F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon    | Level | Total chance |
+|------------|-------|--------------|
+| Typhlosion | 95    | 25%          |
+| Meganium   | 95    | 25%          |
+| Alakazam   | 95    | 25%          |
+| Gardevoir  | 95    | 25%          |
+
+### Surfing
+
+Encounter rate: 2. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Gengar  | 95    | 100%         |
+
+### Fishing
+
+Encounter rate: 20. The data is identical for FireRed and LeafGreen.
+
+| Rod       | Pokémon  | Level | Chance |
+|-----------|----------|-------|--------|
+| Old Rod   | Slowking | 95    | 100%   |
+| Good Rod  | Starmie  | 95    | 100%   |
+| Super Rod | Milotic  | 95    | 100%   |
+
+## Mt. Ember Ruby Path 1F (`MAP_MT_EMBER_RUBY_PATH_1F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Geodude | 32-40 | 50%          |
+| Machop  | 34-38 | 40%          |
+| Machoke | 40-42 | 10%          |
+
+## Mt. Ember Ruby Path B1F (`MAP_MT_EMBER_RUBY_PATH_B1F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Geodude | 34-42 | 70%          |
+| Slugma  | 24-30 | 30%          |
+
+## Mt. Ember Ruby Path B1F Stairs (`MAP_MT_EMBER_RUBY_PATH_B1F_STAIRS`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Slugma  | 22-32 | 60%          |
+| Geodude | 40-44 | 40%          |
+
+## Mt. Ember Ruby Path B2F (`MAP_MT_EMBER_RUBY_PATH_B2F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Slugma  | 22-32 | 60%          |
+| Geodude | 40-44 | 40%          |
+
+## Mt. Ember Ruby Path B2F Stairs (`MAP_MT_EMBER_RUBY_PATH_B2F_STAIRS`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Geodude | 34-42 | 70%          |
+| Slugma  | 24-30 | 30%          |
+
+## Mt. Ember Ruby Path B3F (`MAP_MT_EMBER_RUBY_PATH_B3F`)
+
+Rock smash encounters are not listed.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon | Level | Total chance |
+|---------|-------|--------------|
+| Slugma  | 18-36 | 100%         |
+
+## Seven Island Tanoby Ruins chambers (`MAP_SEVEN_ISLAND_TANOBY_RUINS_*_CHAMBER`)
+
+Unown only, after solving the Tanoby Key puzzle in Sevault Canyon.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Chamber | Level | Unown letters                    |
+|---------|-------|----------------------------------|
+| Monean  | 25    | A 99%, ? 1%                      |
+| Liptoo  | 25    | C 50%, D 30%, H 14%, U 5%, O 1%  |
+| Weepth  | 25    | N 60%, S 30%, I 8%, E 2%         |
+| Dilford | 25    | P 40%, L 20%, J 20%, R 14%, Q 6% |
+| Scufib  | 25    | Y 40%, T 20%, G 25%, F 13%, K 2% |
+| Rixy    | 25    | V 50%, W 30%, X 10%, M 8%, B 2%  |
+| Viapois | 25    | Z 99%, ! 1%                      |
+
+## Fixed encounters
+
+Source: `setwildbattle` and `seteventmon` in `../data/maps/*/scripts.inc`
+
+### Legendary Pokémon
+
+One of each. Once all 386 Pokémon are caught, Prof. Oak's time machine can bring them all back for ₽100,000 per use.
+
+| Pokémon   | Level | Location                      |
+|-----------|-------|-------------------------------|
+| Articuno  | 80    | Seafoam Islands B4F           |
+| Zapdos    | 80    | Power Plant                   |
+| Moltres   | 80    | Mt. Ember Summit              |
+| Mewtwo    | 80    | Cerulean Cave B1F             |
+| Mew       | 80    | S.S. Anne Exterior            |
+| Raikou    | 80    | Power Plant                   |
+| Entei     | 80    | Mt. Ember Exterior            |
+| Suicune   | 80    | S.S. Anne Exterior            |
+| Lugia     | 80    | Navel Rock (base)             |
+| Ho-Oh     | 80    | Navel Rock (summit)           |
+| Celebi    | 80    | Three Island Berry Forest     |
+| Regirock  | 80    | Three Island Port             |
+| Regice    | 80    | Seafoam Islands B4F           |
+| Registeel | 80    | Safari Zone Center            |
+| Latias    | 80    | Victory Road 2F               |
+| Latios    | 80    | Victory Road 2F               |
+| Kyogre    | 80    | Five Island Lost Cave Room 13 |
+| Groudon   | 80    | Five Island Lost Cave Room 14 |
+| Rayquaza  | 80    | Five Island Lost Cave Room 12 |
+| Jirachi   | 80    | Safari Zone West              |
+| Deoxys    | 80    | Birth Island                  |
+
+### Other fixed encounters
+
+| Pokémon   | Level | Location                                   |
+|-----------|-------|--------------------------------------------|
+| Snorlax   | 80    | Route 12, Route 16 (needs the Poké Flute)  |
+| Electrode | 34    | Power Plant (two, disguised as items)      |
+| Hypno     | 100   | Three Island Berry Forest (Lostelle event) |
+
+### Roaming Pokémon
+
+One roams Kanto at level 50 after Celio's Ruby and Sapphire quest. The species depends on the starter: Entei for Bulbasaur, Suicune for Charmander, Raikou for Squirtle.
+
+## Gifts, fossils and in-game trades
+
+### Gifts
+
+| Pokémon                           | Level | Location                                                            |
+|-----------------------------------|-------|---------------------------------------------------------------------|
+| Bulbasaur, Charmander or Squirtle | 5     | Pallet Town, Prof. Oak's Lab (choose one)                           |
+| Magikarp                          | 5     | Route 4 Pokémon Center (₽500)                                       |
+| Eevee                             | 25    | Celadon City Condominiums, roof room                                |
+| Hitmonlee or Hitmonchan           | 80    | Saffron City Dojo (choose one)                                      |
+| Lapras                            | 25    | Silph Co. 7F                                                        |
+| Togepi                            | Egg   | Five Island Water Labyrinth (lead Pokémon needs maximum friendship) |
+
+### Fossils
+
+Revived at level 5 by the scientist in the Safari Zone West rest house. All five fossils are sold at the Celadon Game Corner for 1,000 coins each, so every one can be obtained in a single game.
+
+| Pokémon    | Fossil       | Other sources                       |
+|------------|--------------|-------------------------------------|
+| Omanyte    | Helix Fossil | Mt. Moon B2F (choose Helix or Dome) |
+| Kabuto     | Dome Fossil  | Mt. Moon B2F (choose Helix or Dome) |
+| Aerodactyl | Old Amber    | Pewter City Museum, Route 4         |
+| Lileep     | Root Fossil  | —                                   |
+| Anorith    | Claw Fossil  | —                                   |
+
+### In-game trades
+
+| Pokémon received | Pokémon wanted | Location                             |
+|------------------|----------------|--------------------------------------|
+| Mr. Mime         | Abra           | Route 2 house                        |
+| Jynx             | Poliwhirl      | Cerulean City house                  |
+| Nidoran♀         | Nidoran♂       | Underground Path, north entrance     |
+| Farfetch'd       | Spearow        | Vermilion City house                 |
+| Nidorina         | Nidorino       | Route 11 gate 2F                     |
+| Lickitung        | Golduck        | Route 18 gate 2F                     |
+| Electrode        | Raichu         | Cinnabar Pokémon Lab lounge          |
+| Tangela          | Venonat        | Cinnabar Pokémon Lab lounge          |
+| Seel             | Ponyta         | Cinnabar Pokémon Lab experiment room |
+
+## Only by evolving or breeding
+
+These six species can't be caught, received or traded for directly.
+
+| Pokémon  | How to get it                                        |
+|----------|------------------------------------------------------|
+| Omastar  | Evolve Omanyte                                       |
+| Kabutops | Evolve Kabuto                                        |
+| Cradily  | Evolve Lileep                                        |
+| Armaldo  | Evolve Anorith                                       |
+| Lotad    | Breed Lombre or Ludicolo at the Four Island Day Care |
+| Spheal   | Breed Sealeo or Walrein at the Four Island Day Care  |
