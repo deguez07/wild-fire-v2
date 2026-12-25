@@ -5,6 +5,7 @@
 //   await import('/dev/film.mjs')
 //   await film('normal', 284, 0, 'player', false)    label, move, turn, side, fast?
 //   await film('fast', 284, 0, 'player', true)
+//   await film('door', 'maps/doors-and-stairs-enter-a-house')    anything else, by its key in public/scenes.json
 //   sheets(['normal', 'fast'], { step: 8 })          contact sheets, one picture per 8 frames
 //   still('normal')                                  stretches where the picture doesn't change
 //   timeline('normal')                               running effects and sounds per frame
@@ -26,7 +27,7 @@ const SOUND_LAG = 15; // frames the sound comes out after the picture
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const nextPaint = () => new Promise((r) => requestAnimationFrame(r));
 
-function findViewer() {
+export function findViewer() {
   const root = document.getElementById('root');
   const stack = [root[Object.keys(root).find((k) => k.startsWith('__reactContainer$'))]];
   while (stack.length) {
@@ -39,7 +40,6 @@ function findViewer() {
 }
 
 const films = {};
-let rest; // the screen when nothing is happening
 let originalProcess;
 
 async function ready() {
@@ -56,8 +56,8 @@ async function film(label, move, turn = 0, side = 'player', fast = false, slow =
   const context = emulator.SDL2.audioContext;
   if (context.state !== 'running') await Promise.race([context.resume(), sleep(500)]);
   viewer.cancel();
-  viewer.setMuted(false);
-  emulator.setFastForwardMultiplier(slow > 1 ? -slow : 1);
+  const scene = typeof move === 'string' ? (await (await fetch('/scenes.json')).json()).scenes.find((s) => s.key === move).scene : 0;
+  const start = await viewer.prepare(scene ? { scene } : { move, turn }, side);
 
   const frames = [];
   const trace = [];
@@ -83,6 +83,7 @@ async function film(label, move, turn = 0, side = 'player', fast = false, slow =
     const [prefix, tag, ...hex] = message.trim().split(' ');
     if (prefix !== 'AV') return;
     const values = hex.map((h) => parseInt(h, 16));
+    viewer.hear(tag, values);
     if (tag === 'START') {
       soundStart = samples;
       begin = values;
@@ -91,10 +92,7 @@ async function film(label, move, turn = 0, side = 'player', fast = false, slow =
       trace.push(values);
       current = values[0];
     }
-    if (tag === 'END') {
-      end = values;
-      viewer.finish(values);
-    }
+    if (tag === 'END') end = values;
   });
 
   const picture = () => {
@@ -104,12 +102,16 @@ async function film(label, move, turn = 0, side = 'player', fast = false, slow =
     copy.getContext('2d', { willReadFrequently: true }).drawImage(screen, 0, 0, 240, 160);
     return copy;
   };
+  viewer.setMuted(false);
+  emulator.setFastForwardMultiplier(slow > 1 ? -slow : 1);
+  viewer.load(start);
+  await sleep(200);
   await nextPaint();
-  rest ??= picture(); // the page has just loaded, so nothing has played yet
-  const state = viewer.restState.slice();
+  const rest = picture();
+  const state = start.slice();
   const request = new DataView(state.buffer, viewer.requestOffset);
   request.setUint16(4, viewer.nextId++, true);
-  request.setUint16(6, move, true);
+  if (!scene) request.setUint16(6, move, true);
   request.setUint8(8, side === 'opponent' ? 1 : 0);
   request.setUint8(9, turn);
   request.setUint16(10, (fast ? 1 : 0) | 2 | 4, true); // game speed, no music, trace
@@ -118,8 +120,8 @@ async function film(label, move, turn = 0, side = 'player', fast = false, slow =
   emulator.loadStateSlot(1, 0);
   recording = true;
   emulator.resumeGame();
-  const start = performance.now();
-  while (!end && performance.now() - start < 60000) {
+  const begun = performance.now();
+  while (!end && performance.now() - begun < 60000) {
     await nextPaint();
     if (current !== null) frames.push([current, picture()]);
     current = null;
@@ -257,22 +259,23 @@ async function sweep() {
   };
   let begin;
   let left;
+  const battle = await viewer.prepare({ move: 1, turn: 0 });
   viewer.setTurbo(true);
   viewer.emulator.setLogger(({ message }) => {
     const [prefix, tag, ...hex] = message.trim().split(' ');
     if (prefix !== 'AV') return;
     const values = hex.map((h) => parseInt(h, 16));
+    viewer.hear(tag, values);
     if (tag === 'START') begin = values;
-    if (tag === 'END') {
-      left = [values[4] - begin[4], values[5] - begin[5]];
-      viewer.finish(values);
-    }
+    if (tag === 'END') left = [values[4] - begin[4], values[5] - begin[5]];
   });
   const play = async ({ move, turn }, attacker, speed) => {
-    await viewer.play({ move, turn, attacker, speed, music: false });
+    await viewer.play({ target: { move, turn }, attacker, speed, music: false });
     return picture(4);
   };
-  const before = await picture(1);
+  viewer.load(battle);
+  await sleep(200);
+  const before = await picture(4);
   const found = [];
   for (const entry of (await (await fetch('/moves.json')).json()).filter((m) => m.fast))
     for (const attacker of ['player', 'opponent']) {

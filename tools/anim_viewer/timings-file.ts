@@ -9,34 +9,52 @@ const SLOTS = ['player', 'opponent', 'playerFast', 'opponentFast'] as const;
 type Slot = (typeof SLOTS)[number];
 type Measured = { visual: number; total: number; rom: string };
 type Row = { move: number; turn: number; name: string } & Partial<Record<Slot, Measured>>;
-type Update = { move: number; turn: number; name: string; slot: Slot } & Measured;
+/** Everything that isn't a move. It only has one count of frames. */
+type SceneRow = { key: string } & Partial<Record<'player' | 'opponent', { frames: number; rom: string }>>;
+type Update = ({ move: number; turn: number; name: string } | { scene: string }) & { slot: Slot } & Measured;
+type Content = { moves: Row[]; scenes: SceneRow[] };
 
 const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
 
 function isUpdate(value: any): value is Update {
+  const named =
+    typeof value?.scene === 'string' ||
+    ([value?.move, value?.turn].every(isCount) && typeof value.name === 'string');
   return (
-    [value?.move, value?.turn, value?.visual, value?.total].every(isCount) &&
-    SLOTS.includes(value.slot) &&
-    typeof value.name === 'string' &&
-    typeof value.rom === 'string'
+    named && [value.visual, value.total].every(isCount) && SLOTS.includes(value.slot) && typeof value.rom === 'string'
   );
 }
 
 export function timingsFile(path: string): Plugin {
-  const read = (): Row[] => (existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')).moves : []);
+  const read = (): Content => {
+    const { moves = [], scenes = [] } = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
+    return { moves, scenes };
+  };
 
   function merge(updates: Update[]) {
-    const rows = new Map(read().map((row) => [`${row.move}-${row.turn}`, row]));
-    for (const { move, turn, name, slot, visual, total, rom } of updates) {
-      const key = `${move}-${turn}`;
-      rows.set(key, { ...rows.get(key), move, turn, name, [slot]: { visual, total, rom } });
+    const saved = read();
+    const moves = new Map(saved.moves.map((row) => [`${row.move}-${row.turn}`, row]));
+    const scenes = new Map(saved.scenes.map((row) => [row.key, row]));
+    for (const update of updates) {
+      const { slot, visual, total, rom } = update;
+      if ('scene' in update) {
+        scenes.set(update.scene, { ...scenes.get(update.scene), key: update.scene, [slot]: { frames: total, rom } });
+      } else {
+        const { move, turn, name } = update;
+        const key = `${move}-${turn}`;
+        moves.set(key, { ...moves.get(key), move, turn, name, [slot]: { visual, total, rom } });
+      }
     }
-    const sorted = [...rows.values()].sort((a, b) => a.move - b.move || a.turn - b.turn);
-    // One line per move keeps git diffs readable.
-    const lines = sorted.map(({ move, turn, name, player, opponent, playerFast, opponentFast }) =>
-      JSON.stringify({ move, turn, name, player, opponent, playerFast, opponentFast }),
-    );
-    const text = `{\n"framesPerSecond": 59.7275,\n"moves": [\n${lines.join(',\n')}\n]\n}\n`;
+    // One line per animation keeps git diffs readable.
+    const moveLines = [...moves.values()]
+      .sort((a, b) => a.move - b.move || a.turn - b.turn)
+      .map(({ move, turn, name, player, opponent, playerFast, opponentFast }) =>
+        JSON.stringify({ move, turn, name, player, opponent, playerFast, opponentFast }),
+      );
+    const sceneLines = [...scenes.values()]
+      .sort((a, b) => (a.key < b.key ? -1 : 1))
+      .map(({ key, player, opponent }) => JSON.stringify({ key, player, opponent }));
+    const text = `{\n"framesPerSecond": 59.7275,\n"moves": [\n${moveLines.join(',\n')}\n],\n"scenes": [\n${sceneLines.join(',\n')}\n]\n}\n`;
     // Written aside and renamed, so an interrupted write can't damage the file.
     writeFileSync(`${path}.tmp`, text);
     renameSync(`${path}.tmp`, path);

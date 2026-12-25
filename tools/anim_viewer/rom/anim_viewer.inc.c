@@ -12,6 +12,7 @@
 #include "battle_util.h"
 #include "bg.h"
 #include "data.h"
+#include "load_save.h"
 #include "main.h"
 #include "new_game.h"
 #include "overworld.h"
@@ -39,11 +40,13 @@
 enum
 {
     VIEWER_OFF,
+    VIEWER_BLANK,    // nothing loaded yet, waiting to be told what to load
     VIEWER_BOOTING,  // waiting for the battle to reach the action menu
     VIEWER_SETTLING, // menu closed, waiting for the screen and sound to go quiet
     VIEWER_IDLE,     // ready for a request
     VIEWER_MESSAGE,  // printing the move's name, as in a real turn
     VIEWER_PLAYING,
+    VIEWER_SCENE,    // not in the resting battle: scenes.inc.c is in charge
 };
 
 // Layout is shared with src/viewer.ts.
@@ -55,11 +58,17 @@ struct AnimViewerRequest
     /*0x8*/ u8 attacker;  // 0 = player, 1 = opponent
     /*0x9*/ u8 turn;      // which part of the move, e.g. 1 = Solar Beam firing
     /*0xA*/ u16 flags;    // VIEWER_FLAG_*
+    /*0xC*/ u16 scene;    // 0 = a move, otherwise its number in public/scenes.json
 };
 
 #define VIEWER_FLAG_FAST     (1 << 0) // GAME SPEED: FAST
 #define VIEWER_FLAG_NO_MUSIC (1 << 1)
 #define VIEWER_FLAG_TRACE    (1 << 2) // log every frame, for working on animations
+#define VIEWER_FLAG_LOAD     (1 << 3) // load the battle or the scene's stage, and report when it's ready
+
+static void AnimViewer_TickScene(void);
+static void Viewer_LoadScene(u16 number);
+static void Viewer_SendReady(void);
 
 EWRAM_DATA struct AnimViewerRequest gAnimViewerRequest = {0};
 EWRAM_DATA static u8 sViewerState = VIEWER_OFF;
@@ -112,12 +121,27 @@ static void Viewer_Log(const char *tag, const u32 *values, s32 count)
     REG_MGBA_FLAGS = VIEWER_LOG_LEVEL;
 }
 
+static void CB2_AnimViewerBlank(void)
+{
+}
+
+// An ordinary wild battle, unless a scene needs another type.
+static void Viewer_StartBattle(u32 battleType)
+{
+    gBattleTypeFlags = battleType;
+    gTrainerBattleOpponent_A = 0;
+    sViewerState = VIEWER_BOOTING;
+    PlayBattleBGM();
+    SetMainCallback2(CB2_InitBattle);
+}
+
 // Runs in place of the copyright screen: sets up a blank save and one Pokémon
-// per side, then starts an ordinary wild battle.
+// per side, then waits to be told what to load.
 void CB2_AnimViewerBoot(void)
 {
     static const u8 sPlayerName[] = _("RED");
 
+    SetSaveBlocksPointers();
     ResetMenuAndMonGlobals();
     Save_ResetSaveCounters();
     Sav2_ClearSetDefault();
@@ -134,11 +158,8 @@ void CB2_AnimViewerBoot(void)
     CreateMon(&gEnemyParty[0], VIEWER_OPPONENT_SPECIES, VIEWER_LEVEL, 0, FALSE, 0, OT_ID_PLAYER_ID, 0);
     CalculatePlayerPartyCount();
 
-    gBattleTypeFlags = 0;
-    gTrainerBattleOpponent_A = 0;
-    sViewerState = VIEWER_BOOTING;
-    PlayBattleBGM();
-    SetMainCallback2(CB2_InitBattle);
+    sViewerState = VIEWER_BLANK;
+    SetMainCallback2(CB2_AnimViewerBlank);
 }
 
 // Who the move is aimed at in a single battle. GetMoveTarget isn't used because
@@ -183,7 +204,6 @@ static void Viewer_BattleMain(void)
     u8 turn = gAnimViewerRequest.turn;
     u16 move = gAnimViewerRequest.move;
     u16 power;
-    u32 values[1];
 
     switch (sViewerState)
     {
@@ -192,15 +212,13 @@ static void Viewer_BattleMain(void)
             sViewerTimer = 0;
         else if (++sViewerTimer >= SETTLE_FRAMES)
         {
-            gAnimViewerRequest.magic = VIEWER_MAGIC;
-            gAnimViewerRequest.id = 0;
             sViewerState = VIEWER_IDLE;
-            values[0] = (u32)&gAnimViewerRequest;
-            Viewer_Log("READY", values, 1);
+            if (gAnimViewerRequest.scene == 0) // otherwise the scene has more to prepare
+                Viewer_SendReady();
         }
         break;
     case VIEWER_IDLE:
-        if (gAnimViewerRequest.id != 0 && move < MOVES_COUNT)
+        if (gAnimViewerRequest.id != 0 && gAnimViewerRequest.scene == 0 && move < MOVES_COUNT)
         {
             gBattlerAttacker = attacker;
             gBattlerTarget = Viewer_GetTarget(move, attacker, turn);
@@ -264,6 +282,29 @@ void AnimViewer_Tick(void)
     gMain.heldKeys = 0;
     gMain.heldKeysRaw = 0;
 
+    if (sViewerState == VIEWER_BLANK)
+    {
+        if (sViewerTicks == 4)
+        {
+            Viewer_SendReady();
+        }
+        else if (gAnimViewerRequest.flags & VIEWER_FLAG_LOAD)
+        {
+            gAnimViewerRequest.flags = 0;
+            if (gAnimViewerRequest.scene != 0)
+            {
+                sViewerState = VIEWER_SCENE;
+                Viewer_LoadScene(gAnimViewerRequest.scene);
+            }
+            else
+            {
+                Viewer_StartBattle(0);
+            }
+        }
+        return;
+    }
+    AnimViewer_TickScene();
+
     // BG0_Y is 160 only while the FIGHT/BAG/POKEMON/RUN menu is up.
     if (sViewerState == VIEWER_BOOTING && gMain.callback2 == BattleMainCB2 && gBattle_BG0_Y == 160)
     {
@@ -273,7 +314,10 @@ void AnimViewer_Tick(void)
             EndBounceEffect(i, BOUNCE_HEALTHBOX);
         }
         gActiveBattler = 0;
-        SetControllerToPlayer();
+        if (gBattleTypeFlags & BATTLE_TYPE_SAFARI)
+            SetControllerToSafari();
+        else
+            SetControllerToPlayer();
         gActiveBattler = 1;
         SetControllerToOpponent();
         gBattleControllerExecFlags = 0;

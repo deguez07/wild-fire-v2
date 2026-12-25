@@ -5,13 +5,22 @@ export const GBA_FPS = 16777216 / 280896; // 59.7275
 export type Side = 'player' | 'opponent';
 /** The game's GAME SPEED setting. Fast uses the shorter animations. */
 export type Speed = 'normal' | 'fast';
-export type Request = { move: number; turn: number; attacker: Side; speed: Speed; music: boolean };
+/** What to play: a move, or a scene from scenes.json. */
+export type Target = { move: number; turn: number } | { scene: number };
+export type Request = {
+  target: Target;
+  attacker: Side;
+  speed: Speed;
+  music: boolean;
+  /** Called while the game is taken to where the scene starts, and when it's there. */
+  onPreparing?: (preparing: boolean) => void;
+};
 
 /** All counts are real GBA frames, measured inside the ROM. */
 export type Timing = {
   /** Until nothing is moving on screen any more. */
   visual: number;
-  /** Until the battle moves on, including the wait for the sound to end. */
+  /** Until the game moves on. In a move, that includes the wait for the sound to end. */
   total: number;
 };
 
@@ -28,12 +37,16 @@ const EWRAM_START = 0x02000000;
 const REQUEST_MAGIC = 0x57564e41;
 const FLAG_FAST = 1 << 0;
 const FLAG_NO_MUSIC = 1 << 1;
+const FLAG_TRACE = 1 << 2;
+const FLAG_LOAD = 1 << 3;
 
-const READY_TIMEOUT = 30_000;
-const PLAY_TIMEOUT = 60_000;
-const TURBO_PLAY_TIMEOUT = 10_000;
+const READY_TIMEOUT = 15_000;
+const PLAY_TIMEOUT = 180_000;
+const TURBO_PLAY_TIMEOUT = 20_000;
+/** Each prepared moment is 400 KB. */
+const MAX_PREPARED = 80;
 
-// Turbo is for the battle intro and for timing many moves. The ROM counts its
+// Turbo is for getting to where an animation starts and for timing many of them. The ROM counts its
 // own frames, so the speed doesn't change the times.
 //
 // It has to run unpaced (timestepSync off). When paced, the emulator adds up the
@@ -53,18 +66,28 @@ type Pending = {
   timer: number;
 };
 
+type Waiting = { scene: number; attacker: number; resolve: (address: number) => void; reject: (error: Error) => void; timer: number };
+
 export class Viewer {
   private nextId = 1;
   private pending: Pending | null = null;
+  private waiting: Waiting | null = null;
   private muted = false;
-  private turbo = true; // as start() leaves it
+  private wantsTurbo = false;
+  private turbo = false; // also on while preparing
   private settledAt = 0;
+  private requestOffset = 0;
+  /** For dev/review.mjs: when set, called with the number of every frame that's played. */
+  onFrame: ((frame: number) => void) | null = null;
+  /** The game right after starting, before anything is loaded. */
+  private bootState!: Uint8Array;
+  /** Moments the game was taken to. Every playback starts from one of them. */
+  private readonly prepared = new Map<string, Uint8Array>();
+  /** Counts plays, so that an older one notices it was replaced. */
+  private turn = 0;
 
   private constructor(
     private readonly emulator: mGBAEmulator,
-    /** The battle at rest. Every playback starts from this exact moment. */
-    private readonly restState: Uint8Array,
-    private readonly requestOffset: number,
     /** Start of the ROM's SHA-1. Changes whenever the game does. */
     readonly romHash: string,
   ) {}
@@ -89,53 +112,77 @@ export class Viewer {
     emulator.toggleInput(false);
     emulator.FS.writeFile(ROM_PATH, rom);
 
-    let viewer: Viewer | null = null;
-    const requestAddress = await new Promise<number>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('The viewer ROM did not reach the battle.')), READY_TIMEOUT);
-      emulator.setLogger(({ message }) => {
-        const [prefix, tag, ...hex] = message.trim().split(' ');
-        if (prefix !== 'AV') return;
-        const values = hex.map((value) => parseInt(value, 16));
-        if (tag === 'READY') {
-          clearTimeout(timer);
-          resolve(values[0]);
-        } else if (tag === 'END') {
-          viewer?.finish(values);
-        }
-      });
-      emulator.setVolume(0);
-      if (!emulator.loadGame(ROM_PATH)) reject(new Error('The emulator could not load the viewer ROM.'));
-      setEmulatorSpeed(emulator, true);
+    const viewer = new Viewer(emulator, romHash);
+    emulator.setLogger(({ message }) => {
+      const [prefix, tag, ...hex] = message.trim().split(' ');
+      if (prefix === 'AV') viewer.hear(tag, hex.map((value) => parseInt(value, 16)));
     });
-
-    emulator.pauseGame();
-    const saved = emulator.saveStateSlot(STATE_SLOT, 0);
-    if (!saved) throw new Error('The emulator could not save its state.');
-    const restState: Uint8Array = emulator.FS.readFile(STATE_PATH);
-    const requestOffset = STATE_EWRAM + (requestAddress - EWRAM_START);
-    if (restState.length !== STATE_SIZE || view(restState).getUint32(requestOffset, true) !== REQUEST_MAGIC)
+    emulator.setVolume(0);
+    const ready = viewer.untilReady(0, 0, 'The viewer ROM did not start.');
+    if (!emulator.loadGame(ROM_PATH)) throw new Error('The emulator could not load the viewer ROM.');
+    const address = await ready;
+    viewer.requestOffset = STATE_EWRAM + (address - EWRAM_START);
+    viewer.bootState = viewer.save();
+    if (view(viewer.bootState).getUint32(viewer.requestOffset, true) !== REQUEST_MAGIC)
       throw new Error('The save state has an unexpected layout. The emulator package may have changed.');
-    emulator.resumeGame();
-
-    viewer = new Viewer(emulator, restState, requestOffset, romHash);
-    viewer.setTurbo(false);
+    viewer.updateVolume();
     return viewer;
   }
 
+  /** The moment a target starts from. All moves start from the same resting battle. */
+  async prepare(target: Target, attacker: Side = 'player', onPreparing?: (preparing: boolean) => void): Promise<Uint8Array> {
+    const scene = 'scene' in target ? target.scene : 0;
+    const key = scene ? `${scene}/${attacker}` : 'battle';
+    const known = this.prepared.get(key);
+    if (known) {
+      this.prepared.delete(key); // back in as the most recently used
+      this.prepared.set(key, known);
+      return known;
+    }
+
+    const state = this.bootState.slice();
+    const data = view(state);
+    data.setUint8(this.requestOffset + 8, attacker === 'player' ? 0 : 1);
+    data.setUint16(this.requestOffset + 10, FLAG_LOAD, true);
+    data.setUint16(this.requestOffset + 12, scene, true);
+    onPreparing?.(true);
+    this.applyTurbo(true);
+    const ready = this.untilReady(scene, attacker === 'player' ? 0 : 1, 'The game did not get to where this animation starts.');
+    this.load(state);
+    try {
+      await ready;
+      const saved = this.save();
+      this.prepared.set(key, saved);
+      if (this.prepared.size > MAX_PREPARED) this.prepared.delete(this.prepared.keys().next().value!);
+      return saved;
+    } finally {
+      // Unless another animation is already being prepared.
+      if (!this.waiting) {
+        this.applyTurbo(this.wantsTurbo);
+        onPreparing?.(false);
+      }
+    }
+  }
+
   /** Plays one animation. Starting another one cancels it. */
-  play({ move, turn, attacker, speed, music }: Request): Promise<Timing> {
+  async play({ target, attacker, speed, music, onPreparing }: Request): Promise<Timing> {
     this.cancel();
+    const turn = this.turn;
+    const start = await this.prepare(target, attacker, onPreparing);
+    if (turn !== this.turn) throw new Cancelled();
 
     const id = this.nextId;
     this.nextId = (this.nextId % 0xffff) + 1;
 
-    const state = this.restState.slice();
+    const state = start.slice();
     const data = view(state);
     data.setUint16(this.requestOffset + 4, id, true);
-    data.setUint16(this.requestOffset + 6, move, true);
+    if ('move' in target) {
+      data.setUint16(this.requestOffset + 6, target.move, true);
+      data.setUint8(this.requestOffset + 9, target.turn);
+    }
     data.setUint8(this.requestOffset + 8, attacker === 'player' ? 0 : 1);
-    data.setUint8(this.requestOffset + 9, turn);
-    data.setUint16(this.requestOffset + 10, (speed === 'fast' ? FLAG_FAST : 0) | (music ? 0 : FLAG_NO_MUSIC), true);
+    data.setUint16(this.requestOffset + 10, (speed === 'fast' ? FLAG_FAST : 0) | (music ? 0 : FLAG_NO_MUSIC) | (this.onFrame ? FLAG_TRACE : 0), true);
 
     return new Promise((resolve, reject) => {
       const timer = window.setTimeout(
@@ -146,11 +193,7 @@ export class Viewer {
 
       const load = () => {
         if (this.pending?.id !== id) return;
-        this.emulator.pauseGame();
-        this.emulator.FS.writeFile(STATE_PATH, state);
-        const loaded = this.emulator.loadStateSlot(STATE_SLOT, 0);
-        this.emulator.resumeGame();
-        if (!loaded) this.fail(id, 'The emulator could not load the battle.');
+        if (!this.load(state)) this.fail(id, 'The emulator could not load the game.');
       };
       const wait = this.settledAt - performance.now();
       if (wait > 0) setTimeout(load, wait);
@@ -158,7 +201,55 @@ export class Viewer {
     });
   }
 
+  private hear(tag: string, values: number[]) {
+    if (tag === 'READY' && this.waiting) {
+      const { scene, attacker, resolve, timer } = this.waiting;
+      if (values[1] !== scene || values[2] !== attacker) return; // from one that was cancelled
+      clearTimeout(timer);
+      this.waiting = null;
+      resolve(values[0]);
+    } else if (tag === 'FRAME') {
+      this.onFrame?.(values[0]);
+    } else if (tag === 'END') {
+      this.finish(values);
+    }
+  }
+
+  private untilReady(scene: number, attacker: number, problem: string): Promise<number> {
+    return new Promise((resolve, reject) => {
+      const timer = window.setTimeout(() => {
+        this.waiting = null;
+        reject(new Error(problem));
+      }, READY_TIMEOUT);
+      this.waiting = { scene, attacker, resolve, reject, timer };
+    });
+  }
+
+  private save(): Uint8Array {
+    this.emulator.pauseGame();
+    if (!this.emulator.saveStateSlot(STATE_SLOT, 0)) throw new Error('The emulator could not save its state.');
+    const state: Uint8Array = this.emulator.FS.readFile(STATE_PATH);
+    this.emulator.resumeGame();
+    if (state.length !== STATE_SIZE)
+      throw new Error('The save state has an unexpected layout. The emulator package may have changed.');
+    return state;
+  }
+
+  private load(state: Uint8Array): boolean {
+    this.emulator.pauseGame();
+    this.emulator.FS.writeFile(STATE_PATH, state);
+    const loaded = this.emulator.loadStateSlot(STATE_SLOT, 0);
+    this.emulator.resumeGame();
+    return loaded;
+  }
+
   cancel() {
+    this.turn++;
+    if (this.waiting) {
+      clearTimeout(this.waiting.timer);
+      this.waiting.reject(new Cancelled());
+      this.waiting = null;
+    }
     if (!this.pending) return;
     clearTimeout(this.pending.timer);
     this.pending.reject(new Cancelled());
@@ -172,6 +263,11 @@ export class Viewer {
 
   /** Runs many times faster than the real game, without sound. */
   setTurbo(turbo: boolean) {
+    this.wantsTurbo = turbo;
+    this.applyTurbo(turbo);
+  }
+
+  private applyTurbo(turbo: boolean) {
     if (turbo === this.turbo) return;
     this.turbo = turbo;
     this.settledAt = turbo ? 0 : performance.now() + SETTLE_MS;

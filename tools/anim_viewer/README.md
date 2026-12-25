@@ -1,7 +1,25 @@
 # Animation viewer (prototype)
 
-Plays the game's real move animations in a web page and times them. The page runs
-a build of this ROM inside mGBA, so nothing is redrawn or imitated.
+Plays the game's real animations in a web page and times them. The page runs a build
+of this ROM inside mGBA, so nothing is redrawn or imitated.
+
+Each kind of animation has its own page:
+
+| Page | What's on it |
+|---|---|
+| Attack animations | every move |
+| Status conditions | poison, sleep, confusion, trapping moves… |
+| Battle effects | stat changes, weather, items, HP and EXP bars, Safari Zone, ghosts |
+| Poké Balls and switching | every ball, sending out, withdrawing, fainting |
+| Battle start | the 18 transitions, the intro on each terrain, whole starts from the map |
+| Battle end | running, winning, catching, leveling up, whiting out |
+| Menus | start menu, Pokédex, party, bag, PC, shop, key items, naming, help |
+| Map changes | doors, stairs, caves, warps, Fly, place names, first looks |
+| Field effects | emotes, footprints, surfing, field items, machines, rocks |
+| Weather and scenery | map weather, and moving water, flowers and fountains |
+| Full-screen scenes | intro, Oak's speech, evolution, eggs, trades, Hall of Fame, credits, slots |
+
+Animations marked **Unused** are in the game's code, but nothing in the game starts them.
 
 ```bash
 npm install
@@ -14,15 +32,20 @@ npm run dev   # http://localhost:5178
 - `build_rom.py` copies the source to `build/source`, patches the copy, and builds
   `public/anim_viewer.gba`. The real source is only read. If the game code it
   patches changes, the script stops and says which text it couldn't find.
-- `rom/anim_viewer.inc.c` is the added code. It boots into a wild battle, waits for
-  a request, plays the move the way a real turn does, and logs the frame counts.
-- `src/viewer.ts` saves the emulator's state once the battle is at rest. To play a
-  move it writes the request into that state and loads it, so every playback starts
-  from the same moment.
-- The move list, `public/moves.json`, comes from the game's source during `npm run rom`.
+- `rom/anim_viewer.inc.c` is the added code. It waits to be told what to load, plays
+  moves the way a real turn does, and logs the frame counts.
+- `scenes.py` lists everything that isn't a move, one line each: where it happens, what
+  starts it, which buttons are pressed and when it's over. `rom/scenes.inc.c` runs them.
+  They only call the game's own functions or press the buttons a player would.
+- `src/viewer.ts` takes the game to where an animation starts, at high speed and out of
+  sight, and saves the emulator's state there. To play, it writes the request into that
+  state and loads it, so every playback starts from the same moment. All moves share one:
+  a battle at rest.
+- `npm run rom` also writes the lists for the page: `public/moves.json`, from the game's
+  source, and `public/scenes.json`, from `scenes.py`.
   Moves whose animation depends on the turn or hit (Fly, Double Slap, Spit Up) get one
   entry per part.
-- "Time the moves" plays everything unpaced and muted, about a minute per side. Times
+- "Time the … animations" plays a page's animations unpaced and muted. Times
   are saved to `timings.json` as they come in, through the dev server (`timings-file.ts`).
 
 ## Game speed
@@ -34,7 +57,14 @@ it shows exactly what a battle would. Fast versions live in the game's source:
 - `src/data/battle_anim_fast.h`: which moves have one. Moves that aren't listed play their
   normal animation at every speed.
 
-Two helpers for working on new ones:
+## Adding an animation
+
+Add a line to `scenes.py`; its header explains the fields. If nothing in `rom/scenes.inc.c`
+starts it yet, add a short function there. Run `npm run rom`, then check it with
+`dev/review.mjs`, which films many scenes into one sheet of pictures. Instructions are at
+the top of the file.
+
+## Working on faster versions
 
 - `dev/film.mjs` films an animation frame by frame, records its sound, and checks that it
   leaves the screen as it was and cleans up all its sprites. Instructions are at the top of the file.
@@ -50,7 +80,13 @@ are the fast version):
 {"move":52,"turn":0,"name":"Ember","player":{"visual":68,"total":69,"rom":"7b12c8a5"},"opponent":{...}}
 ```
 
-`visual` and `total` are frames; divide by `framesPerSecond` for seconds. `rom` says which
+Everything that isn't a move has one count of frames per side, under `scenes`:
+
+```json
+{"key":"menus/bag-open","player":{"frames":56,"rom":"7b12c8a5"}}
+```
+
+`visual`, `total` and `frames` are frames; divide by `framesPerSecond` for seconds. `rom` says which
 build of the game the time was measured in. When the game changes, old times are kept and
 marked "older build" until you re-time them. To force a re-time, delete the file.
 
@@ -65,6 +101,19 @@ move's animation script. Playback speed doesn't affect them.
 
 A few scripts wait for a sound before they end (`waitsound`). That wait counts as
 visual time. Text, HP bar movement and the hit flash are not included.
+
+For everything else there is one count, from its start until the screen stops changing and
+the player can act, or until the battle moves on. Text and button presses in between are
+included, with GAME SPEED at FAST and buttons pressed every 10 frames. Weather, moving
+scenery, the title screen, Oak's speech and the credits have no fixed length.
+
+The autosave indicator stays until the save is written, so its time varies.
+
+## Not included
+
+Anything that needs a second player: link battles and trades, the Union Room and the
+wireless minigames. Mystery Gift and the "previously on your quest" replay aren't
+included either.
 
 ## Moves shown in one version only
 
