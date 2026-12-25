@@ -461,7 +461,7 @@ static void AnimTask_MoveAttackerMementoShadow_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        if (++task->data[1] > 1)
+        if (++task->data[1] > (IsFastBattleAnim() ? 0 : 1))
         {
             task->data[1] = 0;
             if (++task->data[2] & 1)
@@ -643,7 +643,7 @@ static void AnimTask_MoveTargetMementoShadow_Step(u8 taskId)
         }
         break;
     case 2:
-        if (++task->data[1] > 1)
+        if (++task->data[1] > (IsFastBattleAnim() ? 0 : 1))
         {
             task->data[1] = 0;
             ++task->data[2];
@@ -827,9 +827,10 @@ static void AnimTask_MetallicShine_Step(u8 taskId)
     struct BattleAnimBgData animBg;
     u16 paletteNum;
     u8 spriteId;
+    s16 speed = IsFastBattleAnim() ? 8 : 4;
 
-    gTasks[taskId].data[10] += 4;
-    gBattle_BG1_X -= 4;
+    gTasks[taskId].data[10] += speed;
+    gBattle_BG1_X -= speed;
     if (gTasks[taskId].data[10] == 128)
     {
         gTasks[taskId].data[10] = 0;

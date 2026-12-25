@@ -267,7 +267,7 @@ static void AnimConfuseRayBallBounce_Step2(struct Sprite *sprite)
     r0 = sprite->data[5];
     if ((r2 == 0 || r2 > 196) && r0 > 0)
         PlaySE(SE_M_CONFUSE_RAY);
-    if (sprite->data[6] == 0)
+    if (sprite->data[6] == 0 || (IsFastBattleAnim() && (sprite->data[6] > 0xFF || (u16)(sprite->x + sprite->x2) > DISPLAY_WIDTH))) // faded out or off-screen
     {
         sprite->invisible = TRUE;
         sprite->callback = DestroyAnimSpriteAndDisableBlend;
@@ -324,10 +324,10 @@ static void AnimConfuseRayBallSpiral_Step(struct Sprite *sprite)
     else
         sprite->oam.priority = 1;
     sprite->data[0] = (sprite->data[0] + 19) & 0xFF;
-    sprite->data[2] += 80;
+    sprite->data[2] += IsFastBattleAnim() ? 136 : 80;
     sprite->y2 += sprite->data[2] >> 8;
     sprite->data[7] += 1;
-    if (sprite->data[7] == 61)
+    if (sprite->data[7] == (IsFastBattleAnim() ? 36 : 61))
         DestroyAnimSprite(sprite);
 }
 
@@ -352,7 +352,7 @@ void AnimTask_NightShadeClone(u8 taskId)
 static void AnimTask_NightShadeClone_Step1(u8 taskId)
 {
     gTasks[taskId].data[10] += 1;
-    if (gTasks[taskId].data[10] == 3)
+    if (gTasks[taskId].data[10] == (IsFastBattleAnim() ? 2 : 3))
     {
         gTasks[taskId].data[10] = 0;
         gTasks[taskId].data[2] += 1;
@@ -525,16 +525,16 @@ void AnimTask_NightmareClone(u8 taskId)
     task->data[4] = 0;
     SetGpuReg(REG_OFFSET_BLDCNT, (BLDCNT_EFFECT_BLEND | BLDCNT_TGT2_ALL));
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(task->data[2], task->data[3]));
-    gSprites[task->data[0]].data[0] = 80;
+    gSprites[task->data[0]].data[0] = IsFastBattleAnim() ? 44 : 80;
     if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)
     {
-        gSprites[task->data[0]].data[1] = -144;
-        gSprites[task->data[0]].data[2] = 112;
+        gSprites[task->data[0]].data[1] = IsFastBattleAnim() ? -262 : -144;
+        gSprites[task->data[0]].data[2] = IsFastBattleAnim() ? 204 : 112;
     }
     else
     {
-        gSprites[task->data[0]].data[1] = 144;
-        gSprites[task->data[0]].data[2] = -112;
+        gSprites[task->data[0]].data[1] = IsFastBattleAnim() ? 262 : 144;
+        gSprites[task->data[0]].data[2] = IsFastBattleAnim() ? -204 : -112;
     }
     gSprites[task->data[0]].data[3] = 0;
     gSprites[task->data[0]].data[4] = 0;
@@ -552,17 +552,17 @@ static void AnimTask_NightmareClone_Step(u8 taskId)
     {
     case 0:
         task->data[1] += 1;
-        task->data[5] = task->data[1] & 3;
+        task->data[5] = task->data[1] & (IsFastBattleAnim() ? 1 : 3);
         if (task->data[5] == 1)
             if (task->data[2] > 0)
                 task->data[2] -= 1;
-        if (task->data[5] == 3)
+        if (task->data[5] == (IsFastBattleAnim() ? 0 : 3))
             if (task->data[3] <= 15)
                 task->data[3] += 1;
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(task->data[2], task->data[3]));
         if (task->data[3] != 16 || task->data[2] != 0)
             break;
-        if (task->data[1] <= 80)
+        if (task->data[1] <= (IsFastBattleAnim() ? 44 : 80))
             break;
         DestroySpriteWithActiveSheet(&gSprites[task->data[0]]);
         task->data[4] = 1;
@@ -685,6 +685,11 @@ static void AnimTask_SpiteTargetShadow_Step2(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
 
+    if (IsFastBattleAnim()) // two steps at once: the odd one here, the even one below
+    {
+        ++task->data[1];
+        task->data[3] = 16 - (gSineTable[task->data[1]] / 18);
+    }
     ++task->data[1];
     task->data[5] = task->data[1] & 1;
     if (task->data[5] == 0)
@@ -861,7 +866,7 @@ static void AnimTask_DestinyBondWhiteShadow_Step(u8 taskId)
     case 0:
         if (task->data[6] == 0)
         {
-            if (++task->data[5] > 1)
+            if (++task->data[5] > (IsFastBattleAnim() ? 0 : 1))
             {
                 task->data[5] = 0;
                 ++task->data[7];
@@ -889,7 +894,7 @@ static void AnimTask_DestinyBondWhiteShadow_Step(u8 taskId)
             ++task->data[0];
         break;
     case 1:
-        if (++task->data[5] > 1)
+        if (++task->data[5] > (IsFastBattleAnim() ? 0 : 1))
         {
             task->data[5] = 0;
             ++task->data[7];
@@ -1024,7 +1029,7 @@ static void AnimCurseNail(struct Sprite *sprite)
     }
     sprite->x += xDelta;
     sprite->data[1] = xDelta2;
-    sprite->data[0] = 60;
+    sprite->data[0] = IsFastBattleAnim() ? 16 : 60;
     sprite->callback = AnimCurseNail_Step1;
 }
 
@@ -1047,13 +1052,13 @@ static void AnimCurseNail_Step1(struct Sprite *sprite)
             sprite->oam.tileNum += 8;
             if (++sprite->data[2] == 3)
             {
-                sprite->data[0] = 30;
+                sprite->data[0] = IsFastBattleAnim() ? 8 : 30;
                 sprite->callback = WaitAnimForDuration;
                 StoreSpriteCallbackInData6(sprite, AnimCurseNail_Step2);
             }
             else
             {
-                sprite->data[0] = 40;
+                sprite->data[0] = IsFastBattleAnim() ? 20 : 40;
             }
         }
     }
@@ -1069,7 +1074,7 @@ static void AnimCurseNail_Step2(struct Sprite *sprite)
         sprite->data[1] = 0;
         sprite->data[2] = 0;
     }
-    else if (sprite->data[1] < 2)
+    else if (sprite->data[1] < (IsFastBattleAnim() ? 0 : 2))
     {
         ++sprite->data[1];
     }
@@ -1184,12 +1189,13 @@ static void AnimTask_GrudgeFlames_Step(u8 taskId)
         ++task->data[0];
         break;
     case 1:
-        if (++task->data[1] & 1)
+        ++task->data[1];
+        if ((task->data[1] & 1) || IsFastBattleAnim())
         {
             if (task->data[3] < 14)
                 ++task->data[3];
         }
-        else if (task->data[4] > 4)
+        if ((!(task->data[1] & 1) || IsFastBattleAnim()) && task->data[4] > 4)
         {
             --task->data[4];
         }
@@ -1201,19 +1207,20 @@ static void AnimTask_GrudgeFlames_Step(u8 taskId)
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(task->data[3], task->data[4]));
         break;
     case 2:
-        if (++task->data[1] > 30)
+        if (++task->data[1] > (IsFastBattleAnim() ? 24 : 30))
         {
             task->data[1] = 0;
             ++task->data[0];
         }
         break;
     case 3:
-        if (++task->data[1] & 1)
+        ++task->data[1];
+        if ((task->data[1] & 1) || IsFastBattleAnim())
         {
             if (task->data[3] > 0)
                 --task->data[3];
         }
-        else if (task->data[4] < 16)
+        if ((!(task->data[1] & 1) || IsFastBattleAnim()) && task->data[4] < 16)
         {
             ++task->data[4];
         }

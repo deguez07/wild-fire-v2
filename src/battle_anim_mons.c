@@ -2330,7 +2330,7 @@ static void AnimWeatherBallUp_Step(struct Sprite *sprite)
     sprite->data[3] += sprite->data[1];
     sprite->x2 = sprite->data[2] / 10;
     sprite->y2 = sprite->data[3] / 10;
-    if (sprite->data[1] < -20)
+    if (sprite->data[1] < -20 && !IsFastBattleAnim()) // keeps its speed instead
         ++sprite->data[1];
     if (sprite->y + sprite->y2 < -32)
         DestroyAnimSprite(sprite);
@@ -2340,7 +2340,7 @@ void AnimWeatherBallDown(struct Sprite *sprite)
 {
     s32 x;
 
-    sprite->data[0] = gBattleAnimArgs[2];
+    sprite->data[0] = IsFastBattleAnim() ? gBattleAnimArgs[2] * 3 / 5 : gBattleAnimArgs[2];
     sprite->data[2] = sprite->x + gBattleAnimArgs[4];
     sprite->data[4] = sprite->y + gBattleAnimArgs[5];
     if (GetBattlerSide(gBattleAnimTarget) == B_SIDE_PLAYER)

@@ -1140,7 +1140,7 @@ Help_Text_Badges::
 	.string "BADGES$"
 
 Help_Text_TextSpeed::
-	.string "TEXT SPEED$"
+	.string "GAME SPEED$"
 
 Help_Text_BattleScene::
 	.string "BATTLE SCENE$"
@@ -1394,7 +1394,8 @@ Help_Text_DefineBadges::
 Help_Text_DefineTextSpeed::
 	.string "You can adjust how quickly the text is\n"
 	.string "displayed. Choose one: SLOW, MID,\l"
-	.string "or FAST.$"
+	.string "or FAST. FAST also shortens battle\l"
+	.string "animations.$"
 
 Help_Text_DefineBattleScene::
 	.string "You can choose to turn the battle\n"

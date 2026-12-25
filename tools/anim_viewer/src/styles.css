@@ -42,15 +42,16 @@ button:not(:disabled):hover { border-color: var(--visual); }
 button:disabled { opacity: 0.55; }
 
 .filters { display: grid; gap: 8px; }
-.filters input { width: 100%; padding: 8px 10px; }
-.sorts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.sorts > span { color: var(--muted); margin-right: 2px; }
-.sorts button { padding: 6px 12px; }
-.sorts button[aria-pressed='true'] { border-color: var(--visual); font-weight: 600; }
+.filters input[type='search'] { width: 100%; padding: 8px 10px; }
+.choices { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.choices > span { margin-right: 2px; }
+.choices button { padding: 6px 12px; }
+.choices button[aria-pressed='true'] { border-color: var(--visual); font-weight: 600; }
 .time-all { width: 100%; margin-top: 8px; padding: 8px 12px; }
 .moves ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .moves li button { width: 100%; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; text-align: left; }
 .moves li button[aria-current='true'] { border-color: var(--visual); }
+.tag { margin-left: 8px; padding: 1px 6px; border: 1px solid var(--visual); border-radius: 4px; color: var(--visual); font-size: 12px; font-style: normal; }
 .time { color: var(--muted); font-variant-numeric: tabular-nums; }
 .bar { grid-column: 1 / -1; display: flex; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
 .visual { background: var(--visual); }

@@ -4,17 +4,19 @@ import type { Plugin } from 'vite';
 // A web page can't write files, so the dev server does it: GET /api/timings
 // returns timings.json and POST /api/timings merges new measurements into it.
 
-type Side = 'player' | 'opponent';
+// The attacking side, and whether GAME SPEED was FAST.
+const SLOTS = ['player', 'opponent', 'playerFast', 'opponentFast'] as const;
+type Slot = (typeof SLOTS)[number];
 type Measured = { visual: number; total: number; rom: string };
-type Row = { move: number; turn: number; name: string } & Partial<Record<Side, Measured>>;
-type Update = { move: number; turn: number; name: string; side: Side } & Measured;
+type Row = { move: number; turn: number; name: string } & Partial<Record<Slot, Measured>>;
+type Update = { move: number; turn: number; name: string; slot: Slot } & Measured;
 
 const isCount = (value: unknown) => Number.isInteger(value) && (value as number) >= 0;
 
 function isUpdate(value: any): value is Update {
   return (
     [value?.move, value?.turn, value?.visual, value?.total].every(isCount) &&
-    (value.side === 'player' || value.side === 'opponent') &&
+    SLOTS.includes(value.slot) &&
     typeof value.name === 'string' &&
     typeof value.rom === 'string'
   );
@@ -25,14 +27,14 @@ export function timingsFile(path: string): Plugin {
 
   function merge(updates: Update[]) {
     const rows = new Map(read().map((row) => [`${row.move}-${row.turn}`, row]));
-    for (const { move, turn, name, side, visual, total, rom } of updates) {
+    for (const { move, turn, name, slot, visual, total, rom } of updates) {
       const key = `${move}-${turn}`;
-      rows.set(key, { ...rows.get(key), move, turn, name, [side]: { visual, total, rom } });
+      rows.set(key, { ...rows.get(key), move, turn, name, [slot]: { visual, total, rom } });
     }
     const sorted = [...rows.values()].sort((a, b) => a.move - b.move || a.turn - b.turn);
     // One line per move keeps git diffs readable.
-    const lines = sorted.map(({ move, turn, name, player, opponent }) =>
-      JSON.stringify({ move, turn, name, player, opponent }),
+    const lines = sorted.map(({ move, turn, name, player, opponent, playerFast, opponentFast }) =>
+      JSON.stringify({ move, turn, name, player, opponent, playerFast, opponentFast }),
     );
     const text = `{\n"framesPerSecond": 59.7275,\n"moves": [\n${lines.join(',\n')}\n]\n}\n`;
     // Written aside and renamed, so an interrupted write can't damage the file.

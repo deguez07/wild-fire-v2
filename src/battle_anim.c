@@ -10,6 +10,7 @@
 #include "m4a.h"
 #include "task.h"
 #include "constants/battle_anim.h"
+#include "constants/moves.h"
 
 /*
     This file handles the commands for the macros defined in
@@ -23,6 +24,7 @@ EWRAM_DATA static const u8 *sBattleAnimScriptRetAddr = NULL;
 EWRAM_DATA void (*gAnimScriptCallback)(void) = NULL;
 EWRAM_DATA static s8 sAnimFramesToWait = 0;
 EWRAM_DATA bool8 gAnimScriptActive = FALSE;
+EWRAM_DATA static bool8 sIsFastAnim = FALSE;
 EWRAM_DATA u8 gAnimVisualTaskCount = 0;
 EWRAM_DATA u8 gAnimSoundTaskCount = 0;
 EWRAM_DATA struct DisableStruct *gAnimDisableStructPtr = NULL;
@@ -106,6 +108,7 @@ static void Cmd_teamattack_movefwd(void);
 static void Cmd_stopsound(void);
 
 #include "data/battle_anim.h"
+#include "data/battle_anim_fast.h"
 
 static void (*const sScriptCmdTable[])(void) =
 {
@@ -190,11 +193,33 @@ void ClearBattleAnimationVars(void)
     gAnimCustomPanning = 0;
 }
 
+// GAME SPEED: FAST swaps in the shorter animation for the moves that have one.
+// Link and Teachy TV battles keep the normal ones, just like they ignore the
+// BATTLE SCENE option.
+static bool8 ShouldUseFastMoveAnim(u16 move)
+{
+    if (gSaveBlock2Ptr->optionsTextSpeed != OPTIONS_TEXT_SPEED_FAST)
+        return FALSE;
+    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE))
+        return FALSE;
+    return sBattleAnims_MovesFast[move] != NULL;
+}
+
+// For effects that shorten their own waits in the scripts of
+// data/battle_anim_scripts_fast.inc. Always FALSE in the normal ones.
+bool8 IsFastBattleAnim(void)
+{
+    return sIsFastAnim;
+}
+
 void DoMoveAnim(u16 move)
 {
     gBattleAnimAttacker = gBattlerAttacker;
     gBattleAnimTarget = gBattlerTarget;
-    LaunchBattleAnimation(gBattleAnims_Moves, move, TRUE);
+    if (ShouldUseFastMoveAnim(move))
+        LaunchBattleAnimation(sBattleAnims_MovesFast, move, TRUE);
+    else
+        LaunchBattleAnimation(gBattleAnims_Moves, move, TRUE);
 }
 
 void LaunchBattleAnimation(const u8 *const animsTable[], u16 tableId, bool8 isMoveAnim)
@@ -222,6 +247,7 @@ void LaunchBattleAnimation(const u8 *const animsTable[], u16 tableId, bool8 isMo
     sMonAnimTaskIdArray[0] = TASK_NONE;
     sMonAnimTaskIdArray[1] = TASK_NONE;
     sBattleAnimScriptPtr = animsTable[tableId];
+    sIsFastAnim = (animsTable == sBattleAnims_MovesFast);
     gAnimScriptActive = TRUE;
     sAnimFramesToWait = 0;
     gAnimScriptCallback = RunAnimScriptCommand;
@@ -1062,6 +1088,18 @@ static void Cmd_fadetobgfromset(void)
     sAnimBackgroundFadeState = 1;
 }
 
+// The fade itself moves one step per frame. Fast animations add a second one.
+static void SpeedUpBgFade(void)
+{
+    if (!sIsFastAnim)
+        return;
+
+    if (!gPaletteFade.yDec && gPaletteFade.y < gPaletteFade.targetY)
+        gPaletteFade.y++;
+    else if (gPaletteFade.yDec && gPaletteFade.y > gPaletteFade.targetY)
+        gPaletteFade.y--;
+}
+
 static void Task_FadeToBg(u8 taskId)
 {
     if (gTasks[taskId].tState == 0)
@@ -1071,7 +1109,10 @@ static void Task_FadeToBg(u8 taskId)
         return;
     }
     if (gPaletteFade.active)
+    {
+        SpeedUpBgFade();
         return;
+    }
     if (gTasks[taskId].tState == 1)
     {
         gTasks[taskId].tState++;

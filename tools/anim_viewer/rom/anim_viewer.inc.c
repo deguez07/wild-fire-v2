@@ -28,7 +28,7 @@
 #define REG_MGBA_ENABLE (*(vu16 *)0x4FFF780)
 #define REG_MGBA_FLAGS  (*(vu16 *)0x4FFF700)
 #define REG_MGBA_STRING ((char *)0x4FFF600)
-#define MGBA_LOG_WARN   (2 | 0x100)
+#define VIEWER_LOG_LEVEL   (2 | 0x100)
 
 #define VIEWER_MAGIC 0x57564E41 // "ANVW"
 #define VIEWER_PLAYER_SPECIES   SPECIES_CHARIZARD
@@ -54,13 +54,18 @@ struct AnimViewerRequest
     /*0x6*/ u16 move;
     /*0x8*/ u8 attacker;  // 0 = player, 1 = opponent
     /*0x9*/ u8 turn;      // which part of the move, e.g. 1 = Solar Beam firing
-    /*0xA*/ u16 unused;
+    /*0xA*/ u16 flags;    // VIEWER_FLAG_*
 };
+
+#define VIEWER_FLAG_FAST     (1 << 0) // GAME SPEED: FAST
+#define VIEWER_FLAG_NO_MUSIC (1 << 1)
+#define VIEWER_FLAG_TRACE    (1 << 2) // log every frame, for working on animations
 
 EWRAM_DATA struct AnimViewerRequest gAnimViewerRequest = {0};
 EWRAM_DATA static u8 sViewerState = VIEWER_OFF;
 EWRAM_DATA static u8 sViewerTimer = 0;
 EWRAM_DATA static bool8 sViewerVisualsDone = FALSE;
+EWRAM_DATA static bool8 sViewerTracing = FALSE;
 EWRAM_DATA static u32 sViewerTicks = 0;      // main loop iterations
 EWRAM_DATA static u32 sViewerStartFrame = 0; // vblanks, i.e. real frames
 EWRAM_DATA static u32 sViewerVisualFrames = 0;
@@ -104,7 +109,7 @@ static void Viewer_Log(const char *tag, const u32 *values, s32 count)
     for (i = 0; buffer[i] != 0; i++)
         REG_MGBA_STRING[i] = buffer[i];
     REG_MGBA_STRING[i] = 0;
-    REG_MGBA_FLAGS = MGBA_LOG_WARN;
+    REG_MGBA_FLAGS = VIEWER_LOG_LEVEL;
 }
 
 // Runs in place of the copyright screen: sets up a blank save and one Pokémon
@@ -200,6 +205,9 @@ static void Viewer_BattleMain(void)
             gBattlerAttacker = attacker;
             gBattlerTarget = Viewer_GetTarget(move, attacker, turn);
             Viewer_PrepareMove(move, attacker, turn);
+            gSaveBlock2Ptr->optionsTextSpeed = (gAnimViewerRequest.flags & VIEWER_FLAG_FAST) ? OPTIONS_TEXT_SPEED_FAST : OPTIONS_TEXT_SPEED_MID;
+            if (gAnimViewerRequest.flags & VIEWER_FLAG_NO_MUSIC)
+                m4aMPlayStop(&gMPlayInfo_BGM);
             BattlePutTextOnWindow(gMoveNames[move], B_WIN_MSG);
             sViewerState = VIEWER_MESSAGE;
         }
@@ -236,6 +244,19 @@ void AnimViewer_Tick(void)
 
     sViewerTicks++;
 
+    if (sViewerTracing)
+    {
+        u32 values[6];
+
+        values[0] = gMain.vblankCounter2 - sViewerStartFrame;
+        values[1] = gAnimVisualTaskCount;
+        values[2] = gAnimSoundTaskCount;
+        values[3] = IsSEPlaying();
+        values[4] = (u32)sBattleAnimScriptPtr;
+        values[5] = sAnimBackgroundFadeState;
+        Viewer_Log("FRAME", values, 6);
+    }
+
     // The battle must not react to the keyboard.
     gMain.newKeys = 0;
     gMain.newKeysRaw = 0;
@@ -268,10 +289,20 @@ void AnimViewer_Tick(void)
     }
 }
 
+// An animation should end with as many sprites and tasks as it started with.
+static u32 Viewer_CountSprites(void)
+{
+    u32 i, count = 0;
+
+    for (i = 0; i < MAX_SPRITES; i++)
+        count += gSprites[i].inUse;
+    return count;
+}
+
 // From LaunchBattleAnimation.
 static void AnimViewer_OnLaunch(void)
 {
-    u32 values[4];
+    u32 values[6];
 
     if (sViewerState != VIEWER_PLAYING)
         return;
@@ -282,7 +313,10 @@ static void AnimViewer_OnLaunch(void)
     values[1] = gAnimViewerRequest.move;
     values[2] = gBattleAnimAttacker;
     values[3] = gAnimMoveTurn;
-    Viewer_Log("START", values, 4);
+    values[4] = Viewer_CountSprites();
+    values[5] = GetTaskCount();
+    Viewer_Log("START", values, 6);
+    sViewerTracing = (gAnimViewerRequest.flags & VIEWER_FLAG_TRACE) != 0;
 }
 
 // From the top of Cmd_end, which repeats every frame until everything is over.
@@ -302,14 +336,17 @@ static void AnimViewer_OnEndCommand(void)
 // From Cmd_end, where gAnimScriptActive is cleared and the battle moves on.
 static void AnimViewer_OnFinished(void)
 {
-    u32 values[4];
+    u32 values[6];
 
     if (sViewerState != VIEWER_PLAYING)
         return;
 
+    sViewerTracing = FALSE;
     values[0] = gAnimViewerRequest.id;
     values[1] = gAnimViewerRequest.move;
     values[2] = sViewerVisualFrames;
     values[3] = gMain.vblankCounter2 - sViewerStartFrame;
-    Viewer_Log("END", values, 4);
+    values[4] = Viewer_CountSprites();
+    values[5] = GetTaskCount();
+    Viewer_Log("END", values, 6);
 }

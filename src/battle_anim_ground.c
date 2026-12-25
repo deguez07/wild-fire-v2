@@ -324,7 +324,7 @@ static void AnimTask_DigBounceMovement(u8 taskId)
         break;
     case 2:
         task->data[2] = (task->data[2] + 6) & 0x7F;
-        if (++task->data[4] > 2)
+        if (++task->data[4] > (IsFastBattleAnim() ? 1 : 2))
         {
             task->data[4] = 0;
             ++task->data[3];
@@ -542,6 +542,7 @@ static void AnimDigDirtMound(struct Sprite *sprite)
 #define tDelay               data[1]
 #define tTimer               data[2]
 #define tMaxTime             data[3]
+#define tDecayTime           data[4]
 #define tbattlerSpriteIds(i) data[9 + (i)]
 #define tNumBattlers         data[13] // AnimTask_ShakeBattlers
 #define tInitialX            data[13] // AnimTask_ShakeTerrain
@@ -563,6 +564,7 @@ void AnimTask_HorizontalShake(u8 taskId)
         task->tHorizOffset = task->tInitHorizOffset = (gAnimMovePower / 10) + 3;
 
     task->tMaxTime = gBattleAnimArgs[2];
+    task->tDecayTime = 4;
     switch (gBattleAnimArgs[0])
     {
     case MAX_BATTLERS_COUNT + 1: // Shake terrain
@@ -594,6 +596,13 @@ void AnimTask_HorizontalShake(u8 taskId)
         }
         break;
     }
+}
+
+// Same, but the shaking dies down twice as fast. For shorter animations.
+void AnimTask_HorizontalShakeFast(u8 taskId)
+{
+    AnimTask_HorizontalShake(taskId);
+    gTasks[taskId].tDecayTime = 2;
 }
 
 static void AnimTask_ShakeTerrain(u8 taskId)
@@ -628,7 +637,7 @@ static void AnimTask_ShakeTerrain(u8 taskId)
             else
                 gBattle_BG3_X = task->tInitialX - task->tHorizOffset;
 
-            if (++task->tTimer == 4)
+            if (++task->tTimer == task->tDecayTime)
             {
                 task->tTimer = 0;
                 if (--task->tHorizOffset == 0)
@@ -668,7 +677,7 @@ static void AnimTask_ShakeBattlers(u8 taskId)
         {
             task->tDelay = 0;
             SetBattlersXOffsetForShake(task);
-            if (++task->tTimer == 4)
+            if (++task->tTimer == task->tDecayTime)
             {
                 task->tTimer = 0;
                 if (--task->tHorizOffset == 0)
@@ -704,6 +713,7 @@ static void SetBattlersXOffsetForShake(struct Task *task)
 #undef tDelay
 #undef tTimer
 #undef tMaxTime
+#undef tDecayTime
 #undef tbattlerSpriteIds
 #undef tNumBattlers
 #undef tInitialX

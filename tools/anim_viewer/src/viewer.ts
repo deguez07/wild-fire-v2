@@ -3,7 +3,9 @@ import mGBA, { type mGBAEmulator } from '@thenick775/mgba-wasm';
 export const GBA_FPS = 16777216 / 280896; // 59.7275
 
 export type Side = 'player' | 'opponent';
-export type Request = { move: number; turn: number; attacker: Side };
+/** The game's GAME SPEED setting. Fast uses the shorter animations. */
+export type Speed = 'normal' | 'fast';
+export type Request = { move: number; turn: number; attacker: Side; speed: Speed; music: boolean };
 
 /** All counts are real GBA frames, measured inside the ROM. */
 export type Timing = {
@@ -24,22 +26,24 @@ const EWRAM_START = 0x02000000;
 
 // struct AnimViewerRequest in rom/anim_viewer.inc.c
 const REQUEST_MAGIC = 0x57564e41;
+const FLAG_FAST = 1 << 0;
+const FLAG_NO_MUSIC = 1 << 1;
 
 const READY_TIMEOUT = 30_000;
 const PLAY_TIMEOUT = 60_000;
-const FAST_PLAY_TIMEOUT = 10_000;
+const TURBO_PLAY_TIMEOUT = 10_000;
 
-// High speed is for the battle intro and for timing many moves. The ROM counts its
+// Turbo is for the battle intro and for timing many moves. The ROM counts its
 // own frames, so the speed doesn't change the times.
 //
 // It has to run unpaced (timestepSync off). When paced, the emulator adds up the
 // time it couldn't keep up with, and later races through normal playback to catch up.
-const FAST_FRAMESKIP = 32;
+const TURBO_FRAMESKIP = 32;
 const SETTLE_MS = 100; // it still catches up for a moment after switching back
 
-function setSpeed(emulator: mGBAEmulator, fast: boolean) {
-  emulator.setCoreSettings({ timestepSync: !fast });
-  emulator.setFastForwardMultiplier(fast ? FAST_FRAMESKIP : 1);
+function setEmulatorSpeed(emulator: mGBAEmulator, turbo: boolean) {
+  emulator.setCoreSettings({ timestepSync: !turbo });
+  emulator.setFastForwardMultiplier(turbo ? TURBO_FRAMESKIP : 1);
 }
 
 type Pending = {
@@ -53,7 +57,7 @@ export class Viewer {
   private nextId = 1;
   private pending: Pending | null = null;
   private muted = false;
-  private fast = true; // as start() leaves it
+  private turbo = true; // as start() leaves it
   private settledAt = 0;
 
   private constructor(
@@ -101,7 +105,7 @@ export class Viewer {
       });
       emulator.setVolume(0);
       if (!emulator.loadGame(ROM_PATH)) reject(new Error('The emulator could not load the viewer ROM.'));
-      setSpeed(emulator, true);
+      setEmulatorSpeed(emulator, true);
     });
 
     emulator.pauseGame();
@@ -114,12 +118,12 @@ export class Viewer {
     emulator.resumeGame();
 
     viewer = new Viewer(emulator, restState, requestOffset, romHash);
-    viewer.setFast(false);
+    viewer.setTurbo(false);
     return viewer;
   }
 
   /** Plays one animation. Starting another one cancels it. */
-  play({ move, turn, attacker }: Request): Promise<Timing> {
+  play({ move, turn, attacker, speed, music }: Request): Promise<Timing> {
     this.cancel();
 
     const id = this.nextId;
@@ -131,11 +135,12 @@ export class Viewer {
     data.setUint16(this.requestOffset + 6, move, true);
     data.setUint8(this.requestOffset + 8, attacker === 'player' ? 0 : 1);
     data.setUint8(this.requestOffset + 9, turn);
+    data.setUint16(this.requestOffset + 10, (speed === 'fast' ? FLAG_FAST : 0) | (music ? 0 : FLAG_NO_MUSIC), true);
 
     return new Promise((resolve, reject) => {
       const timer = window.setTimeout(
         () => this.fail(id, 'The animation never finished.'),
-        this.fast ? FAST_PLAY_TIMEOUT : PLAY_TIMEOUT,
+        this.turbo ? TURBO_PLAY_TIMEOUT : PLAY_TIMEOUT,
       );
       this.pending = { id, resolve, reject, timer };
 
@@ -166,16 +171,16 @@ export class Viewer {
   }
 
   /** Runs many times faster than the real game, without sound. */
-  setFast(fast: boolean) {
-    if (fast === this.fast) return;
-    this.fast = fast;
-    this.settledAt = fast ? 0 : performance.now() + SETTLE_MS;
-    setSpeed(this.emulator, fast);
+  setTurbo(turbo: boolean) {
+    if (turbo === this.turbo) return;
+    this.turbo = turbo;
+    this.settledAt = turbo ? 0 : performance.now() + SETTLE_MS;
+    setEmulatorSpeed(this.emulator, turbo);
     this.updateVolume();
   }
 
   private updateVolume() {
-    this.emulator.setVolume(this.muted || this.fast ? 0 : 1);
+    this.emulator.setVolume(this.muted || this.turbo ? 0 : 1);
   }
 
   private finish([id, , visual, total]: number[]) {

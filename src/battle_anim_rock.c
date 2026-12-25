@@ -425,7 +425,7 @@ static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
     switch (gTasks[taskId].data[12])
     {
     case 0:
-        if (++gTasks[taskId].data[10] == 4)
+        if (++gTasks[taskId].data[10] == (IsFastBattleAnim() ? 2 : 4))
         {
             gTasks[taskId].data[10] = 0;
             ++gTasks[taskId].data[11];
@@ -438,14 +438,14 @@ static void AnimTask_LoadSandstormBackground_Step(u8 taskId)
         }
         break;
     case 1:
-        if (++gTasks[taskId].data[11] == 101)
+        if (++gTasks[taskId].data[11] == (IsFastBattleAnim() ? 50 : 101))
         {
             gTasks[taskId].data[11] = 7;
             ++gTasks[taskId].data[12];
         }
         break;
     case 2:
-        if (++gTasks[taskId].data[10] == 4)
+        if (++gTasks[taskId].data[10] == (IsFastBattleAnim() ? 2 : 4))
         {
             gTasks[taskId].data[10] = 0;
             --gTasks[taskId].data[11];
@@ -598,7 +598,7 @@ static void AnimTask_Rollout_Step(u8 taskId)
         gSprites[task->data[15]].y2 = task->data[7] >> 3;
         if (++task->data[9] == 10)
         {
-            task->data[11] = 20;
+            task->data[11] = IsFastBattleAnim() ? 6 : 20;
             ++task->data[0];
         }
         PlaySE12WithPanning(SE_M_HEADBUTT, task->data[13]);
@@ -792,9 +792,9 @@ void AnimTask_MoveSeismicTossBg(u8 taskId)
         ToggleBg3Mode(0);
         gTasks[taskId].data[1] = 200;
     }
-    gBattle_BG3_Y += gTasks[taskId].data[1] / 10;
-    gTasks[taskId].data[1] -= 3;
-    if (gTasks[taskId].data[0] == 120)
+    gBattle_BG3_Y += gTasks[taskId].data[1] / (IsFastBattleAnim() ? 5 : 10);
+    gTasks[taskId].data[1] -= IsFastBattleAnim() ? 6 : 3;
+    if (gTasks[taskId].data[0] == (IsFastBattleAnim() ? 60 : 120))
     {
         ToggleBg3Mode(1);
         DestroyAnimVisualTask(taskId);

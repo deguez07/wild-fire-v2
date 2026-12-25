@@ -314,6 +314,8 @@ void AnimParticleBurst(struct Sprite *);
 void AnimMoveTwisterParticle(struct Sprite *);
 u32 UnpackSelectedBattlePalettes(s16 selector);
 void AnimTask_HorizontalShake(u8 taskId);
+void AnimTask_HorizontalShakeFast(u8 taskId);
+bool8 IsFastBattleAnim(void);
 void DestroyAnimSpriteAfterTimer(struct Sprite *sprite);
 void AnimWaterPulseRing(struct Sprite *sprite);
 u8 SmokescreenImpact(s16 x, s16 y, u8 a3);

@@ -584,7 +584,7 @@ static void AnimSunlight(struct Sprite *sprite)
 {
     sprite->x = 0;
     sprite->y = 0;
-    sprite->data[0] = 60;
+    sprite->data[0] = IsFastBattleAnim() ? 42 : 60;
     sprite->data[2] = 140;
     sprite->data[4] = 80;
     sprite->callback = StartAnimLinearTranslation;
@@ -637,9 +637,9 @@ static void AnimFireRing_Step1(struct Sprite *sprite)
 {   
     UpdateFireRingCircleOffset(sprite);
 
-    if (++sprite->data[0] == 0x12)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 10 : 0x12))
     {
-        sprite->data[0] = 0x19;
+        sprite->data[0] = IsFastBattleAnim() ? 16 : 0x19;
         sprite->data[1] = sprite->x;
         sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
         sprite->data[3] = sprite->y;
@@ -672,7 +672,7 @@ static void AnimFireRing_Step2(struct Sprite *sprite)
 static void AnimFireRing_Step3(struct Sprite *sprite)
 {
     UpdateFireRingCircleOffset(sprite);
-    if (++sprite->data[0] == 0x1F)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 16 : 0x1F))
         DestroyAnimSprite(sprite);
 }
 
@@ -723,8 +723,8 @@ static void AnimFireSpiralOutward_Step2(struct Sprite *sprite)
 {
     sprite->x2 = Sin(sprite->data[1], sprite->data[2] >> 8);
     sprite->y2 = Cos(sprite->data[1], sprite->data[2] >> 8);
-    sprite->data[1] = (sprite->data[1] + 10) & 0xFF;
-    sprite->data[2] += 0xD0;
+    sprite->data[1] = (sprite->data[1] + (IsFastBattleAnim() ? 16 : 10)) & 0xFF;
+    sprite->data[2] += IsFastBattleAnim() ? 0x158 : 0xD0;
     if (--sprite->data[0] == -1)
         DestroyAnimSprite(sprite);
 }
@@ -1085,13 +1085,13 @@ static void AnimWillOWispOrb(struct Sprite *sprite)
         break;
     case 2:
         sprite->x2 = Sin(sprite->data[2], sprite->data[4]);
-        sprite->data[2] = (sprite->data[2] + 4) & 0xFF;
-        if (++sprite->data[3] == 31)
+        sprite->data[2] = (sprite->data[2] + (IsFastBattleAnim() ? 8 : 4)) & 0xFF;
+        if (++sprite->data[3] == (IsFastBattleAnim() ? 16 : 31))
         {
             sprite->x += sprite->x2;
             sprite->y += sprite->y2;
             sprite->x2 = sprite->y2 = 0;
-            sprite->data[0] = 256;
+            sprite->data[0] = IsFastBattleAnim() ? 512 : 256;
             sprite->data[1] = sprite->x;
             sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
             sprite->data[3] = sprite->y;
@@ -1111,7 +1111,7 @@ static void AnimWillOWispOrb_Step(struct Sprite *sprite)
     {
         sprite->x2 += Sin(sprite->data[5], 16);
         initialData5 = sprite->data[5];
-        sprite->data[5] = (sprite->data[5] + 4) & 0xFF;
+        sprite->data[5] = (sprite->data[5] + (IsFastBattleAnim() ? 8 : 4)) & 0xFF;
         newData5 = sprite->data[5];
         if ((initialData5 == 0 || initialData5 > 196) && newData5 > 0 && sprite->data[7] == 0)
             PlaySE12WithPanning(SE_M_FLAME_WHEEL, gAnimCustomPanning);
@@ -1202,7 +1202,7 @@ static void AnimTask_MoveHeatWaveTargets_Step(u8 taskId)
             }
             for (task->data[3] = 0; task->data[3] < task->data[13]; task->data[3]++)
                 gSprites[task->data[task->data[3] + 14]].x2 = task->data[10] + task->data[11];
-            if (++task->data[9] == 96)
+            if (++task->data[9] == (IsFastBattleAnim() ? 44 : 96))
             {
                 task->data[9] = 0;
                 ++task->data[0];

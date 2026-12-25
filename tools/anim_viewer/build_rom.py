@@ -61,6 +61,8 @@ def list_moves():
     table = re.search(r"^gBattleAnims_Moves::\n((?:\s+\.4byte .*\n)+)", script, re.M).group(1)
     labels = re.findall(r"\.4byte (\w+)", table)
 
+    fast = set(re.findall(r"\[(MOVE_\w+)\]\s*=\s*Move_\w+_Fast\b", (REPO / "src/data/battle_anim_fast.h").read_text()))
+
     entries = []
     for constant, name in names.items():
         number = int(numbers[constant])
@@ -81,7 +83,7 @@ def list_moves():
         prefix = constant.removeprefix("MOVE_").title().replace("_", "")
         for turn, label in sorted(turns.items()):
             entries.append({"move": number, "turn": turn, "name": name.title(),
-                            "part": words(label.removeprefix(prefix))})
+                            "part": words(label.removeprefix(prefix)), "fast": constant in fast})
 
     missing = set(range(1, len(labels) - 1)) - {entry["move"] for entry in entries}
     if missing:

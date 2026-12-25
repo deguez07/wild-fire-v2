@@ -25,9 +25,26 @@ npm run dev   # http://localhost:5178
 - "Time the moves" plays everything unpaced and muted, about a minute per side. Times
   are saved to `timings.json` as they come in, through the dev server (`timings-file.ts`).
 
+## Game speed
+
+The **Normal / Fast** switch sets the game's own GAME SPEED option before each playback, so
+it shows exactly what a battle would. Fast versions live in the game's source:
+
+- `data/battle_anim_scripts_fast.inc`: the shorter scripts, with notes on how to write them.
+- `src/data/battle_anim_fast.h`: which moves have one. Moves that aren't listed play their
+  normal animation at every speed.
+
+Two helpers for working on new ones:
+
+- `dev/film.mjs` films an animation frame by frame, records its sound, and checks that it
+  leaves the screen as it was and cleans up all its sprites. Instructions are at the top of the file.
+- `dev/shorten_sound.py` makes a shorter copy of a sound and registers it, e.g.
+  `python3 dev/shorten_sound.py se_m_surf 0.8`.
+
 ## timings.json
 
-One line per animation, with a time for each attacking side:
+One line per animation, with a time for each attacking side (`playerFast` and `opponentFast`
+are the fast version):
 
 ```json
 {"move":52,"turn":0,"name":"Ember","player":{"visual":68,"total":69,"rom":"7b12c8a5"},"opponent":{...}}
