@@ -11,6 +11,9 @@
 //   restored('fast')                                 does it leave the screen as it was?
 //   leftovers('fast')                                sprites and tasks it forgot to clean up
 //   graph(['normal', 'fast'])                        loudness, with the animation's end in red
+//   await sweep()                                    plays all fast versions from both sides (90
+//                                                    seconds) and lists those that leave the
+//                                                    screen, sprites or tasks different
 //
 // film() plays at normal speed and records the sound too, without sending it to the
 // speakers; click on the page once first, or the browser keeps the sound off. A sixth
@@ -240,4 +243,49 @@ function graph(labels) {
   });
 }
 
-Object.assign(window, { ready, film, films, sheets, still, restored, leftovers, timeline, loudness, graph });
+// Moves that hide or change the Pokémon on purpose (Dig, Dive, Teleport, Transform) are
+// listed too, so each one comes with whether its normal version leaves the same screen.
+async function sweep() {
+  const viewer = findViewer();
+  const screen = document.querySelector('canvas');
+  const copy = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  // The canvas can only be read right after it's painted.
+  const picture = async (paints) => {
+    for (let i = 0; i < paints; i++) await nextPaint();
+    copy.drawImage(screen, 0, 0, 240, 160);
+    return copy.getImageData(0, 0, 240, 112).data.join();
+  };
+  let begin;
+  let left;
+  viewer.setTurbo(true);
+  viewer.emulator.setLogger(({ message }) => {
+    const [prefix, tag, ...hex] = message.trim().split(' ');
+    if (prefix !== 'AV') return;
+    const values = hex.map((h) => parseInt(h, 16));
+    if (tag === 'START') begin = values;
+    if (tag === 'END') {
+      left = [values[4] - begin[4], values[5] - begin[5]];
+      viewer.finish(values);
+    }
+  });
+  const play = async ({ move, turn }, attacker, speed) => {
+    await viewer.play({ move, turn, attacker, speed, music: false });
+    return picture(4);
+  };
+  const before = await picture(1);
+  const found = [];
+  for (const entry of (await (await fetch('/moves.json')).json()).filter((m) => m.fast))
+    for (const attacker of ['player', 'opponent']) {
+      const label = `${entry.name} ${entry.turn} ${attacker}`;
+      try {
+        const after = await play(entry, attacker, 'fast');
+        if (left[0] || left[1]) found.push(`${label}: ${left} sprites and tasks left`);
+        if (after !== before) found.push(`${label}: screen differs, normal version ${after === (await play(entry, attacker, 'normal')) ? 'leaves the same' : 'does NOT'}`);
+      } catch (error) {
+        found.push(`${label}: ${error.message}`);
+      }
+    }
+  return found;
+}
+
+Object.assign(window, { ready, film, films, sheets, still, restored, leftovers, timeline, loudness, graph, sweep });

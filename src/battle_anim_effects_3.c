@@ -181,6 +181,30 @@ const struct SpriteTemplate gOpeningEyeSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+static const union AnimCmd sOpeningEyeFastAnimCmds[] =
+{
+    ANIMCMD_FRAME(0, 20),
+    ANIMCMD_FRAME(16, 6),
+    ANIMCMD_FRAME(32, 26),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sOpeningEyeFastAnimTable[] =
+{
+    sOpeningEyeFastAnimCmds,
+};
+
+const struct SpriteTemplate gOpeningEyeFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_OPENING_EYE,
+    .paletteTag = ANIM_TAG_OPENING_EYE,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sOpeningEyeFastAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos,
+};
+
 const struct SpriteTemplate gWhiteHaloSpriteTemplate =
 {
     .tileTag = ANIM_TAG_ROUND_WHITE_HALO,
@@ -501,10 +525,47 @@ const struct SpriteTemplate gEclipsingOrbSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+static const union AnimCmd sEclipsingOrbFastAnimCmds[] =
+{
+    ANIMCMD_FRAME(0, 2),
+    ANIMCMD_FRAME(16, 2),
+    ANIMCMD_FRAME(32, 2),
+    ANIMCMD_FRAME(48, 2),
+    ANIMCMD_FRAME(32, 2, .hFlip = TRUE),
+    ANIMCMD_FRAME(16, 2, .hFlip = TRUE),
+    ANIMCMD_FRAME(0, 2, .hFlip = TRUE),
+    ANIMCMD_LOOP(1),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd *const sEclipsingOrbFastAnimTable[] =
+{
+    sEclipsingOrbFastAnimCmds,
+};
+
+const struct SpriteTemplate gEclipsingOrbFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_ECLIPSING_ORB,
+    .paletteTag = ANIM_TAG_ECLIPSING_ORB,
+    .oam = &gOamData_AffineOff_ObjNormal_32x32,
+    .anims = sEclipsingOrbFastAnimTable,
+    .images = NULL,
+    .affineAnims = gDummySpriteAffineAnimTable,
+    .callback = AnimSpriteOnMonPos,
+};
+
 static const union AffineAnimCmd DefenseCurlDeformMonAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(-12, 20, 0, 8),
     AFFINEANIMCMD_FRAME(12, -20, 0, 8),
+    AFFINEANIMCMD_LOOP(2),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd DefenseCurlDeformMonFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(-16, 27, 0, 6),
+    AFFINEANIMCMD_FRAME(16, -27, 0, 6),
     AFFINEANIMCMD_LOOP(2),
     AFFINEANIMCMD_END,
 };
@@ -551,6 +612,15 @@ static const union AffineAnimCmd sStockpileDeformMonAffineAnimCmds[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sStockpileDeformMonFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(12, -12, 0, 8),
+    AFFINEANIMCMD_FRAME(-24, 24, 0, 8),
+    AFFINEANIMCMD_FRAME(12, -12, 0, 8),
+    AFFINEANIMCMD_LOOP(1),
+    AFFINEANIMCMD_END,
+};
+
 static const union AffineAnimCmd sSpitUpDeformMonAffineAnimCmds[] =
 {
     AFFINEANIMCMD_FRAME(0, 6, 0, 20),
@@ -558,6 +628,17 @@ static const union AffineAnimCmd sSpitUpDeformMonAffineAnimCmds[] =
     AFFINEANIMCMD_FRAME(0, -18, 0, 6),
     AFFINEANIMCMD_FRAME(-18, -18, 0, 3),
     AFFINEANIMCMD_FRAME(0, 0, 0, 15),
+    AFFINEANIMCMD_FRAME(4, 4, 0, 13),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sSpitUpDeformMonFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(0, 12, 0, 10),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 8),
+    AFFINEANIMCMD_FRAME(0, -18, 0, 6),
+    AFFINEANIMCMD_FRAME(-18, -18, 0, 3),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 8),
     AFFINEANIMCMD_FRAME(4, 4, 0, 13),
     AFFINEANIMCMD_END,
 };
@@ -1196,6 +1277,16 @@ static const union AffineAnimCmd sSlackOffSquishAffineAnimCmds[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sSlackOffSquishFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(0, 16, 0, 4),
+    AFFINEANIMCMD_FRAME(-2, 0, 0, 8),
+    AFFINEANIMCMD_FRAME(0, 4, 0, 4),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 14),
+    AFFINEANIMCMD_FRAME(2, -10, 0, 8),
+    AFFINEANIMCMD_END,
+};
+
 static void AnimBlackSmoke(struct Sprite *sprite)
 {
     sprite->x += gBattleAnimArgs[0];
@@ -1235,7 +1326,7 @@ void AnimTask_SmokescreenImpact(u8 taskId)
 
 static void AnimWhiteHalo(struct Sprite *sprite)
 {
-    sprite->data[0] = 90;
+    sprite->data[0] = IsFastBattleAnim() ? 50 : 90;
     sprite->callback = WaitAnimForDuration;
     sprite->data[1] = 7;
     StoreSpriteCallbackInData6(sprite, AnimWhiteHalo_Step1);
@@ -1460,7 +1551,7 @@ static void AnimSpikes_Step1(struct Sprite *sprite)
 {
     if (TranslateAnimHorizontalArc(sprite))
     {
-        sprite->data[0] = 30;
+        sprite->data[0] = IsFastBattleAnim() ? 14 : 30;
         sprite->data[1] = 0;
         sprite->callback = WaitAnimForDuration;
         StoreSpriteCallbackInData6(sprite, AnimSpikes_Step2);
@@ -2057,7 +2148,7 @@ void AnimTask_DefenseCurlDeformMon(u8 taskId)
     switch (gTasks[taskId].data[0])
     {
     case 0:
-        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), DefenseCurlDeformMonAffineAnimCmds);
+        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), IsFastBattleAnim() ? DefenseCurlDeformMonFastAffineAnimCmds : DefenseCurlDeformMonAffineAnimCmds);
         gTasks[taskId].data[0]++;
         break;
     case 1:
@@ -2200,7 +2291,7 @@ void AnimTask_StockpileDeformMon(u8 taskId)
 {
     if (!gTasks[taskId].data[0])
     {
-        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), sStockpileDeformMonAffineAnimCmds);
+        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), IsFastBattleAnim() ? sStockpileDeformMonFastAffineAnimCmds : sStockpileDeformMonAffineAnimCmds);
         gTasks[taskId].data[0]++;
     }
     else
@@ -2214,7 +2305,7 @@ void AnimTask_SpitUpDeformMon(u8 taskId)
 {
     if (!gTasks[taskId].data[0])
     {
-        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), sSpitUpDeformMonAffineAnimCmds);
+        PrepareAffineAnimInTaskData(&gTasks[taskId], GetAnimBattlerSpriteId(ANIM_ATTACKER), IsFastBattleAnim() ? sSpitUpDeformMonFastAffineAnimCmds : sSpitUpDeformMonAffineAnimCmds);
         gTasks[taskId].data[0]++;
     }
     else
@@ -2281,7 +2372,7 @@ void AnimTask_TransformMon(u8 taskId)
         gTasks[taskId].data[0]++;
         break;
     case 1:
-        if (gTasks[taskId].data[2]++ > 1)
+        if (gTasks[taskId].data[2]++ > (IsFastBattleAnim() ? 0 : 1))
         {
             gTasks[taskId].data[2] = 0;
             gTasks[taskId].data[1]++;
@@ -2306,7 +2397,7 @@ void AnimTask_TransformMon(u8 taskId)
         gTasks[taskId].data[0]++;
         break;
     case 3:
-        if (gTasks[taskId].data[2]++ > 1)
+        if (gTasks[taskId].data[2]++ > (IsFastBattleAnim() ? 0 : 1))
         {
             gTasks[taskId].data[2] = 0;
             gTasks[taskId].data[1]--;
@@ -2830,8 +2921,8 @@ void AnimTask_FlailMovement(u8 taskId)
     task->data[1] = 0;
     task->data[2] = 0;
     task->data[3] = 0;
-    task->data[12] = 0x20;
-    task->data[13] = 0x40;
+    task->data[12] = IsFastBattleAnim() ? 0x14 : 0x20;
+    task->data[13] = IsFastBattleAnim() ? 0x66 : 0x40;
     task->data[14] = 0x800;
     task->data[15] = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
 
@@ -3353,7 +3444,7 @@ static void AnimTask_AcidArmor_Step(u8 taskId)
         var1 = 0;
         var2 = 0;
         i = 0;
-        task->data[1] = (task->data[1] + 2) & 0xFF;
+        task->data[1] = (task->data[1] + (IsFastBattleAnim() ? 4 : 2)) & 0xFF;
         sineIndex = task->data[1];
         task->data[9] = 0x7E0 / task->data[6];
         task->data[10] = -((task->data[7] * 2) / task->data[9]);
@@ -3385,11 +3476,19 @@ static void AnimTask_AcidArmor_Step(u8 taskId)
             var0 -= 2;
         }
 
+        if (IsFastBattleAnim() && task->data[6] < 63) // melts twice as fast
+        {
+            ++task->data[6];
+            task->data[7] += task->data[8];
+        }
         if (++task->data[6] > 63)
         {
             task->data[6] = 64;
-            task->data[2]++;
-            if (task->data[2] & 1)
+            if (IsFastBattleAnim()) // both at once, so it takes half as long
+                task->data[3]--;
+            else
+                task->data[2]++;
+            if ((task->data[2] & 1) && !IsFastBattleAnim())
                 task->data[3]--;
             else
                 task->data[4]++;
@@ -3408,7 +3507,7 @@ static void AnimTask_AcidArmor_Step(u8 taskId)
         }
         break;
     case 1:
-        if (++task->data[2] > 12)
+        if (++task->data[2] > (IsFastBattleAnim() ? 4 : 12))
         {
             gScanlineEffect.state = 3;
             task->data[2] = 0;
@@ -3416,8 +3515,11 @@ static void AnimTask_AcidArmor_Step(u8 taskId)
         }
         break;
     case 2:
-        task->data[2]++;
-        if (task->data[2] & 1)
+        if (IsFastBattleAnim())
+            task->data[3]++;
+        else
+            task->data[2]++;
+        if ((task->data[2] & 1) && !IsFastBattleAnim())
             task->data[3]++;
         else
             task->data[4]--;
@@ -4211,7 +4313,7 @@ static void AnimSmellingSaltsHand_Step(struct Sprite *sprite)
     switch (sprite->data[0])
     {
     case 0:
-        if (++sprite->data[1] > 1)
+        if (++sprite->data[1] > (IsFastBattleAnim() ? 0 : 1))
         {
             sprite->data[1] = 0;
             sprite->x2 += sprite->data[7];
@@ -4220,7 +4322,7 @@ static void AnimSmellingSaltsHand_Step(struct Sprite *sprite)
         }
         break;
     case 1:
-        if (++sprite->data[1] == 8)
+        if (++sprite->data[1] == (IsFastBattleAnim() ? 4 : 8))
         {
             sprite->data[1] = 0;
             sprite->data[0]++;
@@ -4976,7 +5078,7 @@ static void MoveOdorSleuthClone(struct Sprite *sprite)
     switch (sprite->data[0])
     {
     case 0:
-        if (++sprite->data[2] == 60)
+        if (++sprite->data[2] == (IsFastBattleAnim() ? 32 : 60))
         {
             sprite->data[2] = 0;
             sprite->data[0]++;
@@ -5450,7 +5552,7 @@ void AnimTask_SlackOffSquish(u8 taskId)
     
     task->data[0] = 0;
     task->data[15] = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
-    PrepareAffineAnimInTaskData(task, task->data[15], sSlackOffSquishAffineAnimCmds);
+    PrepareAffineAnimInTaskData(task, task->data[15], IsFastBattleAnim() ? sSlackOffSquishFastAffineAnimCmds : sSlackOffSquishAffineAnimCmds);
     task->func = AnimTask_SlackOffSquish_Step;
 }
 
@@ -5459,7 +5561,7 @@ static void AnimTask_SlackOffSquish_Step(u8 taskId)
     struct Task *task = &gTasks[taskId];
 
     gTasks[taskId].data[0]++;
-    if (gTasks[taskId].data[0] > 16 && gTasks[taskId].data[0] < 40)
+    if (gTasks[taskId].data[0] > 16 && gTasks[taskId].data[0] < (IsFastBattleAnim() ? 30 : 40)) // stops before the squish ends
     {
         if (++task->data[1] > 2)
         {

@@ -371,6 +371,12 @@ gSongTable::
 	song se_m_hydro_pump_fast, 1, 1
 	song se_m_whirlpool_fast, 1, 1
 	song se_m_stat_increase_fast, 1, 1
+	song se_m_sand_tomb_fast, 1, 1
+	song se_m_teleport_fast, 1, 1
+	song se_m_acid_armor_fast, 1, 1
+	song se_m_gust_fast, 2, 2
+	song se_m_minimize_fast, 1, 1
+	song se_m_tri_attack2_fast, 1, 1
 
 dummy_song_header:
 	.byte 0, 0, 0, 0

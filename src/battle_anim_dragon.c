@@ -290,13 +290,13 @@ static void AnimDragonDanceOrb_Step(struct Sprite *sprite)
         sprite->data[6] = (sprite->data[6] - sprite->data[5]) & 0xFF;
         sprite->x2 = Cos(sprite->data[6], sprite->data[7]);
         sprite->y2 = Sin(sprite->data[6], sprite->data[7]);
-        if (++sprite->data[4] > 5)
+        if (++sprite->data[4] > (IsFastBattleAnim() ? 3 : 5))
         {
             sprite->data[4] = 0;
             if (sprite->data[5] <= 15 && ++sprite->data[5] > 15)
                 sprite->data[5] = 16;
         }
-        if (++sprite->data[3] > 0x3C)
+        if (++sprite->data[3] > (IsFastBattleAnim() ? 36 : 0x3C))
         {
             sprite->data[3] = 0;
             ++sprite->data[0];
@@ -304,17 +304,17 @@ static void AnimDragonDanceOrb_Step(struct Sprite *sprite)
         break;
     case 1:
         sprite->data[6] = (sprite->data[6] - sprite->data[5]) & 0xFF;
-        if (sprite->data[7] <= 0x95 && (sprite->data[7] += 8) > 0x95)
+        if (sprite->data[7] <= 0x95 && (sprite->data[7] += IsFastBattleAnim() ? 12 : 8) > 0x95)
             sprite->data[7] = 0x96;
         sprite->x2 = Cos(sprite->data[6], sprite->data[7]);
         sprite->y2 = Sin(sprite->data[6], sprite->data[7]);
-        if (++sprite->data[4] > 5)
+        if (++sprite->data[4] > (IsFastBattleAnim() ? 3 : 5))
         {
             sprite->data[4] = 0;
             if (sprite->data[5] <= 15 && ++sprite->data[5] > 15)
                 sprite->data[5] = 16;
         }
-        if (++sprite->data[3] > 20)
+        if (++sprite->data[3] > (IsFastBattleAnim() ? 14 : 20))
             DestroyAnimSprite(sprite);
         break;
     }
@@ -372,7 +372,7 @@ static void AnimTask_DragonDanceWaver_Step(u8 taskId)
         UpdateDragonDanceScanlineEffect(task);
         break;
     case 1:
-        if (++task->data[1] > 0x3C)
+        if (++task->data[1] > (IsFastBattleAnim() ? 36 : 0x3C))
             ++task->data[0];
         UpdateDragonDanceScanlineEffect(task);
         break;

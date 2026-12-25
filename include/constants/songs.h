@@ -379,6 +379,12 @@
 #define SE_M_HYDRO_PUMP_FAST      369
 #define SE_M_WHIRLPOOL_FAST       370
 #define SE_M_STAT_INCREASE_FAST   371
+#define SE_M_SAND_TOMB_FAST       372
+#define SE_M_TELEPORT_FAST        373
+#define SE_M_ACID_ARMOR_FAST      374
+#define SE_M_GUST_FAST            375
+#define SE_M_MINIMIZE_FAST        376
+#define SE_M_TRI_ATTACK2_FAST     377
 
 #define MUS_NONE                    0xFFFF
 

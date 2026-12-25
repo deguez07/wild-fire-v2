@@ -363,6 +363,14 @@ static const union AffineAnimCmd sAffineAnim_MeditateStretchAttacker[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sAffineAnim_MeditateStretchAttackerFast[] =
+{
+    AFFINEANIMCMD_FRAME(-16, 20, 0, 8),
+    AFFINEANIMCMD_FRAME(36, -36, 0, 8),
+    AFFINEANIMCMD_FRAME(-20, 16, 0, 8),
+    AFFINEANIMCMD_END,
+};
+
 static const union AffineAnimCmd sAffineAnim_Teleport[] =
 {
     AFFINEANIMCMD_FRAME(64, -4, 0, 20),
@@ -780,7 +788,7 @@ void AnimTask_MeditateStretchAttacker(u8 taskId)
     u8 spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
 
     task->data[0] = spriteId;
-    PrepareAffineAnimInTaskData(task, spriteId, sAffineAnim_MeditateStretchAttacker);
+    PrepareAffineAnimInTaskData(task, spriteId, IsFastBattleAnim() ? sAffineAnim_MeditateStretchAttackerFast : sAffineAnim_MeditateStretchAttacker);
     task->func = AnimTask_MeditateStretchAttacker_Step;
 }
 

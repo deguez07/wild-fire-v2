@@ -370,9 +370,9 @@ static void AnimEllipticalGust_Step(struct Sprite *sprite)
 {
     sprite->x2 = Sin(sprite->data[1], 32);
     sprite->y2 = Cos(sprite->data[1], 8);
-    sprite->data[1] += 5;
+    sprite->data[1] += IsFastBattleAnim() ? 8 : 5;
     sprite->data[1] &= 0xFF;
-    if (++sprite->data[0] == 71)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 44 : 71))
         DestroyAnimSprite(sprite);
 }
 
@@ -1105,7 +1105,7 @@ static void AnimDiveBall_Step1(struct Sprite *sprite)
     else
     {
         sprite->invisible = TRUE;
-        if (sprite->data[3]++ > 20)
+        if (sprite->data[3]++ > (IsFastBattleAnim() ? 6 : 20))
             sprite->callback = AnimDiveBall_Step2;
     }
 }

@@ -999,6 +999,12 @@ SECTIONS {
         sound/songs/midi/se_m_hydro_pump_fast.o(.rodata);
         sound/songs/midi/se_m_whirlpool_fast.o(.rodata);
         sound/songs/midi/se_m_stat_increase_fast.o(.rodata);
+        sound/songs/midi/se_m_sand_tomb_fast.o(.rodata);
+        sound/songs/midi/se_m_teleport_fast.o(.rodata);
+        sound/songs/midi/se_m_acid_armor_fast.o(.rodata);
+        sound/songs/midi/se_m_gust_fast.o(.rodata);
+        sound/songs/midi/se_m_minimize_fast.o(.rodata);
+        sound/songs/midi/se_m_tri_attack2_fast.o(.rodata);
     } > ROM =0
 
     lib_rodata :

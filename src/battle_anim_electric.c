@@ -794,7 +794,7 @@ static void AnimThunderWave_Step(struct Sprite *sprite)
         sprite->data[0] = 0;
         sprite->invisible ^= 1;
     }
-    if (++sprite->data[1] == 51)
+    if (++sprite->data[1] == (IsFastBattleAnim() ? 33 : 51))
         DestroyAnimSprite(sprite);
 }
 

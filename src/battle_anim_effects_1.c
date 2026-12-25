@@ -2505,7 +2505,7 @@ static void AnimLeechSeed_Step(struct Sprite* sprite)
     if (TranslateAnimHorizontalArc(sprite))
     {
         sprite->invisible = TRUE;
-        sprite->data[0] = 10;
+        sprite->data[0] = IsFastBattleAnim() ? 4 : 10;
         sprite->callback = WaitAnimForDuration;
         StoreSpriteCallbackInData6(sprite, AnimLeechSeedSprouts);
     }
@@ -2515,7 +2515,7 @@ static void AnimLeechSeedSprouts(struct Sprite* sprite)
 {
     sprite->invisible = FALSE;
     StartSpriteAnim(sprite, 1);
-    sprite->data[0] = 60;
+    sprite->data[0] = IsFastBattleAnim() ? 32 : 60;
     sprite->callback = WaitAnimForDuration;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
@@ -2916,7 +2916,7 @@ static void AnimTask_DuplicateAndShrinkToPos_Step1(u8 taskId)
     if (GetBattlerSide(gBattleAnimTarget) != B_SIDE_PLAYER)
         gSprites[spriteId].x2 = -gSprites[spriteId].x2;
 
-    gTasks[taskId].data[11] += 16;
+    gTasks[taskId].data[11] += IsFastBattleAnim() ? 24 : 16;
     SetSpriteRotScale(spriteId, gTasks[taskId].data[11], gTasks[taskId].data[11], 0);
     SetBattlerSpriteYOffsetFromYScale(spriteId);
     if (--gTasks[taskId].data[1] == 0)
@@ -2971,7 +2971,7 @@ static void AnimMimicOrb(struct Sprite* sprite)
         if (sprite->affineAnimEnded)
         {
             ChangeSpriteAffineAnim(sprite, 1);
-            sprite->data[0] = 25;
+            sprite->data[0] = IsFastBattleAnim() ? 16 : 25;
             sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
             sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
             sprite->callback = InitAndRunAnimFastLinearTranslation;
@@ -4072,7 +4072,7 @@ static void AnimProtect(struct Sprite* sprite)
 static void AnimProtect_Step(struct Sprite *sprite)
 {
     int i, id, savedPal;
-    sprite->data[5] += 96;
+    sprite->data[5] += IsFastBattleAnim() ? 144 : 96;
     sprite->x2 = -(sprite->data[5] >> 8);
     if (++sprite->data[1] > 1)
     {
@@ -4337,11 +4337,11 @@ static void AnimSleepLetterZ(struct Sprite* sprite)
 
 static void AnimSleepLetterZ_Step(struct Sprite* sprite)
 {
-    sprite->y2 = -(sprite->data[0] / 0x28);
+    sprite->y2 = -(sprite->data[0] / (IsFastBattleAnim() ? 0x12 : 0x28));
     sprite->x2 = sprite->data[4] / 10;
-    sprite->data[4] += sprite->data[3] * 2;
+    sprite->data[4] += sprite->data[3] * (IsFastBattleAnim() ? 3 : 2);
     sprite->data[0] += sprite->data[1];
-    if (++sprite->data[1] > 60)
+    if (++sprite->data[1] > (IsFastBattleAnim() ? 40 : 60))
         DestroySpriteAndMatrix(sprite);
 }
 
@@ -5559,7 +5559,7 @@ static void AnimSlowFlyingMusicNotes(struct Sprite* sprite)
         sprite->oam.paletteNum = index;
 
     xDiff = (gBattleAnimArgs[0] == 0) ? -32 : 32;
-    sprite->data[0] = 40;
+    sprite->data[0] = IsFastBattleAnim() ? 28 : 40;
     sprite->data[1] = sprite->x;
     sprite->data[2] = xDiff + sprite->data[1];
     sprite->data[3] = sprite->y;
@@ -5738,7 +5738,7 @@ static void AnimTauntFinger(struct Sprite* sprite)
 
 static void AnimTauntFinger_Step1(struct Sprite* sprite)
 {
-    if (++sprite->data[1] > 10)
+    if (++sprite->data[1] > (IsFastBattleAnim() ? 4 : 10))
     {
         sprite->data[1] = 0;
         StartSpriteAnim(sprite, sprite->data[0]);
@@ -5749,7 +5749,7 @@ static void AnimTauntFinger_Step1(struct Sprite* sprite)
 
 static void AnimTauntFinger_Step2(struct Sprite* sprite)
 {
-    if (++sprite->data[1] > 5)
+    if (++sprite->data[1] > (IsFastBattleAnim() ? 3 : 5))
         DestroyAnimSprite(sprite);
 }
 

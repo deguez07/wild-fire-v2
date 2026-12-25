@@ -634,6 +634,16 @@ static const union AffineAnimCmd sThrashMoveMonAffineAnimCmds[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sThrashMoveMonFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(-14, 13, 0, 5),
+    AFFINEANIMCMD_FRAME(28, -28, 0, 5),
+    AFFINEANIMCMD_FRAME(-28, 28, 0, 5),
+    AFFINEANIMCMD_FRAME(14, -13, 0, 5),
+    AFFINEANIMCMD_LOOP(2),
+    AFFINEANIMCMD_END,
+};
+
 const struct SpriteTemplate gPencilSpriteTemplate =
 {
     .tileTag = ANIM_TAG_PENCIL,
@@ -800,6 +810,29 @@ const struct SpriteTemplate gThinRingShrinkingSpriteTemplate =
     .anims = gDummySpriteAnimTable,
     .images = NULL,
     .affineAnims = sThinRingShrinkingAffineAnimTable,
+    .callback = AnimSpriteOnMonPos,
+};
+
+static const union AffineAnimCmd sThinRingShrinkingFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(512, 512, 0, 0),
+    AFFINEANIMCMD_FRAME(-21, -21, 0, 23),
+    AFFINEANIMCMD_END_ALT(1),
+};
+
+static const union AffineAnimCmd *const sThinRingShrinkingFastAffineAnimTable[] =
+{
+    sThinRingShrinkingFastAffineAnimCmds,
+};
+
+const struct SpriteTemplate gThinRingShrinkingFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_THIN_RING,
+    .paletteTag = ANIM_TAG_THIN_RING,
+    .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sThinRingShrinkingFastAffineAnimTable,
     .callback = AnimSpriteOnMonPos,
 };
 
@@ -1627,7 +1660,7 @@ static void AnimAirWaveProjectile_Step1(struct Sprite *sprite)
 
     if (sprite->data[0]-- <= 0)
     {
-        sprite->data[0] = 30;
+        sprite->data[0] = IsFastBattleAnim() ? 10 : 30;
         sprite->callback = AnimAirWaveProjectile_Step2;
     }
 }
@@ -1894,7 +1927,7 @@ static void AnimFallingCoin_Step(struct Sprite *sprite)
 static void AnimBulletSeed(struct Sprite *sprite)
 {
     InitSpritePosToAnimAttacker(sprite, TRUE);
-    sprite->data[0] = 20;
+    sprite->data[0] = IsFastBattleAnim() ? 14 : 20;
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->callback = StartAnimLinearTranslation;
@@ -2087,7 +2120,7 @@ void AnimTask_GrowAndGrayscale(u8 taskId)
     PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_BLEND);
     SetSpriteRotScale(spriteId, 0xD0, 0xD0, 0);
     SetGreyscaleOrOriginalPalette(gSprites[spriteId].oam.paletteNum + 16, FALSE);
-    gTasks[taskId].data[0] = 80;
+    gTasks[taskId].data[0] = IsFastBattleAnim() ? 48 : 80;
     gTasks[taskId].func = AnimTask_GrowAndGrayscale_Step;
 }
 
@@ -2386,7 +2419,7 @@ void AnimTask_ThrashMoveMonHorizontal(u8 taskId)
     
     task->data[0] = spriteId;
     task->data[1] = 0;
-    PrepareAffineAnimInTaskData(task, spriteId, sThrashMoveMonAffineAnimCmds);
+    PrepareAffineAnimInTaskData(task, spriteId, IsFastBattleAnim() ? sThrashMoveMonFastAffineAnimCmds : sThrashMoveMonAffineAnimCmds);
     task->func = AnimTask_ThrashMoveMonHorizontal_Step;
 }
 
@@ -2405,8 +2438,8 @@ void AnimTask_ThrashMoveMonVertical(u8 taskId)
     
     task->data[0] = GetAnimBattlerSpriteId(ANIM_ATTACKER);
     task->data[1] = 0;
-    task->data[2] = 4;
-    task->data[3] = 7;
+    task->data[2] = IsFastBattleAnim() ? 6 : 4;
+    task->data[3] = IsFastBattleAnim() ? 5 : 7;
     task->data[4] = 3;
     task->data[5] = gSprites[task->data[0]].x;
     task->data[6] = gSprites[task->data[0]].y;
@@ -2438,7 +2471,7 @@ static void AnimTask_ThrashMoveMonVertical_Step(u8 taskId)
         gSprites[task->data[0]].x += task->data[2];
         if (--task->data[3] == 0)
         {
-            task->data[3] = 14;
+            task->data[3] = IsFastBattleAnim() ? 10 : 14;
             task->data[1] = 1;
         }
         break;
@@ -2446,7 +2479,7 @@ static void AnimTask_ThrashMoveMonVertical_Step(u8 taskId)
         gSprites[task->data[0]].x -= task->data[2];
         if (--task->data[3] == 0)
         {
-            task->data[3] = 7;
+            task->data[3] = IsFastBattleAnim() ? 5 : 7;
             task->data[1] = 2;
         }
         break;
@@ -2456,7 +2489,7 @@ static void AnimTask_ThrashMoveMonVertical_Step(u8 taskId)
         {
             if (--task->data[4] != 0)
             {
-                task->data[3] = 7;
+                task->data[3] = IsFastBattleAnim() ? 5 : 7;
                 task->data[1] = 0;
             }
             else
@@ -3183,9 +3216,9 @@ static void AnimMagentaHeart(struct Sprite *sprite)
 
     sprite->x2 = Sin(sprite->data[1], 8);
     sprite->y2 = sprite->data[2] >> 8;
-    sprite->data[1] = (sprite->data[1] + 7) & 0xFF;
-    sprite->data[2] -= 0x80;
-    if (sprite->data[0] == 60)
+    sprite->data[1] = (sprite->data[1] + (IsFastBattleAnim() ? 11 : 7)) & 0xFF;
+    sprite->data[2] -= IsFastBattleAnim() ? 0xC0 : 0x80;
+    if (sprite->data[0] == (IsFastBattleAnim() ? 40 : 60))
         DestroyAnimSprite(sprite);
 }
 
