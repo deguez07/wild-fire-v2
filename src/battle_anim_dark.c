@@ -374,7 +374,7 @@ static void AnimTearDrop(struct Sprite *sprite)
         xOffset = -20;
         break;
     }
-    sprite->data[0] = 32;
+    sprite->data[0] = IsFastBattleAnim() ? 22 : 32;
     sprite->data[2] = sprite->x + xOffset;
     sprite->data[4] = sprite->y + 12;
     sprite->data[5] = -12;

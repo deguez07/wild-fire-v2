@@ -250,6 +250,30 @@ const struct SpriteTemplate gSwordsDanceBladeSpriteTemplate =
     .callback = AnimSwordsDanceBlade,
 };
 
+static const union AffineAnimCmd sSwordsDanceBladeFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(16, 256, 0, 0),
+    AFFINEANIMCMD_FRAME(20, 0, 0, 12),
+    AFFINEANIMCMD_FRAME(0, 0, 0, 16),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sSwordsDanceBladeFastAffineAnimTable[] =
+{
+    sSwordsDanceBladeFastAffineAnimCmds,
+};
+
+const struct SpriteTemplate gSwordsDanceBladeFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SWORD,
+    .paletteTag = ANIM_TAG_SWORD,
+    .oam = &gOamData_AffineNormal_ObjBlend_32x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sSwordsDanceBladeFastAffineAnimTable,
+    .callback = AnimSwordsDanceBlade,
+};
+
 const struct SpriteTemplate gSonicBoomSpriteTemplate =
 {
     .tileTag = ANIM_TAG_AIR_WAVE,
@@ -1507,7 +1531,7 @@ static void AnimTask_Withdraw_Step(u8 taskId)
     }
     else if (gTasks[taskId].data[1] == 1)
     {
-        if (++gTasks[taskId].data[3] == 30)
+        if (++gTasks[taskId].data[3] == (IsFastBattleAnim() ? 10 : 30))
             gTasks[taskId].data[1] = 2;
 
         return;
@@ -1908,13 +1932,13 @@ static void AnimFallingCoin(struct Sprite *sprite)
 
 static void AnimFallingCoin_Step(struct Sprite *sprite)
 {
-    sprite->data[0] += 0x80;
+    sprite->data[0] += IsFastBattleAnim() ? 0xC0 : 0x80;
     sprite->x2 = sprite->data[0] >> 8;
     if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         sprite->x2 = -sprite->x2;
 
     sprite->y2 = Sin(sprite->data[1], sprite->data[2]);
-    sprite->data[1] += 5;
+    sprite->data[1] += IsFastBattleAnim() ? 8 : 5;
     if (sprite->data[1] > 126)
     {
         sprite->data[1] = 0;

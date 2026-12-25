@@ -621,7 +621,7 @@ static void AnimDefensiveWall_Step3(struct Sprite *sprite)
     u16 startOffset;
     s32 i;
 
-    if (++sprite->data[1] == 2)
+    if (++sprite->data[1] == (IsFastBattleAnim() ? 1 : 2))
     {
         sprite->data[1] = 0;
         startOffset = sprite->data[0];

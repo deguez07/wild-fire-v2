@@ -11,8 +11,8 @@
 //   restored('fast')                                 does it leave the screen as it was?
 //   leftovers('fast')                                sprites and tasks it forgot to clean up
 //   graph(['normal', 'fast'])                        loudness, with the animation's end in red
-//   await sweep()                                    plays all fast versions from both sides (90
-//                                                    seconds) and lists those that leave the
+//   await sweep()                                    plays all fast versions from both sides (two
+//                                                    minutes) and lists those that leave the
 //                                                    screen, sprites or tasks different
 //
 // film() plays at normal speed and records the sound too, without sending it to the

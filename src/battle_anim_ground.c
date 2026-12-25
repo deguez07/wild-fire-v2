@@ -142,7 +142,7 @@ static void AnimBonemerangProjectile(struct Sprite *sprite)
 {
     sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-    sprite->data[0] = 20;
+    sprite->data[0] = IsFastBattleAnim() ? 15 : 20;
     sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
     sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     sprite->data[5] = -40;
@@ -158,7 +158,7 @@ static void AnimBonemerangProjectile_Step(struct Sprite *sprite)
         sprite->y += sprite->y2;
         sprite->y2 = 0;
         sprite->x2 = 0;
-        sprite->data[0] = 20;
+        sprite->data[0] = IsFastBattleAnim() ? 15 : 20;
         sprite->data[2] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
         sprite->data[4] = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
         sprite->data[5] = 40;

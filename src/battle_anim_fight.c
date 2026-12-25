@@ -540,7 +540,7 @@ static void AnimCrossChopHand(struct Sprite *sprite)
 
 static void AnimCrossChopHand_Step(struct Sprite *sprite)
 {
-    if (++sprite->data[5] == 11)
+    if (++sprite->data[5] == (IsFastBattleAnim() ? 3 : 11))
     {
         sprite->data[2] = sprite->x - sprite->x2;
         sprite->data[4] = sprite->y - sprite->y2;
@@ -636,7 +636,7 @@ static void AnimStompFootStep(struct Sprite *sprite)
 
 static void AnimStompFootEnd(struct Sprite *sprite)
 {
-    sprite->data[0] = 15;
+    sprite->data[0] = IsFastBattleAnim() ? 8 : 15;
     sprite->callback = WaitAnimForDuration;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
@@ -646,7 +646,7 @@ static void AnimDizzyPunchDuck(struct Sprite *sprite)
     if (sprite->data[0] == 0)
     {
         InitSpritePosToAnimTarget(sprite, TRUE);
-        sprite->data[1] = gBattleAnimArgs[2];
+        sprite->data[1] = IsFastBattleAnim() ? gBattleAnimArgs[2] * 4 / 3 : gBattleAnimArgs[2];
         sprite->data[2] = gBattleAnimArgs[3];
         ++sprite->data[0];
     }
@@ -655,9 +655,9 @@ static void AnimDizzyPunchDuck(struct Sprite *sprite)
         sprite->data[4] += sprite->data[1];
         sprite->x2 = sprite->data[4] >> 8;
         sprite->y2 = Sin(sprite->data[3], sprite->data[2]);
-        sprite->data[3] = (sprite->data[3] + 3) & 0xFF;
+        sprite->data[3] = (sprite->data[3] + (IsFastBattleAnim() ? 4 : 3)) & 0xFF;
         if (sprite->data[3] > 100)
-            sprite->invisible = sprite->data[3] % 2;
+            sprite->invisible = (sprite->data[3] / (IsFastBattleAnim() ? 4 : 1)) % 2;
         if (sprite->data[3] > 120)
             DestroyAnimSprite(sprite);
     }

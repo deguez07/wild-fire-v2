@@ -481,7 +481,7 @@ static void AnimLick_Step(struct Sprite *sprite)
                 r5 = TRUE;
             break;
         case 1:
-            if (sprite->data[1] == 4)
+            if (sprite->data[1] == (IsFastBattleAnim() ? 2 : 4))
                 r5 = TRUE;
             break;
         }
@@ -490,7 +490,7 @@ static void AnimLick_Step(struct Sprite *sprite)
             sprite->invisible ^= 1;
             ++sprite->data[2];
             sprite->data[1] = 0;
-            if (sprite->data[2] == 5)
+            if (sprite->data[2] == (IsFastBattleAnim() ? 3 : 5))
             {
                 sprite->data[2] = 0;
                 ++sprite->data[0];

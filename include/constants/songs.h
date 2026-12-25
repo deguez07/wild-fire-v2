@@ -385,6 +385,11 @@
 #define SE_M_GUST_FAST            375
 #define SE_M_MINIMIZE_FAST        376
 #define SE_M_TRI_ATTACK2_FAST     377
+#define SE_M_REFLECT_FAST         378
+#define SE_M_BARRIER_FAST         379
+#define SE_M_SWORDS_DANCE_FAST    380
+#define SE_M_BATON_PASS_FAST      381
+#define SE_M_FIRE_PUNCH_FAST      382
 
 #define MUS_NONE                    0xFFFF
 

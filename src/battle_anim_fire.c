@@ -463,9 +463,9 @@ static void AnimFireSpiralInward(struct Sprite *sprite)
 {
     sprite->data[0] = gBattleAnimArgs[0];
     sprite->data[1] = 0x3C;
-    sprite->data[2] = 0x9;
-    sprite->data[3] = 0x1E;
-    sprite->data[4] = 0xFE00;
+    sprite->data[2] = IsFastBattleAnim() ? 13 : 0x9;
+    sprite->data[3] = IsFastBattleAnim() ? 20 : 0x1E;
+    sprite->data[4] = IsFastBattleAnim() ? 0xFD00 : 0xFE00;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     sprite->callback = TranslateSpriteInGrowingCircle;
     sprite->callback(sprite);

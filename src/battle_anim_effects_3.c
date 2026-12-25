@@ -985,6 +985,14 @@ static const union AffineAnimCmd sFacadeSquishAffineAnimCmds[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sFacadeSquishFastAffineAnimCmds[] =
+{
+    AFFINEANIMCMD_FRAME(-24, 24, 0, 4),
+    AFFINEANIMCMD_FRAME(24, -24, 0, 8),
+    AFFINEANIMCMD_FRAME(-24, 24, 0, 4),
+    AFFINEANIMCMD_END,
+};
+
 const struct SpriteTemplate gFacadeSweatDropSpriteTemplate =
 {
     .tileTag = ANIM_TAG_SWEAT_DROP,
@@ -3831,7 +3839,7 @@ void AnimTask_SquishAndSweatDroplets(u8 taskId)
     task->tBaseY = GetBattlerSpriteCoord(battler, BATTLER_COORD_Y);
     task->tSubpriority = GetBattlerSpriteSubpriority(battler);
     task->tBattlerSpriteId = GetAnimBattlerSpriteId(gBattleAnimArgs[0]);
-    PrepareAffineAnimInTaskData(task, task->tBattlerSpriteId, sFacadeSquishAffineAnimCmds);
+    PrepareAffineAnimInTaskData(task, task->tBattlerSpriteId, IsFastBattleAnim() ? sFacadeSquishFastAffineAnimCmds : sFacadeSquishAffineAnimCmds);
     task->func = AnimTask_SquishAndSweatDroplets_Step;
 }
 
@@ -3843,10 +3851,10 @@ static void AnimTask_SquishAndSweatDroplets_Step(u8 taskId)
     {
     case 0:
         task->tTimer++;
-        if (task->tTimer == 6)
+        if (task->tTimer == (IsFastBattleAnim() ? 4 : 6))
             CreateSweatDroplets(taskId, TRUE);
 
-        if (task->tTimer == 18)
+        if (task->tTimer == (IsFastBattleAnim() ? 12 : 18))
             CreateSweatDroplets(taskId, FALSE);
 
         if (!RunAffineAnimFromTaskData(task))
@@ -3860,7 +3868,7 @@ static void AnimTask_SquishAndSweatDroplets_Step(u8 taskId)
             {
                 // Animation continues, more droplet sprites to create
                 task->tTimer = 0;
-                PrepareAffineAnimInTaskData(task, task->tBattlerSpriteId, sFacadeSquishAffineAnimCmds);
+                PrepareAffineAnimInTaskData(task, task->tBattlerSpriteId, IsFastBattleAnim() ? sFacadeSquishFastAffineAnimCmds : sFacadeSquishAffineAnimCmds);
             }
         }
         break;
@@ -4242,7 +4250,7 @@ static void AnimTask_BarrageBall_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        if (++task->data[1] > 1)
+        if (++task->data[1] > (IsFastBattleAnim() ? 0 : 1))
         {
             task->data[1] = 0;
             TranslateAnimHorizontalArc(&gSprites[task->data[15]]);
@@ -4264,7 +4272,7 @@ static void AnimTask_BarrageBall_Step(u8 taskId)
             task->data[1] = 0;
             task->data[2]++;
             gSprites[task->data[15]].invisible = task->data[2] & 1;
-            if (task->data[2] == 16)
+            if (task->data[2] == (IsFastBattleAnim() ? 8 : 16))
             {
                 FreeOamMatrix(gSprites[task->data[15]].oam.matrixNum);
                 DestroySprite(&gSprites[task->data[15]]);
@@ -4878,6 +4886,14 @@ static void AnimTask_MonToSubstituteDoll(u8 taskId)
         gSprites[spriteId].invisible = FALSE;
         gTasks[taskId].data[10] = 0;
         gTasks[taskId].data[0]++;
+        if (IsFastBattleAnim()) // skips the part of the fall above the screen
+        {
+            while (gSprites[spriteId].y + gSprites[spriteId].y2 < -32)
+            {
+                gTasks[taskId].data[10] += 112;
+                gSprites[spriteId].y2 += gTasks[taskId].data[10] >> 8;
+            }
+        }
         break;
     case 1:
         gTasks[taskId].data[10] += 112;

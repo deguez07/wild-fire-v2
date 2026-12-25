@@ -2775,7 +2775,7 @@ static void AnimTranslateLinearSingleSineWave_Step(struct Sprite* sprite)
     {
         sprite->invisible ^= 1;
         sprite->oam.affineParam++;
-        if (sprite->oam.affineParam == 30)
+        if (sprite->oam.affineParam == (IsFastBattleAnim() ? 18 : 30))
             destroy = TRUE;
     }
 
@@ -4539,6 +4539,10 @@ static void AnimBowMon(struct Sprite* sprite)
     case 2:
         sprite->callback = AnimBowMon_Step3;
         break;
+    case 3: // like 2, but sooner
+        sprite->data[0] = 5;
+        sprite->callback = AnimBowMon_Step3;
+        break;
     default:
         sprite->callback = AnimBowMon_Step4;
         break;
@@ -4832,7 +4836,7 @@ static void AnimSlashSlice(struct Sprite* sprite)
     }
 
     sprite->data[0] = 0;
-    sprite->data[1] = 0;
+    sprite->data[1] = IsFastBattleAnim() ? 6 : 0; // blinks for less time
     StoreSpriteCallbackInData6(sprite, AnimFalseSwipeSlice_Step3);
     sprite->callback = RunStoredCallbackWhenAnimEnds;
 }

@@ -377,6 +377,11 @@ gSongTable::
 	song se_m_gust_fast, 2, 2
 	song se_m_minimize_fast, 1, 1
 	song se_m_tri_attack2_fast, 1, 1
+	song se_m_reflect_fast, 1, 1
+	song se_m_barrier_fast, 1, 1
+	song se_m_swords_dance_fast, 1, 1
+	song se_m_baton_pass_fast, 1, 1
+	song se_m_fire_punch_fast, 1, 1
 
 dummy_song_header:
 	.byte 0, 0, 0, 0
