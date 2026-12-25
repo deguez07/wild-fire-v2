@@ -42,7 +42,7 @@ PowerPlant_EventScript_Zapdos::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_ZAPDOS, 85
+	setwildbattle SPECIES_ZAPDOS, 80
 	waitse
 	playmoncry SPECIES_ZAPDOS, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo
@@ -78,7 +78,7 @@ PowerPlant_EventScript_Raikou::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_RAIKOU, 85
+	setwildbattle SPECIES_RAIKOU, 80
 	waitse
 	playmoncry SPECIES_RAIKOU, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

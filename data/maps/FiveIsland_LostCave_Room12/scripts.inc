@@ -26,7 +26,7 @@ FiveIsland_LostCave_Room12_EventScript_Rayquaza::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_RAYQUAZA, 90
+	setwildbattle SPECIES_RAYQUAZA, 80
 	waitse
 	playmoncry SPECIES_RAYQUAZA, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

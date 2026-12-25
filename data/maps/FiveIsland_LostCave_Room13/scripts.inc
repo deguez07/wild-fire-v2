@@ -26,7 +26,7 @@ FiveIsland_LostCave_Room13_EventScript_Kyogre::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_KYOGRE, 90
+	setwildbattle SPECIES_KYOGRE, 80
 	waitse
 	playmoncry SPECIES_KYOGRE, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

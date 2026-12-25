@@ -46,7 +46,7 @@ SSAnne_Exterior_EventScript_Suicune::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_SUICUNE, 85
+	setwildbattle SPECIES_SUICUNE, 80
 	waitse
 	playmoncry SPECIES_SUICUNE, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo
@@ -82,7 +82,7 @@ SSAnne_Exterior_EventScript_Mew::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_MEW, 85
+	setwildbattle SPECIES_MEW, 80
 	waitse
 	playmoncry SPECIES_MEW, CRY_MODE_ENCOUNTER
 	message SSAnne_Exterior_Text_Mew

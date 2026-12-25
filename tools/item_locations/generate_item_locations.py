@@ -153,6 +153,9 @@ if unused:
     print('WARNING: item ball scripts not placed on any map:', sorted(unused), file=sys.stderr)
 
 # Map scripts: gifts and marts
+MART_ITEM_NOTES = {  # (folder, item) -> unlock condition shown after the shop name
+    ('CeladonCity_DepartmentStore_2F', 'ITEM_MASTER_BALL'): ' (after showing Prof. Oak all 386 Pokémon)',
+}
 SHOP_NAMES = {  # folder -> (shop label, var holding the sold item)
     'CeladonCity_GameCorner_PrizeRoom': ('Celadon City Game Corner Prize Room (coins)', 'VAR_TEMP_1'),
     'CeladonCity_DepartmentStore_Roof': ('Celadon City Dept. Store Roof (vending machine)', 'VAR_TEMP_0'),
@@ -184,7 +187,7 @@ for sf in sorted(glob.glob('data/maps/*/scripts.inc')):
         shop = loc if folder.endswith(('Mart', 'DepartmentStore_2F', 'DepartmentStore_4F', 'DepartmentStore_5F')) else f'{loc} (mart)'
         for it in labels.get(lab, []):
             if it != 'ITEM_NONE':
-                buying[it][shop] = 1
+                buying[it][shop + MART_ITEM_NOTES.get((folder, it), '')] = 1
         if lab not in labels:
             print('WARNING: mart list not found', folder, lab, file=sys.stderr)
     # Special shops with setvar-driven stock

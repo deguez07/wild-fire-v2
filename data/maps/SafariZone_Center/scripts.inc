@@ -27,7 +27,7 @@ SafariZone_Center_EventScript_Registeel::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_REGISTEEL, 85
+	setwildbattle SPECIES_REGISTEEL, 80
 	waitse
 	playmoncry SPECIES_REGISTEEL, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

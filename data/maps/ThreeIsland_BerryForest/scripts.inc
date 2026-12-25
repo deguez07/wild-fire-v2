@@ -28,7 +28,7 @@ ThreeIsland_BerryForest_EventScript_Celebi::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_CELEBI, 85
+	setwildbattle SPECIES_CELEBI, 80
 	waitse
 	playmoncry SPECIES_CELEBI, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

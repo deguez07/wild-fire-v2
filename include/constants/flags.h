@@ -222,7 +222,7 @@
 #define FLAG_FOUGHT_KYOGRE 0x0CC
 #define FLAG_HIDE_GROUDON 0x0CD
 #define FLAG_FOUGHT_GROUDON 0x0CE
-#define FLAG_0x0CF               0x0CF
+#define FLAG_OAK_FINISHED_TIME_MACHINE 0x0CF // Set by Prof. Oak once all 386 species are caught. Also unlocks Master Balls in Celadon
 #define FLAG_0x0D0               0x0D0
 #define FLAG_0x0D1               0x0D1
 #define FLAG_0x0D2               0x0D2

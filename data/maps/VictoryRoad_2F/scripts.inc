@@ -81,7 +81,7 @@ VictoryRoad_2F_EventScript_Latios::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_LATIOS, 85
+	setwildbattle SPECIES_LATIOS, 80
 	waitse
 	playmoncry SPECIES_LATIOS, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo
@@ -117,7 +117,7 @@ VictoryRoad_2F_EventScript_Latias::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_LATIAS, 85
+	setwildbattle SPECIES_LATIAS, 80
 	waitse
 	playmoncry SPECIES_LATIAS, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

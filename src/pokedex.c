@@ -146,3 +146,10 @@ bool16 HasAllMons(void)
     }
     return TRUE;
 }
+
+// Unlike HasAllMons, this also requires the species vanilla treats as event-only
+// (Mew, Lugia, Ho-Oh, Celebi, Jirachi and Deoxys), since they can all be caught here.
+bool16 HasCaughtEverySpecies(void)
+{
+    return GetNationalPokedexCount(FLAG_GET_CAUGHT) >= NATIONAL_DEX_COUNT;
+}

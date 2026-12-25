@@ -458,4 +458,5 @@ gSpecials::
 	def_special ChooseMonForAbilityChange
 	def_special BufferMonAbilityChange
 	def_special ChangeMonAbility
+	def_special HasCaughtEverySpecies
 gSpecialsEnd::

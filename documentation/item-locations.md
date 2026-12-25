@@ -36,7 +36,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 | Item | Overworld locations | Buying locations |
 |------|---------------------|------------------|
 | Great Ball | Route 4 (hidden) | Celadon City Dept. Store 2F<br>Cerulean City Mart<br>Lavender Town Mart<br>Pewter City Mart<br>Saffron City Mart<br>Trainer Tower Lobby (mart)<br>Two Island (mart)<br>Vermilion City Mart<br>Viridian City Mart |
-| Master Ball | Silph Co. 11F (gift) | — |
+| Master Ball | Silph Co. 11F (gift) | Celadon City Dept. Store 2F (after showing Prof. Oak all 386 Pokémon) |
 | Poké Ball | Pallet Town Professor Oak's Lab (gift)<br>Pewter City (hidden) | Celadon City Dept. Store 2F<br>Cerulean City Mart<br>Pewter City Mart<br>Viridian City Mart |
 | Safari Ball | Safari Zone (handed out each visit, Safari Zone only) | — |
 | Ultra Ball | Cerulean Cave 1F (hidden)<br>Four Island (hidden, respawns)<br>Mt. Ember Exterior (hidden)<br>One Island Treasure Beach (hidden, respawns)<br>Route 23 (hidden)<br>Silph Co. 2F (hidden)<br>Six Island Green Path (hidden, respawns)<br>Victory Road 1F (hidden) | Celadon City Dept. Store 2F<br>Cerulean City Mart<br>Cinnabar Island Mart<br>Four Island Mart<br>Fuchsia City Mart<br>Indigo Plateau Pokémon Center 1F (mart)<br>Lavender Town Mart<br>Seven Island Mart<br>Six Island Mart<br>Three Island Mart<br>Trainer Tower Lobby (mart)<br>Two Island (mart)<br>Vermilion City Mart |

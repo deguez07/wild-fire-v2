@@ -84,8 +84,8 @@ static const u8 *GetProfOaksRatingMessageByCount(u16 count)
     if (count < 150)
         return PokedexRating_Text_LessThan150;
 
-    // Rating is based on the National Pokedex; HasAllMons excludes event-only Pokemon
-    if (HasAllMons())
+    // Rating is based on the National Pokedex; all 386 species are required
+    if (HasCaughtEverySpecies())
     {
         gSpecialVar_Result = TRUE;
         return PokedexRating_Text_Complete;

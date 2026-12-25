@@ -161,7 +161,7 @@ SeafoamIslands_B4F_EventScript_Articuno::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_ARTICUNO, 85
+	setwildbattle SPECIES_ARTICUNO, 80
 	waitse
 	playmoncry SPECIES_ARTICUNO, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo
@@ -197,7 +197,7 @@ SeafoamIslands_B4F_EventScript_Regice::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_REGICE, 85
+	setwildbattle SPECIES_REGICE, 80
 	waitse
 	playmoncry SPECIES_REGICE, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

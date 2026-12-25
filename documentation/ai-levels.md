@@ -121,6 +121,7 @@ the AI's own guess, made from what it has seen before you choose.
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_BULBASAUR` | PokemonLeague_ChampionsRoom |
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_CHARMANDER` | PokemonLeague_ChampionsRoom |
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_SQUIRTLE` | PokemonLeague_ChampionsRoom |
+| 10 | Champion | `TRAINER_CHAMPION_REMATCH_SUN` | PokemonLeague_ChampionsRoom |
 | 10 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA_2` | PokemonLeague_AgathasRoom |
 | 10 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO_2` | PokemonLeague_BrunosRoom |
 | 10 | Elite Four | `TRAINER_ELITE_FOUR_LANCE_2` | PokemonLeague_LancesRoom |

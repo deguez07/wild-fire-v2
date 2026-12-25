@@ -3,7 +3,7 @@
 .equ RIVAL_STARTER_SPECIES,   VAR_TEMP_3
 .equ RIVAL_STARTER_ID,        VAR_TEMP_4
 
-.equ SHOWED_OAK_COMPLETE_DEX, FLAG_TEMP_2
+.equ TIME_MACHINE_PRICE, 100000
 
 PalletTown_ProfessorOaksLab_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, PalletTown_ProfessorOaksLab_OnTransition
@@ -560,7 +560,6 @@ PalletTown_ProfessorOaksLab_EventScript_RivalChoseStarter::
 PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	lock
 	faceplayer
-	goto_if_set SHOWED_OAK_COMPLETE_DEX, PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 9, PalletTown_ProfessorOaksLab_EventScript_RatePokedex
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 8, PalletTown_ProfessorOaksLab_EventScript_MonsAroundWorldWait
 	goto_if_set FLAG_SYS_GAME_CLEAR, PalletTown_ProfessorOaksLab_EventScript_TryStartNationalDexScene
@@ -570,11 +569,6 @@ PalletTown_ProfessorOaksLab_EventScript_ProfOak::
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 4, PalletTown_ProfessorOaksLab_EventScript_OakBattleMonForItToGrow
 	goto_if_eq VAR_MAP_SCENE_PALLET_TOWN_PROFESSOR_OAKS_LAB, 3, PalletTown_ProfessorOaksLab_EventScript_OakCanReachNextTownWithMon
 	msgbox PalletTown_ProfessorOaksLab_Text_OakWhichOneWillYouChoose
-	release
-	end
-
-PalletTown_ProfessorOaksLab_EventScript_OakJustShownCompleteDex::
-	msgbox PokedexRating_Text_ThankYouMadeDreamReality
 	release
 	end
 
@@ -775,11 +769,14 @@ PalletTown_ProfessorOaksLab_EventScript_RatePokedexOrTryGiveBalls::
 	end
 
 PalletTown_ProfessorOaksLab_EventScript_RatePokedex::
+	goto_if_set FLAG_OAK_FINISHED_TIME_MACHINE, PalletTown_ProfessorOaksLab_EventScript_TimeMachine
 	call PokedexRating_EventScript_RateInPerson
-	goto_if_set FLAG_OAK_SAW_DEX_COMPLETION, PalletTown_ProfessorOaksLab_EventScript_DexCompleted
+	specialvar VAR_RESULT, HasCaughtEverySpecies
+	goto_if_eq VAR_RESULT, TRUE, PalletTown_ProfessorOaksLab_EventScript_DexCompleted
 	release
 	end
 
+@ Only runs once, the first time Oak is shown a Pokédex with all 386 species
 PalletTown_ProfessorOaksLab_EventScript_DexCompleted::
 	closemessage
 	delay 40
@@ -794,7 +791,62 @@ PalletTown_ProfessorOaksLab_EventScript_DexCompleted::
 	closemessage
 	delay 70
 	msgbox PokedexRating_Text_ThankYouMadeDreamReality
-	setflag SHOWED_OAK_COMPLETE_DEX
+	setflag FLAG_OAK_FINISHED_TIME_MACHINE
+	msgbox PalletTown_ProfessorOaksLab_Text_OakMasterBallOnSale
+	msgbox PalletTown_ProfessorOaksLab_Text_OakFinishedTimeMachine
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferTimeMachine
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_TimeMachine::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	msgbox PalletTown_ProfessorOaksLab_Text_OakTimeMachineIsReady
+	goto PalletTown_ProfessorOaksLab_EventScript_OfferTimeMachine
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_OfferTimeMachine::
+	showmoneybox 0, 0
+	msgbox PalletTown_ProfessorOaksLab_Text_OakUseTimeMachine, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, PalletTown_ProfessorOaksLab_EventScript_DeclineTimeMachine
+	checkmoney TIME_MACHINE_PRICE
+	goto_if_eq VAR_RESULT, FALSE, PalletTown_ProfessorOaksLab_EventScript_NotEnoughMoneyForTimeMachine
+	removemoney TIME_MACHINE_PRICE
+	updatemoneybox
+	playse SE_SHOP
+	msgbox PalletTown_ProfessorOaksLab_Text_OakStartingTimeMachine
+	closemessage
+	hidemoneybox
+	call PalletTown_ProfessorOaksLab_EventScript_RunTimeMachine
+	msgbox PalletTown_ProfessorOaksLab_Text_OakLegendariesReturned
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_RunTimeMachine::
+	playse SE_PC_ON
+	waitse
+	setvar VAR_0x8004, 0  @ Vertical pan
+	setvar VAR_0x8005, 3  @ Horizontal pan
+	setvar VAR_0x8006, 8  @ Num shakes
+	setvar VAR_0x8007, 2  @ Shake delay
+	special ShakeScreen
+	waitstate
+	playse SE_WARP_IN
+	fadescreen FADE_TO_WHITE
+	call EventScript_ResetAllLegendaryEncounters
+	delay 60
+	fadescreen FADE_FROM_WHITE
+	delay 20
+	return
+
+PalletTown_ProfessorOaksLab_EventScript_DeclineTimeMachine::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakComeBackForTimeMachine
+	hidemoneybox
+	release
+	end
+
+PalletTown_ProfessorOaksLab_EventScript_NotEnoughMoneyForTimeMachine::
+	msgbox PalletTown_ProfessorOaksLab_Text_OakNotEnoughMoneyForTimeMachine
+	hidemoneybox
 	release
 	end
 

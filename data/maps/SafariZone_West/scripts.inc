@@ -26,7 +26,7 @@ SafariZone_West_EventScript_Jirachi::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_JIRACHI, 85
+	setwildbattle SPECIES_JIRACHI, 80
 	waitse
 	playmoncry SPECIES_JIRACHI, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

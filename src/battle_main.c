@@ -2667,6 +2667,9 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
             ptr = (u8 *)&gBattleMons[gActiveBattler];
             for (i = 0; i < sizeof(struct BattlePokemon); i++)
                 ptr[i] = 0;
+            // Names must stay terminated: the end of the battle copies the nickname to gBattleResults.
+            gBattleMons[gActiveBattler].nickname[0] = EOS;
+            gBattleMons[gActiveBattler].otName[0] = EOS;
             gAbsentBattlerFlags |= gBitTable[gActiveBattler];
         }
         else

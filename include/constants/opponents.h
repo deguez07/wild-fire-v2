@@ -748,12 +748,13 @@
 #define TRAINER_CUE_BALL_PAXTON                  742
 #define TRAINER_GENTLEMAN_JON                    743
 #define TRAINER_COOLTRAINER_NYA                  744
+#define TRAINER_CHAMPION_REMATCH_SUN             745
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is 
-//       only space for 23 additional trainers before trainer flag space overflows.
+//       only space for 22 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define NUM_TRAINERS                             745
+#define NUM_TRAINERS                             746
 #define MAX_TRAINERS_COUNT                       768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

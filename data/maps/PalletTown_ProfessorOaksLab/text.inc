@@ -403,3 +403,61 @@ PalletTown_ProfessorOaksLab_Text_OakTimeMachineCompleteDex::
     .string "POKéDEX, come and look for me.\p"
     .string "Your data will help me complete\n"
     .string "my TIME MACHINE!$"
+
+PalletTown_ProfessorOaksLab_Text_OakMasterBallOnSale::
+    .string "OAK: All 386 POKéMON…\n"
+    .string "This calls for a celebration!\p"
+    .string "I've told SILPH CO. about your\n"
+    .string "achievement, {PLAYER}.\p"
+    .string "In your honor, they have agreed to\n"
+    .string "sell you the MASTER BALL!\p"
+    .string "You can buy it on the 2nd floor of\n"
+    .string "the CELADON DEPT. STORE.\p"
+    .string "They're ¥50,000 each.$"
+
+PalletTown_ProfessorOaksLab_Text_OakFinishedTimeMachine::
+    .string "OAK: And that's not all!\p"
+    .string "With your data on all 386 POKéMON,\n"
+    .string "I can finally finish my\l"
+    .string "TIME MACHINE!\p"
+    .string "… … …\n"
+    .string "… … …\p"
+    .string "There! It's done!\p"
+    .string "It can turn back time for the\n"
+    .string "LEGENDARY POKéMON.\p"
+    .string "Every one of them will return to\n"
+    .string "the place where you first met it.\p"
+    .string "But the machine needs an enormous\n"
+    .string "amount of energy.\p"
+    .string "Each trip costs ¥100,000.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTimeMachineIsReady::
+    .string "OAK: Ah, {PLAYER}!\n"
+    .string "The TIME MACHINE is ready.\p"
+    .string "It can bring all the LEGENDARY\n"
+    .string "POKéMON back once more.$"
+
+PalletTown_ProfessorOaksLab_Text_OakUseTimeMachine::
+    .string "Would you like to pay ¥100,000\n"
+    .string "to use the TIME MACHINE?$"
+
+PalletTown_ProfessorOaksLab_Text_OakStartingTimeMachine::
+    .string "OAK: Excellent!\n"
+    .string "Stand back, {PLAYER}!$"
+
+PalletTown_ProfessorOaksLab_Text_OakLegendariesReturned::
+    .string "OAK: It worked!\p"
+    .string "The LEGENDARY POKéMON are back\n"
+    .string "where you first found them.\p"
+    .string "Come see me whenever you want to\n"
+    .string "use the TIME MACHINE again.$"
+
+PalletTown_ProfessorOaksLab_Text_OakComeBackForTimeMachine::
+    .string "OAK: I see.\p"
+    .string "Come see me whenever you want to\n"
+    .string "use the TIME MACHINE.$"
+
+PalletTown_ProfessorOaksLab_Text_OakNotEnoughMoneyForTimeMachine::
+    .string "OAK: Hmm… You don't have enough\n"
+    .string "money to power it.\p"
+    .string "Come back when you have ¥100,000.$"

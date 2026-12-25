@@ -42,7 +42,7 @@ MtEmber_Exterior_EventScript_Entei::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_ENTEI, 85
+	setwildbattle SPECIES_ENTEI, 80
 	waitse
 	playmoncry SPECIES_ENTEI, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

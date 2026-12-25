@@ -28,7 +28,7 @@ ThreeIsland_Port_EventScript_Regirock::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_REGIROCK, 85
+	setwildbattle SPECIES_REGIROCK, 80
 	waitse
 	playmoncry SPECIES_REGIROCK, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo

@@ -26,7 +26,7 @@ FiveIsland_LostCave_Room14_EventScript_Groudon::
 	special QuestLog_CutRecording
 	lock
 	faceplayer
-	setwildbattle SPECIES_GROUDON, 90
+	setwildbattle SPECIES_GROUDON, 80
 	waitse
 	playmoncry SPECIES_GROUDON, CRY_MODE_ENCOUNTER
 	message Text_Gyaoo
