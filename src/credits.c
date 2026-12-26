@@ -43,6 +43,7 @@ enum CreditsSceneIdx
     CREDITSSCENE_THEEND_SHOW,
     CREDITSSCENE_WAITBUTTON,
     CREDITSSCENE_TERMINATE,
+    CREDITSSCENE_SKIP,
 };
 
 enum CreditsScrCmd
@@ -138,6 +139,37 @@ enum {
     GFXTAG_GROUND,
 };
 
+// Holding START this long skips the credits. Letting go empties the ring faster than it filled.
+#define SKIP_HOLD_FRAMES    180
+#define SKIP_RELEASE_SPEED  6
+
+#define SKIP_PROMPT_WIDTH   64
+#define SKIP_PROMPT_HEIGHT  32
+#define SKIP_PROMPT_SIZE    (SKIP_PROMPT_WIDTH * SKIP_PROMPT_HEIGHT / 2)
+#define SKIP_RING_X         32 // the ring is the right half of the picture
+#define SKIP_RING_DIAMETER  32
+#define SKIP_RING_MAX_PIXELS 400
+
+// Colors of the picture: three shades of empty ring, followed by the same three filled
+#define SKIP_COLOR_EMPTY    3
+#define SKIP_NUM_SHADES     3
+
+// Nothing else in the credits uses the last sprite tiles, nor this palette
+#define SKIP_PROMPT_TILE    (TOTAL_OBJ_TILE_COUNT - SKIP_PROMPT_SIZE / TILE_SIZE_4BPP)
+#define SKIP_PROMPT_PALETTE 13
+
+struct CreditsSkipPrompt
+{
+    u32 tiles[SKIP_PROMPT_SIZE / 4];
+    u16 ringPixels[SKIP_RING_MAX_PIXELS]; // which pixel of tiles
+    u8 ringFrames[SKIP_RING_MAX_PIXELS];  // when it fills
+    u16 numRingPixels;
+    u16 progress;
+    u16 drawnProgress;
+    u32 lastVblank;
+    bool8 visible;
+};
+
 struct CreditsResources
 {
     u8 mainseqno;
@@ -154,6 +186,7 @@ struct CreditsResources
     u8 filler_10[12];
     u8 ovwldseqno;
     u8 unk_1D;
+    struct CreditsSkipPrompt skip;
 };
 
 struct CreditsScrcmd
@@ -197,6 +230,8 @@ static bool32 DoCreditsMonScene(void);
 static bool32 DoCopyrightOrTheEndGfxScene(void);
 static void DestroyPlayerOrRivalSprite(void);
 static void LoadPlayerOrRivalSprite(u8 a0);
+static void InitSkipPrompt(void);
+static void UpdateSkipPrompt(void);
 
 static const struct BgTemplate sBgTemplates_MonSceneOrTheEnd[] = {
     {
@@ -476,6 +511,9 @@ static const u32 sGround_Dirt_Tiles[]  = INCBIN_U32("graphics/credits/ground_dir
 static const u16 sGround_City_Pal[]    = INCBIN_U16("graphics/credits/ground_city.gbapal");
 static const u32 sGround_City_Tiles[]  = INCBIN_U32("graphics/credits/ground_city.4bpp.lz");
 
+static const u16 sSkipPrompt_Pal[] = INCBIN_U16("graphics/credits/skip_prompt.gbapal");
+static const u32 sSkipPrompt_Tiles[] = INCBIN_U32("graphics/credits/skip_prompt.4bpp");
+
 static const u16 sPlayerRivalSpriteParams[][3] = {
     { 0, 3, 1 },
     { 0, 2, 0 },
@@ -552,6 +590,20 @@ const union AnimCmd *const sAnimCmdTable_GroundRunning[] = {
 
 const union AnimCmd *const sAnimCmdTable_GroundStatic[] = {
     sAnimCmds_GroundStatic
+};
+
+static const struct OamData sOamData_SkipPrompt = {
+    .y = DISPLAY_HEIGHT - SKIP_PROMPT_HEIGHT - 2,
+    .affineMode = ST_OAM_AFFINE_OFF,
+    .objMode = ST_OAM_OBJ_NORMAL,
+    .mosaic = FALSE,
+    .bpp = ST_OAM_4BPP,
+    .shape = SPRITE_SHAPE(64x32),
+    .x = DISPLAY_WIDTH - SKIP_PROMPT_WIDTH - 2,
+    .size = SPRITE_SIZE(64x32),
+    .tileNum = SKIP_PROMPT_TILE,
+    .priority = 0,
+    .paletteNum = SKIP_PROMPT_PALETTE
 };
 
 static const struct SpriteTemplate sGroundSpriteTemplate_Running = {
@@ -715,6 +767,7 @@ void DoCredits(void)
     sCreditsMgr->taskId = TASK_NONE;
     sCreditsMgr->unk_1D = 0;
     ResetSpriteData();
+    InitSkipPrompt();
     SetMainCallback2(CB2_Credits);
 }
 
@@ -749,6 +802,155 @@ static void CB2_Credits(void)
         SoftReset(RESET_ALL);
         // noreturn
     }
+    UpdateSkipPrompt();
+}
+
+// Finds the pixels of the ring, and when each is filled: clockwise, from the top.
+static void InitSkipPrompt(void)
+{
+    struct CreditsSkipPrompt *skip = &sCreditsMgr->skip;
+    s32 x, y;
+
+    CpuCopy32(sSkipPrompt_Tiles, skip->tiles, SKIP_PROMPT_SIZE);
+    for (y = 0; y < SKIP_PROMPT_HEIGHT; y++)
+    {
+        for (x = 0; x < SKIP_RING_DIAMETER; x++)
+        {
+            u32 tile = (y / 8) * (SKIP_PROMPT_WIDTH / 8) + (SKIP_RING_X + x) / 8;
+            u32 pixel = tile * 64 + (y % 8) * 8 + x % 8;
+            u32 color = (skip->tiles[pixel / 8] >> (pixel % 8 * 4)) & 0xF;
+
+            if (color >= SKIP_COLOR_EMPTY && color < SKIP_COLOR_EMPTY + SKIP_NUM_SHADES && skip->numRingPixels < SKIP_RING_MAX_PIXELS)
+            {
+                u32 angle = ArcTan2(SKIP_RING_DIAMETER - 1 - 2 * y, 2 * x - (SKIP_RING_DIAMETER - 1));
+
+                skip->ringPixels[skip->numRingPixels] = pixel;
+                skip->ringFrames[skip->numRingPixels] = (angle * SKIP_HOLD_FRAMES) >> 16;
+                skip->numRingPixels++;
+            }
+        }
+    }
+    skip->lastVblank = gMain.vblankCounter2;
+}
+
+static void DrawSkipRing(void)
+{
+    struct CreditsSkipPrompt *skip = &sCreditsMgr->skip;
+    s32 i;
+
+    if (skip->progress == skip->drawnProgress)
+        return;
+
+    for (i = 0; i < skip->numRingPixels; i++)
+    {
+        bool32 filled = skip->ringFrames[i] < skip->progress;
+
+        if (filled != (skip->ringFrames[i] < skip->drawnProgress))
+        {
+            u32 *row = &skip->tiles[skip->ringPixels[i] / 8];
+            u32 shift = skip->ringPixels[i] % 8 * 4;
+
+            if (filled)
+                *row += SKIP_NUM_SHADES << shift;
+            else
+                *row -= SKIP_NUM_SHADES << shift;
+        }
+    }
+    skip->drawnProgress = skip->progress;
+}
+
+static void SetSkipPromptOam(u32 id, const struct OamData *oam)
+{
+    // Sprite matrices are stored in between
+    u16 affineParam = gMain.oamBuffer[id].affineParam;
+
+    gMain.oamBuffer[id] = *oam;
+    gMain.oamBuffer[id].affineParam = affineParam;
+}
+
+// Changing scenes resets all sprites, and some of them fill the screen's palettes. The prompt has
+// to stay through all that, so it's not a normal sprite: it's added again on every frame, after the rest.
+static void ShowSkipPrompt(void)
+{
+    struct OamData oam = sOamData_SkipPrompt;
+
+    // In front of the other sprites
+    SetSkipPromptOam(127, &gMain.oamBuffer[0]);
+    SetSkipPromptOam(0, &oam);
+
+    // Sprites only appear in the middle strip of the screen (WIN0).
+    // This one opens a window of its own shape for itself.
+    oam.objMode = ST_OAM_OBJ_WINDOW;
+    SetSkipPromptOam(126, &oam);
+    if (GetGpuReg(REG_OFFSET_DISPCNT) & DISPCNT_WIN0_ON)
+    {
+        SetGpuReg(REG_OFFSET_WINOUT, (GetGpuReg(REG_OFFSET_WINOUT) & 0xFF) | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ);
+        SetGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+    }
+    else
+    {
+        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+    }
+
+    RequestSpriteCopy((const u8 *)sCreditsMgr->skip.tiles, (u8 *)OBJ_VRAM0 + SKIP_PROMPT_TILE * TILE_SIZE_4BPP, SKIP_PROMPT_SIZE);
+    sCreditsMgr->skip.visible = TRUE;
+}
+
+static void HideSkipPrompt(void)
+{
+    if (sCreditsMgr->skip.visible)
+    {
+        SetSkipPromptOam(126, &gDummyOamData);
+        SetSkipPromptOam(127, &gDummyOamData);
+        ClearGpuRegBits(REG_OFFSET_DISPCNT, DISPCNT_OBJWIN_ON);
+        sCreditsMgr->skip.visible = FALSE;
+    }
+}
+
+static void SkipCredits(void)
+{
+    // Fade out what's on screen right now. It may be in the middle of another
+    // fade, or black while the next map loads.
+    ResetTasks();
+    ResetPaletteFade();
+    CpuCopy16((void *)PLTT, gPlttBufferUnfaded, PLTT_SIZE);
+    CpuCopy16((void *)PLTT, gPlttBufferFaded, PLTT_SIZE);
+    gPaletteFade.bufferTransferDisabled = FALSE;
+    BeginNormalPaletteFade(PALETTES_ALL, 1, 0, 16, RGB_BLACK);
+    FadeOutBGM(2);
+    sCreditsMgr->mainseqno = CREDITSSCENE_SKIP;
+}
+
+static void UpdateSkipPrompt(void)
+{
+    struct CreditsSkipPrompt *skip = &sCreditsMgr->skip;
+    // Some frames take longer than others, so count real ones
+    u32 frames = gMain.vblankCounter2 - skip->lastVblank;
+
+    skip->lastVblank += frames;
+    if (sCreditsMgr->mainseqno != CREDITSSCENE_SKIP)
+    {
+        if (sCreditsMgr->mainseqno != CREDITSSCENE_TERMINATE && JOY_HELD(START_BUTTON))
+            skip->progress = min(skip->progress + frames, SKIP_HOLD_FRAMES);
+        else
+            skip->progress = max((s32)(skip->progress - frames * SKIP_RELEASE_SPEED), 0);
+
+        // The scenes' own fades don't affect it
+        if (skip->progress != 0)
+        {
+            CpuCopy16(sSkipPrompt_Pal, &gPlttBufferUnfaded[OBJ_PLTT_ID(SKIP_PROMPT_PALETTE)], PLTT_SIZE_4BPP);
+            CpuCopy16(sSkipPrompt_Pal, &gPlttBufferFaded[OBJ_PLTT_ID(SKIP_PROMPT_PALETTE)], PLTT_SIZE_4BPP);
+        }
+    }
+
+    DrawSkipRing();
+    if (skip->progress != 0)
+        ShowSkipPrompt();
+    else
+        HideSkipPrompt();
+
+    if (skip->progress == SKIP_HOLD_FRAMES && sCreditsMgr->mainseqno != CREDITSSCENE_SKIP)
+        SkipCredits();
 }
 
 static void SwitchWin1OffWin0On(void)
@@ -1031,6 +1233,10 @@ static s32 RollCredits(void)
     case CREDITSSCENE_TERMINATE:
         if (!gPaletteFade.active)
             DestroyCreditsWindow();
+        break;
+    case CREDITSSCENE_SKIP:
+        if (gPaletteFade.active || !IsBGMStopped())
+            return 0;
         break;
     }
     return 2;
