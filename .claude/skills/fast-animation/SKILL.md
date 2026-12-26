@@ -194,8 +194,17 @@ Don't "finish" these unless the user asks for them by name.
 - Battle effects: the level-up flash (0.3 s) and throwing a rock in the Safari Zone (only 3
   frames to save).
 - Balls and switching: withdrawing (0.5 s), fainting (0.3 s), and a ball that a trainer
-  blocks or a ghost dodges (no waiting in them). Sending out when a battle starts, as the
-  user wanted battle starts left as they were.
+  blocks or a ghost dodges (no waiting in them).
+- Battle starts: the Elite Four's and the Champion's transitions, and the text, as the user
+  asked. "... sent out ...!" still stays for about a second, but now while the Pokémon come out.
+  Linked battles and the Poké Dude's lesson keep the original throw.
+- Battle endings: messages that go away by themselves ("A critical hit!", where a caught Pokémon
+  was sent) keep their time, because that is for reading. The jingle after a catch plays in full
+  unless the player presses a button. The evolution itself is under Scenes.
+- Scenes: starting the game (copyright, Game Freak, intro, title screen, Oak's speech), which the
+  user wants as it is; the last scene and the credits, timed to their music and there to be read;
+  the slot machine's spin, which the player times. The evolving Pokémon has to keep about three
+  seconds, so that B can still stop it. Trades between two linked games keep the original.
 - Menus: only what is drawn in one go (`INSTANT` in `scenes.py`), and the autosave note, which
   stays while the save is being written.
 - Map changes: nothing. While two games are linked they stay normal, and so does the screen

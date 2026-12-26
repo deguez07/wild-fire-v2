@@ -20,7 +20,8 @@ A scene is prepared at high speed with the picture hidden, then plays from there
             which aren't counted.
 
 Buttons: "A", "START", "DOWN*3" (three presses), "hold:UP:32" (32 frames),
-"wait:10", "still" (until nothing changes), "mash:A" (until done).
+"wait:10", "still" (until nothing changes), "used" (until an item's animation can no
+longer be skipped), "mash:A" (until done).
 
   scrolls   its background always moves, so that doesn't count as movement
   loop      it never ends by itself, so it has no duration
@@ -164,7 +165,7 @@ TRANSITIONS = [
 ]
 for name, transition, note in TRANSITIONS:
     scene("battle-start", "Transitions", name, map="ROUTE1", at=(12, 12), begin="F_Transition", arg=f"B_TRANSITION_{transition}",
-          done="Done_Transition", quiet=0, note=note, tag="" if note else "Unused")
+          done="Done_Transition", quiet=0, note=note, tag="" if note else "Unused", fast=True)
 for name, room in [("Lorelei", "LORELEIS_ROOM"), ("Bruno", "BRUNOS_ROOM"), ("Agatha", "AGATHAS_ROOM"),
                    ("Lance", "LANCES_ROOM"), ("Blue", "CHAMPIONS_ROOM")]:
     scene("battle-start", "Elite Four transitions", name, map=f"POKEMON_LEAGUE_{room}", at=(6, 7), face="UP", init="I_League",
@@ -175,38 +176,38 @@ for name, terrain in [("Grass", "GRASS"), ("Long grass", "LONG_GRASS"), ("Sand",
                       ("Building", "BUILDING"), ("Plain", "PLAIN")]:
     unused = name in ("Long grass", "Underwater", "Mountain")
     scene("battle-start", "Intro by terrain", name, stage="blank", begin="N_BattleIntro", arg=f"BATTLE_TERRAIN_{terrain}",
-          keys="mash:A", done="Done_BattleMenu", tag="Unused" if unused else "")
+          keys="mash:A", done="Done_BattleMenu", tag="Unused" if unused else "", fast=True)
 
 FULL = "Whole start, from the map"
-grass = dict(map="ROUTE1", at=(12, 12), keys="mash:A", done="Done_BattleMenu")
+grass = dict(map="ROUTE1", at=(12, 12), keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Wild Pokémon", begin="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", **grass)
 scene("battle-start", FULL, "Trainer", begin="F_TrainerBattle", arg="TRAINER_YOUNGSTER_BEN", **grass)
 scene("battle-start", FULL, "Double battle", begin="F_TrainerBattle", arg="TRAINER_TWINS_ELI_ANNE", **grass)
 scene("battle-start", FULL, "Gym Leader", map="PEWTER_CITY_GYM", at=(6, 6), face="UP", begin="F_TrainerBattle",
-      arg="TRAINER_LEADER_BROCK", keys="mash:A", done="Done_BattleMenu")
+      arg="TRAINER_LEADER_BROCK", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Elite Four", map="POKEMON_LEAGUE_LORELEIS_ROOM", at=(6, 7), face="UP", init="I_League",
       begin="F_TrainerBattle", arg="TRAINER_ELITE_FOUR_LORELEI", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Champion", map="POKEMON_LEAGUE_CHAMPIONS_ROOM", at=(6, 9), face="UP", init="I_League",
       begin="F_TrainerBattle", arg="TRAINER_CHAMPION_FIRST_SQUIRTLE", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Legendary Pokémon", map="CERULEAN_CAVE_B1F", at=(7, 13), face="UP", begin="F_LegendaryBattle",
-      arg="SPECIES_MEWTWO", keys="mash:A", done="Done_BattleMenu")
+      arg="SPECIES_MEWTWO", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Safari Zone", map="SAFARI_ZONE_CENTER", at=(26, 28), face="UP", init="I_Safari", begin="F_WildBattle",
-      arg="SPECIES_CHANSEY | (23 << 16)", keys="mash:A", done="Done_BattleMenu")
+      arg="SPECIES_CHANSEY | (23 << 16)", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Unidentified ghost", map="POKEMON_TOWER_3F", at=(10, 10), init="I_NoScope", begin="F_WildBattle",
-      arg="SPECIES_GASTLY | (15 << 16)", keys="mash:A", done="Done_BattleMenu")
+      arg="SPECIES_GASTLY | (15 << 16)", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Ghost unveiled by the Silph Scope", map="POKEMON_TOWER_6F", at=(11, 15), begin="F_MarowakBattle",
       keys="mash:A", done="Done_BattleMenu", fast=True)
 
 # --- Battle end ----------------------------------------------------------------------
 
 live = dict(map="ROUTE1", at=(12, 12), prep="mash:A", prep_done="Done_BattleMenu", done="Done_FieldFree")
-scene("battle-end", "Wild battle", "Run away", ready="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", keys="RIGHT wait:4 DOWN wait:4 mash:A", **live)
+scene("battle-end", "Wild battle", "Run away", ready="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", keys="RIGHT wait:4 DOWN wait:4 mash:A", fast=True, **live)
 scene("battle-end", "Wild battle", "Win", ready="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", keys="mash:A", fast=True, **live)
 scene("battle-end", "Wild battle", "Win and level up", init="I_AlmostLevel", ready="F_WildBattle", arg="SPECIES_CHANSEY | (40 << 16)",
       keys="mash:A", fast=True, **live)
 scene("battle-end", "Wild battle", "Catch a new Pokémon", ready="F_WildBattle", arg="SPECIES_PIDGEY | (5 << 16)", init="I_MasterBall",
       keys="RIGHT wait:4 A wait:60 still RIGHT still RIGHT still A still A mash:B", note="With the Pokédex entry and the nickname question", fast=True, **live)
-scene("battle-end", "Wild battle", "Pokémon flees", begin="B_FoeFlees", ready="F_WildBattle", arg="SPECIES_ABRA | (5 << 16)", keys="mash:A", **live)
+scene("battle-end", "Wild battle", "Pokémon flees", begin="B_FoeFlees", ready="F_WildBattle", arg="SPECIES_ABRA | (5 << 16)", keys="mash:A", fast=True, **live)
 scene("battle-end", "Trainer battle", "Win", ready="F_TrainerBattle", arg="TRAINER_YOUNGSTER_BEN", begin="B_LastFoe", keys="mash:A", fast=True, **live)
 scene("battle-end", "Trainer battle", "Beat a Gym Leader", map="PEWTER_CITY_GYM", at=(6, 6), face="UP", ready="F_TrainerBattle",
       arg="TRAINER_LEADER_BROCK", begin="B_LastFoe", keys="mash:A", prep="mash:A", prep_done="Done_BattleMenu", done="Done_FieldFree", fast=True)
@@ -427,15 +428,17 @@ scene("scenes", "Starting the game", "Copyright, Game Freak and intro", stage="b
 scene("scenes", "Starting the game", "Title screen", stage="blank", begin="N_Title", loop=True)
 scene("scenes", "Starting the game", "New game and Oak's speech", stage="blank", begin="N_OakSpeech", keys="mash:A", loop=True)
 scene("scenes", "Pokémon", "Evolution", begin="N_Evolution", arg="SPECIES_CHARMELEON", keys="mash:A", done="Done_RoundTrip", fast=True)
-scene("scenes", "Pokémon", "Evolution stopped with B", begin="N_Evolution", arg="SPECIES_CHARMELEON", keys="wait:300 mash:B", done="Done_RoundTrip")
-scene("scenes", "Pokémon", "Egg hatches", begin="N_EggHatch", keys="mash:B", done="Done_RoundTrip")
-scene("scenes", "Pokémon", "In-game trade", begin="N_Trade", keys="mash:A", done="Done_RoundTrip")
-scene("scenes", "Pokémon", "Rare Candy", begin="N_UseItem", arg="ITEM_RARE_CANDY", keys="mash:A", done="Done_RoundTrip")
-scene("scenes", "Pokémon", "Learn a TM", begin="N_UseItem", arg="ITEM_TM01", keys="mash:A", done="Done_RoundTrip")
-scene("scenes", "Pokémon League", "Hall of Fame", stage="blank", begin="N_HallOfFame", quiet=120)
+scene("scenes", "Pokémon", "Evolution stopped with B", begin="N_Evolution", arg="SPECIES_CHARMELEON", keys="wait:300 mash:B", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon", "Egg hatches", begin="N_EggHatch", keys="mash:B", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon", "In-game trade", begin="N_Trade", keys="mash:A", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon", "Rare Candy", begin="N_UseItem", arg="ITEM_RARE_CANDY", keys="used mash:A", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon", "Evolution stone", begin="N_UseItem", arg="ITEM_FIRE_STONE", keys="used mash:A", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon", "Learn a TM", begin="N_UseItem", arg="ITEM_TM01", keys="mash:A", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon", "Learn a TM over another move", begin="N_TMOverMove", arg="ITEM_TM01", keys="mash:A", done="Done_RoundTrip", fast=True)
+scene("scenes", "Pokémon League", "Hall of Fame", stage="blank", begin="N_HallOfFame", quiet=120, fast=True)
 scene("scenes", "Pokémon League", "Last scene and credits", map="POKEMON_LEAGUE_HALL_OF_FAME", at=(5, 6), init="I_League", begin="N_Credits", loop=True)
-scene("scenes", "Travel", "S.S. Anne leaves", map="SSANNE_EXTERIOR", at=(32, 7), begin="F_SSAnne", done="Done_Warped")
-scene("scenes", "Game Corner", "Slot machine opens", map="CELADON_CITY_GAME_CORNER", at=(9, 11), init="I_Coins", begin="N_Slots", done="Done_LeftField")
+scene("scenes", "Travel", "S.S. Anne leaves", map="SSANNE_EXTERIOR", at=(32, 14), begin="F_SSAnne", done="Done_Warped", fast=True)
+scene("scenes", "Game Corner", "Slot machine opens", map="CELADON_CITY_GAME_CORNER", at=(9, 11), init="I_Coins", begin="N_Slots", done="Done_LeftField", fast=True)
 scene("scenes", "Game Corner", "Slot machine spin", map="CELADON_CITY_GAME_CORNER", at=(9, 11), init="I_Coins", ready="N_Slots", prep="wait:20 still",
       keys="DOWN wait:15 DOWN wait:15 DOWN wait:90 A wait:50 A wait:50 A", quiet=30)
-scene("scenes", "Other", "Diploma", begin="N_Diploma", done="Done_LeftField")
+scene("scenes", "Other", "Diploma", begin="N_Diploma", done="Done_LeftField", fast=True)

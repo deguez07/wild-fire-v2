@@ -58,6 +58,10 @@ PATCHES = [
     ("src/battle_anim.c",
      "        gAnimScriptActive = FALSE;\n    }\n}\n\nstatic void Cmd_playse(void)\n",
      "        gAnimScriptActive = FALSE;\n        AnimViewer_OnFinished();\n    }\n}\n\nstatic void Cmd_playse(void)\n"),
+    # Half the casts get no bite, and the fishing scene would wait forever for its battle.
+    ("src/field_player_avatar.c",
+     "    if (!DoesCurrentMapHaveFishingMons() || Random() & 1)\n",
+     "    if (!DoesCurrentMapHaveFishingMons() || Random() & 0)\n"),
 ]
 
 # Functions the scenes call that are private to their file: (file, name)
@@ -124,6 +128,8 @@ def button_script(text):
         name, _, value = word.partition(":")
         if name == "still":
             out.append("KEYS_STILL")
+        elif name == "used":
+            out.append("KEYS_USED")
         elif name == "wait":
             out += ["KEYS_WAIT", value]
         elif name == "mash":

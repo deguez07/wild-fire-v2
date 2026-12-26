@@ -172,7 +172,7 @@ void FieldCB_ContinueScriptHandleMusic(void)
 {
     LockPlayerFieldControls();
     Overworld_PlaySpecialMapMusic();
-    FadeInFromBlack();
+    FadeInFromBlackAfterWarp();
     CreateTask(Task_ContinueScript, 10);
 }
 
@@ -551,7 +551,7 @@ void FieldCB_SafariZoneRanOutOfBalls(void)
 {
     LockPlayerFieldControls();
     Overworld_PlaySpecialMapMusic();
-    FadeInFromBlack();
+    FadeInFromBlackAfterWarp();
     CreateTask(Task_SafariZoneRanOutOfBalls, 10);
 }
 

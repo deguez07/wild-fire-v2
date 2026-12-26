@@ -36,6 +36,7 @@
 #include "party_menu.h"
 #include "pokeball.h"
 #include "pokemon_special_anim.h"
+#include "pokemon_special_anim_internal.h"
 #include "safari_zone.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
@@ -115,6 +116,7 @@ struct ViewerScene
 #define KEYS_WAIT  0x2000 // then the number of frames
 #define KEYS_STILL 0x3000
 #define KEYS_MASH  0x4000 // | mask
+#define KEYS_USED  0x5000 // until a button no longer skips an item's animation
 #define KEYS_END   0xFFFF
 #define KEYS_MASK  0x03FF
 
@@ -917,6 +919,13 @@ static void N_UseItem(s32 item)
     StartUseItemAnim_Normal(0, item, CB2_ReturnToField);
 }
 
+static void N_TMOverMove(s32 item)
+{
+    Viewer_LeaveField(CB2_ReturnToField);
+    gSpecialVar_ItemId = item;
+    StartUseItemAnim_ForgetMoveAndLearnTMorHM(0, item, MOVE_SCRATCH, CB2_ReturnToField);
+}
+
 static void N_HallOfFame(s32 arg)
 {
     SetMainCallback2(CB2_DoHallOfFameScreen);
@@ -1085,6 +1094,13 @@ static bool8 Viewer_RunKeys(void)
         if (sKeyTimer == 0)
             sStillFrames = 0;
         if (sStillFrames >= STILL_FRAMES || ++sKeyTimer > STILL_LIMIT)
+        {
+            sKeyTimer = 0;
+            sKeys++;
+        }
+        break;
+    case KEYS_USED:
+        if (++sKeyTimer > 10 && GetPSAStruct()->cancelDisabled)
         {
             sKeyTimer = 0;
             sKeys++;

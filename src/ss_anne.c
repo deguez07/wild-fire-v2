@@ -3,6 +3,7 @@
 #include "task.h"
 #include "event_object_movement.h"
 #include "script.h"
+#include "new_menu_helpers.h"
 #include "constants/songs.h"
 
 // Tasks governing the ship's departure after you've gotten HM01 CUT
@@ -85,7 +86,7 @@ void DoSSAnneDepartureCutscene(void)
 
     PlaySE(SE_SS_ANNE_HORN);
     taskId = CreateTask(Task_SSAnneInit, 8);
-    gTasks[taskId].data[0] = 50;
+    gTasks[taskId].data[0] = IsFastScene() ? 10 : 50;
 }
 
 static void Task_SSAnneInit(u8 taskId)
@@ -106,10 +107,12 @@ static void Task_SSAnneRun(u8 taskId)
     u8 objectEventId;
     struct ObjectEvent * boatObject;
     s16 x;
+    u8 speed = IsFastScene() ? 5 : 1;
 
-    data[1]++;
-    data[2]++;
-    if (data[1] == 70)
+    // At FAST the ship leaves five times as fast, with as much smoke along the way.
+    data[1] += speed;
+    data[2] += speed;
+    if (data[1] >= 70)
     {
         data[1] = 0;
         CreateSmokeSprite();
@@ -132,7 +135,7 @@ static void Task_SSAnneFinish(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
-    if (++data[3] == 40)
+    if (++data[3] == (IsFastScene() ? 10 : 40))
     {
         FreeSpriteTilesByTag(SPRITE_TAG_WAKE);
         FreeSpriteTilesByTag(SPRITE_TAG_SMOKE);

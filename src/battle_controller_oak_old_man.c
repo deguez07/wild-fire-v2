@@ -1592,7 +1592,7 @@ static void OakOldManHandleDrawTrainerPic(void)
     }
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = gActiveBattler;
     gSprites[gBattlerSpriteIds[gActiveBattler]].x2 = DISPLAY_WIDTH;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = -2;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = -2 * GetBattleSlideSteps();
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnBattlerSpriteCallbackDummy;
 }
@@ -1619,7 +1619,7 @@ static void OakOldManHandleTrainerSlide(void)
     }
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = gActiveBattler;
     gSprites[gBattlerSpriteIds[gActiveBattler]].x2 = -96;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 2;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 2 * GetBattleSlideSteps();
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnBattlerSpriteCallbackDummy2;
 }
@@ -2078,10 +2078,10 @@ static void OakOldManHandleIntroTrainerBallThrow(void)
     if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
     {
         SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
-        gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 50;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = IsFastBattleStart() ? 26 : 50;
         gSprites[gBattlerSpriteIds[gActiveBattler]].data[2] = -40;
         gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].callback = StartAnimLinearTranslation;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].callback = IsFastBattleStart() ? PlayerThrowBall_StartAnimLinearTranslation : StartAnimLinearTranslation;
         gSprites[gBattlerSpriteIds[gActiveBattler]].data[5] = gActiveBattler;
         StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
         StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
@@ -2128,7 +2128,7 @@ static void StartSendOutAnim(u8 battlerId)
 
 static void Task_StartSendOutAnim(u8 taskId)
 {
-    if (gTasks[taskId].data[1] < 31)
+    if (gTasks[taskId].data[1] < (IsFastBattleStart() ? 17 : 31))
     {
         ++gTasks[taskId].data[1];
     }

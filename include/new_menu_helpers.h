@@ -47,6 +47,7 @@ s8 GetMenuFadeDelay(void);
 u8 GetMenuLoadSteps(void);
 bool8 IsFastMapChange(void);
 s8 GetWarpFadeDelay(void);
+bool8 IsFastScene(void);
 u8 CreateStartMenuWindow(u8 height);
 u8 GetStartMenuWindowId(void);
 void RemoveStartMenuWindow(void);

@@ -136,6 +136,8 @@ static void SpriteCB_BouncingPokeball(struct Sprite *sprite);
 static void SpriteCB_BouncingPokeballDepart(struct Sprite *sprite);
 static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *sprite);
 static void SpriteCB_BouncingPokeballArrive(struct Sprite *sprite);
+static void MoveBallDeparting(struct Sprite *sprite);
+static void MoveBallArriving(struct Sprite *sprite);
 static void BufferInGameTradeMonName(void);
 static void GetInGameTradeMail(struct Mail * mail, const struct InGameTrade * inGameTrade);
 static void CB2_UpdateLinkTrade(void);
@@ -612,7 +614,7 @@ static void SpriteCB_LinkMonGlow(struct Sprite *sprite)
 
 static void SpriteCB_LinkMonGlowWireless(struct Sprite *sprite)
 {
-    if (!sprite->invisible && ++sprite->data[0] == 10)
+    if (!sprite->invisible && ++sprite->data[0] == (IsFastScene() ? 30 : 10)) // three steps per frame at FAST
     {
         PlaySE(SE_M_SWAGGER2);
         sprite->data[0] = 0;
@@ -652,7 +654,7 @@ static void SpriteCB_CableEndReceiving(struct Sprite *sprite)
 
 static void SpriteCB_GbaScreen(struct Sprite *sprite)
 {
-    if (++sprite->data[0] == 15)
+    if (++sprite->data[0] == (IsFastScene() ? 45 : 15)) // three steps per frame at FAST
     {
         PlaySE(SE_M_MINIMIZE);
         sprite->data[0] = 0;
@@ -1100,16 +1102,6 @@ static void HandleLinkDataSend(void)
     }
 }
 
-static void CB2_InGameTrade(void)
-{
-    DoTradeAnim();
-    RunTasks();
-    RunTextPrinters();
-    AnimateSprites();
-    BuildOamBuffer();
-    UpdatePaletteFade();
-}
-
 static void SetTradeSequenceBgGpuRegs(u8 state)
 {
     switch (state)
@@ -1333,6 +1325,50 @@ enum {
     STATE_LINK_MON_TRAVEL_OFFSCREEN = 200,
     STATE_WAIT_FOR_MON_CRY = 267,
 };
+
+// At FAST, the part with the two GBAs plays three times as fast, from the screen that zooms out
+// to the one that zooms in. Nothing there waits for the player.
+static bool8 IsFastTradePart(void)
+{
+    u16 state;
+
+    if (!IsFastScene() || sTradeAnim == NULL || gMain.callback2 != CB2_InGameTrade)
+        return FALSE;
+    state = sTradeAnim->state;
+    if (state == STATE_LINK_MON_TRAVEL_OFFSCREEN)
+        return TRUE;
+    if (state > STATE_WIRELESS && state < STATE_DELAY_FOR_MON_ANIM)
+        state -= STATE_WIRELESS;
+    return state > STATE_WAIT_FADE_OUT_TO_GBA_SEND && state < STATE_WAIT_FADE_OUT_TO_NEW_MON;
+}
+
+static void CB2_InGameTrade(void)
+{
+    u8 i;
+
+    for (i = 0; i < 2 && IsFastTradePart(); i++)
+    {
+        DoTradeAnim();
+        RunTasks();
+        AnimateSprites();
+    }
+    DoTradeAnim();
+    RunTasks();
+    RunTextPrinters();
+    AnimateSprites();
+    BuildOamBuffer();
+    UpdatePaletteFade();
+}
+
+static s8 GetTradeFadeDelay(s8 original)
+{
+    return IsFastScene() ? -6 : original;
+}
+
+static bool8 SkipsTradeWait(void)
+{
+    return IsFastScene() && JOY_NEW(A_BUTTON | B_BUTTON);
+}
 
 static bool8 DoTradeAnim_Cable(void)
 {
@@ -1828,8 +1864,10 @@ static bool8 DoTradeAnim_Wireless(void)
     case STATE_MON_SLIDE_IN:
         if (sTradeAnim->bg2hofs > 0)
         {
-            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 += 3;
-            sTradeAnim->bg2hofs -= 3;
+            s16 speed = IsFastScene() ? 9 : 3; // both have to divide 180
+
+            gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].x2 += speed;
+            sTradeAnim->bg2hofs -= speed;
         }
         else
         {
@@ -1849,9 +1887,10 @@ static bool8 DoTradeAnim_Wireless(void)
         sTradeAnim->timer = 0;
         break;
     case STATE_BYE_BYE:
-        if (++sTradeAnim->timer == 80)
+        // At FAST, a button goes on without the wait.
+        if (++sTradeAnim->timer == 80 || SkipsTradeWait())
         {
-            sTradeAnim->releasePokeballSpriteId = CreateTradePokeballSprite(sTradeAnim->monSpriteIds[TRADE_PLAYER], gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 120, 32, 2, 1, 0x14, 0xfffff);
+            sTradeAnim->releasePokeballSpriteId = CreateTradePokeballSprite(sTradeAnim->monSpriteIds[TRADE_PLAYER], gSprites[sTradeAnim->monSpriteIds[TRADE_PLAYER]].oam.paletteNum, 120, 32, 2, 1, IsFastScene() ? 4 : 0x14, 0xfffff);
             sTradeAnim->state++;
             StringExpandPlaceholders(gStringVar4, gText_ByeByeVar1);
             DrawTextOnTradeWindow(0, gStringVar4, 0);
@@ -1870,7 +1909,7 @@ static bool8 DoTradeAnim_Wireless(void)
         // The game waits here for the sprite to finish its animation sequence.
         break;
     case STATE_FADE_OUT_TO_GBA_SEND:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(0), 0, 16, RGB_BLACK);
         sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_GBA_SEND;
         break;
     case STATE_WAIT_FADE_OUT_TO_GBA_SEND:
@@ -1883,7 +1922,7 @@ static bool8 DoTradeAnim_Wireless(void)
         }
         break;
     case STATE_FADE_IN_TO_GBA_SEND:
-        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(-1), 16, 0, RGB_BLACK);
         sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_GBA_SEND:
@@ -1958,7 +1997,7 @@ static bool8 DoTradeAnim_Wireless(void)
             sTradeAnim->state = STATE_FADE_OUT_TO_CROSSING;
         break;
     case STATE_FADE_OUT_TO_CROSSING:
-        BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(-1), 0, 16, RGB_BLACK);
         sTradeAnim->state = STATE_WAIT_FADE_OUT_TO_CROSSING;
         break;
     case STATE_WAIT_FADE_OUT_TO_CROSSING:
@@ -1971,7 +2010,7 @@ static bool8 DoTradeAnim_Wireless(void)
         }
         break;
     case STATE_FADE_IN_TO_CROSSING:
-        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(-1), 16, 0, RGB_BLACK);
         sTradeAnim->connectionSpriteId1 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 111, 170, 0);
         sTradeAnim->connectionSpriteId2 = CreateSprite(&sSpriteTemplate_LinkMonShadow, 129, -10, 0);
         sTradeAnim->state++;
@@ -2052,7 +2091,7 @@ static bool8 DoTradeAnim_Wireless(void)
         gSprites[sTradeAnim->connectionSpriteId2].y2 += 3;
         if (gSprites[sTradeAnim->connectionSpriteId1].y2 <= -222)
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(-1), 0, 16, RGB_BLACK);
             sTradeAnim->state++;
             DestroySprite(&gSprites[sTradeAnim->connectionSpriteId1]);
             DestroySprite(&gSprites[sTradeAnim->connectionSpriteId2]);
@@ -2073,7 +2112,7 @@ static bool8 DoTradeAnim_Wireless(void)
         }
         break;
     case STATE_FADE_OUT_TO_GBA_RECV:
-        BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(-1), 16, 0, RGB_BLACK);
         sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_OUT_TO_GBA_RECV:
@@ -2162,7 +2201,7 @@ static bool8 DoTradeAnim_Wireless(void)
         sTradeAnim->sXY = 0x8000 / sTradeAnim->bg2Zoom;
         break;
     case STATE_FADE_OUT_TO_NEW_MON:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(0), 0, 16, RGB_BLACK);
         sTradeAnim->state = 60;
         break;
     case STATE_WAIT_FADE_OUT_TO_NEW_MON:
@@ -2176,7 +2215,7 @@ static bool8 DoTradeAnim_Wireless(void)
         break;
     case STATE_FADE_IN_TO_NEW_MON:
         gPaletteFade.bufferTransferDisabled = FALSE;
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(0), 16, 0, RGB_BLACK);
         sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_IN_TO_NEW_MON:
@@ -2198,7 +2237,7 @@ static bool8 DoTradeAnim_Wireless(void)
         sTradeAnim->timer = 0;
         break;
     case STATE_FADE_POKEBALL_TO_NORMAL:
-        BeginNormalPaletteFade(1 << (16 + gSprites[sTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), 1, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(1 << (16 + gSprites[sTradeAnim->bouncingPokeballSpriteId].oam.paletteNum), IsFastScene() ? 0 : 1, 16, 0, RGB_WHITEALPHA);
         sTradeAnim->state++;
         break;
     case STATE_POKEBALL_ARRIVE_WAIT:
@@ -2217,7 +2256,7 @@ static bool8 DoTradeAnim_Wireless(void)
         gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].x2 = 0;
         gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].y2 = 0;
         StartSpriteAnim(&gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]], 0);
-        CreatePokeballSpriteToReleaseMon(sTradeAnim->monSpriteIds[TRADE_PARTNER], gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 120, 84, 2, 1, 20, 0xFFFFF);
+        CreatePokeballSpriteToReleaseMon(sTradeAnim->monSpriteIds[TRADE_PARTNER], gSprites[sTradeAnim->monSpriteIds[TRADE_PARTNER]].oam.paletteNum, 120, 84, 2, 1, IsFastScene() ? 4 : 20, 0xFFFFF);
         FreeSpriteOamMatrix(&gSprites[sTradeAnim->bouncingPokeballSpriteId]);
         DestroySprite(&gSprites[sTradeAnim->bouncingPokeballSpriteId]);
         sTradeAnim->state++;
@@ -2234,7 +2273,7 @@ static bool8 DoTradeAnim_Wireless(void)
         sTradeAnim->timer = 0;
         break;
     case STATE_DELAY_FOR_MON_ANIM:
-        if (++sTradeAnim->timer > 60)
+        if (++sTradeAnim->timer > (IsFastScene() ? 30 : 60))
         {
             if (sTradeAnim->monSpecies[TRADE_PARTNER] != SPECIES_EGG)
                 PlayCry_Normal(sTradeAnim->monSpecies[TRADE_PARTNER], 0);
@@ -2250,6 +2289,13 @@ static bool8 DoTradeAnim_Wireless(void)
         if (++sTradeAnim->timer == 10)
             PlayFanfare(MUS_EVOLVED);
 
+        // At FAST, a button goes on without waiting for the fanfare.
+        if (sTradeAnim->timer > 10 && SkipsTradeWait())
+        {
+            SkipFanfare(MUS_EVOLVED);
+            sTradeAnim->timer = 250;
+        }
+
         if (sTradeAnim->timer == 250)
         {
             sTradeAnim->state++;
@@ -2259,7 +2305,7 @@ static bool8 DoTradeAnim_Wireless(void)
         }
         break;
     case STATE_AFTER_NEW_MON_DELAY:
-        if (++sTradeAnim->timer == 60)
+        if (++sTradeAnim->timer == (IsFastScene() ? 8 : 60))
             sTradeAnim->state++;
         break;
     case STATE_CHECK_RIBBONS:
@@ -2281,7 +2327,7 @@ static bool8 DoTradeAnim_Wireless(void)
         sTradeAnim->state++;
         break;
     case STATE_FADE_OUT_END:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(0), 0, 16, RGB_BLACK);
         sTradeAnim->state++;
         break;
     case STATE_WAIT_FADE_OUT_END:
@@ -2376,7 +2422,15 @@ static void SpriteCB_BouncingPokeball(struct Sprite *sprite)
     }
 }
 
+// At FAST, the ball bounces twice as fast.
 static void SpriteCB_BouncingPokeballDepart(struct Sprite *sprite)
+{
+    MoveBallDeparting(sprite);
+    if (IsFastScene() && sprite->callback == SpriteCB_BouncingPokeballDepart)
+        MoveBallDeparting(sprite);
+}
+
+static void MoveBallDeparting(struct Sprite *sprite)
 {
     sprite->y2 += sTradeBallVerticalVelocityTable[sprite->data[0]];
     if (sprite->data[0] == 22)
@@ -2392,9 +2446,11 @@ static void SpriteCB_BouncingPokeballDepart(struct Sprite *sprite)
 
 static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *sprite)
 {
-    if (sprite->data[1] == 20)
+    s16 pause = IsFastScene() ? 4 : 20;
+
+    if (sprite->data[1] == pause)
         StartSpriteAffineAnim(sprite, 1);
-    if (++sprite->data[1] > 20)
+    if (++sprite->data[1] > pause)
     {
         sprite->y2 -= sTradeBallVerticalVelocityTable[sprite->data[0]];
         if (++sprite->data[0] == 23)
@@ -2406,6 +2462,13 @@ static void SpriteCB_BouncingPokeballDepartEnd(struct Sprite *sprite)
 }
 
 static void SpriteCB_BouncingPokeballArrive(struct Sprite *sprite)
+{
+    MoveBallArriving(sprite);
+    if (IsFastScene() && sprite->callback == SpriteCB_BouncingPokeballArrive)
+        MoveBallArriving(sprite);
+}
+
+static void MoveBallArriving(struct Sprite *sprite)
 {
     if (sprite->data[2] == 0)
     {
@@ -2775,7 +2838,7 @@ void DoInGameTradeScene(void)
 {
     LockPlayerFieldControls();
     CreateTask(Task_InGameTrade, 10);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, GetTradeFadeDelay(0), 0, 16, RGB_BLACK);
     HelpSystem_Disable();
 }
 

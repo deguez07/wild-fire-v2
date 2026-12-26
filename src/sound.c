@@ -253,6 +253,16 @@ bool8 IsFanfareTaskInactive(void)
     return TRUE;
 }
 
+// Cuts short the fanfare that's playing. On the next frame, the music goes on.
+void SkipFanfare(u16 songNum)
+{
+    if (!IsFanfareTaskInactive())
+    {
+        m4aSongNumStop(songNum);
+        sFanfareCounter = 0;
+    }
+}
+
 static void Task_Fanfare(u8 taskId)
 {
     if (sFanfareCounter)

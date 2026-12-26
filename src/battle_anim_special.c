@@ -1873,9 +1873,17 @@ static void DestroyBallOpenAnimationParticle(struct Sprite *sprite)
     }
 }
 
+// At FAST, the white flash and the ball's color on a Pokemon that comes out go away twice as fast.
+// Only in battles: Oak's speech and trades use them too.
+static bool8 IsFastRelease(void)
+{
+    return IsGameSpeedFast() && gMain.inBattle;
+}
+
 u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 battler, u32 selectedPalettes, u8 ballId)
 {
     u8 taskId;
+    s8 delay = unfadeLater && IsFastRelease() ? -2 : 0;
 
     taskId = CreateTask(Task_FadeMon_ToBallColor, 5);
     gTasks[taskId].data[15] = ballId;
@@ -1892,11 +1900,11 @@ u8 LaunchBallFadeMonTask(bool8 unfadeLater, u8 battler, u32 selectedPalettes, u8
     {
         BlendPalette(OBJ_PLTT_ID(battler), 16, 16, sBallOpenFadeColors[ballId]);
         gTasks[taskId].data[0] = 16;
-        gTasks[taskId].data[1] = -1;
+        gTasks[taskId].data[1] = IsFastRelease() ? -2 : -1;
         gTasks[taskId].func = Task_FadeMon_ToNormal;
     }
 
-    BeginNormalPaletteFade(selectedPalettes, 0, 0, 16, RGB_WHITE);
+    BeginNormalPaletteFade(selectedPalettes, delay, 0, 16, RGB_WHITE);
     return taskId;
 }
 
@@ -1923,7 +1931,7 @@ static void Task_FadeMon_ToNormal(u8 taskId)
     if (!gPaletteFade.active)
     {
         u32 selectedPalettes = (u16)gTasks[taskId].data[10] | ((u16)gTasks[taskId].data[11] << 16);
-        BeginNormalPaletteFade(selectedPalettes, 0, 16, 0, RGB_WHITE);
+        BeginNormalPaletteFade(selectedPalettes, IsFastRelease() ? -2 : 0, 16, 0, RGB_WHITE);
         gTasks[taskId].func = Task_FadeMon_ToNormal_Step;
     }
 }
@@ -1936,7 +1944,7 @@ static void Task_FadeMon_ToNormal_Step(u8 taskId)
     {
         BlendPalette(OBJ_PLTT_ID(gTasks[taskId].data[3]), 16, gTasks[taskId].data[0], sBallOpenFadeColors[ballId]);
         gTasks[taskId].data[0] += gTasks[taskId].data[1];
-        gTasks[taskId].data[2]++;
+        gTasks[taskId].data[2] -= gTasks[taskId].data[1];
     }
     else
     {

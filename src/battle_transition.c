@@ -15,6 +15,7 @@
 #include "field_camera.h"
 #include "trainer_pokemon_sprites.h"
 #include "scanline_effect.h"
+#include "new_menu_helpers.h"
 #include "event_object_movement.h"
 #include "constants/songs.h"
 
@@ -652,10 +653,23 @@ static void Task_BattleTransition(u8 taskId)
     while (sTaskHandlers[gTasks[taskId].tState](&gTasks[taskId]));
 }
 
+// At FAST battles start without a transition, except the Elite Four's and the Champion's.
+static bool8 IsTransitionSkipped(s16 transitionId)
+{
+    return IsGameSpeedFast() && !(transitionId >= B_TRANSITION_LORELEI && transitionId <= B_TRANSITION_BLUE);
+}
+
 static bool8 Transition_StartIntro(struct Task *task)
 {
     SetWeatherScreenFadeOut();
     CpuCopy32(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
+    if (IsTransitionSkipped(task->tTransitionId))
+    {
+        // Straight to black, and to Transition_WaitForMain, which has nothing to wait for.
+        FadeScreenBlack();
+        task->tState = 3;
+        return TRUE;
+    }
     if (sTasks_Intro[task->tTransitionId] != NULL)
     {
         CreateTask(sTasks_Intro[task->tTransitionId], 4);

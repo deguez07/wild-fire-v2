@@ -313,6 +313,7 @@ static const u8 sText_StatsWontIncrease2[] = _("{B_ATK_NAME_WITH_PREFIX}'s stats
 static const u8 sText_StatsWontDecrease2[] = _("{B_DEF_NAME_WITH_PREFIX}'s stats won't\ngo any lower!");
 static const u8 sText_CriticalHit[] = _("A critical hit!");
 static const u8 sText_OneHitKO[] = _("It's a one-hit KO!");
+const u8 gText_123PoofFast[] = _("1, {PAUSE 8}2, and{PAUSE 8}… … … {PAUSE 8}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p");
 static const u8 sText_123Poof[] = _("{PAUSE 32}1, {PAUSE 15}2, and{PAUSE 15}… {PAUSE 15}… {PAUSE 15}… {PAUSE 15}{PLAY_SE SE_BALL_BOUNCE_1}Poof!\p");
 static const u8 sText_AndEllipsis[] = _("And…\p");
 static const u8 sText_HMMovesCantBeForgotten[] = _("HM moves can't be\nforgotten now.\p");
@@ -391,6 +392,9 @@ static const u8 sText_LinkTrainerWantsToBattle[] = _("{B_LINK_OPPONENT1_NAME}\nw
 static const u8 sText_TwoLinkTrainersWantToBattle[] = _("{B_LINK_OPPONENT1_NAME} and {B_LINK_OPPONENT2_NAME}\nwant to battle!");
 static const u8 sText_Trainer1SentOutPkmn[] = _("{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_OPPONENT_MON1_NAME}!{PAUSE 60}");
 static const u8 sText_Trainer1SentOutTwoPkmn[] = _("{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!{PAUSE 60}");
+// At FAST the throw starts sooner, and the text stays for the rest of that time while the Pokemon comes out.
+static const u8 sText_Trainer1SentOutPkmnFast[] = _("{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_OPPONENT_MON1_NAME}!{PAUSE 10}");
+static const u8 sText_Trainer1SentOutTwoPkmnFast[] = _("{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!{PAUSE 10}");
 static const u8 sText_Trainer1SentOutPkmn2[] = _("{B_TRAINER1_CLASS} {B_TRAINER1_NAME} sent\nout {B_BUFF1}!");
 static const u8 sText_LinkTrainerSentOutPkmn[] = _("{B_LINK_OPPONENT1_NAME} sent out\n{B_OPPONENT_MON1_NAME}!");
 static const u8 sText_LinkTrainerSentOutTwoPkmn[] = _("{B_LINK_OPPONENT1_NAME} sent out\n{B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME}!");
@@ -1615,12 +1619,12 @@ void BufferStringBattle(u16 stringId)
                 else if (gBattleTypeFlags & BATTLE_TYPE_LINK)
                     stringPtr = sText_LinkTrainerSentOutTwoPkmn;
                 else
-                    stringPtr = sText_Trainer1SentOutTwoPkmn;
+                    stringPtr = IsFastBattleStart() ? sText_Trainer1SentOutTwoPkmnFast : sText_Trainer1SentOutTwoPkmn;
             }
             else
             {
                 if (!(gBattleTypeFlags & BATTLE_TYPE_LINK))
-                    stringPtr = sText_Trainer1SentOutPkmn;
+                    stringPtr = IsFastBattleStart() ? sText_Trainer1SentOutPkmnFast : sText_Trainer1SentOutPkmn;
                 else if (gTrainerBattleOpponent_A == TRAINER_UNION_ROOM)
                     stringPtr = sText_Trainer1SentOutPkmn;
                 else
@@ -1772,6 +1776,8 @@ void BufferStringBattle(u16 stringId)
         else
         {
             stringPtr = gBattleStringsTable[stringId - BATTLESTRINGS_TABLE_START];
+            if (stringId == STRINGID_123POOF && IsGameSpeedFast())
+                stringPtr = gText_123PoofFast;
         }
         break;
     }

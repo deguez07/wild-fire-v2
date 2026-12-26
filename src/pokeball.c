@@ -761,6 +761,12 @@ static void Task_PlayCryWhenReleasedFromBall(u8 taskId)
     }
 }
 
+// TRUE while a Pokemon that came out of its ball still has to cry.
+bool8 IsReleaseCryPending(void)
+{
+    return FuncIsActiveTask(Task_PlayCryWhenReleasedFromBall);
+}
+
 static void SpriteCB_ReleaseMonFromBall(struct Sprite *sprite)
 {
     u8 battlerId = sprite->sBattler;
@@ -910,11 +916,13 @@ static void SpriteCB_BallThrow_CaptureMon(struct Sprite *sprite)
     }
 }
 
-// At FAST, a switch in the middle of a battle is shorter. When a battle starts it isn't,
-// because the trainers move at the same time.
+// At FAST, Pokemon come out of their balls sooner. When a battle starts the trainers move at the
+// same time, so they have to be faster too.
 static bool8 IsFastSwitch(void)
 {
-    return IsGameSpeedFast() && !gBattleSpritesDataPtr->animationData->introAnimActive;
+    if (gBattleSpritesDataPtr->animationData->introAnimActive)
+        return IsFastBattleStart();
+    return IsGameSpeedFast();
 }
 
 static void SpriteCB_PlayerMonSendOut_1(struct Sprite *sprite)
@@ -988,7 +996,7 @@ static void SpriteCB_PlayerMonSendOut_2(struct Sprite *sprite)
 
 static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite)
 {
-    if (sprite->data[0]++ > 24)
+    if (sprite->data[0]++ > (IsFastSwitch() ? 9 : 24))
     {
         sprite->data[0] = 0;
         sprite->callback = SpriteCB_ReleaseMonFromBall;
@@ -1239,9 +1247,9 @@ void StartHealthboxSlideIn(u8 battlerId)
 {
     struct Sprite *healthboxSprite = &gSprites[gHealthboxSpriteIds[battlerId]];
 
-    healthboxSprite->sSpeedX = 5;
+    healthboxSprite->sSpeedX = IsGameSpeedFast() ? 12 : 5;
     healthboxSprite->sSpeedY = 0;
-    healthboxSprite->x2 = 0x73;
+    healthboxSprite->x2 = IsGameSpeedFast() ? 120 : 0x73; // a multiple of the speed
     healthboxSprite->y2 = 0;
     healthboxSprite->callback = SpriteCB_HealthboxSlideIn;
     if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)
@@ -1259,7 +1267,7 @@ void StartHealthboxSlideIn(u8 battlerId)
 static void SpriteCB_HealthboxSlideInDelayed(struct Sprite *sprite)
 {
     sprite->sDelayTimer++;
-    if (sprite->sDelayTimer == 20)
+    if (sprite->sDelayTimer >= (IsGameSpeedFast() ? 6 : 20))
     {
         sprite->sDelayTimer = 0;
         sprite->callback = SpriteCB_HealthboxSlideIn;

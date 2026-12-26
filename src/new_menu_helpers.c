@@ -698,6 +698,12 @@ s8 GetWarpFadeDelay(void)
     return IsFastMapChange() ? -6 : 0;
 }
 
+// FAST has shorter evolutions, eggs, trades... Two linked games keep the original ones here too.
+bool8 IsFastScene(void)
+{
+    return IsGameSpeedFast() && !MenuHelpers_IsLinkActive();
+}
+
 u8 CreateStartMenuWindow(u8 height)
 {
     if (sStartMenuWindowId == 0xFF)

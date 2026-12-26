@@ -5,6 +5,7 @@
 #include "pokemon_special_anim_internal.h"
 #include "item_use.h"
 #include "task.h"
+#include "new_menu_helpers.h"
 #include "constants/pokemon_special_anim.h"
 #include "constants/songs.h"
 #include "constants/items.h"
@@ -180,7 +181,7 @@ static void Task_UseItem_Normal(u8 taskId)
     case 1:
         if (!PokemonSpecialAnimSceneInitIsNotFinished())
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -6 : -1, 16, 0, RGB_BLACK);
             ptr->state++;
             SetVBlankCallback(VBlankCB_PSA);
         }
@@ -250,7 +251,7 @@ static void Task_UseItem_Normal(u8 taskId)
         {
             if (CheckIfItemIsTMHMOrEvolutionStone(ptr->itemId) != 2) // evo stone
             {
-                BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -6 : -1, 0, 16, RGB_BLACK);
                 ptr->state++;
             }
             else
@@ -290,7 +291,7 @@ static void Task_ForgetMove(u8 taskId)
     case 1:
         if (!PokemonSpecialAnimSceneInitIsNotFinished())
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -6 : -1, 16, 0, RGB_BLACK);
             ptr->state++;
             SetVBlankCallback(VBlankCB_PSA);
         }
@@ -304,7 +305,7 @@ static void Task_ForgetMove(u8 taskId)
         break;
     case 3:
         ptr->delayTimer++;
-        if (ptr->delayTimer > 30)
+        if (ptr->delayTimer > (IsGameSpeedFast() ? 6 : 30))
         {
             PSA_ShowMessageWindow();
             ptr->state++;
@@ -323,7 +324,7 @@ static void Task_ForgetMove(u8 taskId)
         break;
     case 6:
         ptr->delayTimer++;
-        if (ptr->delayTimer > 30)
+        if (ptr->delayTimer > (IsGameSpeedFast() ? 6 : 30))
         {
             PSA_PrintMessage(PSA_TEXT_FORGET_2_AND);
             ptr->state++;
@@ -338,7 +339,7 @@ static void Task_ForgetMove(u8 taskId)
         break;
     case 8:
         ptr->delayTimer++;
-        if (ptr->delayTimer > 30)
+        if (ptr->delayTimer > (IsGameSpeedFast() ? 6 : 30))
         {
             PlaySE(SE_M_SPIT_UP);
             PSA_PrintMessage(PSA_TEXT_FORGET_POOF);
@@ -399,7 +400,7 @@ static void Task_EvoStone_CantEvolve(u8 taskId)
     case 1:
         if (!PokemonSpecialAnimSceneInitIsNotFinished())
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -6 : -1, 16, 0, RGB_BLACK);
             ptr->state++;
             SetVBlankCallback(VBlankCB_PSA);
         }
@@ -439,7 +440,7 @@ static void Task_EvoStone_CantEvolve(u8 taskId)
     case 8:
         if (JOY_NEW(A_BUTTON | B_BUTTON))
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -6 : -1, 0, 16, RGB_BLACK);
             ptr->state++;
         }
         break;
@@ -476,7 +477,7 @@ static void Task_UseTM_NoForget(u8 taskId)
     case 1:
         if (!PokemonSpecialAnimSceneInitIsNotFinished())
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -6 : -1, 16, 0, RGB_BLACK);
             ptr->state++;
             SetVBlankCallback(VBlankCB_PSA);
         }
@@ -490,7 +491,7 @@ static void Task_UseTM_NoForget(u8 taskId)
         break;
     case 3:
         ptr->delayTimer++;
-        if (ptr->delayTimer > 20)
+        if (ptr->delayTimer > (IsGameSpeedFast() ? 2 : 20))
         {
             SetUseItemAnimCallback(taskId, Task_MachineSet);
         }
@@ -551,7 +552,7 @@ static void Task_MachineSet(u8 taskId)
         break;
     case 7:
         ptr->delayTimer++;
-        if (ptr->delayTimer > 30)
+        if (ptr->delayTimer > (IsGameSpeedFast() ? 6 : 30))
         {
             PSA_ShowMessageWindow();
             PSA_PrintMessage(PSA_TEXT_LEARNED_MOVE);
@@ -567,6 +568,9 @@ static void Task_MachineSet(u8 taskId)
         }
         break;
     case 9:
+        // At FAST, a button goes on without waiting for the fanfare.
+        if (IsGameSpeedFast() && JOY_NEW(A_BUTTON | B_BUTTON))
+            SkipFanfare(MUS_LEVEL_UP);
         if (IsFanfareTaskInactive())
         {
             SetUseItemAnimCallback(taskId, Task_CleanUp);

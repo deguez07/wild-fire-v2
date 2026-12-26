@@ -1067,6 +1067,8 @@ void AnimTranslateLinear_WithFollowup(struct Sprite *sprite)
 static void PlayerThrowBall_AnimTranslateLinear_WithFollowup(struct Sprite *sprite)
 {
     UpdatePlayerPosInThrowAnim(sprite);
+    if (IsFastBattleStart() && sprite->animDelayCounter > 1)
+        sprite->animDelayCounter--; // the arm moves twice as fast
     if (AnimTranslateLinear(sprite))
         SetCallbackToStoredInData6(sprite);
 }

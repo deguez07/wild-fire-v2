@@ -101,18 +101,18 @@ Measured in the viewer, in frames. Study the one that was asked for; this only s
 | What | Files | What takes the time |
 |---|---|---|
 | Menus: opening and closing | `start_menu.c` fades the map out; each menu's own file loads and fades in (`party_menu.c`, `item_menu.c`, `pokedex_screen.c`, `trainer_card.c`, `option_menu.c`, `pokemon_summary_screen.c`...); `field_fadetransition.c` brings the map back | Done. What is left is black while it really loads: the party menu 37, the map 28 |
-| Battle start | `battle_transition.c` (flash, then the pattern), `battle_intro.c` (background), `battle_main.c` (`BattleIntro...`), `pokeball.c`, `battle_controller_*.c` | A wild battle, 458: transition 57, black 43, sliding in 155, then text, throw, boxes and menu |
-| Battle end | `battle_main.c` (`HandleEndTurn_...`), `battle_controller_player.c` (EXP bar), `battle_setup.c`, `evolution_scene.c` | Text, EXP bar, level-up box, fade |
+| Battle start | `battle_transition.c` (flash, then the pattern), `battle_intro.c` (background), `battle_main.c` (`BattleIntro...`), `pokeball.c`, `battle_interface.c` (row of balls), `battle_controller_*.c` | Done. The transition is gone at FAST (`IsTransitionSkipped`), except the Elite Four's and the Champion's. The sliding in takes 4 steps per frame (`GetBattleSlideSteps`). The balls, the throw and the Pokémon coming out go by `IsFastBattleStart`. A wild battle takes 241 and a trainer's 418; what is left is mostly text, and 35 to 60 of black |
+| Battle end | `battle_main.c` (`HandleEndTurn_...`), `battle_script_commands.c` (`Cmd_getexp`, `Cmd_waitmessage`, level-up box), `battle_controller_player.c` (EXP bar), `field_fadetransition.c` | Done. A wild win takes 357 instead of 460, running away 94 instead of 195. What is left is text, and 20 of black while the map loads |
 | Balls (done) | `battle_anim_special.c` (throwing, shaking, catching), `pokeball.c` (sending out), `battle_controller_*.c` (`SwitchIn_...`) | A catch, 449: the throw, three shakes with pauses, the click and stars. The jingle already plays behind the text |
 | HP and EXP bars, hit flash | `battle_interface.c` (`MoveBattleBar`), `battle_controller_*.c` (`DoHitAnimBlinkSpriteEffect`) | How far the bar moves per frame |
 | Map changes | `field_fadetransition.c`, `field_door.c`, `field_effect.c`, `fldeff_flash.c` (caves), `map_preview_screen.c`, `map_name_popup.c`, `seagallop.c` | Done. A house takes 41 instead of 118, and about 20 of those are black while the map really loads |
 | Field effects | `field_effect.c`, `field_effect_helpers.c`, `fldeff_*.c`, `data/field_effect_scripts.s` | Varies |
-| Scenes | `evolution_scene.c`, `evolution_graphics.c`, `daycare.c` (eggs), `trade_scene.c`, `hall_of_fame.c`, `pokemon_special_anim*.c`, `intro.c`, `oak_speech.c`, `slot_machine.c` | Text, music and long holds |
+| Scenes | `evolution_scene.c`, `evolution_graphics.c`, `daycare.c` (eggs), `trade_scene.c`, `hall_of_fame.c`, `pokemon_special_anim*.c` (TMs, stones, Rare Candy), `ss_anne.c`, `diploma.c`, `slot_machine.c` | Done, with `IsFastScene` (FALSE when two games are linked). Most of the time went to waiting for a cry or a jingle to end, and to parts that ran one after another. `SkipFanfare` lets a button cut a fanfare short |
 
 Fades: `BeginNormalPaletteFade(palettes, delay, from, to, color)` and `FadeScreen(mode, delay)`.
 The color moves 2 of 16 levels every 2 frames, plus `delay` frames each time. A **negative**
 delay makes the steps bigger instead: 0 takes about 17 frames, -2 about 9. The menus use -2 at FAST
-(`GetMenuFadeDelay`); map changes use -6 (`GetWarpFadeDelay`); scenes and coming back from a battle use 0. With rain, snow or fog the map fades in by
+(`GetMenuFadeDelay`); map changes use -6 (`GetWarpFadeDelay`); coming back from a battle does too; scenes use -2 or -6. With rain, snow or fog the map fades in by
 itself, in `field_weather.c`; a negative delay makes that twice as fast too.
 
 Loading: a state machine that does one step per frame, often because the video memory has to
@@ -125,9 +125,12 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
 ## What goes wrong
 
 - **Things that have to stay in step.** When a battle starts, the background (`battle_intro.c`)
-  and the Pokémon and trainers (`SpriteCB_MoveWildMonToRight` in `battle_main.c`,
-  `SpriteCB_TrainerSlideIn` in `battle_gfx_sfx_util.c`) slide at the same speed from different
-  files. Change them together, and all three kinds of slide.
+  and the Pokémon and trainers (`SpriteCB_MoveWildMonToRight` in `battle_main.c`, `data[0]` of
+  `SpriteCB_TrainerSlideIn` in every `battle_controller_*.c`) slide at the same speed from
+  different files. All of them take it from `GetBattleSlideSteps`. To speed up something
+  like this, run the original's step several times per frame, as `Task_BattleIntroSlide` does:
+  every part keeps its proportions and exact ends. Stop at a new part, which the others only
+  notice on the next frame.
 - **One screen fade at a time.** `gSimplePaletteBlendSpriteTemplate` and a background that fades
   in or out (`fadetobg`, `restorebg`) share one fade, so a blend started during the other never
   happens. The Pokémon stays tinted. To overlap them, use `AnimTask_BlendBattleAnimPal`.
@@ -141,6 +144,26 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
 - **Exact ends.** `if (sprite->x2 == 0)` never comes true if the step jumps over it.
 - **Waiting for music.** Map changes wait for it to fade out (`BGMusicStopped`), so a shorter
   fade alone changes nothing.
+- **Waits after text that is gone.** Many battle scripts say `printstring`, `waitmessage` with a
+  text that ends by waiting for a button. The player had closed it and then looked at an empty box
+  for 64 frames. `HasPlayerClosedLastMessage` skips those at FAST; text without a button waits.
+- **Waits nobody sees in a film.** Log the battle's own state every frame (`gBattlescriptCurrInstr`,
+  `gBattleMainFunc`, `gBattlerControllerFuncs`) in a test ROM and look for the long ones.
+- **Impossible battles in tests.** The first rival battle can't send out a second Pokémon
+  (`OakOldManHandleSwitchInAnim` does nothing), because the player has only one there. Give the
+  test's party one too, or it freezes in the next move at any speed.
+- **Trades inside the game use the wireless scene** (`DoTradeAnim_Wireless`). The cable one is only
+  for two linked games, so leave it alone.
+- **Several steps per frame** is the easiest way through a long part made of many small steps, as
+  the GBAs of a trade: call the step function, `RunTasks` and `AnimateSprites` again. Sounds that a
+  sprite plays every few steps then need a longer interval.
+- **Holding a button skips an item's animation** (stones, Rare Candy), so `mash:A` only shows it
+  being skipped. `used` in `scenes.py` waits until it no longer can.
+- **The throw at the start of a battle has an order to keep.** The trainer's picture has to be gone
+  before the Pokémon comes out, because the player's Pokémon uses the same video memory
+  (`SpriteCB_FreePlayerSpriteLoadMonSprite`). So the trainer (26), the wait before the ball (17)
+  and its flight get shorter together, in every controller that throws. In double battles, wait
+  until the second cry has at least begun (`IsReleaseCryPending`).
 - **What the player does during a warp.** At FAST the player walks through the door while the
   screen fades, so the end has to wait for both. After changing warps, arrive through every
   warp of the game at both speeds and compare the map, position, music and tasks (a test ROM
@@ -160,4 +183,7 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
   to read, unless asked.
 - **Black that isn't loading.** Not every pause is an animation or real work. In Pokémon
   Centers the game searched for a wireless adapter each time the map came back, 34 frames of
-  black. That search is gone (`InitUnionRoom`), but there may be more like it.
+  black. That search is gone (`InitUnionRoom`), but there may be more like it. Creating a
+  trainer's team took up to 184 frames, because every single read of a Pokémon's data decrypted
+  it with eight divisions (`GetBoxMonData`, `GiveBoxMonInitialMoveset` in `pokemon.c`); now it
+  takes 4. When frames are missing from a film, the game is calculating: measure it with a timer.
