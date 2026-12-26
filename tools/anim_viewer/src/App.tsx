@@ -7,6 +7,7 @@ import {
   resultKey,
   saveResult,
   slotFor,
+  speedFor,
   type Category,
   type Entry,
   type Results,
@@ -72,7 +73,7 @@ export function App() {
     const timing = await viewer!.play({
       target: entry.target,
       attacker: entry.sides ? attacker : 'player',
-      speed: at,
+      speed: speedFor(entry, at),
       music,
       onPreparing: setPreparing,
     });
@@ -146,6 +147,7 @@ export function App() {
 
   const onMoves = category?.id === MOVES;
   const pageEntries = entries.filter((entry) => entry.category === category?.id);
+  const hasSpeeds = pageEntries.some((entry) => entry.fast);
   const current = selected && !selected.loop ? results[resultKey(selected, side, speed)] : undefined;
   // What to compare with: the normal version, while looking at a fast one.
   const before = selected && speed === 'fast' && selected.fast ? results[resultKey(selected, side, 'normal')] : undefined;
@@ -159,10 +161,10 @@ export function App() {
           was: before && before.total - before.visual,
         },
       ]
-    : [{ label: category?.until ?? 'Duration', now: current?.total, was: undefined }];
+    : [{ label: category?.until ?? 'Duration', now: current?.total, was: before?.total }];
 
   let selectedName = selected && (selected.group ? `${selected.group} · ${selected.name}` : selected.name);
-  if (selected && onMoves && speed === 'fast' && !selected.fast) selectedName += ' (no fast version yet)';
+  if (selected && hasSpeeds && speed === 'fast' && !selected.fast) selectedName += ' (no fast version yet)';
   let status = 'Pick an animation to play it.';
   if (error) status = error;
   else if (!viewer) status = 'Starting the game…';
@@ -211,7 +213,7 @@ export function App() {
             <button disabled={!viewer || !selected} onClick={() => selected && play(selected, side, speed)}>
               Replay
             </button>
-            {onMoves && (
+            {hasSpeeds && (
               <div className="choices" role="group" aria-label="Game speed">
                 <span>Game speed</span>
                 {(['normal', 'fast'] as const).map((value) => (

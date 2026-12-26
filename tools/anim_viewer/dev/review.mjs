@@ -5,6 +5,7 @@
 //   await import('/dev/review.mjs')
 //   await review(1, 20)              scenes 1 to 20, as numbered in public/scenes.json
 //   await review([5, 9], { speed: 2 })
+//   await review([5, 9], { gameSpeed: 'normal' })    without the shorter versions
 //
 // Reload the page afterwards to get the viewer back.
 
@@ -12,10 +13,10 @@ import { findViewer } from './film.mjs';
 
 const nextPaint = () => new Promise((r) => requestAnimationFrame(r));
 
-async function review(from, to, { speed = 6, cols = 9, side = 'player', loopFrames = 240, limit = 3600 } = {}) {
+async function review(from, to, { speed = 6, cols = 9, side = 'player', loopFrames = 240, limit = 3600, gameSpeed = 'fast' } = {}) {
   const { scenes } = await (await fetch('/scenes.json')).json();
   const picked = Array.isArray(from) ? scenes.filter((s) => from.includes(s.scene)) : scenes.filter((s) => s.scene >= from && s.scene <= to);
-  if (Array.isArray(from) && typeof to === 'object') ({ speed = 6, cols = 9, side = 'player', loopFrames = 240, limit = 3600 } = to);
+  if (Array.isArray(from) && typeof to === 'object') ({ speed = 6, cols = 9, side = 'player', loopFrames = 240, limit = 3600, gameSpeed = 'fast' } = to);
   const viewer = findViewer();
   const screen = document.querySelector('canvas:not(.dev-overlay)');
   document.querySelectorAll('.dev-overlay').forEach((e) => e.remove());
@@ -37,7 +38,7 @@ async function review(from, to, { speed = 6, cols = 9, side = 'player', loopFram
       await viewer.prepare({ scene: scene.scene }, side);
       viewer.emulator.setFastForwardMultiplier(speed);
       viewer.onFrame = (frame) => (current = latest = frame);
-      const playing = viewer.play({ target: { scene: scene.scene }, attacker: side, speed: 'normal', music: false });
+      const playing = viewer.play({ target: { scene: scene.scene }, attacker: side, speed: gameSpeed, music: false });
       playing.then((t) => (result = t), (e) => (error = e.message));
       const start = performance.now();
       while (!error && (scene.loop ? latest < loopFrames : !result) && latest < limit && performance.now() - start < 25000) {

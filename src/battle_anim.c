@@ -193,16 +193,22 @@ void ClearBattleAnimationVars(void)
     gAnimCustomPanning = 0;
 }
 
-// GAME SPEED: FAST swaps in the shorter animation for the moves that have one.
+// GAME SPEED: FAST swaps in the shorter version of the animations that have one.
 // Link and Teachy TV battles keep the normal ones, just like they ignore the
 // BATTLE SCENE option.
-static bool8 ShouldUseFastMoveAnim(u16 move)
+static const u8 *GetFastAnimScript(const u8 *const animsTable[], u16 tableId)
 {
     if (gSaveBlock2Ptr->optionsTextSpeed != OPTIONS_TEXT_SPEED_FAST)
-        return FALSE;
+        return NULL;
     if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE))
-        return FALSE;
-    return sBattleAnims_MovesFast[move] != NULL;
+        return NULL;
+    if (animsTable == gBattleAnims_Moves)
+        return sBattleAnims_MovesFast[tableId];
+    if (animsTable == gBattleAnims_StatusConditions)
+        return sBattleAnims_StatusFast[tableId];
+    if (animsTable == gBattleAnims_General)
+        return sBattleAnims_GeneralFast[tableId];
+    return NULL;
 }
 
 // For effects that shorten their own waits in the scripts of
@@ -216,10 +222,7 @@ void DoMoveAnim(u16 move)
 {
     gBattleAnimAttacker = gBattlerAttacker;
     gBattleAnimTarget = gBattlerTarget;
-    if (ShouldUseFastMoveAnim(move))
-        LaunchBattleAnimation(sBattleAnims_MovesFast, move, TRUE);
-    else
-        LaunchBattleAnimation(gBattleAnims_Moves, move, TRUE);
+    LaunchBattleAnimation(gBattleAnims_Moves, move, TRUE);
 }
 
 void LaunchBattleAnimation(const u8 *const animsTable[], u16 tableId, bool8 isMoveAnim)
@@ -246,8 +249,10 @@ void LaunchBattleAnimation(const u8 *const animsTable[], u16 tableId, bool8 isMo
 
     sMonAnimTaskIdArray[0] = TASK_NONE;
     sMonAnimTaskIdArray[1] = TASK_NONE;
-    sBattleAnimScriptPtr = animsTable[tableId];
-    sIsFastAnim = (animsTable == sBattleAnims_MovesFast);
+    sBattleAnimScriptPtr = GetFastAnimScript(animsTable, tableId);
+    sIsFastAnim = (sBattleAnimScriptPtr != NULL);
+    if (!sIsFastAnim)
+        sBattleAnimScriptPtr = animsTable[tableId];
     gAnimScriptActive = TRUE;
     sAnimFramesToWait = 0;
     gAnimScriptCallback = RunAnimScriptCommand;

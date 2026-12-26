@@ -26,6 +26,8 @@ Buttons: "A", "START", "DOWN*3" (three presses), "hold:UP:32" (32 frames),
   loop      it never ends by itself, so it has no duration
   sides     can be shown for either side of the battle
   tag       "Unused": in the game's code, but nothing in the game starts it
+  fast      it has a shorter version for GAME SPEED: FAST. The page then plays and
+            times both. Without it, a scene always plays at FAST, for its text.
 """
 
 CATEGORIES = [
@@ -47,12 +49,12 @@ SCENES = []
 
 def scene(category, group, name, stage="field", map="PALLET_TOWN", at=(9, 10), face="DOWN", init=None, ready=None,
           prep="", prep_done=None, begin=None, arg=0, keys="", done=None, quiet=None, loop=False, scrolls=False, sides=False,
-          tag="", note="", **battle):
+          tag="", note="", fast=False, **battle):
     if quiet is None:
         quiet = 0 if stage == "battle" else 16
     SCENES.append(dict(category=category, group=group, name=name, stage=stage, map=map, at=at, face=face, init=init,
                        ready=ready, prep=prep, prep_done=prep_done, begin=begin, arg=arg, keys=keys, done=done,
-                       quiet=quiet, loop=loop, scrolls=scrolls, sides=sides, tag=tag, note=note, battle=battle))
+                       quiet=quiet, loop=loop, scrolls=scrolls, sides=sides, tag=tag, note=note, fast=fast, battle=battle))
 
 
 def battle(category, group, name, begin, arg=0, sides=True, done="Done_Commands", **more):
@@ -63,14 +65,14 @@ def battle(category, group, name, begin, arg=0, sides=True, done="Done_Commands"
 
 for name, status in [("Poison", "STATUS1_POISON"), ("Burn", "STATUS1_BURN"), ("Paralysis", "STATUS1_PARALYSIS"),
                      ("Sleep", "STATUS1_SLEEP_TURN(2)"), ("Freeze", "STATUS1_FREEZE")]:
-    battle("status", "Main conditions", name, "B_Status1", status)
+    battle("status", "Main conditions", name, "B_Status1", status, fast=name not in ("Burn", "Paralysis"))
 for name, status in [("Confusion", "STATUS2_CONFUSION_TURN(2)"), ("Attraction", "1 << 16"),
                      ("Curse", "STATUS2_CURSED"), ("Nightmare", "STATUS2_NIGHTMARE")]:
-    battle("status", "Temporary conditions", name, "B_Status2", status)
+    battle("status", "Temporary conditions", name, "B_Status2", status, fast=True)
 for name, move in [("Bind and Wrap", "MOVE_WRAP"), ("Fire Spin", "MOVE_FIRE_SPIN"), ("Whirlpool", "MOVE_WHIRLPOOL"),
                    ("Clamp", "MOVE_CLAMP"), ("Sand Tomb", "MOVE_SAND_TOMB")]:
-    battle("status", "Trapped, each turn", name, "B_General", f"B_ANIM_TURN_TRAP | ({move} << 8)")
-battle("status", "Draining, each turn", "Leech Seed", "B_LeechSeed")
+    battle("status", "Trapped, each turn", name, "B_General", f"B_ANIM_TURN_TRAP | ({move} << 8)", fast=name != "Clamp")
+battle("status", "Draining, each turn", "Leech Seed", "B_LeechSeed", fast=True)
 
 # --- Battle effects ------------------------------------------------------------------
 

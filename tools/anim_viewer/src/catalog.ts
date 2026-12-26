@@ -40,11 +40,15 @@ export type Sort = { by: SortBy; descending: boolean };
 
 /** Which of a row's times in timings.json applies. */
 export type Slot = Side | `${Side}Fast`;
+const SLOTS = ['player', 'opponent', 'playerFast', 'opponentFast'] as const;
 export function slotFor(entry: Entry, side: Side, speed: Speed): Slot {
-  if (!entry.sides) return 'player';
-  // Only moves have fast versions. Without one, the normal one plays at either speed.
-  return speed === 'fast' && entry.fast ? `${side}Fast` : side;
+  const shown = entry.sides ? side : 'player';
+  // Without a fast version, the normal one plays at either speed.
+  return speed === 'fast' && entry.fast ? `${shown}Fast` : shown;
 }
+/** The GAME SPEED it's played at. With one version only, everything but moves is at FAST, for its text. */
+export const speedFor = (entry: Entry, speed: Speed): Speed =>
+  entry.fast || entry.category === MOVES ? speed : 'fast';
 export const resultKey = (entry: Entry, side: Side, speed: Speed) => `${entry.key}/${slotFor(entry, side, speed)}`;
 
 async function getList<T>(path: string): Promise<T> {
@@ -57,7 +61,7 @@ async function getList<T>(path: string): Promise<T> {
 export async function loadCatalog(): Promise<{ categories: Category[]; entries: Entry[] }> {
   const [moves, { categories, scenes }] = await Promise.all([
     getList<{ move: number; turn: number; name: string; part: string; fast: boolean }[]>('/moves.json'),
-    getList<{ categories: Category[]; scenes: (Omit<Entry, 'target' | 'fast'> & { scene: number })[] }>('/scenes.json'),
+    getList<{ categories: Category[]; scenes: (Omit<Entry, 'target'> & { scene: number })[] }>('/scenes.json'),
   ]);
   return {
     categories: [
@@ -77,7 +81,7 @@ export async function loadCatalog(): Promise<{ categories: Category[]; entries: 
         tag: '',
         note: '',
       })),
-      ...scenes.map(({ scene, ...entry }) => ({ ...entry, target: { scene }, fast: false })),
+      ...scenes.map(({ scene, ...entry }) => ({ ...entry, target: { scene } })),
     ],
   };
 }
@@ -119,14 +123,14 @@ export async function loadResults(): Promise<Results> {
   if (!response.ok) throw new Error('Could not read timings.json.');
   const saved: {
     moves: ({ move: number; turn: number } & Partial<Record<Slot, Measured>>)[];
-    scenes: ({ key: string } & Partial<Record<Side, { frames: number; rom: string }>>)[];
+    scenes: ({ key: string } & Partial<Record<Slot, { frames: number; rom: string }>>)[];
   } = await response.json();
   const results: Results = {};
   for (const row of saved.moves)
-    for (const slot of ['player', 'opponent', 'playerFast', 'opponentFast'] as const)
+    for (const slot of SLOTS)
       if (row[slot]) results[`${row.move}-${row.turn}/${slot}`] = row[slot];
   for (const row of saved.scenes)
-    for (const slot of ['player', 'opponent'] as const) {
+    for (const slot of SLOTS) {
       const time = row[slot];
       if (time) results[`${row.key}/${slot}`] = { visual: time.frames, total: time.frames, rom: time.rom };
     }

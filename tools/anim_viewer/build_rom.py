@@ -185,7 +185,7 @@ def make_scenes():
         if key in ids:
             sys.exit(f"scenes.py: two scenes are called {where}.")
         ids.add(key)
-        listed.append({"key": key, "scene": number, **{k: scene[k] for k in ("category", "group", "name", "loop", "sides", "tag", "note")}})
+        listed.append({"key": key, "scene": number, **{k: scene[k] for k in ("category", "group", "name", "loop", "sides", "tag", "note", "fast")}})
     table = "\n".join([*lines, "static const struct ViewerScene sViewerScenes[] =", "{", *rows, "};", ""])
     categories = [{"id": i, "name": name, "about": about, "until": until} for i, name, about, until in CATEGORIES]
     return table, {"categories": categories, "scenes": listed}

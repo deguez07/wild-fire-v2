@@ -126,7 +126,7 @@ export function AnimationList({ category, entries, results, side, speed, selecte
         </div>
         {fastCount > 0 && (
           <label>
-            <input type="checkbox" checked={onlyFast} onChange={(e) => setOnlyFast(e.target.checked)} /> Only moves with a
+            <input type="checkbox" checked={onlyFast} onChange={(e) => setOnlyFast(e.target.checked)} /> Only those with a
             fast version ({fastCount})
           </label>
         )}

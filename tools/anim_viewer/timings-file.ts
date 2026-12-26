@@ -10,7 +10,7 @@ type Slot = (typeof SLOTS)[number];
 type Measured = { visual: number; total: number; rom: string };
 type Row = { move: number; turn: number; name: string } & Partial<Record<Slot, Measured>>;
 /** Everything that isn't a move. It only has one count of frames. */
-type SceneRow = { key: string } & Partial<Record<'player' | 'opponent', { frames: number; rom: string }>>;
+type SceneRow = { key: string } & Partial<Record<Slot, { frames: number; rom: string }>>;
 type Update = ({ move: number; turn: number; name: string } | { scene: string }) & { slot: Slot } & Measured;
 type Content = { moves: Row[]; scenes: SceneRow[] };
 
@@ -53,7 +53,9 @@ export function timingsFile(path: string): Plugin {
       );
     const sceneLines = [...scenes.values()]
       .sort((a, b) => (a.key < b.key ? -1 : 1))
-      .map(({ key, player, opponent }) => JSON.stringify({ key, player, opponent }));
+      .map(({ key, player, opponent, playerFast, opponentFast }) =>
+        JSON.stringify({ key, player, opponent, playerFast, opponentFast }),
+      );
     const text = `{\n"framesPerSecond": 59.7275,\n"moves": [\n${moveLines.join(',\n')}\n],\n"scenes": [\n${sceneLines.join(',\n')}\n]\n}\n`;
     // Written aside and renamed, so an interrupted write can't damage the file.
     writeFileSync(`${path}.tmp`, text);

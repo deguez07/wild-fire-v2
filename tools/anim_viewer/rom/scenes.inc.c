@@ -1165,6 +1165,11 @@ static void Viewer_StartScene(void)
     sRunState = RUN_PLAYING;
     sLeftField = FALSE;
     sFadedIn = FALSE;
+    gSaveBlock2Ptr->optionsTextSpeed = (gAnimViewerRequest.flags & VIEWER_FLAG_FAST) ? OPTIONS_TEXT_SPEED_FAST : OPTIONS_TEXT_SPEED_MID;
+    // At the end of a battle animation, the game turns the music up again. It doesn't have to
+    // fade out here, so it's stopped, as for the moves. See AnimViewer_TickScene.
+    if (sScene->stage == STAGE_BATTLE && (gAnimViewerRequest.flags & VIEWER_FLAG_NO_MUSIC))
+        m4aMPlayStop(&gMPlayInfo_BGM);
     sViewerStartFrame = gMain.vblankCounter2;
     sLastChange = sViewerStartFrame;
     values[0] = gAnimViewerRequest.id;

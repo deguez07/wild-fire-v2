@@ -1,6 +1,6 @@
-// Shorter move animations for GAME SPEED: FAST. The scripts are in
-// data/battle_anim_scripts_fast.inc. A move that isn't listed here plays its
-// normal animation at every speed.
+// Shorter battle animations for GAME SPEED: FAST. The scripts are in
+// data/battle_anim_scripts_fast.inc. An animation that isn't listed here plays
+// its normal version at every speed.
 
 extern const u8 Move_POUND_Fast[];
 extern const u8 Move_KARATE_CHOP_Fast[];
@@ -683,4 +683,32 @@ static const u8 *const sBattleAnims_MovesFast[MOVES_COUNT] =
     [MOVE_WATER_PULSE]   = Move_WATER_PULSE_Fast,
     [MOVE_DOOM_DESIRE]   = Move_DOOM_DESIRE_Fast,
     [MOVE_PSYCHO_BOOST]  = Move_PSYCHO_BOOST_Fast,
+};
+
+extern const u8 Status_Poison_Fast[];
+extern const u8 Status_Confusion_Fast[];
+extern const u8 Status_Infatuation_Fast[];
+extern const u8 Status_Sleep_Fast[];
+extern const u8 Status_Freeze_Fast[];
+extern const u8 Status_Curse_Fast[];
+extern const u8 Status_Nightmare_Fast[];
+
+static const u8 *const sBattleAnims_StatusFast[9] =
+{
+    [B_ANIM_STATUS_PSN]         = Status_Poison_Fast,
+    [B_ANIM_STATUS_CONFUSION]   = Status_Confusion_Fast,
+    [B_ANIM_STATUS_INFATUATION] = Status_Infatuation_Fast,
+    [B_ANIM_STATUS_SLP]         = Status_Sleep_Fast,
+    [B_ANIM_STATUS_FRZ]         = Status_Freeze_Fast,
+    [B_ANIM_STATUS_CURSED]      = Status_Curse_Fast,
+    [B_ANIM_STATUS_NIGHTMARE]   = Status_Nightmare_Fast,
+};
+
+extern const u8 General_TurnTrap_Fast[];
+extern const u8 General_LeechSeedDrain_Fast[];
+
+static const u8 *const sBattleAnims_GeneralFast[28] =
+{
+    [B_ANIM_TURN_TRAP]        = General_TurnTrap_Fast,
+    [B_ANIM_LEECH_SEED_DRAIN] = General_LeechSeedDrain_Fast,
 };

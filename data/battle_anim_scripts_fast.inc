@@ -1,4 +1,4 @@
-@ Shorter move animations for GAME SPEED: FAST, listed in src/data/battle_anim_fast.h.
+@ Shorter animations for GAME SPEED: FAST, moves first and then the others, listed in src/data/battle_anim_fast.h.
 @
 @ They cut repeats, holds where nothing moves, and leftovers after the last hit.
 @ What stays mostly runs at its original speed, so the move still looks like itself.
@@ -9073,3 +9073,177 @@ Move_PECK_Fast::
 	delay 1
 	stopsound
 	end
+
+@ Status conditions, shown every turn or whenever the Pokemon tries to act.
+@ Burn and Paralysis have no fast version: they are over in 40 frames as it is.
+
+@ The purple glow comes and goes a little faster, with three bubbles instead of six.
+Status_Poison_Fast::
+	loopsewithpan SE_M_TOXIC, SOUND_PAN_TARGET, 13, 3
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 12, 2
+	createvisualtask AnimTask_BlendColorCycle, 2, F_PAL_ATTACKER, 1, 2, 0, 12, RGB(30, 0, 31)
+	waitforvisualfinish
+	delay 1
+	stopsound
+	end
+
+@ The ducks look the same all the way around, so they don't need a whole lap.
+Status_Confusion_Fast::
+	loadspritegfx ANIM_TAG_DUCK
+	loopsewithpan SE_M_DIZZY_PUNCH, SOUND_PAN_TARGET, 13, 4
+	createsprite gConfusionDuckSpriteTemplate, ANIM_TARGET, 2, 0, -15, 0, 4, 52
+	createsprite gConfusionDuckSpriteTemplate, ANIM_TARGET, 2, 0, -15, 51, 4, 52
+	createsprite gConfusionDuckSpriteTemplate, ANIM_TARGET, 2, 0, -15, 102, 4, 52
+	createsprite gConfusionDuckSpriteTemplate, ANIM_TARGET, 2, 0, -15, 153, 4, 52
+	createsprite gConfusionDuckSpriteTemplate, ANIM_TARGET, 2, 0, -15, 204, 4, 52
+	waitforvisualfinish
+	delay 2
+	stopsound
+	end
+
+@ The hearts rise faster, as in Charm.
+Status_Infatuation_Fast::
+	loadspritegfx ANIM_TAG_MAGENTA_HEART
+	playsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER
+	createsprite gMagentaHeartSpriteTemplate, ANIM_ATTACKER, 3, 0, 20
+	delay 11
+	playsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER
+	createsprite gMagentaHeartSpriteTemplate, ANIM_ATTACKER, 3, -20, 20
+	delay 11
+	playsewithpan SE_M_CHARM, SOUND_PAN_ATTACKER
+	createsprite gMagentaHeartSpriteTemplate, ANIM_ATTACKER, 3, 20, 20
+	end
+
+@ The letters rise faster and closer together, as in Rest.
+Status_Sleep_Fast::
+	loadspritegfx ANIM_TAG_LETTER_Z
+	playsewithpan SE_M_SNORE, SOUND_PAN_ATTACKER
+	createsprite gSleepLetterZSpriteTemplate, ANIM_ATTACKER, 2, 4, -10, 16, 0, 0
+	delay 14
+	createsprite gSleepLetterZSpriteTemplate, ANIM_ATTACKER, 2, 4, -10, 16, 0, 0
+	end
+
+@ The ice cube holds still for less time (see AnimTask_FrozenIceCube_Step2), and it
+@ ends once the cube is gone.
+Status_Freeze_Fast::
+	playsewithpan SE_M_ICY_WIND, 0
+	loadspritegfx ANIM_TAG_ICE_CUBE
+	monbg ANIM_DEF_PARTNER
+	splitbgprio ANIM_TARGET
+	waitplaysewithpan SE_M_HAIL, SOUND_PAN_TARGET, 17
+	createvisualtask AnimTask_FrozenIceCube, 2
+	waitforvisualfinish
+	clearmonbg ANIM_DEF_PARTNER
+	end
+
+@ The ghost is untouched. Only the sound that went on without it is shorter.
+Status_Curse_Fast::
+	loadspritegfx ANIM_TAG_GHOSTLY_SPIRIT
+	monbg ANIM_DEF_PARTNER
+	playsewithpan SE_M_NIGHTMARE_FAST, SOUND_PAN_TARGET
+	createsprite gCurseGhostSpriteTemplate, ANIM_TARGET, 2
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 14, 1
+	waitforvisualfinish
+	clearmonbg ANIM_DEF_PARTNER
+	delay 1
+	stopsound
+	end
+
+@ Like Curse.
+Status_Nightmare_Fast::
+	loadspritegfx ANIM_TAG_DEVIL
+	monbg ANIM_DEF_PARTNER
+	playsewithpan SE_M_NIGHTMARE_FAST, SOUND_PAN_TARGET
+	createsprite gNightmareDevilSpriteTemplate, ANIM_TARGET, 2
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 14, 1
+	waitforvisualfinish
+	clearmonbg ANIM_DEF_PARTNER
+	delay 1
+	stopsound
+	end
+
+@ Trapped, at the end of each turn. Clamp keeps its normal version, a quick bite.
+General_TurnTrap_Fast::
+	createvisualtask AnimTask_GetTrappedMoveAnimId, 5
+	jumpargeq 0, TRAP_ANIM_FIRE_SPIN, TrapFireSpinFast
+	jumpargeq 0, TRAP_ANIM_WHIRLPOOL, TrapWhirlpoolFast
+	jumpargeq 0, TRAP_ANIM_CLAMP,     Status_Clamp
+	jumpargeq 0, TRAP_ANIM_SAND_TOMB, TrapSandTombFast
+	goto TrapBindWrapFast
+
+@ The squeeze follows the grip at once, and ends with its sound.
+TrapBindWrapFast:
+	loadspritegfx ANIM_TAG_TENDRILS
+	loopsewithpan SE_M_SCRATCH, SOUND_PAN_TARGET, 6, 2
+	createsprite gConstrictBindingSpriteTemplate, ANIM_TARGET, 4, 0, 16, 0, 1
+	delay 7
+	createsprite gConstrictBindingSpriteTemplate, ANIM_TARGET, 2, 0, 8, 1, 1
+	delay 3
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
+	delay 13
+	setarg 7, 0xFFFF
+	playsewithpan SE_M_BIND, SOUND_PAN_TARGET
+	waitforvisualfinish
+	delay 3
+	stopsound
+	end
+
+@ One and a half turns instead of two, here and in the next two.
+TrapFireSpinFast:
+	loadspritegfx ANIM_TAG_SMALL_EMBER
+	playsewithpan SE_M_SACRED_FIRE2_FAST, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 2, 22, 1
+	call FireSpinEffect
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 28, 528, 30, 13, 50, ANIM_TARGET
+	delay 2
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 32, 480, 20, 16, -46, ANIM_TARGET
+	delay 2
+	createsprite gFireSpinSpriteTemplate, ANIM_TARGET, 2, 0, 33, 576, 20, 8, 42, ANIM_TARGET
+	waitforvisualfinish
+	stopsound
+	end
+
+TrapWhirlpoolFast:
+	loadspritegfx ANIM_TAG_WATER_ORB
+	monbg ANIM_DEF_PARTNER
+	splitbgprio ANIM_TARGET
+	setalpha 12, 8
+	delay 0
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, 1, 0, 7, RGB(0, 13, 23)
+	playsewithpan SE_M_WHIRLPOOL_FAST, SOUND_PAN_TARGET
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 2, 24, 1
+	call WhirlpoolEffectFast
+	createsprite gWhirlpoolSpriteTemplate, ANIM_TARGET, 2, 0, 28, 576, 33, 12, 50, ANIM_TARGET
+	delay 2
+	createsprite gWhirlpoolSpriteTemplate, ANIM_TARGET, 2, 0, 32, 360, 27, 16, -46, ANIM_TARGET
+	delay 2
+	createsprite gWhirlpoolSpriteTemplate, ANIM_TARGET, 2, 0, 33, 624, 27, 6, 42, ANIM_TARGET
+	delay 12
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, 0, 7, 0, RGB(0, 13, 23)
+	waitforvisualfinish
+	stopsound
+	clearmonbg ANIM_DEF_PARTNER
+	end
+
+TrapSandTombFast:
+	loadspritegfx ANIM_TAG_MUD_SAND
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, 1, 0, 7, RGB(19, 17, 0)
+	createvisualtask AnimTask_ShakeMon, 5, ANIM_TARGET, 0, 2, 22, 1
+	playsewithpan SE_M_SAND_TOMB_FAST, SOUND_PAN_TARGET
+	call SandTombSwirlingDirt
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 0, 32, 528, 30, 10, 50, ANIM_TARGET
+	delay 2
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 0, 36, 480, 20, 13, -46, ANIM_TARGET
+	delay 2
+	createsprite gSwirlingDirtSpriteTemplate, ANIM_TARGET, 2, 0, 37, 576, 20, 5, 42, ANIM_TARGET
+	delay 8
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, 0, 7, 0, RGB(19, 17, 0)
+	waitforvisualfinish
+	stopsound
+	end
+
+@ Leech Seed borrows Absorb's animation, so it gets the shorter one as well.
+General_LeechSeedDrain_Fast::
+	createvisualtask AnimTask_GetBattlersFromArg, 5
+	delay 0
+	goto Move_ABSORB_Fast

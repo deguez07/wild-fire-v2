@@ -51,11 +51,14 @@ npm run dev   # http://localhost:5178
 ## Game speed
 
 The **Normal / Fast** switch sets the game's own GAME SPEED option before each playback, so
-it shows exactly what a battle would. Fast versions live in the game's source:
+it shows exactly what the game would. It's on every page that has an animation with a fast
+version. For moves, those live in the game's source:
 
 - `data/battle_anim_scripts_fast.inc`: the shorter scripts, with notes on how to write them.
-- `src/data/battle_anim_fast.h`: which moves have one. Moves that aren't listed play their
-  normal animation at every speed.
+- `src/data/battle_anim_fast.h`: which moves, status conditions and battle effects have one.
+  The others play their normal animation at every speed.
+
+Anything else is marked with `fast=True` in `scenes.py` once it has one.
 
 ## Adding an animation
 
@@ -66,8 +69,11 @@ the top of the file.
 
 ## Working on faster versions
 
+In Claude Code, `/fast-animation` followed by the names of animations does all of this. By hand:
+
 - `dev/film.mjs` films an animation frame by frame, records its sound, and checks that it
   leaves the screen as it was and cleans up all its sprites. Instructions are at the top of the file.
+- `.claude/skills/fast-animation/scripts/battle_test.py` plays real battles with the moves you name.
 - `dev/shorten_sound.py` makes a shorter copy of a sound and registers it, e.g.
   `python3 dev/shorten_sound.py se_m_surf 0.8`.
 
@@ -80,7 +86,7 @@ are the fast version):
 {"move":52,"turn":0,"name":"Ember","player":{"visual":68,"total":69,"rom":"7b12c8a5"},"opponent":{...}}
 ```
 
-Everything that isn't a move has one count of frames per side, under `scenes`:
+Everything that isn't a move has one count of frames per side and speed, under `scenes`:
 
 ```json
 {"key":"menus/bag-open","player":{"frames":56,"rom":"7b12c8a5"}}
@@ -104,7 +110,7 @@ visual time. Text, HP bar movement and the hit flash are not included.
 
 For everything else there is one count, from its start until the screen stops changing and
 the player can act, or until the battle moves on. Text and button presses in between are
-included, with GAME SPEED at FAST and buttons pressed every 10 frames. Weather, moving
+included, with buttons pressed every 10 frames, and GAME SPEED at FAST for those with one version only. Weather, moving
 scenery, the title screen, Oak's speech and the credits have no fixed length.
 
 The autosave indicator stays until the save is written, so its time varies.

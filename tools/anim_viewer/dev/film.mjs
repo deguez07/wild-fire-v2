@@ -5,16 +5,20 @@
 //   await import('/dev/film.mjs')
 //   await film('normal', 284, 0, 'player', false)    label, move, turn, side, fast?
 //   await film('fast', 284, 0, 'player', true)
-//   await film('door', 'maps/doors-and-stairs-enter-a-house')    anything else, by its key in public/scenes.json
+//   await film('door', 'maps/doors-and-stairs-enter-a-house')    anything else, by its key in public/scenes.json,
+//                                                    at FAST unless the fifth argument is false
 //   sheets(['normal', 'fast'], { step: 8 })          contact sheets, one picture per 8 frames
 //   still('normal')                                  stretches where the picture doesn't change
 //   timeline('normal')                               running effects and sounds per frame
 //   restored('fast')                                 does it leave the screen as it was?
+//   difference('normal', 'fast')                     where their last pictures differ, null if nowhere. For
+//                                                    what changes the screen on purpose, like a menu
 //   leftovers('fast')                                sprites and tasks it forgot to clean up
 //   graph(['normal', 'fast'])                        loudness, with the animation's end in red
 //   await sweep()                                    plays all fast versions from both sides (two
 //                                                    minutes) and lists those that leave the
 //                                                    screen, sprites or tasks different
+//   await sweep(['Lick', 'menus/start-menu-open'])   only these moves and keys
 //
 // film() plays at normal speed and records the sound too, without sending it to the
 // speakers; click on the page once first, or the browser keeps the sound off. A sixth
@@ -48,7 +52,7 @@ async function ready() {
   return !!findViewer();
 }
 
-async function film(label, move, turn = 0, side = 'player', fast = false, slow = 1) {
+async function film(label, move, turn = 0, side = 'player', fast = typeof move === 'string', slow = 1) {
   const viewer = findViewer();
   const emulator = viewer.emulator;
   const screen = document.querySelector('canvas');
@@ -133,11 +137,11 @@ async function film(label, move, turn = 0, side = 'player', fast = false, slow =
 
   const pcm = new Float32Array(samples);
   chunks.reduce((at, chunk) => (pcm.set(chunk, at), at + chunk.length), 0);
+  const height = scene ? 160 : 112; // without the text box, which moves don't use
   const hash = ([n, copy]) => {
-    const pixels = new Uint32Array(copy.getContext('2d').getImageData(0, 0, 240, 112).data.buffer);
-    return [n, pixels.reduce((h, p) => (Math.imul(h, 31) + p) | 0, 0)];
+    return [n, pixels(copy.getContext('2d'), height).reduce((h, p) => (Math.imul(h, 31) + p) | 0, 0)];
   };
-  films[label] = { frames, trace, hashes: frames.map(hash), rest: hash([0, rest])[1], pcm, soundStart, rate: context.sampleRate, visual: end?.[2], total: end?.[3], leftovers: end && [end[4] - begin[4], end[5] - begin[5]] };
+  films[label] = { height, frames, trace, hashes: frames.map(hash), rest: hash([0, rest])[1], pcm, soundStart, rate: context.sampleRate, visual: end?.[2], total: end?.[3], leftovers: end && [end[4] - begin.at(-2), end[5] - begin.at(-1)] };
   return { label, visual: end?.[2], total: end?.[3], captured: frames.length };
 }
 
@@ -161,7 +165,8 @@ function sheets(labels, { from = 0, to = 9999, step = 8, cols = 8 } = {}) {
     });
   });
   const rows = picks.map((pick) => Math.ceil(pick.length / cols));
-  const g = overlay(cols * 242, rows.reduce((sum, r) => sum + r * 114 + 26, 0));
+  const height = Math.max(...labels.map((label) => films[label].height));
+  const g = overlay(cols * 242, rows.reduce((sum, r) => sum + r * (height + 2) + 26, 0));
   let y = 0;
   labels.forEach((label, i) => {
     g.fillStyle = '#000';
@@ -169,14 +174,14 @@ function sheets(labels, { from = 0, to = 9999, step = 8, cols = 8 } = {}) {
     g.fillText(`${label}: ${films[label].visual} / ${films[label].total} frames`, 4, y + 20);
     y += 26;
     picks[i].forEach(([n, picture], k) => {
-      const [px, py] = [(k % cols) * 242, y + Math.floor(k / cols) * 114];
-      g.drawImage(picture, 0, 0, 240, 112, px, py, 240, 112);
+      const [px, py] = [(k % cols) * 242, y + Math.floor(k / cols) * (height + 2)];
+      g.drawImage(picture, 0, 0, 240, height, px, py, 240, height);
       g.fillStyle = '#fff';
       g.fillRect(px, py, 48, 22);
       g.fillStyle = '#d00';
       g.fillText(n, px + 2, py + 19);
     });
-    y += rows[i] * 114;
+    y += rows[i] * (height + 2);
   });
 }
 
@@ -196,6 +201,24 @@ function still(label, min = 5) {
 }
 
 const restored = (label) => films[label].rest === films[label].hashes.at(-1)[1];
+
+// The part of the screen where two pictures aren't the same.
+function area(one, other) {
+  let [left, top, right, bottom] = [240, 160, -1, -1];
+  one.forEach((pixel, i) => {
+    if (pixel === other[i]) return;
+    const [x, y] = [i % 240, Math.floor(i / 240)];
+    [left, top, right, bottom] = [Math.min(left, x), Math.min(top, y), Math.max(right, x), Math.max(bottom, y)];
+  });
+  return right < 0 ? null : `x ${left}-${right}, y ${top}-${bottom}`;
+}
+
+const pixels = (picture, height) => new Uint32Array(picture.getImageData(0, 0, 240, height).data.buffer);
+
+function difference(one, other) {
+  const [a, b] = [one, other].map((label) => pixels(films[label].frames.at(-1)[1].getContext('2d'), films[label].height));
+  return area(a, b);
+}
 
 const leftovers = (label) => films[label].leftovers;
 
@@ -247,15 +270,16 @@ function graph(labels) {
 
 // Moves that hide or change the Pokémon on purpose (Dig, Dive, Teleport, Transform) are
 // listed too, so each one comes with whether its normal version leaves the same screen.
-async function sweep() {
+// Everything else changes the screen on purpose, so it's only compared with its normal version.
+async function sweep(only) {
   const viewer = findViewer();
   const screen = document.querySelector('canvas');
   const copy = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
   // The canvas can only be read right after it's painted.
-  const picture = async (paints) => {
+  const picture = async (paints, height = 112) => {
     for (let i = 0; i < paints; i++) await nextPaint();
     copy.drawImage(screen, 0, 0, 240, 160);
-    return copy.getImageData(0, 0, 240, 112).data.join();
+    return pixels(copy, height);
   };
   let begin;
   let left;
@@ -267,7 +291,7 @@ async function sweep() {
     const values = hex.map((h) => parseInt(h, 16));
     viewer.hear(tag, values);
     if (tag === 'START') begin = values;
-    if (tag === 'END') left = [values[4] - begin[4], values[5] - begin[5]];
+    if (tag === 'END') left = [values[4] - begin.at(-2), values[5] - begin.at(-1)];
   });
   const play = async ({ move, turn }, attacker, speed) => {
     await viewer.play({ target: { move, turn }, attacker, speed, music: false });
@@ -277,13 +301,33 @@ async function sweep() {
   await sleep(200);
   const before = await picture(4);
   const found = [];
-  for (const entry of (await (await fetch('/moves.json')).json()).filter((m) => m.fast))
+  const wanted = ({ name, key }) => !only || only.includes(name) || only.includes(key);
+  for (const entry of (await (await fetch('/moves.json')).json()).filter((m) => m.fast && wanted(m)))
     for (const attacker of ['player', 'opponent']) {
       const label = `${entry.name} ${entry.turn} ${attacker}`;
       try {
         const after = await play(entry, attacker, 'fast');
         if (left[0] || left[1]) found.push(`${label}: ${left} sprites and tasks left`);
-        if (after !== before) found.push(`${label}: screen differs, normal version ${after === (await play(entry, attacker, 'normal')) ? 'leaves the same' : 'does NOT'}`);
+        if (area(before, after)) {
+          const other = area(await play(entry, attacker, 'normal'), after);
+          found.push(`${label}: changes the screen, ${other ? `NOT like the normal version (${other})` : 'like the normal version'}`);
+        }
+      } catch (error) {
+        found.push(`${label}: ${error.message}`);
+      }
+    }
+  for (const entry of (await (await fetch('/scenes.json')).json()).scenes.filter((s) => s.fast && !s.loop && wanted(s)))
+    for (const attacker of entry.sides ? ['player', 'opponent'] : ['player']) {
+      const label = `${entry.key} ${attacker}`;
+      const ends = {};
+      try {
+        for (const speed of ['normal', 'fast']) {
+          await viewer.play({ target: { scene: entry.scene }, attacker, speed, music: false });
+          ends[speed] = { screen: await picture(12, 160), left: left.join() };
+        }
+        if (ends.fast.left !== ends.normal.left) found.push(`${label}: ${ends.fast.left} sprites and tasks more than at the start, normal version ${ends.normal.left}`);
+        const other = area(ends.normal.screen, ends.fast.screen);
+        if (other) found.push(`${label}: ends on another screen than the normal version (${other})`);
       } catch (error) {
         found.push(`${label}: ${error.message}`);
       }
@@ -291,4 +335,4 @@ async function sweep() {
   return found;
 }
 
-Object.assign(window, { ready, film, films, sheets, still, restored, leftovers, timeline, loudness, graph, sweep });
+Object.assign(window, { ready, film, films, sheets, still, restored, difference, leftovers, timeline, loudness, graph, sweep });
