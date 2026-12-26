@@ -446,6 +446,7 @@ static void StatsChangeAnimation_Step2(u8 taskId)
     struct BattleAnimBgData animBgData;
     u8 spriteId, newSpriteId = 0;
     u8 battlerSpriteId;
+    bool8 shortSound = IsFastBattleAnim() && sAnimStatsChangeData->data[4] == 0; // "sharply" fits the whole sound
 
     battlerSpriteId = gBattlerSpriteIds[sAnimStatsChangeData->battler1];
     spriteId = CreateInvisibleSpriteCopy(sAnimStatsChangeData->battler1, battlerSpriteId, sAnimStatsChangeData->species);
@@ -504,7 +505,7 @@ static void StatsChangeAnimation_Step2(u8 taskId)
     if (sAnimStatsChangeData->data[4] == 0)
     {
         gTasks[taskId].data[4] = 10;
-        gTasks[taskId].data[5] = 20;
+        gTasks[taskId].data[5] = IsFastBattleAnim() ? 24 : 20; // makes up for some of the faster fades
     }
     else
     {
@@ -518,9 +519,9 @@ static void StatsChangeAnimation_Step2(u8 taskId)
     gTasks[taskId].data[7] = gBattlerSpriteIds[sAnimStatsChangeData->battler2];
     gTasks[taskId].func = StatsChangeAnimation_Step3;
     if (sAnimStatsChangeData->data[0] == 0)
-        PlaySE12WithPanning(SE_M_STAT_INCREASE, BattleAnimAdjustPanning2(SOUND_PAN_ATTACKER));
+        PlaySE12WithPanning(shortSound ? SE_M_STAT_INCREASE_FAST : SE_M_STAT_INCREASE, BattleAnimAdjustPanning2(SOUND_PAN_ATTACKER));
     else
-        PlaySE12WithPanning(SE_M_STAT_DECREASE, BattleAnimAdjustPanning2(SOUND_PAN_ATTACKER));
+        PlaySE12WithPanning(shortSound ? SE_M_STAT_DECREASE_FAST : SE_M_STAT_DECREASE, BattleAnimAdjustPanning2(SOUND_PAN_ATTACKER));
 }
 
 static void StatsChangeAnimation_Step3(u8 taskId)
@@ -530,7 +531,7 @@ static void StatsChangeAnimation_Step3(u8 taskId)
     switch (gTasks[taskId].data[15])
     {
     case 0:
-        if (gTasks[taskId].data[11]++ > 0)
+        if (gTasks[taskId].data[11]++ > 0 || IsFastBattleAnim())
         {
             gTasks[taskId].data[11] = 0;
             ++gTasks[taskId].data[12];
@@ -544,7 +545,7 @@ static void StatsChangeAnimation_Step3(u8 taskId)
             ++gTasks[taskId].data[15];
         break;
     case 2:
-        if (gTasks[taskId].data[11]++ > 0)
+        if (gTasks[taskId].data[11]++ > 0 || IsFastBattleAnim())
         {
             gTasks[taskId].data[11] = 0;
             --gTasks[taskId].data[12];

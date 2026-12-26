@@ -4809,7 +4809,7 @@ Move_METAL_CLAW_Fast::
 	stopsound
 	end
 
-@ 7 groups of hailstones instead of 10. The weather itself uses the original.
+@ 7 groups of hailstones instead of 10. Hail that goes on each turn uses this as well.
 Move_HAIL_Fast::
 	loadspritegfx ANIM_TAG_HAIL
 	loadspritegfx ANIM_TAG_ICE_CRYSTALS
@@ -9247,3 +9247,395 @@ General_LeechSeedDrain_Fast::
 	createvisualtask AnimTask_GetBattlersFromArg, 5
 	delay 0
 	goto Move_ABSORB_Fast
+
+@ Battle effects
+
+@ The arrows fade in and out twice as fast. "Sharply" stays longer, as in the original,
+@ and keeps the whole sound (see StatsChangeAnimation_Step2).
+General_StatsChange_Fast::
+	createvisualtask AnimTask_StatsChange, 5
+	waitforvisualfinish
+	end
+
+@ It fades faster, and the Pokemon comes back at once, without the wait while the
+@ invisible substitute slides out. That is what the 2 is for.
+General_SubstituteFade_Fast::
+	monbg ANIM_ATTACKER
+	createvisualtask AnimTask_SubstituteFadeToInvisible, 5
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 0, 0, 16, RGB_WHITE
+	waitforvisualfinish
+	delay 1
+	clearmonbg ANIM_ATTACKER
+	delay 2
+	blendoff
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_ATTACKER, 0, 0, 0, RGB_WHITE
+	createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, 2
+	end
+
+@ Around each attack of a Pokemon with a substitute. They slide half as fast again.
+Special_SubstituteToMon_Fast::
+	createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, TRUE
+	end
+
+Special_MonToSubstitute_Fast::
+	createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, FALSE
+	end
+
+@ Weather, every turn. All but the rain borrow their move's animation.
+General_Sun_Fast::
+	goto Move_SUNNY_DAY_Fast
+
+General_Sandstorm_Fast::
+	goto Move_SANDSTORM_Fast
+
+General_Hail_Fast::
+	goto Move_HAIL_Fast
+
+@ A shorter shower, which clears up while the last drops fall. They are not counted by
+@ waitforvisualfinish, so the delay has to outlast them.
+General_Rain_Fast::
+	loadspritegfx ANIM_TAG_RAIN_DROPS
+	playsewithpan SE_M_RAIN_DANCE_FAST, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG | F_PAL_BATTLERS_2, 1, 0, 4, RGB_BLACK
+	waitforvisualfinish
+	createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 42
+	createvisualtask AnimTask_CreateRaindrops, 2, 0, 3, 42
+	delay 52
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_BG | F_PAL_BATTLERS_2, 1, 4, 0, RGB_BLACK
+	delay 12
+	waitforvisualfinish
+	stopsound
+	end
+
+@ Leftovers do this every turn. Two swings instead of three, a little faster, and the
+@ ring opens while the last stars fade.
+General_HeldItemEffect_Fast::
+	loadspritegfx ANIM_TAG_THIN_RING
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	delay 0
+	playsewithpan SE_M_TAKE_DOWN_FAST, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 12, 170, ANIM_ATTACKER, 2
+	waitforvisualfinish
+	playsewithpan SE_M_TAKE_DOWN_FAST, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 12, 170, ANIM_ATTACKER, 2
+	waitforvisualfinish
+	playsewithpan SE_M_MORNING_SUN_FAST, SOUND_PAN_ATTACKER
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, -15, 0, 0, 0, 32, 42
+	delay 6
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, 12, -5, 0, 0, 32, 42
+	delay 34
+	playsewithpan SE_SHINY, SOUND_PAN_ATTACKER
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_ATTACKER, 3, 7, 0, RGB(17, 31, 25)
+	createsprite gThinRingExpandingSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 0, 0
+	waitforvisualfinish
+	end
+
+@ It turns red and back faster, and doesn't wait before it stands up again.
+General_FocusBand_Fast::
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_ATTACKER, 5, 0, 9, RGB_RED
+	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
+	createvisualtask AnimTask_SlideMonForFocusBand, 5, 30, 128, 0, 1, 2, 0, 1
+	waitforvisualfinish
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_ATTACKER, 0, 9, 0, RGB_RED
+	waitforvisualfinish
+	createsprite gSlideMonToOriginalPosSpriteTemplate, ANIM_ATTACKER, 0, 0, 0, 10
+	waitforvisualfinish
+	stopsound
+	end
+
+@ The same clouds, closer together, and the last ones clear sooner.
+General_SmokeballEscape_Fast::
+	loadspritegfx ANIM_TAG_PINK_CLOUD
+	monbg ANIM_ATTACKER
+	setalpha 12, 4
+	delay 0
+	playsewithpan SE_BALL_OPEN, SOUND_PAN_TARGET
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_TARGET, 0, 0, 32, 28, 30
+	delay 4
+	playsewithpan SE_BALL_OPEN, SOUND_PAN_TARGET
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 127, 2, 12, 20, 30
+	delay 6
+	playsewithpan SE_BALL_OPEN, SOUND_PAN_TARGET
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 126, 2, -28, 4, 30
+	delay 6
+	playsewithpan SE_BALL_OPEN, SOUND_PAN_TARGET
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 124, 2, 14, -20, 30
+	delay 4
+	playsewithpan SE_BALL_OPEN, SOUND_PAN_TARGET
+	createvisualtask AnimTask_AttackerFadeToInvisible, 2, 1
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 123, 3, 4, 4, 30
+	delay 8
+	playsewithpan SE_BALL_OPEN, SOUND_PAN_TARGET
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 122, 3, -14, 18, 34
+	delay 0
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 121, 3, 14, -14, 34
+	delay 0
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 120, 3, -12, -10, 34
+	delay 0
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 119, 3, 14, 14, 34
+	delay 0
+	createsprite gSmokeBallEscapeCloudSpriteTemplate, ANIM_ATTACKER, 118, 3, 0, 0, 34
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	invisible ANIM_ATTACKER
+	delay 0
+	blendoff
+	end
+
+@ The item disappears soon after it lands (see AnimItemSteal_Step2).
+General_ItemKnockoff_Fast::
+	loadspritegfx ANIM_TAG_ITEM_BAG
+	createsprite gKnockOffItemSpriteTemplate, ANIM_TARGET, 2
+	end
+
+General_ItemSteal_Fast::
+	loadspritegfx ANIM_TAG_ITEM_BAG
+	createvisualtask AnimTask_SetAnimAttackerAndTargetForEffectAtk, 2
+	createvisualtask AnimTask_SetTargetToEffectBattler, 2
+	delay 1
+	createsprite gItemStealSpriteTemplate, ANIM_ATTACKER, 2, 0, -5, 10, 2, -1
+	end
+
+@ A shorter shake at the end. The background changes faster by itself.
+General_FutureSightHit_Fast::
+	createvisualtask AnimTask_SetAnimTargetToBattlerTarget, 2
+	monbg ANIM_DEF_PARTNER
+	playsewithpan SE_M_PSYBEAM, SOUND_PAN_ATTACKER
+	call SetPsychicBackground
+	setalpha 8, 8
+	playsewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET
+	waitplaysewithpan SE_M_SUPERSONIC, SOUND_PAN_TARGET, 8
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 15, 1
+	createvisualtask AnimTask_ScaleMonAndRestore, 5, -5, -5, 15, ANIM_TARGET, 1
+	waitforvisualfinish
+	createvisualtask AnimTask_ShakeMon, 2, ANIM_TARGET, 4, 0, 12, 1
+	waitforvisualfinish
+	clearmonbg ANIM_DEF_PARTNER
+	blendoff
+	waitforvisualfinish
+	delay 1
+	call UnsetPsychicBackground
+	end
+
+@ The sky turns white and clears faster, with a shorter wait before the beam and the
+@ explosions, which are untouched themselves.
+General_DoomDesireHit_Fast::
+	createvisualtask AnimTask_SetAnimTargetToBattlerTarget, 2
+	loadspritegfx ANIM_TAG_EXPLOSION
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 1, 0, 16, RGB_WHITE
+	waitforvisualfinish
+	createvisualtask AnimTask_DoomDesireLightBeam, 5
+	delay 9
+	playsewithpan SE_M_CONFUSE_RAY, SOUND_PAN_ATTACKER
+	delay 9
+	playsewithpan SE_M_CONFUSE_RAY, 0
+	delay 9
+	playsewithpan SE_M_CONFUSE_RAY, SOUND_PAN_TARGET
+	delay 18
+	createvisualtask AnimTask_ShakeMonInPlace, 2, ANIM_TARGET, 10, 0, 20, 1
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_ATTACKER, 3, 0, 0, 1, 1
+	delay 6
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_ATTACKER, 3, 24, -24, 1, 1
+	delay 6
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_ATTACKER, 3, -16, 16, 1, 1
+	delay 6
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_ATTACKER, 3, -24, -12, 1, 1
+	delay 6
+	playsewithpan SE_M_SELF_DESTRUCT, SOUND_PAN_TARGET
+	createsprite gExplosionSpriteTemplate, ANIM_ATTACKER, 3, 16, 16, 1, 1
+	waitforvisualfinish
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 1, 16, 0, RGB_WHITE
+	waitforvisualfinish
+	stopsound
+	end
+
+@ Two bursts of energy instead of three, glowing red a little faster.
+General_FocusPunchSetUp_Fast::
+	loadspritegfx ANIM_TAG_FOCUS_ENERGY
+	playsewithpan SE_M_DRAGON_RAGE, SOUND_PAN_ATTACKER
+	call EndureEffect
+	createvisualtask AnimTask_BlendColorCycle, 2, F_PAL_ATTACKER, 1, 2, 0, 11, RGB_RED
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_ATTACKER, 1, 0, 22, 1
+	call EndureEffect
+	waitforvisualfinish
+	delay 4
+	stopsound
+	end
+
+@ Orbs and stars as in Absorb.
+General_IngrainHeal_Fast::
+	loadspritegfx ANIM_TAG_ORBS
+	loadspritegfx ANIM_TAG_BLUE_STAR
+	monbg ANIM_DEF_PARTNER
+	setalpha 12, 8
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 0, 0, 4, RGB(13, 31, 12)
+	waitforvisualfinish
+	loopsewithpan SE_M_CRABHAMMER, SOUND_PAN_TARGET, 4, 6
+	call DrainOrbsSmallFast
+	delay 9
+	call HealingEffectFast
+	waitforvisualfinish
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 0, 4, 0, RGB(13, 31, 12)
+	waitforvisualfinish
+	clearmonbg ANIM_DEF_PARTNER
+	blendoff
+	stopsound
+	end
+
+@ It gets dark faster, and the healing starts while the wish still twinkles.
+General_WishHeal_Fast::
+	loadspritegfx ANIM_TAG_BLUE_STAR
+	loadspritegfx ANIM_TAG_SPARKLE_2
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 0, 0, 10, RGB_BLACK
+	waitforvisualfinish
+	playsewithpan SE_M_MEGA_KICK_FAST, SOUND_PAN_ATTACKER
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, -15, 0, 0, 0, 32, 42
+	delay 6
+	createsprite gGrantingStarsSpriteTemplate, ANIM_ATTACKER, 2, 12, -5, 0, 0, 32, 42
+	delay 36
+	call HealingEffectFast
+	waitforvisualfinish
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 2, F_PAL_BG, 0, 10, 0, RGB_BLACK
+	waitforvisualfinish
+	stopsound
+	end
+
+@ Blurs and clears faster, as in Transform.
+General_CastformChange_Fast::
+	createvisualtask AnimTask_IsMonInvisible, 2
+	jumpreteq TRUE, CastformChangeSkipAnim
+	monbg ANIM_ATTACKER
+	playsewithpan SE_M_TELEPORT_FAST, SOUND_PAN_ATTACKER
+	waitplaysewithpan SE_M_MINIMIZE_FAST, SOUND_PAN_ATTACKER, 32
+	createvisualtask AnimTask_TransformMon, 2, 1
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	end
+
+General_SilphScoped_Fast::
+	monbg ANIM_ATTACKER
+	playsewithpan SE_M_TELEPORT_FAST, SOUND_PAN_ATTACKER
+	waitplaysewithpan SE_M_MINIMIZE_FAST, SOUND_PAN_ATTACKER, 32
+	createvisualtask AnimTask_TransformMon, 2, 255
+	waitforvisualfinish
+	clearmonbg ANIM_ATTACKER
+	end
+
+@ Turns pale and recovers faster, and sweats a moment sooner.
+General_MonScared_Fast::
+	createvisualtask AnimTask_SafariOrGhost_DecideAnimSides, 2, 1
+	waitforvisualfinish
+	loadspritegfx ANIM_TAG_SWEAT_BEAD
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, 0, 0, 10, RGB(0, 23, 25)
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 2, 0, 8, 1
+	delay 14
+	createsprite gSprayWaterDropletSpriteTemplate, ANIM_TARGET, 5, 0, 1
+	playsewithpan SE_M_SKETCH, SOUND_PAN_TARGET
+	createsprite gSprayWaterDropletSpriteTemplate, ANIM_TARGET, 5, 1, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 5, 1
+	createvisualtask AnimTask_StretchTargetUp, 3
+	waitforvisualfinish
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, 0, 10, 0, RGB(0, 23, 25)
+	waitforvisualfinish
+	end
+
+@ The face appears and flickers in less time (see AnimTask_GhostGetOut), and the
+@ background clears while the Pokemon calms down. That blend has to be this task: a
+@ gSimplePaletteBlend and the background can't fade at the same time.
+General_GhostGetOut_Fast::
+	createvisualtask AnimTask_SafariOrGhost_DecideAnimSides, 2, 1
+	waitforvisualfinish
+	fadetobg BG_GHOST
+	waitbgfadeout
+	monbg_static ANIM_ATTACKER
+	createvisualtask AnimTask_GhostGetOut, 2
+	waitbgfadein
+	loopsewithpan SE_M_PSYBEAM, SOUND_PAN_TARGET, 20, 3
+	waitforvisualfinish
+	clearmonbg_static ANIM_ATTACKER
+	delay 1
+	loadspritegfx ANIM_TAG_SWEAT_BEAD
+	createsprite gSimplePaletteBlendSpriteTemplate, ANIM_ATTACKER, 0, F_PAL_TARGET, -1, 0, 6, RGB(21, 22, 26)
+	createsprite gSprayWaterDropletSpriteTemplate, ANIM_TARGET, 5, 0, 1
+	createsprite gSprayWaterDropletSpriteTemplate, ANIM_TARGET, 5, 1, 1
+	createvisualtask AnimTask_ShakeMon2, 2, ANIM_TARGET, 4, 0, 5, 1
+	createvisualtask AnimTask_StretchTargetUp, 3
+	waitforvisualfinish
+	createvisualtask AnimTask_BlendBattleAnimPal, 10, F_PAL_TARGET, 0, 6, 0, RGB(21, 22, 26)
+	restorebg
+	waitbgfadein
+	waitforvisualfinish
+	end
+
+@ The Safari Zone. The throw is untouched: only what comes after it is shorter. The rock
+@ has no fast version, as it would save only 3 frames.
+General_BaitThrow_Fast::
+	createvisualtask AnimTask_SafariOrGhost_DecideAnimSides, 2, 0
+	createvisualtask AnimTask_LoadBaitGfx, 2
+	delay 0
+	waitplaysewithpan SE_M_JUMP_KICK, SOUND_PAN_ATTACKER, 22
+	createsprite gSafariBaitSpriteTemplate, ANIM_TARGET, 3, -18, 12, 0, 32
+	delay 50
+	loopsewithpan SE_M_TAIL_WHIP, SOUND_PAN_TARGET, 13, 2
+	createvisualtask AnimTask_SwayMon, 5, 1, 8, 2304, 2, ANIM_TARGET
+	waitforvisualfinish
+	createvisualtask AnimTask_FreeBaitGfx, 2
+	waitforvisualfinish
+	stopsound
+	end
+
+General_SafariReaction_Fast::
+	createvisualtask AnimTask_SafariGetReaction, 2
+	waitforvisualfinish
+	jumpreteq B_MSG_MON_WATCHING, SafariReactionWatchingFast
+	jumpreteq B_MSG_MON_ANGRY, SafariReactionAngryFast
+	jumpreteq B_MSG_MON_EATING, SafariReactionEatingFast
+	end
+
+SafariReactionWatchingFast:
+	playsewithpan SE_M_TAKE_DOWN_FAST, SOUND_PAN_TARGET
+	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 12, 128, 0, 2
+	waitforvisualfinish
+	playsewithpan SE_M_TAKE_DOWN_FAST, SOUND_PAN_TARGET
+	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 12, -128, 0, 2
+	waitforvisualfinish
+	delay 1
+	stopsound
+	end
+
+SafariReactionAngryFast:
+	loadspritegfx ANIM_TAG_ANGER
+	createsprite gAngerMarkSpriteTemplate, ANIM_TARGET, 2, 1, 20, -20
+	playsewithpan SE_M_SWAGGER2, SOUND_PAN_TARGET
+	waitforvisualfinish
+	delay 2
+	createsprite gAngerMarkSpriteTemplate, ANIM_TARGET, 2, 1, -20, -20
+	playsewithpan SE_M_SWAGGER2, SOUND_PAN_TARGET
+	end
+
+SafariReactionEatingFast:
+	playsewithpan SE_M_TAKE_DOWN_FAST, SOUND_PAN_TARGET
+	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 8, 136, 0, 2
+	waitforvisualfinish
+	playsewithpan SE_M_TAKE_DOWN_FAST, SOUND_PAN_TARGET
+	createvisualtask AnimTask_RotateMonToSideAndRestore, 2, 8, 136, 0, 2
+	waitforvisualfinish
+	delay 6
+	stopsound
+	end
+
+@ Two sways instead of four, and it dashes across the screen half as fast again.
+General_SnatchMove_Fast::
+	loadspritegfx ANIM_TAG_ITEM_BAG
+	createvisualtask AnimTask_SetAnimAttackerAndTargetForEffectTgt, 2
+	call SnatchMoveTrySwapFromSubstitute
+	delay 1
+	createvisualtask AnimTask_SwayMon, 2, 0, 5, 5120, 2, ANIM_TARGET
+	waitforvisualfinish
+	createvisualtask AnimTask_IsTargetSameSide, 2
+	jumpretfalse SnatchOpposingMonMove
+	goto SnatchPartnerMonMove

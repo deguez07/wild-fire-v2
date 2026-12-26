@@ -1304,7 +1304,7 @@ static void AnimTask_GhostGetOut_Step1(u8 taskId)
         break;
     case 1:
         ++task->data[1];
-        if (task->data[1] & 1)
+        if ((task->data[1] & 1) && !IsFastBattleAnim())
             return;
         BlendPalette(task->data[6], 0x10, task->data[2], RGB(0, 23, 25));
         BlendPalette(task->data[7], 0x10, task->data[2], RGB(0, 23, 25));
@@ -1340,7 +1340,7 @@ static void AnimTask_GhostGetOut_Step1(u8 taskId)
         break;
     case 4:
         ++task->data[1];
-        if (task->data[1] & 1)
+        if ((task->data[1] & 1) && !IsFastBattleAnim())
             return;
         ++task->data[2];
         --task->data[3];
@@ -1386,15 +1386,17 @@ static void AnimTask_GhostGetOut_Step1(u8 taskId)
 static void AnimTask_GhostGetOut_Step2(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
+    s16 sineIndex;
 
     ++task->data[1];
+    sineIndex = IsFastBattleAnim() ? task->data[1] * 8 / 5 : task->data[1]; // 80 frames instead of 128
     task->data[8] = task->data[1] & 1;
     if (!task->data[8])
-        task->data[2] = gSineTable[task->data[1]] / 18;
+        task->data[2] = gSineTable[sineIndex] / 18;
     if (task->data[8] == 1)
-        task->data[3] = 16 - gSineTable[task->data[1]] / 18;
+        task->data[3] = 16 - gSineTable[sineIndex] / 18;
     SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(task->data[2], task->data[3]));
-    if (task->data[1] == 128)
+    if (sineIndex == 128)
     {
         task->data[15] = 0;
         task->func = AnimTask_GhostGetOut_Step3;

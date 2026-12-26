@@ -1010,6 +1010,8 @@ SECTIONS {
         sound/songs/midi/se_m_swords_dance_fast.o(.rodata);
         sound/songs/midi/se_m_baton_pass_fast.o(.rodata);
         sound/songs/midi/se_m_fire_punch_fast.o(.rodata);
+        sound/songs/midi/se_m_stat_decrease_fast.o(.rodata);
+        sound/songs/midi/se_m_take_down_fast.o(.rodata);
     } > ROM =0
 
     lib_rodata :

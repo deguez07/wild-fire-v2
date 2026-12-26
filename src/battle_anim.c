@@ -208,6 +208,8 @@ static const u8 *GetFastAnimScript(const u8 *const animsTable[], u16 tableId)
         return sBattleAnims_StatusFast[tableId];
     if (animsTable == gBattleAnims_General)
         return sBattleAnims_GeneralFast[tableId];
+    if (animsTable == gBattleAnims_Special)
+        return sBattleAnims_SpecialFast[tableId];
     return NULL;
 }
 

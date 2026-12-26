@@ -704,11 +704,66 @@ static const u8 *const sBattleAnims_StatusFast[9] =
     [B_ANIM_STATUS_NIGHTMARE]   = Status_Nightmare_Fast,
 };
 
+extern const u8 General_CastformChange_Fast[];
+extern const u8 General_StatsChange_Fast[];
+extern const u8 General_SubstituteFade_Fast[];
+extern const u8 General_BaitThrow_Fast[];
+extern const u8 General_ItemKnockoff_Fast[];
 extern const u8 General_TurnTrap_Fast[];
+extern const u8 General_HeldItemEffect_Fast[];
+extern const u8 General_SmokeballEscape_Fast[];
+extern const u8 General_FocusBand_Fast[];
+extern const u8 General_Rain_Fast[];
+extern const u8 General_Sun_Fast[];
+extern const u8 General_Sandstorm_Fast[];
+extern const u8 General_Hail_Fast[];
 extern const u8 General_LeechSeedDrain_Fast[];
+extern const u8 General_ItemSteal_Fast[];
+extern const u8 General_SnatchMove_Fast[];
+extern const u8 General_FutureSightHit_Fast[];
+extern const u8 General_DoomDesireHit_Fast[];
+extern const u8 General_FocusPunchSetUp_Fast[];
+extern const u8 General_IngrainHeal_Fast[];
+extern const u8 General_WishHeal_Fast[];
+extern const u8 General_MonScared_Fast[];
+extern const u8 General_GhostGetOut_Fast[];
+extern const u8 General_SilphScoped_Fast[];
+extern const u8 General_SafariReaction_Fast[];
 
 static const u8 *const sBattleAnims_GeneralFast[28] =
 {
-    [B_ANIM_TURN_TRAP]        = General_TurnTrap_Fast,
-    [B_ANIM_LEECH_SEED_DRAIN] = General_LeechSeedDrain_Fast,
+    [B_ANIM_CASTFORM_CHANGE]     = General_CastformChange_Fast,
+    [B_ANIM_STATS_CHANGE]        = General_StatsChange_Fast,
+    [B_ANIM_SUBSTITUTE_FADE]     = General_SubstituteFade_Fast,
+    [B_ANIM_BAIT_THROW]          = General_BaitThrow_Fast,
+    [B_ANIM_ITEM_KNOCKOFF]       = General_ItemKnockoff_Fast,
+    [B_ANIM_TURN_TRAP]           = General_TurnTrap_Fast,
+    [B_ANIM_HELD_ITEM_EFFECT]    = General_HeldItemEffect_Fast,
+    [B_ANIM_SMOKEBALL_ESCAPE]    = General_SmokeballEscape_Fast,
+    [B_ANIM_FOCUS_BAND]          = General_FocusBand_Fast,
+    [B_ANIM_RAIN_CONTINUES]      = General_Rain_Fast,
+    [B_ANIM_SUN_CONTINUES]       = General_Sun_Fast,
+    [B_ANIM_SANDSTORM_CONTINUES] = General_Sandstorm_Fast,
+    [B_ANIM_HAIL_CONTINUES]      = General_Hail_Fast,
+    [B_ANIM_LEECH_SEED_DRAIN]    = General_LeechSeedDrain_Fast,
+    [B_ANIM_ITEM_STEAL]          = General_ItemSteal_Fast,
+    [B_ANIM_SNATCH_MOVE]         = General_SnatchMove_Fast,
+    [B_ANIM_FUTURE_SIGHT_HIT]    = General_FutureSightHit_Fast,
+    [B_ANIM_DOOM_DESIRE_HIT]     = General_DoomDesireHit_Fast,
+    [B_ANIM_FOCUS_PUNCH_SETUP]   = General_FocusPunchSetUp_Fast,
+    [B_ANIM_INGRAIN_HEAL]        = General_IngrainHeal_Fast,
+    [B_ANIM_WISH_HEAL]           = General_WishHeal_Fast,
+    [B_ANIM_MON_SCARED]          = General_MonScared_Fast,
+    [B_ANIM_GHOST_GET_OUT]       = General_GhostGetOut_Fast,
+    [B_ANIM_SILPH_SCOPED]        = General_SilphScoped_Fast,
+    [B_ANIM_SAFARI_REACTION]     = General_SafariReaction_Fast,
+};
+
+extern const u8 Special_SubstituteToMon_Fast[];
+extern const u8 Special_MonToSubstitute_Fast[];
+
+static const u8 *const sBattleAnims_SpecialFast[7] =
+{
+    [B_ANIM_SUBSTITUTE_TO_MON] = Special_SubstituteToMon_Fast,
+    [B_ANIM_MON_TO_SUBSTITUTE] = Special_MonToSubstitute_Fast,
 };

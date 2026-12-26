@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "battle_anim.h"
 #include "battle_interface.h"
 #include "battle_message.h"
@@ -1852,12 +1853,19 @@ s32 MoveBattleBar(u8 battlerId, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 
     if (whichBar == HEALTH_BAR)
     {
+        u16 increment = 1;
+
+        // At FAST, a full bar takes a second at most to empty, however much HP it stands
+        // for. Below 64 HP it does so at any speed.
+        if (IsGameSpeedFast())
+            increment += gBattleSpritesDataPtr->battleBars[battlerId].maxValue / 64;
+
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battlerId].maxValue,
                                           gBattleSpritesDataPtr->battleBars[battlerId].oldValue,
                                           gBattleSpritesDataPtr->battleBars[battlerId].receivedValue,
                                           &gBattleSpritesDataPtr->battleBars[battlerId].currValue,
                                           B_HEALTHBAR_NUM_TILES,
-                                          1);
+                                          increment);
     }
     else // exp bar
     {
@@ -1869,6 +1877,8 @@ s32 MoveBattleBar(u8 battlerId, u8 healthboxSpriteId, u8 whichBar, u8 unused)
         if (increment == 0)
             increment = 1;
         increment = abs(gBattleSpritesDataPtr->battleBars[battlerId].receivedValue / increment);
+        if (IsGameSpeedFast())
+            increment *= 2;
 
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battlerId].maxValue,
                                           gBattleSpritesDataPtr->battleBars[battlerId].oldValue,

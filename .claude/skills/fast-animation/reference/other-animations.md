@@ -26,58 +26,17 @@ grep -n "GetFastAnimScript\|IsGameSpeedFast" src/*.c include/*.h
 Their fast versions go into `data/battle_anim_scripts_fast.inc` as `Status_Burn_Fast::` and
 so on, and `register_fast.py` lists them. Their effects can use `IsFastBattleAnim()`.
 
-The first time, `src/battle_anim.c` has to look in the new table. Replace
-`ShouldUseFastMoveAnim` with this, keeping its comment, and only the tables that exist:
-
-```c
-static const u8 *GetFastAnimScript(const u8 *const animsTable[], u16 tableId)
-{
-    if (gSaveBlock2Ptr->optionsTextSpeed != OPTIONS_TEXT_SPEED_FAST)
-        return NULL;
-    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE))
-        return NULL;
-    if (animsTable == gBattleAnims_Moves)
-        return sBattleAnims_MovesFast[tableId];
-    if (animsTable == gBattleAnims_StatusConditions)
-        return sBattleAnims_StatusFast[tableId];
-    if (animsTable == gBattleAnims_General)
-        return sBattleAnims_GeneralFast[tableId];
-    return NULL;
-}
-```
-
-`DoMoveAnim` then only calls `LaunchBattleAnimation(gBattleAnims_Moves, move, TRUE)`, and in
-`LaunchBattleAnimation`:
-
-```c
-    sBattleAnimScriptPtr = GetFastAnimScript(animsTable, tableId);
-    sIsFastAnim = (sBattleAnimScriptPtr != NULL);
-    if (!sIsFastAnim)
-        sBattleAnimScriptPtr = animsTable[tableId];
-```
-
-The next kind only needs its own two lines. `register_fast.py` says when they're missing.
+`GetFastAnimScript` in `src/battle_anim.c` picks them, and knows all four tables.
 
 `General_StatsChange`, `Special_BallThrow` and a few others are one task in C that does all
 the work. A fast script that only calls it is still needed, to turn `IsFastBattleAnim()` on.
 
 ## C code: everything else
 
-The first time, add this to `src/new_menu_helpers.c`, after `GetTextSpeedSetting` (it needs
-`#include "battle.h"`), and declare it in `include/new_menu_helpers.h`:
+`IsGameSpeedFast()`, from `new_menu_helpers.h`, is true at FAST, except in link battles and on
+the Teachy TV. The HP and EXP bars and the hit flash use it.
 
-```c
-// GAME SPEED: FAST. For anything that has a shorter version besides the battle
-// animation scripts, which use IsFastBattleAnim.
-bool8 IsGameSpeedFast(void)
-{
-    if (gMain.inBattle && (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE)))
-        return FALSE;
-    return gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_FAST;
-}
-```
-
-Then shorten in place, keeping the original's numbers:
+Shorten in place, keeping the original's numbers:
 
 ```c
 FadeScreen(FADE_TO_BLACK, IsGameSpeedFast() ? -2 : 0);
@@ -149,6 +108,11 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
   and the Pokémon and trainers (`SpriteCB_MoveWildMonToRight` in `battle_main.c`,
   `SpriteCB_TrainerSlideIn` in `battle_gfx_sfx_util.c`) slide at the same speed from different
   files. Change them together, and all three kinds of slide.
+- **One screen fade at a time.** `gSimplePaletteBlendSpriteTemplate` and a background that fades
+  in or out (`fadetobg`, `restorebg`) share one fade, so a blend started during the other never
+  happens. The Pokémon stays tinted. To overlap them, use `AnimTask_BlendBattleAnimPal`.
+- **Tables hold animations nobody plays.** Look for the constant (`B_ANIM_...`) in
+  `data/battle_scripts_*.s` and `src` before working on one.
 - **Exact ends.** `if (sprite->x2 == 0)` never comes true if the step jumps over it.
 - **Waiting for music.** Map changes wait for it to fade out (`BGMusicStopped`), so a shorter
   fade alone changes nothing.

@@ -390,6 +390,8 @@
 #define SE_M_SWORDS_DANCE_FAST    380
 #define SE_M_BATON_PASS_FAST      381
 #define SE_M_FIRE_PUNCH_FAST      382
+#define SE_M_STAT_DECREASE_FAST   383
+#define SE_M_TAKE_DOWN_FAST       384
 
 #define MUS_NONE                    0xFFFF
 

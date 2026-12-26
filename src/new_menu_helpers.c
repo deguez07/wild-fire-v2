@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle.h"
 #include "help_message.h"
 #include "menu.h"
 #include "menu_helpers.h"
@@ -661,6 +662,15 @@ u8 GetTextSpeedSetting(void)
     if (gSaveBlock2Ptr->optionsTextSpeed > OPTIONS_TEXT_SPEED_FAST)
         gSaveBlock2Ptr->optionsTextSpeed = OPTIONS_TEXT_SPEED_MID;
     return sTextSpeedFrameDelays[gSaveBlock2Ptr->optionsTextSpeed];
+}
+
+// GAME SPEED: FAST. For anything that has a shorter version besides the battle
+// animation scripts, which use IsFastBattleAnim.
+bool8 IsGameSpeedFast(void)
+{
+    if (gMain.inBattle && (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE)))
+        return FALSE;
+    return gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_FAST;
 }
 
 u8 CreateStartMenuWindow(u8 height)

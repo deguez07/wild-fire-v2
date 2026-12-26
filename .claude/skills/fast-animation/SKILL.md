@@ -43,7 +43,7 @@ whole list at the end.
 | Kind | Where it lives | How FAST gets there |
 |---|---|---|
 | **Moves** | Script `Move_X` in `data/battle_anim_scripts.s`, effects in `src/battle_anim_*.c` | `Move_X_Fast` in `data/battle_anim_scripts_fast.inc`, and `IsFastBattleAnim()` in the effects |
-| **Status, battle effects, some switching** | Scripts `Status_X`, `General_X`, `Special_X` in the same file | The same, but the first one needs a small addition to `src/battle_anim.c` |
+| **Status, battle effects, some switching** | Scripts `Status_X`, `General_X`, `Special_X` in the same file | The same |
 | **Everything else**: menus, battle starts and endings, balls, maps, field, scenes | C code | A check of GAME SPEED in that code |
 
 For the second and third kind **read [reference/other-animations.md](reference/other-animations.md)
@@ -190,6 +190,8 @@ Don't "finish" these unless the user asks for them by name.
 - Quick hits: Headbutt, Bone Club, Cut, Fury Cutter, Vice Grip, Bite, Clamp, Low Kick,
   Vine Whip, Scratch, Quick Attack.
 - Status conditions that are just as quick: Burn, Paralysis, and being trapped in Clamp.
+- Battle effects: the level-up flash (0.3 s) and throwing a rock in the Safari Zone (only 3
+  frames to save).
 - Parts of moves that have a fast version: Fly going up, Dig coming up, Dive's attack,
   Bide's first turn, Frustration above 100 friendship, Return below 92.
 

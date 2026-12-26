@@ -5141,12 +5141,13 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
     u8 subpriority;
     bool8 isBackPic;
     s16 x;
+    s16 speed = IsFastBattleAnim() ? 0xC00 : 0x800;
 
     switch (gTasks[taskId].data[0])
     {
     case 0:
         spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
-        gTasks[taskId].data[1] += 0x800;
+        gTasks[taskId].data[1] += speed;
         if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
             gSprites[spriteId].x2 += (gTasks[taskId].data[1] >> 8);
         else
@@ -5201,7 +5202,7 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
         }
     case 2:
         spriteId2 = gTasks[taskId].data[15];
-        gTasks[taskId].data[1] += 0x800;
+        gTasks[taskId].data[1] += speed;
         if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
             gSprites[spriteId2].x2 -= (gTasks[taskId].data[1] >> 8);
         else
@@ -5247,7 +5248,7 @@ void AnimTask_SnatchOpposingMonMove(u8 taskId)
         break;
     case 4:
         spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
-        gTasks[taskId].data[1] += 0x800;
+        gTasks[taskId].data[1] += speed;
         if (GetBattlerSide(gBattleAnimAttacker) == B_SIDE_PLAYER)
         {
             gSprites[spriteId].x2 += (gTasks[taskId].data[1] >> 8);

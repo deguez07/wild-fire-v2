@@ -81,48 +81,49 @@ for word, one in [("rises", "PLUS"), ("falls", "MINUS")]:
     group = "Stats rise" if one == "PLUS" else "Stats fall"
     for number, stat in enumerate(STATS):
         battle("effects", group, f"{stat[0].upper() + stat[1:]} {word}", "B_General",
-               f"B_ANIM_STATS_CHANGE | ((STAT_ANIM_{one}1 + {number}) << 8)")
-    battle("effects", group, f"Attack sharply {word}", "B_General", f"B_ANIM_STATS_CHANGE | (STAT_ANIM_{one}2 << 8)")
-    battle("effects", group, f"Several stats {word[:-1]}", "B_General", f"B_ANIM_STATS_CHANGE | (STAT_ANIM_MULTIPLE_{one}1 << 8)")
+               f"B_ANIM_STATS_CHANGE | ((STAT_ANIM_{one}1 + {number}) << 8)", fast=True)
+    battle("effects", group, f"Attack sharply {word}", "B_General", f"B_ANIM_STATS_CHANGE | (STAT_ANIM_{one}2 << 8)", fast=True)
+    battle("effects", group, f"Several stats {word[:-1]}", "B_General", f"B_ANIM_STATS_CHANGE | (STAT_ANIM_MULTIPLE_{one}1 << 8)", fast=True)
 
 for name, anim in [("Rain continues", "RAIN"), ("Sunlight continues", "SUN"), ("Sandstorm continues", "SANDSTORM"),
                    ("Hail continues", "HAIL")]:
-    battle("effects", "Weather, each turn", name, "B_General", f"B_ANIM_{anim}_CONTINUES", sides=False)
+    battle("effects", "Weather, each turn", name, "B_General", f"B_ANIM_{anim}_CONTINUES", sides=False, fast=True)
 
-battle("effects", "HP, EXP and hits", "Hit flash", "B_Hit")
-battle("effects", "HP, EXP and hits", "HP bar drains", "B_HpDrain")
-battle("effects", "HP, EXP and hits", "HP bar refills", "B_HpHeal", ready="B_HpHealSetup")
-battle("effects", "HP, EXP and hits", "EXP bar fills", "B_Exp", sides=False)
+battle("effects", "HP, EXP and hits", "Hit flash", "B_Hit", fast=True)
+battle("effects", "HP, EXP and hits", "HP bar drains", "B_HpDrain", fast=True)
+battle("effects", "HP, EXP and hits", "HP bar refills", "B_HpHeal", ready="B_HpHealSetup", fast=True)
+battle("effects", "HP, EXP and hits", "EXP bar fills", "B_Exp", sides=False, fast=True)
 battle("effects", "HP, EXP and hits", "Level-up flash", "B_LevelUp", sides=False, done="Done_Special")
-battle("effects", "HP, EXP and hits", "Hit by its own confusion", "B_General", "B_ANIM_MON_HIT")
+battle("effects", "HP, EXP and hits", "Small hit", "B_General", "B_ANIM_MON_HIT", tag="Unused")
 
-battle("effects", "Substitute", "Substitute appears", "B_General", "B_ANIM_SUBSTITUTE_APPEAR")
-battle("effects", "Substitute", "Substitute fades", "B_General", "B_ANIM_SUBSTITUTE_FADE", ready="B_SubstituteSetup")
-battle("effects", "Substitute", "Swap to the Pokémon", "B_Special", "B_ANIM_SUBSTITUTE_TO_MON", ready="B_SubstituteSetup", done="Done_Special")
-battle("effects", "Substitute", "Swap to the substitute", "B_Special", "B_ANIM_MON_TO_SUBSTITUTE", ready="B_SubstituteBehindSetup", done="Done_Special")
+battle("effects", "Substitute", "Substitute appears", "B_General", "B_ANIM_SUBSTITUTE_APPEAR", tag="Unused")
+battle("effects", "Substitute", "Substitute fades", "B_General", "B_ANIM_SUBSTITUTE_FADE", ready="B_SubstituteSetup", fast=True)
+battle("effects", "Substitute", "Swap to the Pokémon", "B_Special", "B_ANIM_SUBSTITUTE_TO_MON", ready="B_SubstituteSetup", done="Done_Special", fast=True)
+battle("effects", "Substitute", "Swap to the substitute", "B_Special", "B_ANIM_MON_TO_SUBSTITUTE", ready="B_SubstituteBehindSetup", done="Done_Special", fast=True)
 
 for name, anim in [("Held item restores HP", "HELD_ITEM_EFFECT"), ("Focus Band holds on", "FOCUS_BAND"),
                    ("Smoke Ball escape", "SMOKEBALL_ESCAPE"), ("Item knocked off", "ITEM_KNOCKOFF"),
                    ("Item stolen", "ITEM_STEAL")]:
-    battle("effects", "Items", name, "B_General", f"B_ANIM_{anim}")
+    battle("effects", "Items", name, "B_General", f"B_ANIM_{anim}", fast=True)
 
 for name, anim in [("Future Sight hits", "FUTURE_SIGHT_HIT"), ("Doom Desire hits", "DOOM_DESIRE_HIT"),
                    ("Focus Punch gets ready", "FOCUS_PUNCH_SETUP"), ("Ingrain heals", "INGRAIN_HEAL"),
-                   ("Wish comes true", "WISH_HEAL"), ("Snatch takes a move", "SNATCH_MOVE")]:
-    battle("effects", "Delayed and follow-up", name, "B_General", f"B_ANIM_{anim}")
+                   ("Wish comes true", "WISH_HEAL")]:
+    battle("effects", "Delayed and follow-up", name, "B_General", f"B_ANIM_{anim}", fast=True)
+battle("effects", "Delayed and follow-up", "Snatch takes a move", "B_Snatch", fast=True)
 
 for name, form in [("Sunny form", 1), ("Rainy form", 2), ("Snowy form", 3)]:
     battle("effects", "Castform", name, "B_General", f"B_ANIM_CASTFORM_CHANGE | ({form} << 8)",
-           player="SPECIES_CASTFORM", foe="SPECIES_CASTFORM")
+           player="SPECIES_CASTFORM", foe="SPECIES_CASTFORM", fast=True)
 
 for name, anim in [("Throw bait", "BAIT_THROW"), ("Throw a rock", "ROCK_THROW")]:
-    battle("effects", "Safari Zone", name, "B_General", f"B_ANIM_{anim}", sides=False, type="BATTLE_TYPE_SAFARI", foe="SPECIES_CHANSEY")
+    battle("effects", "Safari Zone", name, "B_General", f"B_ANIM_{anim}", sides=False, type="BATTLE_TYPE_SAFARI", foe="SPECIES_CHANSEY", fast=anim != "ROCK_THROW")
 for name, message in [("Pokémon watches carefully", "WATCHING"), ("Pokémon gets angry", "ANGRY"), ("Pokémon eats", "EATING")]:
-    battle("effects", "Safari Zone", name, "B_SafariReaction", f"B_MSG_MON_{message}", sides=False, type="BATTLE_TYPE_SAFARI", foe="SPECIES_CHANSEY")
+    battle("effects", "Safari Zone", name, "B_SafariReaction", f"B_MSG_MON_{message}", sides=False, type="BATTLE_TYPE_SAFARI", foe="SPECIES_CHANSEY", fast=True)
 
-battle("effects", "Ghosts of Pokémon Tower", "Pokémon is too scared to move", "B_General", "B_ANIM_MON_SCARED", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK")
-battle("effects", "Ghosts of Pokémon Tower", "\"Get out… Get out…\"", "B_GeneralFoe", "B_ANIM_GHOST_GET_OUT", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK")
-battle("effects", "Ghosts of Pokémon Tower", "Silph Scope unveils the ghost", "B_GeneralFoe", "B_ANIM_SILPH_SCOPED", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK")
+battle("effects", "Ghosts of Pokémon Tower", "Pokémon is too scared to move", "B_General", "B_ANIM_MON_SCARED", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK", fast=True)
+battle("effects", "Ghosts of Pokémon Tower", "\"Get out… Get out…\"", "B_GeneralFoe", "B_ANIM_GHOST_GET_OUT", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK", fast=True)
+battle("effects", "Ghosts of Pokémon Tower", "Silph Scope unveils the ghost", "B_GeneralFoe", "B_ANIM_SILPH_SCOPED", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK", fast=True)
 
 # --- Poké Balls and switching --------------------------------------------------------
 
@@ -183,9 +184,9 @@ scene("battle-start", FULL, "Double battle", begin="F_TrainerBattle", arg="TRAIN
 scene("battle-start", FULL, "Gym Leader", map="PEWTER_CITY_GYM", at=(6, 6), face="UP", begin="F_TrainerBattle",
       arg="TRAINER_LEADER_BROCK", keys="mash:A", done="Done_BattleMenu")
 scene("battle-start", FULL, "Elite Four", map="POKEMON_LEAGUE_LORELEIS_ROOM", at=(6, 7), face="UP", init="I_League",
-      begin="F_TrainerBattle", arg="TRAINER_ELITE_FOUR_LORELEI", keys="mash:A", done="Done_BattleMenu")
+      begin="F_TrainerBattle", arg="TRAINER_ELITE_FOUR_LORELEI", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Champion", map="POKEMON_LEAGUE_CHAMPIONS_ROOM", at=(6, 9), face="UP", init="I_League",
-      begin="F_TrainerBattle", arg="TRAINER_CHAMPION_FIRST_SQUIRTLE", keys="mash:A", done="Done_BattleMenu")
+      begin="F_TrainerBattle", arg="TRAINER_CHAMPION_FIRST_SQUIRTLE", keys="mash:A", done="Done_BattleMenu", fast=True)
 scene("battle-start", FULL, "Legendary Pokémon", map="CERULEAN_CAVE_B1F", at=(7, 13), face="UP", begin="F_LegendaryBattle",
       arg="SPECIES_MEWTWO", keys="mash:A", done="Done_BattleMenu")
 scene("battle-start", FULL, "Safari Zone", map="SAFARI_ZONE_CENTER", at=(26, 28), face="UP", init="I_Safari", begin="F_WildBattle",
@@ -193,25 +194,25 @@ scene("battle-start", FULL, "Safari Zone", map="SAFARI_ZONE_CENTER", at=(26, 28)
 scene("battle-start", FULL, "Unidentified ghost", map="POKEMON_TOWER_3F", at=(10, 10), init="I_NoScope", begin="F_WildBattle",
       arg="SPECIES_GASTLY | (15 << 16)", keys="mash:A", done="Done_BattleMenu")
 scene("battle-start", FULL, "Ghost unveiled by the Silph Scope", map="POKEMON_TOWER_6F", at=(11, 15), begin="F_MarowakBattle",
-      keys="mash:A", done="Done_BattleMenu")
+      keys="mash:A", done="Done_BattleMenu", fast=True)
 
 # --- Battle end ----------------------------------------------------------------------
 
 live = dict(map="ROUTE1", at=(12, 12), prep="mash:A", prep_done="Done_BattleMenu", done="Done_FieldFree")
 scene("battle-end", "Wild battle", "Run away", ready="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", keys="RIGHT wait:4 DOWN wait:4 mash:A", **live)
-scene("battle-end", "Wild battle", "Win", ready="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", keys="mash:A", **live)
+scene("battle-end", "Wild battle", "Win", ready="F_WildBattle", arg="SPECIES_RATTATA | (5 << 16)", keys="mash:A", fast=True, **live)
 scene("battle-end", "Wild battle", "Win and level up", init="I_AlmostLevel", ready="F_WildBattle", arg="SPECIES_CHANSEY | (40 << 16)",
-      keys="mash:A", **live)
+      keys="mash:A", fast=True, **live)
 scene("battle-end", "Wild battle", "Catch a new Pokémon", ready="F_WildBattle", arg="SPECIES_PIDGEY | (5 << 16)", init="I_MasterBall",
-      keys="RIGHT wait:4 A wait:60 still RIGHT still RIGHT still A still A mash:B", note="With the Pokédex entry and the nickname question", **live)
+      keys="RIGHT wait:4 A wait:60 still RIGHT still RIGHT still A still A mash:B", note="With the Pokédex entry and the nickname question", fast=True, **live)
 scene("battle-end", "Wild battle", "Pokémon flees", begin="B_FoeFlees", ready="F_WildBattle", arg="SPECIES_ABRA | (5 << 16)", keys="mash:A", **live)
-scene("battle-end", "Trainer battle", "Win", ready="F_TrainerBattle", arg="TRAINER_YOUNGSTER_BEN", begin="B_LastFoe", keys="mash:A", **live)
+scene("battle-end", "Trainer battle", "Win", ready="F_TrainerBattle", arg="TRAINER_YOUNGSTER_BEN", begin="B_LastFoe", keys="mash:A", fast=True, **live)
 scene("battle-end", "Trainer battle", "Beat a Gym Leader", map="PEWTER_CITY_GYM", at=(6, 6), face="UP", ready="F_TrainerBattle",
-      arg="TRAINER_LEADER_BROCK", begin="B_LastFoe", keys="mash:A", prep="mash:A", prep_done="Done_BattleMenu", done="Done_FieldFree")
+      arg="TRAINER_LEADER_BROCK", begin="B_LastFoe", keys="mash:A", prep="mash:A", prep_done="Done_BattleMenu", done="Done_FieldFree", fast=True)
 scene("battle-end", "Defeat", "Lose and white out", init="I_LastBreath", ready="F_WildBattle", arg="SPECIES_ELECTRODE | (100 << 16)",
-      keys="mash:A", **live)
+      keys="mash:A", fast=True, **live)
 scene("battle-end", "Evolution", "Win and evolve", init="I_AboutToEvolve", ready="F_WildBattle", arg="SPECIES_CHANSEY | (40 << 16)",
-      keys="mash:A", **live)
+      keys="mash:A", fast=True, **live)
 
 # --- Menus ---------------------------------------------------------------------------
 

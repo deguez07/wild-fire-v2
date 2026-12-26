@@ -1938,29 +1938,33 @@ void AnimTask_SwapMonSpriteToFromSubstitute(u8 taskId)
     u8 spriteId;
     u32 x;
     bool32 done = FALSE;
+    s16 speed = IsFastBattleAnim() ? 0x800 : 0x500;
 
     spriteId = gBattlerSpriteIds[gBattleAnimAttacker];
     switch (gTasks[taskId].data[10])
     {
     case 0:
         gTasks[taskId].data[11] = gBattleAnimArgs[0];
-        gTasks[taskId].data[0] += 0x500;
-        if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
-            gSprites[spriteId].x2 += gTasks[taskId].data[0] >> 8;
-        else
-            gSprites[spriteId].x2 -= gTasks[taskId].data[0] >> 8;
+        do
+        {
+            gTasks[taskId].data[0] += speed;
+            if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
+                gSprites[spriteId].x2 += gTasks[taskId].data[0] >> 8;
+            else
+                gSprites[spriteId].x2 -= gTasks[taskId].data[0] >> 8;
 
-        gTasks[taskId].data[0] &= 0xFF;
-        x = gSprites[spriteId].x + gSprites[spriteId].x2 + 32;
+            gTasks[taskId].data[0] &= 0xFF;
+            x = gSprites[spriteId].x + gSprites[spriteId].x2 + 32;
+        } while (x <= 304 && gBattleAnimArgs[0] == 2); // the substitute has faded already, so its way out can't be seen
         if (x > 304)
             gTasks[taskId].data[10]++;
         break;
     case 1:
-        LoadBattleMonGfxAndAnimate(gBattleAnimAttacker, gTasks[taskId].data[11], spriteId);
+        LoadBattleMonGfxAndAnimate(gBattleAnimAttacker, gTasks[taskId].data[11] != FALSE, spriteId);
         gTasks[taskId].data[10]++;
         break;
     case 2:
-        gTasks[taskId].data[0] += 0x500;
+        gTasks[taskId].data[0] += speed;
         if (GetBattlerSide(gBattleAnimAttacker) != B_SIDE_PLAYER)
             gSprites[spriteId].x2 -= gTasks[taskId].data[0] >> 8;
         else
@@ -2007,7 +2011,7 @@ void AnimTask_SubstituteFadeToInvisible(u8 taskId)
         gTasks[taskId].data[15]++;
         break;
     case 1:
-        if (gTasks[taskId].data[1]++ > 1)
+        if (gTasks[taskId].data[1]++ > (IsFastBattleAnim() ? 0 : 1))
         {
             gTasks[taskId].data[1] = 0;
             gTasks[taskId].data[0]++;

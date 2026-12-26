@@ -463,6 +463,15 @@ static void B_GeneralFoe(s32 arg)
     B_General(arg);
 }
 
+static void B_Snatch(s32 arg)
+{
+    // As snatchsetbattlers does it: the one who snatches is the target.
+    Viewer_SetSide(sSide);
+    gBattlerTarget = sSide;
+    BtlController_EmitBattleAnimation(BUFFER_A, B_ANIM_SNATCH_MOVE, 0);
+    Viewer_Command();
+}
+
 static void B_LeechSeed(s32 arg)
 {
     // The seeded Pokémon plays it, and the argument says who drains whom.
