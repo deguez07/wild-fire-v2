@@ -1325,7 +1325,7 @@ static void SpriteCB_ItemIcon_SwapToMon(struct Sprite *sprite)
 
 static void SpriteCB_ItemIcon_HideParty(struct Sprite *sprite)
 {
-    sprite->y -= 8;
+    sprite->y -= IsGameSpeedFast() ? 16 : 8; // with the party's panel
     if (sprite->y + sprite->y2 < -16)
     {
         sprite->callback = SpriteCallbackDummy;

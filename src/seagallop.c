@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "scanline_effect.h"
 #include "trainer_pokemon_sprites.h"
 #include "text_window.h"
@@ -270,11 +271,11 @@ static void ScrollBG(void)
 {
     if (GetDirectionOfTravel() == DIRN_EASTBOUND)
     {
-        ChangeBgX(3, 0x600, 1);
+        ChangeBgX(3, IsFastMapChange() ? 0x1200 : 0x600, 1);
     }
     else
     {
-        ChangeBgX(3, 0x600, 2);
+        ChangeBgX(3, IsFastMapChange() ? 0x1200 : 0x600, 2);
     }
 }
 
@@ -283,7 +284,7 @@ static void Task_Seagallop_1(u8 taskId)
     struct Task *task = &gTasks[taskId];
 
     ScrollBG();
-    if (++task->data[1] == 140)
+    if (++task->data[1] == (IsFastMapChange() ? 36 : 140))
     {
         Overworld_FadeOutMapMusic();
         WarpFadeOutScreen();
@@ -294,7 +295,7 @@ static void Task_Seagallop_1(u8 taskId)
 static void Task_Seagallop_2(u8 taskId)
 {
     ScrollBG();
-    if (BGMusicStopped() && !gPaletteFade.active)
+    if (IsOldMapMusicDone() && !gPaletteFade.active)
     {
         Task_Seagallop_3();
         HelpSystem_Enable();
@@ -394,7 +395,7 @@ static void FreeFerrySpriteResources(void)
 static void CreateFerrySprite(void)
 {
     u8 spriteId = CreateSprite(&sFerrySpriteTemplate, 0, 92, 0);
-    gSprites[spriteId].data[0] = 48;
+    gSprites[spriteId].data[0] = IsFastMapChange() ? 144 : 48;
     if (GetDirectionOfTravel() == DIRN_EASTBOUND)
     {
         StartSpriteAnim(&gSprites[spriteId], 1);

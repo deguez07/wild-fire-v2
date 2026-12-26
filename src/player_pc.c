@@ -330,7 +330,7 @@ static void Task_DepositItem_WaitFadeAndGoToBag(u8 taskId)
 static void Task_PlayerPcDepositItem(u8 taskId)
 {
     gTasks[taskId].func = Task_DepositItem_WaitFadeAndGoToBag;
-    FadeScreen(FADE_TO_BLACK, 0);
+    FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
 }
 
 static void Task_ReturnToItemStorageSubmenu(u8 taskId)
@@ -346,7 +346,7 @@ static void CB2_ReturnFromDepositMenu(void)
     DrawDialogueFrame(0, TRUE);
     taskId = CreateTask(Task_ReturnToItemStorageSubmenu, 0);
     Task_CreateItemStorageSubmenu(taskId, 1);
-    FadeInFromBlack();
+    FadeInFromMenu();
 }
 
 static void Task_PlayerPcWithdrawItem(u8 taskId)
@@ -375,7 +375,7 @@ static void CB2_ReturnFromWithdrawMenu(void)
     DrawDialogueFrame(0, TRUE);
     taskId = CreateTask(Task_ReturnToItemStorageSubmenu, 0);
     Task_CreateItemStorageSubmenu(taskId, 0);
-    FadeInFromBlack();
+    FadeInFromMenu();
 }
 
 static void Task_WithdrawItem_WaitFadeAndGoToItemStorage(u8 taskId)
@@ -393,7 +393,7 @@ static void Task_WithdrawItemBeginFade(u8 taskId)
 {
     gTasks[taskId].func = Task_WithdrawItem_WaitFadeAndGoToItemStorage;
     ItemPc_SetInitializedFlag(FALSE);
-    FadeScreen(FADE_TO_BLACK, 0);
+    FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
 }
 
 static void Task_PlayerPcCancel(u8 taskId)
@@ -555,7 +555,7 @@ static void Task_MailSubmenuHandleInput(u8 taskId)
 
 static void Task_PlayerPcReadMail(u8 taskId)
 {
-    FadeScreen(FADE_TO_BLACK, 0);
+    FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
     gTasks[taskId].func = Task_WaitFadeAndReadSelectedMail;
 }
 
@@ -589,7 +589,7 @@ static void CB2_ReturnToMailbox(void)
         Task_DrawMailboxPcMenu(taskId);
     else
         DestroyTask(taskId);
-    FadeInFromBlack();
+    FadeInFromMenu();
 }
 
 static void CB2_SetCbToReturnToMailbox(void)
@@ -662,7 +662,7 @@ static void Task_PlayerPcGiveMailToMon(u8 taskId)
     }
     else
     {
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_WaitFadeAndGoToPartyMenu;
     }
 }
@@ -704,7 +704,7 @@ static void CB2_ReturnToMailboxPc_UpdateScrollVariables(void)
         Task_DrawMailboxPcMenu(taskId);
     else
         DestroyTask(taskId);
-    FadeInFromBlack();
+    FadeInFromMenu();
 }
 
 void Mailbox_ReturnToMailListAfterDeposit(void)

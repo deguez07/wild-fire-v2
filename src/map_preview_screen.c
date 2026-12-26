@@ -491,7 +491,7 @@ static void Task_RunMapPreviewScreenForest(u8 taskId)
     case 1:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
-            FadeInFromBlack();
+            FadeInFromBlackAfterWarp();
             data[0]++;
         }
         break;
@@ -511,6 +511,13 @@ static void Task_RunMapPreviewScreenForest(u8 taskId)
         }
         break;
     case 4:
+        if (IsFastMapChange())
+        {
+            // Fades out in 6 steps instead of 48.
+            data[9] = data[9] < 13 ? data[9] + 3 : 16;
+            data[8] = data[8] > 3 ? data[8] - 3 : 0;
+            data[1] = 2;
+        }
         switch (data[1])
         {
         case 0:
@@ -583,23 +590,29 @@ u16 MapPreview_GetDuration(u8 mapsec)
     {
         if (!FlagGet(flagId))
         {
-            return 120;
+            return IsFastMapChange() ? 30 : 120;
         }
         else
         {
-            return 40;
+            return IsFastMapChange() ? 0 : 40;
         }
     }
     else {
         if (sHasVisitedMapBefore)
         {
-            return 120;
+            return IsFastMapChange() ? 30 : 120;
         }
         else
         {
-            return 40;
+            return IsFastMapChange() ? 0 : 40;
         }
     }
+}
+
+// At FAST, the picture of a place only shows up on the first visit.
+bool8 MapPreview_IsSkipped(u8 mapsec)
+{
+    return IsFastMapChange() && MapPreview_GetDuration(mapsec) == 0;
 }
 
 void MapPreview_SetFlag(u16 flagId)

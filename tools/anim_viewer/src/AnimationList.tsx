@@ -29,9 +29,9 @@ export function AnimationList({ category, entries, results, side, speed, selecte
   }, [category]);
 
   const fastCount = entries.filter((entry) => entry.fast).length;
-  const unusedCount = entries.filter((entry) => entry.tag).length;
+  const unusedCount = entries.filter((entry) => entry.tag === 'Unused').length;
   const listed = useMemo(
-    () => entries.filter((entry) => !(onlyFast && !entry.fast) && !(hideUnused && entry.tag)),
+    () => entries.filter((entry) => !(onlyFast && !entry.fast) && !(hideUnused && entry.tag === 'Unused')),
     [entries, onlyFast, hideUnused],
   );
   const shown = useMemo(

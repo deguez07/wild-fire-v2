@@ -673,6 +673,31 @@ bool8 IsGameSpeedFast(void)
     return gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_FAST;
 }
 
+// At FAST, all menus fade in and out in 9 frames instead of 17, as the party menu always does.
+s8 GetMenuFadeDelay(void)
+{
+    return IsGameSpeedFast() ? -2 : 0;
+}
+
+// How many of its steps a menu takes per frame while it loads. A step that has to wait, for
+// a copy to video memory for instance, still does: it just doesn't move on to the next one.
+u8 GetMenuLoadSteps(void)
+{
+    return IsGameSpeedFast() && !MenuHelpers_IsLinkActive() ? 8 : 1;
+}
+
+// FAST has shorter warps, doors, stairs... Two linked games keep the original ones.
+bool8 IsFastMapChange(void)
+{
+    return IsGameSpeedFast() && !MenuHelpers_IsLinkActive();
+}
+
+// At FAST, the screen goes black (or white) in 5 frames instead of 17 between two maps.
+s8 GetWarpFadeDelay(void)
+{
+    return IsFastMapChange() ? -6 : 0;
+}
+
 u8 CreateStartMenuWindow(u8 height)
 {
     if (sStartMenuWindowId == 0xFF)

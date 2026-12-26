@@ -345,9 +345,21 @@ static void DrawStartMenuInOneGo(void)
         ;
 }
 
+static bool8 DrawStartMenuSteps(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0)
+    {
+        if (DoDrawStartMenu() == TRUE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void task50_startmenu(u8 taskId)
 {
-    if (DoDrawStartMenu() == TRUE)
+    if (DrawStartMenuSteps() == TRUE)
         SwitchTaskToFollowupFunc(taskId);
 }
 
@@ -362,7 +374,7 @@ static void OpenStartMenuWithFollowupFunc(TaskFunc func)
 
 static bool8 FieldCB2_DrawStartMenu(void)
 {
-    if (!DoDrawStartMenu())
+    if (!DrawStartMenuSteps())
         return FALSE;
     FadeTransition_FadeInOnReturnToStartMenu();
     return TRUE;
@@ -451,7 +463,7 @@ static void StartMenu_FadeScreenIfLeavingOverworld(void)
      && sStartMenuCallback != StartMenuSafariZoneRetireCallback)
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
     }
 }
 
@@ -665,7 +677,7 @@ static void CloseSaveStatsWindow_(void)
 
 static void SetSaveDialogDelayTo60Frames(void)
 {
-    sSaveDialogDelay = 60;
+    sSaveDialogDelay = IsGameSpeedFast() ? 20 : 60;
 }
 
 static bool8 SaveDialog_Wait60FramesOrAButtonHeld(void)

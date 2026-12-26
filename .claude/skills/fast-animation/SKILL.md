@@ -16,7 +16,8 @@ An explicit wish in the request always wins ("50% shorter", "keep the sound",
 
 - **Study each animation and decide for that one.** No blanket speed-up.
 - **Minimal distortion.** It has to still look like itself. Cut parts and skip frames
-  before making motion faster.
+  before making motion faster. **Not in menus:** there the user prefers speed, even if it
+  gets choppy or the movement is dropped completely.
 - **What's cut has to fit the sound.** Make a shorter copy of the sound when the original
   would outlast the picture.
 - **About 50% shorter is welcome on long ones, never a must.** Take what comes off well.
@@ -195,6 +196,10 @@ Don't "finish" these unless the user asks for them by name.
 - Balls and switching: withdrawing (0.5 s), fainting (0.3 s), and a ball that a trainer
   blocks or a ghost dodges (no waiting in them). Sending out when a battle starts, as the
   user wanted battle starts left as they were.
+- Menus: only what is drawn in one go (`INSTANT` in `scenes.py`), and the autosave note, which
+  stays while the save is being written.
+- Map changes: nothing. While two games are linked they stay normal, and so does the screen
+  fading in after a battle, which belongs to the battle endings.
 - Parts of moves that have a fast version: Fly going up, Dig coming up, Dive's attack,
   Bide's first turn, Frustration above 100 friendship, Return below 92.
 

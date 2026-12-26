@@ -20,6 +20,7 @@
 #include "field_specials.h"
 #include "event_object_lock.h"
 #include "start_menu.h"
+#include "new_menu_helpers.h"
 #include "constants/songs.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
@@ -57,12 +58,12 @@ void WarpFadeInScreen(void)
     {
     case FALSE:
         palette_bg_faded_fill_black();
-        FadeScreen(FADE_FROM_BLACK, 0);
+        FadeScreen(FADE_FROM_BLACK, GetWarpFadeDelay());
         palette_bg_faded_fill_black();
         break;
     case TRUE:
         palette_bg_faded_fill_white();
-        FadeScreen(FADE_FROM_WHITE, 0);
+        FadeScreen(FADE_FROM_WHITE, GetWarpFadeDelay());
         palette_bg_faded_fill_white();
         break;
     }
@@ -92,20 +93,35 @@ void FadeInFromBlack(void)
     palette_bg_faded_fill_black();
 }
 
+void FadeInFromBlackAfterWarp(void)
+{
+    palette_bg_faded_fill_black();
+    FadeScreen(FADE_FROM_BLACK, GetWarpFadeDelay());
+    palette_bg_faded_fill_black();
+}
+
+// The map comes back from a menu.
+void FadeInFromMenu(void)
+{
+    palette_bg_faded_fill_black();
+    FadeScreen(FADE_FROM_BLACK, GetMenuFadeDelay());
+    palette_bg_faded_fill_black();
+}
+
 void WarpFadeOutScreen(void)
 {
     const struct MapHeader *header = GetDestinationWarpMapHeader();
-    if (header->regionMapSectionId != gMapHeader.regionMapSectionId && MapHasPreviewScreen(header->regionMapSectionId, MPS_TYPE_CAVE))
-        FadeScreen(FADE_TO_BLACK, 0);
+    if (header->regionMapSectionId != gMapHeader.regionMapSectionId && MapHasPreviewScreen(header->regionMapSectionId, MPS_TYPE_CAVE) && !MapPreview_IsSkipped(header->regionMapSectionId))
+        FadeScreen(FADE_TO_BLACK, GetWarpFadeDelay());
     else
     {
         switch (MapTransitionIsEnter(GetCurrentMapType(), header->mapType))
         {
         case FALSE:
-            FadeScreen(FADE_TO_BLACK, 0);
+            FadeScreen(FADE_TO_BLACK, GetWarpFadeDelay());
             break;
         case TRUE:
-            FadeScreen(FADE_TO_WHITE, 0);
+            FadeScreen(FADE_TO_WHITE, GetWarpFadeDelay());
             break;
         }
     }
@@ -285,7 +301,7 @@ static void ExitWarpFadeInScreen(bool8 playerNotMoving)
     if (!playerNotMoving)
         WarpFadeInScreen();
     else
-        FadeInFromBlack();
+        FadeInFromBlackAfterWarp();
 }
 
 void FieldCB_DefaultWarpExit(void)
@@ -335,6 +351,19 @@ static void Task_ExitDoor(u8 taskId)
     case 5:
         SetPlayerVisibility(0);
         FreezeObjectEvents();
+        if (IsFastMapChange())
+        {
+            // The door is already open, and the player walks out while the screen fades in.
+            PlayerGetDestCoords(&task->data[12], &task->data[13]);
+            PlaySE(GetDoorSoundEffect(task->data[12], task->data[13]));
+            FieldSetDoorOpened(task->data[12], task->data[13]);
+            WarpFadeInScreen();
+            SetPlayerVisibility(TRUE);
+            ObjectEventSetHeldMovement(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)], MOVEMENT_ACTION_WALK_FAST_DOWN);
+            task->data[14] = 8; // closes the door 6 frames from now
+            task->data[0] = 8;
+            break;
+        }
         DoOutwardBarnDoorWipe();
         WarpFadeInScreenWithDelay();
         task->data[0] = 6;
@@ -417,7 +446,14 @@ static void Task_ExitNonAnimDoor(u8 taskId)
         task->data[0] = 1;
         break;
     case 1:
-        if (FieldFadeTransitionBackgroundEffectIsFinished())
+        if (IsFastMapChange())
+        {
+            // Walks in while the screen fades in.
+            SetPlayerVisibility(TRUE);
+            ObjectEventSetHeldMovement(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)], GetWalkFastMovementAction(GetPlayerFacingDirection()));
+            task->data[0] = 2;
+        }
+        else if (FieldFadeTransitionBackgroundEffectIsFinished())
         {
             SetPlayerVisibility(TRUE);
             ObjectEventSetHeldMovement(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)], GetWalkNormalMovementAction(GetPlayerFacingDirection()));
@@ -425,7 +461,7 @@ static void Task_ExitNonAnimDoor(u8 taskId)
         }
         break;
     case 2:
-        if (walkrun_is_standing_still())
+        if (walkrun_is_standing_still() && FieldFadeTransitionBackgroundEffectIsFinished())
         {
             task->data[0] = 3;
         }
@@ -490,7 +526,7 @@ static void Task_WaitFadeAndCreateStartMenuTask(u8 taskId)
 
 void FadeTransition_FadeInOnReturnToStartMenu(void)
 {
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_WaitFadeAndCreateStartMenuTask, 80);
     LockPlayerFieldControls();
 }
@@ -632,7 +668,7 @@ static void Task_CableClubWarp(u8 taskId)
         task->data[0]++;
         break;
     case 1:
-        if (!WaitWarpFadeOutScreen() && BGMusicStopped())
+        if (!WaitWarpFadeOutScreen() && IsOldMapMusicDone())
             task->data[0]++;
         break;
     case 2:
@@ -665,7 +701,7 @@ static void Task_ReturnFromLinkRoomWarp(u8 taskId)
         data[0]++;
         break;
     case 1:
-        if (!WaitWarpFadeOutScreen() && BGMusicStopped())
+        if (!WaitWarpFadeOutScreen() && IsOldMapMusicDone())
         {
             SetCloseLinkCallback();
             data[0]++;
@@ -698,7 +734,7 @@ static void Task_Teleport2Warp(u8 taskId)
         task->data[0]++;
         break;
     case 1:
-        if (!WaitWarpFadeOutScreen() && BGMusicStopped())
+        if (!WaitWarpFadeOutScreen() && IsOldMapMusicDone())
             task->data[0]++;
         break;
     case 2:
@@ -729,7 +765,7 @@ static void Task_TeleportWarp(u8 taskId)
         }
         break;
     case 2:
-        if (!WaitWarpFadeOutScreen() && BGMusicStopped())
+        if (!WaitWarpFadeOutScreen() && IsOldMapMusicDone())
             task->data[0]++;
         break;
     case 3:
@@ -753,6 +789,16 @@ static void Task_DoorWarp(u8 taskId)
         PlaySE(GetDoorSoundEffect(*xp, *yp - 1));
         task->data[1] = FieldAnimateDoorOpen(*xp, *yp - 1);
         task->data[0] = 1;
+        if (IsFastMapChange())
+        {
+            // The player walks in as the door opens, and nobody sees it close.
+            ObjectEventClearHeldMovementIfActive(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)]);
+            ObjectEventSetHeldMovement(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)], MOVEMENT_ACTION_WALK_FAST_UP);
+            TryFadeOutOldMapMusic();
+            PlayRainStoppingSoundEffect();
+            task->data[4] = 0;
+            task->data[0] = 6;
+        }
         break;
     case 1:
         if (task->data[1] < 0 || gTasks[task->data[1]].isActive != TRUE)
@@ -787,6 +833,17 @@ static void Task_DoorWarp(u8 taskId)
         PlayRainStoppingSoundEffect();
         task->data[0] = 0;
         task->func = Task_Teleport2Warp;
+        break;
+    case 6: // FAST
+        if (++task->data[4] == 4)
+            WarpFadeOutScreen();
+        if (task->data[4] >= 4 && walkrun_is_standing_still() && !FieldIsDoorAnimationRunning())
+        {
+            ObjectEventClearHeldMovementIfFinished(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)]);
+            SetPlayerVisibility(FALSE);
+            task->data[0] = 0;
+            task->func = Task_Teleport2Warp;
+        }
         break;
     }
 }
@@ -823,7 +880,7 @@ static void Task_StairWarp(u8 taskId)
     case 2:
         UpdateStairsMovement(data[2], data[3], &data[4], &data[5], &data[6]);
         data[15]++;
-        if (data[15] >= 12)
+        if (data[15] >= (IsFastMapChange() ? 1 : 12))
         {
             WarpFadeOutScreen();
             data[0]++;
@@ -831,7 +888,7 @@ static void Task_StairWarp(u8 taskId)
         break;
     case 3:
         UpdateStairsMovement(data[2], data[3], &data[4], &data[5], &data[6]);
-        if (!WaitWarpFadeOutScreen() && BGMusicStopped())
+        if (!WaitWarpFadeOutScreen() && IsOldMapMusicDone())
             data[0]++;
         break;
     default:
@@ -933,9 +990,9 @@ static void ExitStairsMovement(s16 *speedX, s16 *speedY, s16 *offsetX, s16 *offs
         direction = DIR_EAST;
     ObjectEventForceSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], GetWalkInPlaceFastMovementAction(direction));
     GetStairsMovementDirection(metatileBehavior, speedX, speedY);
-    *offsetX = *speedX * 16;
-    *offsetY = *speedY * 16;
-    *timer = 16;
+    *timer = IsFastMapChange() ? 6 : 16;
+    *offsetX = *speedX * *timer;
+    *offsetY = *speedY * *timer;
     sprite = &gSprites[gPlayerAvatar.spriteId];
     sprite->x2 = *offsetX >> 5;
     sprite->y2 = *offsetY >> 5;

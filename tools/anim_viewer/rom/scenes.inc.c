@@ -39,6 +39,7 @@
 #include "safari_zone.h"
 #include "script.h"
 #include "pokemon_storage_system.h"
+#include "pokemon_storage_system_internal.h"
 #include "slot_machine.h"
 #include "title_screen.h"
 #include "trade_scene.h"
@@ -233,6 +234,11 @@ static bool8 Done_Elevator(void)
 static bool8 Done_Autosave(void)
 {
     return GetSpriteTileStartByTag(0x5AF1) == 0xFFFF; // TAG_AUTOSAVE_INDICATOR
+}
+
+static bool8 Done_PickedUp(void)
+{
+    return IsMonBeingMoved() && gStorage->cursorSprite->y2 == 0;
 }
 
 static bool8 Done_MapName(void)

@@ -26,6 +26,7 @@ Buttons: "A", "START", "DOWN*3" (three presses), "hold:UP:32" (32 frames),
   loop      it never ends by itself, so it has no duration
   sides     can be shown for either side of the battle
   tag       "Unused": in the game's code, but nothing in the game starts it
+            "Instant": drawn in one go, so there is nothing to shorten
   fast      it has a shorter version for GAME SPEED: FAST. The page then plays and
             times both. Without it, a scene always plays at FAST, for its text.
 """
@@ -216,8 +217,17 @@ scene("battle-end", "Evolution", "Win and evolve", init="I_AboutToEvolve", ready
 
 # --- Menus ---------------------------------------------------------------------------
 
+# Drawn in one go when the button is pressed, so there is no animation to shorten.
+INSTANT = {
+    "Start menu": ["Close", "Move the cursor"], "Save": ["Close"], "Pokédex": ["Entry to area map"], "Pokémon": ["Pick a Pokémon"],
+    "Bag": ["Pick an item"], "PC": ["Turn off"], "Messages": ["Yes/No box"], "Naming screen": ["Type a letter"], "Help": ["Open", "Close"],
+}
+
+
 def menu(group, name, prep, keys, **more):
-    scene("menus", group, name, prep=prep, keys=keys, **more)
+    instant = name in INSTANT.get(group, [])
+    # The autosave note stays for as long as the save is being written.
+    scene("menus", group, name, prep=prep, keys=keys, fast=not instant and group != "Autosave", tag="Instant" if instant else "", **more)
 
 
 START = "START still"
@@ -270,7 +280,7 @@ storage_menu = f"{pc} A still A still A still DOWN*2 wait:4"
 menu("PC", "Open Pokémon storage", storage_menu, "A", done="Done_LeftField", scrolls=True, **center)
 storage = f"{storage_menu} A still"
 menu("PC", "Next box", f"{storage} UP still", "RIGHT", scrolls=True, **center)
-menu("PC", "Pick up a Pokémon", storage, "A still A", scrolls=True, **center)
+menu("PC", "Pick up a Pokémon", f"{storage} A still", "A", done="Done_PickedUp", quiet=0, **center)
 menu("PC", "Close Pokémon storage", storage, "B still A", done="Done_OnField", scrolls=True, **center)
 
 mart = dict(map="VIRIDIAN_CITY_MART", at=(4, 3), face="LEFT", init="I_Mart")
@@ -291,7 +301,7 @@ menu("Autosave", "Autosave indicator", "", "", begin="F_Autosave", done="Done_Au
 # --- Map changes ---------------------------------------------------------------------
 
 def warp(group, name, map, at, face, keys="", **more):
-    scene("maps", group, name, map=map, at=at, face=face, keys=keys, done=more.pop("done", "Done_Warped"), **more)
+    scene("maps", group, name, map=map, at=at, face=face, keys=keys, done=more.pop("done", "Done_Warped"), fast=True, **more)
 
 
 warp("Doors and stairs", "Enter a house", "PALLET_TOWN", (6, 8), "UP", "hold:UP:24")
@@ -301,7 +311,7 @@ warp("Doors and stairs", "Stairs up", "PALLET_TOWN_PLAYERS_HOUSE_1F", (9, 2), "R
 warp("Doors and stairs", "Stairs down", "PALLET_TOWN_PLAYERS_HOUSE_2F", (11, 2), "LEFT", "hold:LEFT:40")
 warp("Doors and stairs", "Escalator up", "VIRIDIAN_CITY_POKEMON_CENTER_1F", (2, 6), "LEFT", "hold:LEFT:24")
 warp("Doors and stairs", "Escalator down", "VIRIDIAN_CITY_POKEMON_CENTER_2F", (2, 6), "LEFT", "hold:LEFT:24")
-scene("maps", "Doors and stairs", "Elevator ride", map="SILPH_CO_ELEVATOR", at=(2, 3), begin="F_Elevator", done="Done_Elevator", quiet=1)
+scene("maps", "Doors and stairs", "Elevator ride", map="SILPH_CO_ELEVATOR", at=(2, 3), begin="F_Elevator", done="Done_Elevator", quiet=1, fast=True)
 
 warp("Caves", "Enter a cave, first visit", "ROUTE4", (19, 6), "UP", "hold:UP:24")
 warp("Caves", "Enter a cave, later visits", "ROUTE4", (19, 6), "UP", "hold:UP:24", init="I_VisitedCaves")
@@ -318,8 +328,8 @@ warp("Warps", "Escape Rope", "MT_MOON_1F", (18, 34), "DOWN", begin="F_EscapeRope
 warp("Warps", "White out", "ROUTE1", (12, 12), "DOWN", "mash:A", begin="F_WhiteOut")
 warp("Warps", "Seagallop ferry", "VERMILION_CITY", (23, 32), "DOWN", begin="F_Ferry")
 
-scene("maps", "Place names", "Name of the place", map="PALLET_TOWN", begin="F_MapName", quiet=8, done="Done_MapName")
-scene("maps", "Place names", "Walk into a route", map="PALLET_TOWN", at=(12, 1), face="UP", keys="hold:UP:48", done="Done_FieldFree", quiet=20)
+scene("maps", "Place names", "Name of the place", map="PALLET_TOWN", begin="F_MapName", quiet=8, done="Done_MapName", fast=True)
+scene("maps", "Place names", "Walk into a route", map="PALLET_TOWN", at=(12, 1), face="UP", keys="hold:UP:48", done="Done_MapName", quiet=8, fast=True)
 
 PREVIEWS = [
     ("Viridian Forest", "VIRIDIAN_FOREST", (29, 60)), ("Mt. Moon", "MT_MOON_1F", (18, 36)),
@@ -338,7 +348,7 @@ PREVIEWS = [
 for name, place, at in PREVIEWS:
     # Without a position, build_rom.py uses the map's own way in.
     scene("maps", "First look at a place", name, map="PALLET_TOWN", begin="F_EnterPlace",
-          arg=("place", place, at), done="Done_Warped")
+          arg=("place", place, at), done="Done_Warped", fast=True)
 
 # --- Field effects -------------------------------------------------------------------
 
@@ -375,11 +385,11 @@ field("Field moves", "Cut grass", at=(18, 7), keys="SELECT", init="I_Item", arg=
 field("Field moves", "Smash a rock", map="CERULEAN_CAVE_1F", at=(7, 20), face="DOWN", keys="A wait:20 mash:A", done="Done_FieldFree", init="I_NoWild")
 field("Field moves", "Get ready to push boulders", map="FUCHSIA_CITY_WARDENS_HOUSE", at=(10, 6), face="RIGHT", keys="A wait:20 mash:A", done="Done_FieldFree")
 field("Field moves", "Push a boulder", map="FUCHSIA_CITY_WARDENS_HOUSE", at=(10, 6), face="RIGHT", ready="F_StrengthOn", keys="hold:RIGHT:40")
-field("Field moves", "Pokémon shown outdoors", begin="F_FieldMove", arg="FLDEFF_FIELD_MOVE_SHOW_MON_INIT")
-field("Field moves", "Pokémon shown indoors", map="MT_MOON_1F", at=(18, 34), begin="F_FieldMove", arg="FLDEFF_FIELD_MOVE_SHOW_MON_INIT")
-field("Field moves", "Sweet Scent", begin="F_FieldMove", arg="FLDEFF_SWEET_SCENT", init="I_NoWild", keys="wait:180 mash:A", done="Done_FieldFree")
+field("Field moves", "Pokémon shown outdoors", begin="F_FieldMove", arg="FLDEFF_FIELD_MOVE_SHOW_MON_INIT", fast=True)
+field("Field moves", "Pokémon shown indoors", map="MT_MOON_1F", at=(18, 34), begin="F_FieldMove", arg="FLDEFF_FIELD_MOVE_SHOW_MON_INIT", fast=True)
+field("Field moves", "Sweet Scent", begin="F_FieldMove", arg="FLDEFF_SWEET_SCENT", init="I_NoWild", keys="wait:180 mash:A", done="Done_FieldFree", fast=True)
 
-field("Items and machines", "Heal at the Pokémon Center", map="VIRIDIAN_CITY_POKEMON_CENTER_1F", at=(7, 4), face="UP", begin="F_FieldEffect", arg="FLDEFF_POKECENTER_HEAL", done="Done_Effect")
+field("Items and machines", "Heal at the Pokémon Center", map="VIRIDIAN_CITY_POKEMON_CENTER_1F", at=(7, 4), face="UP", begin="F_FieldEffect", arg="FLDEFF_POKECENTER_HEAL", done="Done_Effect", fast=True)
 field("Items and machines", "Hall of Fame machine", map="POKEMON_LEAGUE_HALL_OF_FAME", at=(5, 4), face="UP", init="I_League", begin="F_FieldEffect", arg="FLDEFF_HALL_OF_FAME_RECORD", done="Done_Effect")
 field("Items and machines", "Itemfinder", map="ROUTE4", at=(7, 5), keys="SELECT still mash:A", init="I_Item", arg="ITEM_ITEMFINDER", done="Done_FieldFree")
 field("Items and machines", "Vs. Seeker", map="ROUTE3", at=(38, 11), keys="SELECT still mash:A", init="I_VsSeeker", arg="ITEM_VS_SEEKER", done="Done_FieldFree")
@@ -416,7 +426,7 @@ for name, map, at in [("Flowers", "PALLET_TOWN", (9, 12)), ("Sea and shore", "RO
 scene("scenes", "Starting the game", "Copyright, Game Freak and intro", stage="blank", begin="N_Intro", done="Done_Title")
 scene("scenes", "Starting the game", "Title screen", stage="blank", begin="N_Title", loop=True)
 scene("scenes", "Starting the game", "New game and Oak's speech", stage="blank", begin="N_OakSpeech", keys="mash:A", loop=True)
-scene("scenes", "Pokémon", "Evolution", begin="N_Evolution", arg="SPECIES_CHARMELEON", keys="mash:A", done="Done_RoundTrip")
+scene("scenes", "Pokémon", "Evolution", begin="N_Evolution", arg="SPECIES_CHARMELEON", keys="mash:A", done="Done_RoundTrip", fast=True)
 scene("scenes", "Pokémon", "Evolution stopped with B", begin="N_Evolution", arg="SPECIES_CHARMELEON", keys="wait:300 mash:B", done="Done_RoundTrip")
 scene("scenes", "Pokémon", "Egg hatches", begin="N_EggHatch", keys="mash:B", done="Done_RoundTrip")
 scene("scenes", "Pokémon", "In-game trade", begin="N_Trade", keys="mash:A", done="Done_RoundTrip")

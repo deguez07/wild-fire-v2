@@ -15,6 +15,8 @@ void FieldCB_DefaultWarpExit(void);
 void WarpFadeOutScreen(void);
 void FieldCB_ContinueScriptHandleMusic(void);
 void FadeInFromBlack(void);
+void FadeInFromMenu(void);
+void FadeInFromBlackAfterWarp(void);
 void FadeTransition_FadeInOnReturnToStartMenu(void);
 void WarpFadeInScreen(void);
 

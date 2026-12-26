@@ -459,4 +459,5 @@ gSpecials::
 	def_special BufferMonAbilityChange
 	def_special ChangeMonAbility
 	def_special HasCaughtEverySpecies
+	def_special IsFastMapChange
 gSpecialsEnd::

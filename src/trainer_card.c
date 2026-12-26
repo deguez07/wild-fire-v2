@@ -488,7 +488,7 @@ static void CloseTrainerCard(u8 taskId)
 #define STATE_WAIT_LINK_PARTNER   15
 #define STATE_CLOSE_CARD_LINK     16
 
-static void Task_TrainerCard(u8 taskId)
+static void TrainerCardStep(u8 taskId)
 {
     switch (sTrainerCardDataPtr->mainState)
     {
@@ -533,7 +533,7 @@ static void Task_TrainerCard(u8 taskId)
             LoadWirelessStatusIndicatorSpriteGfx();
             CreateWirelessStatusIndicatorSprite(230, 150);
         }
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_TrainerCard);
         sTrainerCardDataPtr->mainState++;
         break;
@@ -572,7 +572,7 @@ static void Task_TrainerCard(u8 taskId)
             }
             else
             {
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
                 sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
             }
         }
@@ -593,7 +593,7 @@ static void Task_TrainerCard(u8 taskId)
             }
             else if (gReceivedRemoteLinkPlayers)
             {
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
                 sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
             }
             else
@@ -612,7 +612,7 @@ static void Task_TrainerCard(u8 taskId)
            }
            else
            {
-               BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+               BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
                sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
            }
         }
@@ -627,7 +627,7 @@ static void Task_TrainerCard(u8 taskId)
     case STATE_CLOSE_CARD_LINK:
         if (!gReceivedRemoteLinkPlayers)
         {
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
             sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
         }
         break;
@@ -643,6 +643,19 @@ static void Task_TrainerCard(u8 taskId)
         }
         break;
    }
+}
+
+static void Task_TrainerCard(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    // Drawing the card takes several steps. From the fade on, it's one per frame.
+    if (sTrainerCardDataPtr->mainState >= 7)
+        steps = 1;
+    do
+    {
+        TrainerCardStep(taskId);
+    } while (--steps != 0 && sTrainerCardDataPtr->mainState < 7);
 }
 
 static bool8 LoadCardGfx(void)
@@ -699,7 +712,7 @@ static bool8 LoadCardGfx(void)
     return FALSE;
 }
 
-static void CB2_InitTrainerCard(void)
+static void InitTrainerCardStep(void)
 {
     switch (gMain.state)
     {
@@ -763,6 +776,14 @@ static void CB2_InitTrainerCard(void)
         SetTrainerCardCB2();
         break;
     }
+}
+
+static void CB2_InitTrainerCard(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == CB2_InitTrainerCard)
+        InitTrainerCardStep();
 }
 
 static u32 GetCappedGameStat(u8 statId, u32 maxValue)
@@ -1671,7 +1692,7 @@ static bool8 Task_AnimateCardFlipDown(struct Task* task)
     if (task->data[1] >= 77)
         task->data[1] = 77;
     else
-        task->data[1] += 7;
+        task->data[1] += IsGameSpeedFast() ? 11 : 7;
 
     sTrainerCardDataPtr->cardTop = task->data[1];
     UpdateCardFlipRegs(task->data[1]);
@@ -1792,12 +1813,13 @@ static bool8 Task_AnimateCardFlipUp(struct Task* task)
 {
     u32 r4, r5, r10, r7, r6, var_24, r9, var;
     s16 i;
+    s16 speed = IsGameSpeedFast() ? 8 : 5;
 
     sTrainerCardDataPtr->allowDMACopy = FALSE;
-    if (task->data[1] <= 5)
+    if (task->data[1] <= speed)
         task->data[1] = 0;
     else
-        task->data[1] -= 5;
+        task->data[1] -= speed;
 
     sTrainerCardDataPtr->cardTop = task->data[1];
     UpdateCardFlipRegs(task->data[1]);

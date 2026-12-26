@@ -496,7 +496,7 @@ static void TeachyTvMainCallback(void)
         ScheduleBgCopyTilemapToVram(3);
         SetHelpContextDontCheckBattle(HELPCONTEXT_BAG);
         BlendPalettes(PALETTES_ALL, 0x10, 0);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0x10, 0, 0);
         SetVBlankCallback(TeachyTvVblankHandler);
         SetMainCallback2(TeachyTvCallback);
         break;
@@ -688,7 +688,7 @@ static void TeachyTvFree(void)
 
 static void TeachyTvQuitBeginFade(u8 taskId)
 {
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, 0);
+    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 0x10, 0);
     gTasks[taskId].func = TeachyTvQuitFadeControlAndTaskDel;
 }
 

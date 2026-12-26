@@ -1,6 +1,9 @@
 #include "global.h"
 #include "window.h"
 #include "text.h"
+#include "main.h"
+#include "menu_helpers.h"
+#include "new_menu_helpers.h"
 
 static EWRAM_DATA struct TextPrinter sTempTextPrinter = {0};
 static EWRAM_DATA struct TextPrinter sTextPrinters[NUM_TEXT_PRINTERS] = {0};
@@ -112,6 +115,38 @@ bool16 AddTextPrinter(struct TextPrinterTemplate *textSubPrinter, u8 speed, void
     return TRUE;
 }
 
+// Outside of battles, FAST writes 4 letters per frame instead of one. Pauses, waits and
+// the player's button presses work as always, because it stops at each of them.
+#define FAST_LETTERS_PER_FRAME 4
+
+static bool8 ShouldPrintSeveralLetters(struct TextPrinter *textPrinter)
+{
+    return textPrinter->textSpeed == 0
+        && textPrinter->callback == NULL
+        && !gTextFlags.autoScroll
+        && !gMain.inBattle
+        && !MenuHelpers_IsLinkActive()
+        && IsGameSpeedFast();
+}
+
+static u16 PrintSeveralLetters(struct TextPrinter *textPrinter)
+{
+    u8 letters = FAST_LETTERS_PER_FRAME;
+    bool8 printed = FALSE;
+    u16 renderCmd;
+
+    do
+    {
+        renderCmd = RenderFont(textPrinter);
+        if (renderCmd == RENDER_PRINT)
+            printed = TRUE;
+    } while (renderCmd == RENDER_PRINT && --letters != 0);
+
+    if (printed && renderCmd != RENDER_PRINT)
+        CopyWindowToVram(textPrinter->printerTemplate.windowId, COPYWIN_GFX);
+    return renderCmd;
+}
+
 void RunTextPrinters(void)
 {
     int i;
@@ -120,7 +155,12 @@ void RunTextPrinters(void)
     {
         if (sTextPrinters[i].active)
         {
-            u16 renderCmd = RenderFont(&sTextPrinters[i]);
+            u16 renderCmd;
+
+            if (ShouldPrintSeveralLetters(&sTextPrinters[i]))
+                renderCmd = PrintSeveralLetters(&sTextPrinters[i]);
+            else
+                renderCmd = RenderFont(&sTextPrinters[i]);
             switch (renderCmd)
             {
             case RENDER_PRINT:

@@ -37,6 +37,24 @@ the work. A fast script that only calls it is still needed, to turn `IsFastBattl
 the Teachy TV. The HP and EXP bars, the hit flash, thrown balls and
 switching use it.
 
+Menus have two helpers in the same file:
+
+- `GetMenuFadeDelay()` for `BeginNormalPaletteFade` and `FadeScreen`: -2 at FAST, 0 otherwise.
+  `FadeInFromMenu()` is `FadeInFromBlack()` with it, for the map that comes back.
+- Outside of battles, text is written 4 letters per frame at FAST (`FAST_LETTERS_PER_FRAME` in
+  `text_printer.c`). Battle text goes on at one letter per frame.
+- `GetMenuLoadSteps()`: how many loading steps to take per frame, 8 at FAST. Only for screens
+  that took one per frame; the party menu, the bag and the map already load at full speed.
+
+Map changes have theirs, which also stay normal while two games are linked:
+
+- `IsFastMapChange()` instead of `IsGameSpeedFast()`. Scripts can ask it too, with
+  `specialvar VAR_RESULT, IsFastMapChange` (`data/scripts/hole.inc`).
+- `GetWarpFadeDelay()`: -6 at FAST, 5 frames. `FadeInFromBlackAfterWarp()` uses it.
+- `IsOldMapMusicDone()` instead of `BGMusicStopped()`: at FAST nobody waits for the old music,
+  it goes on fading while the map loads.
+- `MapPreview_IsSkipped()`: at FAST a place's picture only shows on the first visit.
+
 Shorten in place, keeping the original's numbers:
 
 ```c
@@ -82,19 +100,20 @@ Measured in the viewer, in frames. Study the one that was asked for; this only s
 
 | What | Files | What takes the time |
 |---|---|---|
-| Menus: opening and closing | `start_menu.c` fades the map out; each menu's own file loads and fades in (`party_menu.c`, `item_menu.c`, `pokedex_screen.c`, `trainer_card.c`, `option_menu.c`, `pokemon_summary_screen.c`...); `field_fadetransition.c` brings the map back | A fade, black while it loads one step per frame, a fade. The party menu: 10 + 37 + 12 |
+| Menus: opening and closing | `start_menu.c` fades the map out; each menu's own file loads and fades in (`party_menu.c`, `item_menu.c`, `pokedex_screen.c`, `trainer_card.c`, `option_menu.c`, `pokemon_summary_screen.c`...); `field_fadetransition.c` brings the map back | Done. What is left is black while it really loads: the party menu 37, the map 28 |
 | Battle start | `battle_transition.c` (flash, then the pattern), `battle_intro.c` (background), `battle_main.c` (`BattleIntro...`), `pokeball.c`, `battle_controller_*.c` | A wild battle, 458: transition 57, black 43, sliding in 155, then text, throw, boxes and menu |
 | Battle end | `battle_main.c` (`HandleEndTurn_...`), `battle_controller_player.c` (EXP bar), `battle_setup.c`, `evolution_scene.c` | Text, EXP bar, level-up box, fade |
 | Balls (done) | `battle_anim_special.c` (throwing, shaking, catching), `pokeball.c` (sending out), `battle_controller_*.c` (`SwitchIn_...`) | A catch, 449: the throw, three shakes with pauses, the click and stars. The jingle already plays behind the text |
 | HP and EXP bars, hit flash | `battle_interface.c` (`MoveBattleBar`), `battle_controller_*.c` (`DoHitAnimBlinkSpriteEffect`) | How far the bar moves per frame |
-| Map changes | `field_fadetransition.c`, `field_door.c`, `field_effect.c`, `fldeff_flash.c` (caves), `map_preview_screen.c`, `map_name_popup.c`, `seagallop.c` | A house, 118: the door, walking in, fades of 20 or more, and loading |
+| Map changes | `field_fadetransition.c`, `field_door.c`, `field_effect.c`, `fldeff_flash.c` (caves), `map_preview_screen.c`, `map_name_popup.c`, `seagallop.c` | Done. A house takes 41 instead of 118, and about 20 of those are black while the map really loads |
 | Field effects | `field_effect.c`, `field_effect_helpers.c`, `fldeff_*.c`, `data/field_effect_scripts.s` | Varies |
 | Scenes | `evolution_scene.c`, `evolution_graphics.c`, `daycare.c` (eggs), `trade_scene.c`, `hall_of_fame.c`, `pokemon_special_anim*.c`, `intro.c`, `oak_speech.c`, `slot_machine.c` | Text, music and long holds |
 
 Fades: `BeginNormalPaletteFade(palettes, delay, from, to, color)` and `FadeScreen(mode, delay)`.
 The color moves 2 of 16 levels every 2 frames, plus `delay` frames each time. A **negative**
-delay makes the steps bigger instead: 0 takes about 17 frames, -2 about 9. The party menu and
-the bag already use -2; the map, the Pokédex, the options and the trainer card use 0.
+delay makes the steps bigger instead: 0 takes about 17 frames, -2 about 9. The menus use -2 at FAST
+(`GetMenuFadeDelay`); map changes use -6 (`GetWarpFadeDelay`); scenes and coming back from a battle use 0. With rain, snow or fog the map fades in by
+itself, in `field_weather.c`; a negative delay makes that twice as fast too.
 
 Loading: a state machine that does one step per frame, often because the video memory has to
 be ready. Several plain steps can run in one frame, as `item_menu.c` does with
@@ -122,13 +141,23 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
 - **Exact ends.** `if (sprite->x2 == 0)` never comes true if the step jumps over it.
 - **Waiting for music.** Map changes wait for it to fade out (`BGMusicStopped`), so a shorter
   fade alone changes nothing.
+- **What the player does during a warp.** At FAST the player walks through the door while the
+  screen fades, so the end has to wait for both. After changing warps, arrive through every
+  warp of the game at both speeds and compare the map, position, music and tasks (a test ROM
+  with the list from the `warp_events` in `data/maps/*/map.json` does it in a minute).
 - **Fanfares have a fixed length**, in `sFanfares` in `src/sound.c` (healing 160, level up
   80). Cutting one short needs a shorter song and its own entry.
 - **Two players.** In link battles and trades both games have to do the same at the same time.
   Leave everything two consoles show together at its normal speed.
 - **The Teachy TV** plays a recorded battle with fixed button presses. Keep its battles normal.
 - **Before the save is loaded**, on the copyright screen, GAME SPEED isn't known yet.
+- **A step can end the screen it belongs to.** When several run per frame, check before each
+  one that the screen is still there (`gMain.callback2`, the task's function): its memory may
+  be gone, or the fade may have started, which has to go on at one step per frame.
 - **Buttons.** Nothing may skip or swallow a button the player presses, and text that waits
   for A still has to.
 - **Text isn't an animation.** GAME SPEED already sets its speed. Don't cut waits that give time
   to read, unless asked.
+- **Black that isn't loading.** Not every pause is an animation or real work. In Pokémon
+  Centers the game searched for a wireless adapter each time the map came back, 34 frames of
+  black. That search is gone (`InitUnionRoom`), but there may be more like it.

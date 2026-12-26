@@ -250,7 +250,6 @@ static u16 ReadAsU16(const u8 *);
 #endif
 static void ReceiveUnionRoomActivityPacket(struct WirelessLink_URoom *);
 static bool32 HandleContactFromOtherPlayer(struct WirelessLink_URoom *);
-static void Task_InitUnionRoom(u8);
 static u8 HandlePlayerListUpdate(void);
 static u8 CreateTask_SearchForChildOrParent(struct RfuIncomingPlayerList *, struct RfuIncomingPlayerList *, u32);
 static bool32 HasWonderCardOrNewsByLinkGroup(struct RfuGameData *, s16);
@@ -3512,95 +3511,13 @@ static bool32 HandleContactFromOtherPlayer(struct WirelessLink_URoom * uroom)
     return TRUE;
 }
 
+// Called by every Pokémon Center when its map is loaded and after each menu. It used to look
+// for a wireless adapter, so that the nurse could mention a friend waiting in the Union Room.
+// That kept the screen black for half a second each time, so the search was removed, as in
+// revision 10 of the original game. The Union Room itself opens its own connection.
 void InitUnionRoom(void)
 {
-    struct WirelessLink_URoom * data;
-
     sUnionRoomPlayerName[0] = EOS;
-#if REVISION >= 0xA
-    // The rest of this function is stubbed out, as if QL_IS_PLAYBACK_STATE is always true.
-#else
-    if (QL_IS_PLAYBACK_STATE)
-        return;
-    CreateTask(Task_InitUnionRoom, 0);
-    sWirelessLinkMain.uRoom = sWirelessLinkMain.uRoom; // Needed to match.
-    sWirelessLinkMain.uRoom = data = AllocZeroed(sizeof(struct WirelessLink_URoom));
-    sURoom = sWirelessLinkMain.uRoom;
-    data->state = 0;
-    data->textState = 0;
-    data->unknown = 0;
-    data->unreadPlayerId = 0;
-    sUnionRoomPlayerName[0] = EOS;
-#endif
-}
-
-static void Task_InitUnionRoom(u8 taskId)
-{
-    s32 i;
-    u8 text[32];
-    struct WirelessLink_URoom * data = sWirelessLinkMain.uRoom;
-
-    switch (data->state)
-    {
-    case 0:
-        data->state = 1;
-        break;
-    case 1:
-        SetHostRfuGameData(ACTIVITY_SEARCH, 0, FALSE);
-        SetWirelessCommType1();
-        OpenLink();
-        InitializeRfuLinkManager_EnterUnionRoom();
-        RfuSetIgnoreError(TRUE);
-        data->state = 2;
-        break;
-    case 2:
-        data->incomingChildList = AllocZeroed(RFU_CHILD_MAX * sizeof(struct RfuIncomingPlayer));
-        ClearIncomingPlayerList(data->incomingChildList->players, RFU_CHILD_MAX);
-        data->incomingParentList = AllocZeroed(RFU_CHILD_MAX * sizeof(struct RfuIncomingPlayer));
-        ClearIncomingPlayerList(data->incomingParentList->players, RFU_CHILD_MAX);
-        data->playerList = AllocZeroed(MAX_UNION_ROOM_LEADERS * sizeof(struct RfuPlayer));
-        ClearRfuPlayerList(data->playerList->players, MAX_UNION_ROOM_LEADERS);
-        data->spawnPlayer = AllocZeroed(sizeof(struct RfuPlayer));
-        ClearRfuPlayerList(&data->spawnPlayer->players[0], 1);
-        data->searchTaskId = CreateTask_SearchForChildOrParent(data->incomingParentList, data->incomingChildList, LINK_GROUP_UNION_ROOM_INIT);
-        data->state = 3;
-        break;
-    case 3:
-        switch (HandlePlayerListUpdate())
-        {
-        case PLIST_NEW_PLAYER:
-        case PLIST_RECENT_UPDATE:
-            if (sUnionRoomPlayerName[0] == EOS)
-            {
-                for (i = 0; i < PLAYER_NAME_LENGTH + 1; i++)
-                {
-                    if (data->playerList->players[i].groupScheduledAnim == UNION_ROOM_SPAWN_IN)
-                    {
-                        CopyAndTranslatePlayerName2(text, data->playerList->players[i]);
-                        if (PlayerHasMetTrainerBefore(ReadAsU16(data->playerList->players[i].rfu.data.compatibility.playerTrainerId), text))
-                        {
-                            StringCopy(sUnionRoomPlayerName, text);
-                            break;
-                        }
-                    }
-                }
-            }
-            break;
-        case PLIST_UNUSED:
-            break;
-        }
-        break;
-    case 4:
-        Free(data->spawnPlayer);
-        Free(data->playerList);
-        Free(data->incomingParentList);
-        Free(data->incomingChildList);
-        DestroyTask(data->searchTaskId);
-        Free(sWirelessLinkMain.uRoom);
-        LinkRfu_Shutdown();
-        DestroyTask(taskId);
-        break;
-    }
 }
 
 bool16 BufferUnionRoomPlayerName(void)

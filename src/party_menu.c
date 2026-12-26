@@ -3166,9 +3166,9 @@ static void SwitchSelectedMons(u8 taskId)
         tSlot1Height = GetWindowAttribute(windowIds[0], WINDOW_HEIGHT);
         tSlot1Offset = 0;
         if (tSlot1Width == 10)
-            tSlot1SlideDir = -1;
+            tSlot1SlideDir = IsGameSpeedFast() ? -2 : -1;
         else
-            tSlot1SlideDir = 1;
+            tSlot1SlideDir = IsGameSpeedFast() ? 2 : 1;
         windowIds[1] = sPartyMenuBoxes[gPartyMenu.slotId2].windowId;
         tSlot2Left = GetWindowAttribute(windowIds[1], WINDOW_TILEMAP_LEFT);
         tSlot2Top = GetWindowAttribute(windowIds[1], WINDOW_TILEMAP_TOP);
@@ -3176,9 +3176,9 @@ static void SwitchSelectedMons(u8 taskId)
         tSlot2Height = GetWindowAttribute(windowIds[1], WINDOW_HEIGHT);
         tSlot2Offset = 0;
         if (tSlot2Width == 10)
-            tSlot2SlideDir = -1;
+            tSlot2SlideDir = IsGameSpeedFast() ? -2 : -1;
         else
-            tSlot2SlideDir = 1;
+            tSlot2SlideDir = IsGameSpeedFast() ? 2 : 1;
         sSlot1TilemapBuffer = Alloc(tSlot1Width * (tSlot1Height << 1));
         sSlot2TilemapBuffer = Alloc(tSlot2Width * (tSlot2Height << 1));
         CopyToBufferFromBgTilemap(0, sSlot1TilemapBuffer, tSlot1Left, tSlot1Top, tSlot1Width, tSlot1Height);
@@ -4005,7 +4005,7 @@ static void Task_HandleFieldMoveExitAreaYesNoInput(u8 taskId)
 
 bool8 FieldCallback_PrepareFadeInFromMenu(void)
 {
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_FieldMoveWaitForFade, 8);
     return TRUE;
 }
@@ -6329,7 +6329,7 @@ void ChoosePartyMonByMenuType(u8 menuType)
 
 static bool8 CB2_FadeFromPartyMenu(void)
 {
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_PartyMenuWaitForFade, 10);
     return TRUE;
 }

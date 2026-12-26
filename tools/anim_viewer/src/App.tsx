@@ -164,7 +164,8 @@ export function App() {
     : [{ label: category?.until ?? 'Duration', now: current?.total, was: before?.total }];
 
   let selectedName = selected && (selected.group ? `${selected.group} · ${selected.name}` : selected.name);
-  if (selected && hasSpeeds && speed === 'fast' && !selected.fast) selectedName += ' (no fast version yet)';
+  if (selected && hasSpeeds && speed === 'fast' && !selected.fast)
+    selectedName += selected.tag === 'Instant' ? ' (instant, nothing to shorten)' : ' (no fast version yet)';
   let status = 'Pick an animation to play it.';
   if (error) status = error;
   else if (!viewer) status = 'Starting the game…';

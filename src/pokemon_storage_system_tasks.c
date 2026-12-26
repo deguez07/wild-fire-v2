@@ -497,7 +497,7 @@ static void SetPokeStorageTask(TaskFunc newFunc)
     gStorage->state = 0;
 }
 
-static void Task_InitPokeStorage(u8 taskId)
+static void InitPokeStorageStep(u8 taskId)
 {
     switch (gStorage->state)
     {
@@ -607,6 +607,14 @@ static void Task_InitPokeStorage(u8 taskId)
     gStorage->state++;
 }
 
+static void Task_InitPokeStorage(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].func == Task_InitPokeStorage)
+        InitPokeStorageStep(taskId);
+}
+
 static void Task_ShowPokeStorage(u8 taskId)
 {
     switch (gStorage->state)
@@ -628,7 +636,7 @@ static void Task_ReshowPokeStorage(u8 taskId)
     switch (gStorage->state)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, -1, 0x10, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? -2 : -1, 0x10, 0, RGB_BLACK);
         gStorage->state++;
         break;
     case 1:
@@ -1873,7 +1881,7 @@ static void Task_NameBox(u8 taskId)
     {
     case 0:
         SaveMovingMon();
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
         gStorage->state++;
         break;
     case 1:
@@ -1893,7 +1901,7 @@ static void Task_ShowMonSummary(u8 taskId)
     {
     case 0:
         InitSummaryScreenData();
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
         gStorage->state++;
         break;
     case 1:
@@ -1912,7 +1920,7 @@ static void Task_GiveItemFromBag(u8 taskId)
     switch (gStorage->state)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
         gStorage->state++;
         break;
     case 1:
@@ -2370,7 +2378,7 @@ static void SetUpShowPartyMenu(void)
     CreatePartyMonsSprites(FALSE);
 }
 
-static bool8 ShowPartyMenu(void)
+static bool8 ShowPartyMenuStep(void)
 {
     if (gStorage->partyMenuMoveTimer == 20)
         return FALSE;
@@ -2390,6 +2398,14 @@ static bool8 ShowPartyMenu(void)
         return TRUE;
 }
 
+static bool8 ShowPartyMenu(void)
+{
+    // Two steps per frame at FAST.
+    if (IsGameSpeedFast() && !ShowPartyMenuStep())
+        return FALSE;
+    return ShowPartyMenuStep();
+}
+
 static void SetUpHidePartyMenu(void)
 {
     gStorage->partyMenuUnused1 = 0;
@@ -2399,7 +2415,7 @@ static void SetUpHidePartyMenu(void)
         MoveHeldItemWithPartyMenu();
 }
 
-static bool8 HidePartyMenu(void)
+static bool8 HidePartyMenuStep(void)
 {
     if (gStorage->partyMenuMoveTimer != 20)
     {
@@ -2427,6 +2443,14 @@ static bool8 HidePartyMenu(void)
     }
 
     return FALSE;
+}
+
+static bool8 HidePartyMenu(void)
+{
+    // Two steps per frame at FAST.
+    if (IsGameSpeedFast() && !HidePartyMenuStep())
+        return FALSE;
+    return HidePartyMenuStep();
 }
 
 static void UpdateCloseBoxButtonTilemap(bool8 normal)

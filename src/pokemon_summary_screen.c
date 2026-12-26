@@ -1112,7 +1112,7 @@ static void Task_InputHandler_Info(u8 taskId)
 {
     switch (sMonSummaryScreen->state3270) {
     case PSS_STATE3270_FADEIN:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, 0);
         sMonSummaryScreen->state3270 = PSS_STATE3270_PLAYCRY;
         break;
     case PSS_STATE3270_PLAYCRY:
@@ -1235,7 +1235,7 @@ static void Task_InputHandler_Info(u8 taskId)
         }
         break;
     case PSS_STATE3270_ATEXIT_FADEOUT:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, 0);
         sMonSummaryScreen->state3270 = PSS_STATE3270_ATEXIT_WAITLINKDELAY;
         break;
     case PSS_STATE3270_ATEXIT_WAITLINKDELAY:
@@ -1254,7 +1254,7 @@ static void Task_InputHandler_Info(u8 taskId)
     }
 }
 
-static void Task_PokeSum_FlipPages(u8 taskId)
+static void FlipPagesStep(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
@@ -1353,7 +1353,15 @@ static void Task_PokeSum_FlipPages(u8 taskId)
     data[0]++;
 }
 
-static void Task_FlipPages_FromInfo(u8 taskId)
+static void Task_PokeSum_FlipPages(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_PokeSum_FlipPages)
+        FlipPagesStep(taskId);
+}
+
+static void FlipPagesFromInfoStep(u8 taskId)
 {
     switch (sMonSummaryScreen->state3284)
     {
@@ -1464,7 +1472,15 @@ static void Task_FlipPages_FromInfo(u8 taskId)
     return;
 }
 
-static void Task_BackOutOfSelectMove(u8 taskId)
+static void Task_FlipPages_FromInfo(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_FlipPages_FromInfo)
+        FlipPagesFromInfoStep(taskId);
+}
+
+static void BackOutOfSelectMoveStep(u8 taskId)
 {
     switch (sMonSummaryScreen->state3284)
     {
@@ -1548,6 +1564,14 @@ static void Task_BackOutOfSelectMove(u8 taskId)
 
     sMonSummaryScreen->state3284++;
     return;
+}
+
+static void Task_BackOutOfSelectMove(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_BackOutOfSelectMove)
+        BackOutOfSelectMoveStep(taskId);
 }
 
 static void PokeSum_SetHpExpBarCoordsFullRight(void)
@@ -1912,7 +1936,7 @@ static void PokeSum_CopyNewBgTilemapBeforePageFlip(void)
     }
 }
 
-static void CB2_SetUpPSS(void)
+static void SetUpPSSStep(void)
 {
     switch (sMonSummaryScreen->summarySetupStep)
     {
@@ -1982,7 +2006,7 @@ static void CB2_SetUpPSS(void)
         CommitStaticWindowTilemaps();
         break;
     case 13:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, 0);
         CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_PAGE_NAME], 2);
         CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_CONTROLS], 2);
         CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_LVL_NICK], 2);
@@ -2023,6 +2047,14 @@ static void CB2_SetUpPSS(void)
     }
 
     sMonSummaryScreen->summarySetupStep++;
+}
+
+static void CB2_SetUpPSS(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == CB2_SetUpPSS)
+        SetUpPSSStep();
 }
 
 static u8 PokeSum_HandleLoadBgGfx(void)
@@ -3216,6 +3248,8 @@ static void PokeSum_FlipPages_HandleHpExpBarSprites(void)
 
 static void VBlankCB_PokemonSummaryScreen(void)
 {
+    u8 steps;
+
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
@@ -3223,8 +3257,12 @@ static void VBlankCB_PokemonSummaryScreen(void)
     if (sMonSummaryScreen->flippingPages == FALSE)
         return;
 
-    PokeSum_FlipPages_HandleBgHofs();
-    PokeSum_FlipPages_HandleHpExpBarSprites();
+    // The slide takes 4 steps. At FAST, all of them at once, so the page is just there.
+    for (steps = IsGameSpeedFast() ? 4 : 1; steps != 0; steps--)
+    {
+        PokeSum_FlipPages_HandleBgHofs();
+        PokeSum_FlipPages_HandleHpExpBarSprites();
+    }
 }
 
 static void PokeSum_Setup_ResetCallbacks(void)
@@ -3873,7 +3911,7 @@ static void Task_InputHandler_SelectOrForgetMove(u8 taskId)
     switch (sMonSummaryScreen->selectMoveInputHandlerState)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, 0);
         sMonSummaryScreen->selectMoveInputHandlerState++;
         break;
     case 1:
@@ -3994,7 +4032,7 @@ static void Task_InputHandler_SelectOrForgetMove(u8 taskId)
         sMonSummaryScreen->selectMoveInputHandlerState = 2;
         break;
     case 6:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, 0);
         sMonSummaryScreen->selectMoveInputHandlerState++;
         break;
     default:
@@ -5137,7 +5175,7 @@ static s8 SeekToNextMonInMultiParty(s8 direction)
         return SeekToMonInMultiParty_SeekBack(foundPartyIdx);
 }
 
-static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
+static void SwitchDisplayedPokemonStep(u8 taskId)
 {
     switch (sMonSummaryScreen->switchMonTaskState)
     {
@@ -5250,6 +5288,17 @@ static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
         DestroyTask(taskId);
         break;
     }
+}
+
+static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    // Its 13 steps are spread over 5 frames at FAST.
+    if (steps > 3)
+        steps = 3;
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_PokeSum_SwitchDisplayedPokemon)
+        SwitchDisplayedPokemonStep(taskId);
 }
 
 static void PokeSum_UpdateWin1ActiveFlag(u8 curPageIndex)

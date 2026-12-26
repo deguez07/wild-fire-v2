@@ -12,6 +12,7 @@
 #include "gba/m4a_internal.h"
 #include "menu_indicators.h"
 #include "list_menu.h"
+#include "new_menu_helpers.h"
 
 // can't include the one in menu_helpers.h since Task_OptionMenu needs bool32 for matching
 bool32 IsActiveOverworldLinkBusy(void);
@@ -254,7 +255,7 @@ static void OptionMenu_SetVBlankCallback(void)
     SetVBlankCallback(VBlankCB_OptionMenu);
 }
 
-static void CB2_OptionMenu(void)
+static void OptionMenuLoadStep(void)
 {
     u8 i, state;
     state = sOptionMenuPtr->state;
@@ -297,6 +298,14 @@ static void CB2_OptionMenu(void)
 		break;
     }
     sOptionMenuPtr->state++;
+}
+
+static void CB2_OptionMenu(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == CB2_OptionMenu)
+        OptionMenuLoadStep();
 }
 
 static void SetOptionMenuTask(void)
@@ -384,7 +393,7 @@ static void Task_OptionMenu(u8 taskId)
     switch (sOptionMenuPtr->loadState)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0x10, 0, RGB_BLACK);
         OptionMenu_SetVBlankCallback();
         sOptionMenuPtr->loadState++;
         break;
@@ -421,7 +430,7 @@ static void Task_OptionMenu(u8 taskId)
         }
         break;
     case 3:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 0x10, RGB_BLACK);
         sOptionMenuPtr->loadState++;
         break;
     case 4:
