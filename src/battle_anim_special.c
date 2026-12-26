@@ -9,6 +9,7 @@
 #include "decompress.h"
 #include "graphics.h"
 #include "m4a.h"
+#include "new_menu_helpers.h"
 #include "pokeball.h"
 #include "task.h"
 #include "trig.h"
@@ -29,6 +30,8 @@
 #define TAG_PARTICLES_TIMERBALL   55029
 #define TAG_PARTICLES_LUXURYBALL  55030
 #define TAG_PARTICLES_PREMIERBALL 55031
+
+#define SHINY_ANIM_WAIT 60
 
 COMMON_DATA u32 gMonShrinkDuration = 0;
 COMMON_DATA u16 gMonShrinkDelta = 0;
@@ -70,6 +73,7 @@ static void PremierBallOpenParticleAnimation_Step1(struct Sprite *);
 static void Task_FadeMon_ToBallColor(u8);
 static void Task_FadeMon_ToNormal(u8);
 static void Task_FadeMon_ToNormal_Step(u8);
+static void StartShinyAnimation(u8, struct Pokemon *, u8);
 static void AnimTask_ShinySparkles(u8);
 static void SpriteCB_ShinySparkles_1(struct Sprite *);
 static void SpriteCB_ShinySparkles_2(struct Sprite *);
@@ -862,9 +866,12 @@ static void SpriteCB_ThrowBall_ArcFlight(struct Sprite *sprite)
     }
 }
 
+// Before each shake, and before it breaks open. This is the suspense, so not too short.
+#define BALL_PAUSE (IsGameSpeedFast() ? 16 : 31)
+
 static void SpriteCB_ThrowBall_TenFrameDelay(struct Sprite *sprite)
 {
-    if (++sprite->data[5] == 10)
+    if (++sprite->data[5] == (IsGameSpeedFast() ? 4 : 10))
     {
         sprite->data[5] = CreateTask(TaskDummy, 50);
         sprite->callback = SpriteCB_ThrowBall_ShrinkMon;
@@ -887,14 +894,14 @@ static void SpriteCB_ThrowBall_ShrinkMon(struct Sprite *sprite)
     case 0:
         PrepareBattlerSpriteForRotScale(spriteId, ST_OAM_OBJ_NORMAL);
         gTasks[taskId].data[10] = 256;
-        gMonShrinkDuration = 28;
+        gMonShrinkDuration = IsGameSpeedFast() ? 19 : 28;
         gMonShrinkDistance = (gSprites[spriteId].y + gSprites[spriteId].y2) - (sprite->y + sprite->y2);
         gMonShrinkDelta = (gMonShrinkDistance * 256) / gMonShrinkDuration;
         gTasks[taskId].data[2] = gMonShrinkDelta;
         gTasks[taskId].data[0]++;
         break;
     case 1:
-        gTasks[taskId].data[10] += 0x20;
+        gTasks[taskId].data[10] += IsGameSpeedFast() ? 0x30 : 0x20; // as fast as when withdrawing
         SetSpriteRotScale(spriteId, gTasks[taskId].data[10], gTasks[taskId].data[10], 0);
         gTasks[taskId].data[3] += gTasks[taskId].data[2];
         gSprites[spriteId].y2 = -gTasks[taskId].data[3] >> 8;
@@ -947,11 +954,12 @@ static void SpriteCB_ThrowBall_Bounce(struct Sprite *sprite)
         sprite->data[5] += (sprite->data[3] >> 8) + 4;
         if (sprite->data[5] >= 64)
         {
-            sprite->data[4] -= 10;
+            // At FAST, without the last and smallest bounce.
+            sprite->data[4] -= IsGameSpeedFast() ? 13 : 10;
             sprite->data[3] += 257;
 
             bounceCount = sprite->data[3] >> 8;
-            if (bounceCount == 4)
+            if (bounceCount == (IsGameSpeedFast() ? 3 : 4))
                 lastBounce = TRUE;
 
             // Play a different sound effect for each pokeball bounce.
@@ -1004,7 +1012,7 @@ static void SpriteCB_ThrowBall_Bounce(struct Sprite *sprite)
 
 static void SpriteCB_ThrowBall_InitShake(struct Sprite *sprite)
 {
-    if (++sprite->data[3] == 31)
+    if (++sprite->data[3] == BALL_PAUSE)
     {
         sprite->data[3] = 0;
         sprite->affineAnimPaused = TRUE;
@@ -1143,7 +1151,7 @@ static void SpriteCB_ThrowBall_DoShake(struct Sprite *sprite)
         break;
     case 6:
     default:
-        if (++sprite->data[5] == 31)
+        if (++sprite->data[5] == BALL_PAUSE)
         {
             sprite->data[5] = 0;
             sprite->data[3] &= -0x100;
@@ -1161,7 +1169,7 @@ static void SpriteCB_ThrowBall_DoShake(struct Sprite *sprite)
 
 static void SpriteCB_ThrowBall_DelayThenBreakOut(struct Sprite *sprite)
 {
-    if (++sprite->data[5] == 31)
+    if (++sprite->data[5] == BALL_PAUSE)
     {
         sprite->data[5] = 0;
         sprite->callback = SpriteCB_ThrowBall_BeginBreakOut;
@@ -1180,26 +1188,29 @@ static void SpriteCB_ThrowBall_InitClick(struct Sprite *sprite)
 static void SpriteCB_ThrowBall_DoClick(struct Sprite *sprite)
 {
     u8 *battler = &gBattleAnimTarget;
+    bool8 fast = IsGameSpeedFast();
+    s16 click = fast ? 24 : 40;
+    s16 end = fast ? 56 : 95; // when the battle moves on. The rest happens behind the text
 
     sprite->data[4]++;
-    if (sprite->data[4] == 40)
+    if (sprite->data[4] == click)
     {
         PlaySE(SE_BALL_CLICK);
         BlendPalettes(0x10000 << sprite->oam.paletteNum, 6, RGB_BLACK);
         CreateStarsWhenBallClicks(sprite);
     }
-    else if (sprite->data[4] == 60)
+    else if (sprite->data[4] == click + (fast ? 12 : 20))
     {
         BeginNormalPaletteFade(0x10000 << sprite->oam.paletteNum, 2, 6, 0, RGB_BLACK);
     }
-    else if (sprite->data[4] == 95)
+    else if (sprite->data[4] == end)
     {
         gDoingBattleAnim = FALSE;
         UpdateOamPriorityInAllHealthboxes(1);
         m4aMPlayAllStop();
         PlaySE(MUS_CAUGHT_INTRO);
     }
-    else if (sprite->data[4] == 315)
+    else if (sprite->data[4] == end + 220)
     {
         FreeOamMatrix(gSprites[gBattlerSpriteIds[*battler]].oam.matrixNum);
         DestroySprite(&gSprites[gBattlerSpriteIds[*battler]]);
@@ -2043,6 +2054,18 @@ void AnimTask_SetTargetToEffectBattler(u8 taskId)
 
 void TryShinyAnimation(u8 battler, struct Pokemon *mon)
 {
+    StartShinyAnimation(battler, mon, 0);
+}
+
+// The same for a Pokemon that is sent out in the middle of a battle. At FAST, the stars
+// come 20 frames after it is out instead of 60, or once the ball's sparks are gone.
+void TryShinyAnimationOnSwitchIn(u8 battler, struct Pokemon *mon)
+{
+    StartShinyAnimation(battler, mon, IsGameSpeedFast() ? SHINY_ANIM_WAIT - 20 : 0);
+}
+
+static void StartShinyAnimation(u8 battler, struct Pokemon *mon, u8 framesWaited)
+{
     bool32 isShiny;
     u32 otId, personality;
     u32 shinyValue;
@@ -2073,6 +2096,8 @@ void TryShinyAnimation(u8 battler, struct Pokemon *mon)
             gTasks[taskId2].data[0] = battler;
             gTasks[taskId1].data[1] = 0;
             gTasks[taskId2].data[1] = 1;
+            gTasks[taskId1].data[13] = framesWaited;
+            gTasks[taskId2].data[13] = framesWaited;
             return;
         }
     }
@@ -2089,7 +2114,7 @@ static void AnimTask_ShinySparkles(u8 taskId)
     s16 state;
     u8 pan;
 
-    if (gTasks[taskId].data[13] < 60)
+    if (gTasks[taskId].data[13] < SHINY_ANIM_WAIT)
     {
         gTasks[taskId].data[13]++;
         return;

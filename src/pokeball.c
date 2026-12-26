@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "battle.h"
 #include "battle_anim.h"
 #include "decompress.h"
@@ -909,9 +910,16 @@ static void SpriteCB_BallThrow_CaptureMon(struct Sprite *sprite)
     }
 }
 
+// At FAST, a switch in the middle of a battle is shorter. When a battle starts it isn't,
+// because the trainers move at the same time.
+static bool8 IsFastSwitch(void)
+{
+    return IsGameSpeedFast() && !gBattleSpritesDataPtr->animationData->introAnimActive;
+}
+
 static void SpriteCB_PlayerMonSendOut_1(struct Sprite *sprite)
 {
-    sprite->data[0] = 25;
+    sprite->data[0] = IsFastSwitch() ? 18 : 25;
     sprite->data[2] = GetBattlerSpriteCoord(sprite->sBattler, BATTLER_COORD_X_2);
     sprite->data[4] = GetBattlerSpriteCoord(sprite->sBattler, BATTLER_COORD_Y_PIC_OFFSET) + 24;
     sprite->data[5] = -30;
@@ -990,7 +998,7 @@ static void SpriteCB_ReleaseMon2FromBall(struct Sprite *sprite)
 static void SpriteCB_OpponentMonSendOut(struct Sprite *sprite)
 {
     sprite->data[0]++;
-    if (sprite->data[0] > 15)
+    if (sprite->data[0] > (IsFastSwitch() ? 6 : 15))
     {
         sprite->data[0] = 0;
         if (IsDoubleBattle() && gBattleSpritesDataPtr->animationData->introAnimActive

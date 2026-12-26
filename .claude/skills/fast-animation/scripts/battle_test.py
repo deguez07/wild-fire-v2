@@ -171,7 +171,8 @@ class Results:
                     change = f"{[f'{v:X}' for v in stands[who]]} -> {[f'{v:X}' for v in where]}"
                     moved.setdefault((side, change), f"{name}: the {side}'s Pokémon isn't where it was, after {', '.join(before)}. "
                                                      f"Position, shift, hidden, background: {change}")
-        if current:
+        # The recording can also stop in the middle of an animation, some time after the battle ended.
+        if current and not ("BT OVER" in log and "BT HUNG" not in log):
             self.hung.add(self.names[current[1]])
             self.problems.append(f"{name}: hangs in {self.names[current[1]]}, used by the {'foe' if current[2] & 1 else 'player'}")
         elif not ends and (turn < TURNS or "BT OVER" in log):
@@ -245,7 +246,8 @@ def main():
             problems.append(f"{move}: its fast version never came up. It may need a setup in battle_test.inc.c")
         elif len(sides) == 1 and move not in PLAYER_ONLY:
             problems.append(f"{move}: only the {'foe' if 1 in sides else 'player'} used the fast version")
-        extra = results.left[move, 1] - results.left[move, 0] - {(0, 0)}
+        # Fewer than before is fine: a Pokémon that was just sent out had its cry to finish.
+        extra = {left for left in results.left[move, 1] - results.left[move, 0] if max(left) > 0}
         if extra and move not in PLAYS_ON:
             problems.append(f"{move}: the fast version left (sprites, tasks) {sorted(extra)}, the normal one {sorted(results.left[move, 0])}")
     same = 0

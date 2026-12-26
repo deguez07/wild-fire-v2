@@ -34,7 +34,8 @@ the work. A fast script that only calls it is still needed, to turn `IsFastBattl
 ## C code: everything else
 
 `IsGameSpeedFast()`, from `new_menu_helpers.h`, is true at FAST, except in link battles and on
-the Teachy TV. The HP and EXP bars and the hit flash use it.
+the Teachy TV. The HP and EXP bars, the hit flash, thrown balls and
+switching use it.
 
 Shorten in place, keeping the original's numbers:
 
@@ -84,7 +85,7 @@ Measured in the viewer, in frames. Study the one that was asked for; this only s
 | Menus: opening and closing | `start_menu.c` fades the map out; each menu's own file loads and fades in (`party_menu.c`, `item_menu.c`, `pokedex_screen.c`, `trainer_card.c`, `option_menu.c`, `pokemon_summary_screen.c`...); `field_fadetransition.c` brings the map back | A fade, black while it loads one step per frame, a fade. The party menu: 10 + 37 + 12 |
 | Battle start | `battle_transition.c` (flash, then the pattern), `battle_intro.c` (background), `battle_main.c` (`BattleIntro...`), `pokeball.c`, `battle_controller_*.c` | A wild battle, 458: transition 57, black 43, sliding in 155, then text, throw, boxes and menu |
 | Battle end | `battle_main.c` (`HandleEndTurn_...`), `battle_controller_player.c` (EXP bar), `battle_setup.c`, `evolution_scene.c` | Text, EXP bar, level-up box, fade |
-| Balls | `battle_anim_special.c` (throwing, shaking, catching), `pokeball.c` (sending out) | A catch, 449: the throw, three shakes with pauses, the click and stars |
+| Balls (done) | `battle_anim_special.c` (throwing, shaking, catching), `pokeball.c` (sending out), `battle_controller_*.c` (`SwitchIn_...`) | A catch, 449: the throw, three shakes with pauses, the click and stars. The jingle already plays behind the text |
 | HP and EXP bars, hit flash | `battle_interface.c` (`MoveBattleBar`), `battle_controller_*.c` (`DoHitAnimBlinkSpriteEffect`) | How far the bar moves per frame |
 | Map changes | `field_fadetransition.c`, `field_door.c`, `field_effect.c`, `fldeff_flash.c` (caves), `map_preview_screen.c`, `map_name_popup.c`, `seagallop.c` | A house, 118: the door, walking in, fades of 20 or more, and loading |
 | Field effects | `field_effect.c`, `field_effect_helpers.c`, `fldeff_*.c`, `data/field_effect_scripts.s` | Varies |
@@ -113,6 +114,11 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
   happens. The Pokémon stays tinted. To overlap them, use `AnimTask_BlendBattleAnimPal`.
 - **Tables hold animations nobody plays.** Look for the constant (`B_ANIM_...`) in
   `data/battle_scripts_*.s` and `src` before working on one.
+- **Battle starts share code with switching.** `introAnimActive` is only set once the trainers
+  throw their balls, so it covers sending out (`IsFastSwitch` in `pokeball.c`) but not a wild
+  Pokémon's shiny stars. Those have their own function for switches.
+- **The battle can go on before something has ended**, like a cry or a ball's sparks. Moves then
+  start with more tasks than they end with, which isn't a leftover.
 - **Exact ends.** `if (sprite->x2 == 0)` never comes true if the step jumps over it.
 - **Waiting for music.** Map changes wait for it to fade out (`BGMusicStopped`), so a shorter
   fade alone changes nothing.

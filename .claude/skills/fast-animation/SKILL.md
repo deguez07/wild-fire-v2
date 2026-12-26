@@ -192,6 +192,9 @@ Don't "finish" these unless the user asks for them by name.
 - Status conditions that are just as quick: Burn, Paralysis, and being trapped in Clamp.
 - Battle effects: the level-up flash (0.3 s) and throwing a rock in the Safari Zone (only 3
   frames to save).
+- Balls and switching: withdrawing (0.5 s), fainting (0.3 s), and a ball that a trainer
+  blocks or a ghost dodges (no waiting in them). Sending out when a battle starts, as the
+  user wanted battle starts left as they were.
 - Parts of moves that have a fast version: Fly going up, Dig coming up, Dive's attack,
   Bide's first turn, Frustration above 100 friendship, Return below 92.
 

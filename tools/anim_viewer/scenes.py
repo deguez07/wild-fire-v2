@@ -132,15 +132,15 @@ ball_name = lambda ball: "Poké Ball" if ball == "POKE" else f"{ball.title()} Ba
 for name, case in [("Breaks free at once", "BALL_NO_SHAKES"), ("Breaks free after 1 shake", "BALL_1_SHAKE"),
                    ("Breaks free after 2 shakes", "BALL_2_SHAKES"), ("Breaks free after 3 shakes", "BALL_3_SHAKES_FAIL"),
                    ("Trainer blocks the ball", "BALL_TRAINER_BLOCK")]:
-    battle("balls", "Failed catch", name, "B_BallThrow", f"ITEM_POKE_BALL | ({case} << 16)", sides=False)
+    battle("balls", "Failed catch", name, "B_BallThrow", f"ITEM_POKE_BALL | ({case} << 16)", sides=False, fast=case != "BALL_TRAINER_BLOCK")
 battle("balls", "Failed catch", "Ghost dodges the ball", "B_BallThrow", "ITEM_POKE_BALL | (BALL_GHOST_DODGE << 16)", sides=False, type="BATTLE_TYPE_GHOST", foe="SPECIES_MAROWAK")
 for ball in BALLS:
     if ball != "SAFARI":
-        battle("balls", "Catch", ball_name(ball), "B_BallThrow", f"ITEM_{ball}_BALL | (BALL_3_SHAKES_SUCCESS << 16)", sides=False)
-battle("balls", "Catch", "Safari Ball", "B_BallThrow", "ITEM_SAFARI_BALL | (BALL_3_SHAKES_SUCCESS << 16)", sides=False, type="BATTLE_TYPE_SAFARI", foe="SPECIES_CHANSEY")
+        battle("balls", "Catch", ball_name(ball), "B_BallThrow", f"ITEM_{ball}_BALL | (BALL_3_SHAKES_SUCCESS << 16)", sides=False, fast=True)
+battle("balls", "Catch", "Safari Ball", "B_BallThrow", "ITEM_SAFARI_BALL | (BALL_3_SHAKES_SUCCESS << 16)", sides=False, type="BATTLE_TYPE_SAFARI", foe="SPECIES_CHANSEY", fast=True)
 for ball in BALLS:
-    battle("balls", "Send out", ball_name(ball), "B_SendOut", f"ITEM_{ball}_BALL", ready="B_SendOutSetup")
-battle("balls", "Send out", "Shiny Pokémon", "B_SendOut", "ITEM_POKE_BALL | (1 << 16)", ready="B_SendOutSetup")
+    battle("balls", "Send out", ball_name(ball), "B_SendOut", f"ITEM_{ball}_BALL", ready="B_SendOutSetup", fast=True)
+battle("balls", "Send out", "Shiny Pokémon", "B_SendOut", "ITEM_POKE_BALL | (1 << 16)", ready="B_SendOutSetup", fast=True)
 battle("balls", "Leave the battle", "Withdraw", "B_Withdraw")
 battle("balls", "Leave the battle", "Faint", "B_Faint")
 
