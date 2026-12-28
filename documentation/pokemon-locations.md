@@ -2,7 +2,7 @@
 
 Source: `../src/data/wild_encounters.json`
 
-All 386 Pokémon can be obtained in this hack. 354 appear in the wild tables below. The other 32 are covered in [Fixed encounters](#fixed-encounters), [Gifts, fossils and in-game trades](#gifts-fossils-and-in-game-trades), and [Only by evolving or breeding](#only-by-evolving-or-breeding).
+All 386 Pokémon can be obtained in this hack. 356 appear in the wild tables below. The other 30 are covered in [Fixed encounters](#fixed-encounters), [Gifts, fossils and in-game trades](#gifts-fossils-and-in-game-trades), and [Only by evolving or breeding](#only-by-evolving-or-breeding).
 
 > **Keep in sync:** when you add a Pokémon here, remove it from [`missing-pokemon.md`](missing-pokemon.md). When a Pokémon is no longer listed here, add it back there (sorted by capture rate) and update its total.
 
@@ -634,9 +634,9 @@ Encounter rate: 100. The data is identical for FireRed and LeafGreen.
 
 | Rod       | Pokémon   | Level | Chance |
 |-----------|-----------|-------|--------|
-| Old Rod   | Seadra    | 41    | 100%   |
-| Good Rod  | Lanturn   | 41    | 100%   |
-| Super Rod | Azumarill | 41    | 100%   |
+| Old Rod   | Lotad     | 8     | 100%   |
+| Good Rod  | Spheal    | 8     | 100%   |
+| Super Rod | Feebas    | 8     | 100%   |
 
 ### Surfing
 
@@ -2090,19 +2090,13 @@ Encounter rate: 1. The data is identical for FireRed and LeafGreen.
 
 ### Fishing
 
-Encounter rate: 10. FireRed data, which is what this hack builds; LeafGreen differs.
+Encounter rate: 100. The data is identical for FireRed and LeafGreen.
 
-| Rod       | Pokémon  | Level | Chance |
-|-----------|----------|-------|--------|
-| Old Rod   | Magikarp | 5     | 100%   |
-| Good Rod  | Horsea   | 5-15  | 60%    |
-| Good Rod  | Magikarp | 5-15  | 20%    |
-| Good Rod  | Krabby   | 5-15  | 20%    |
-| Super Rod | Horsea   | 15-25 | 40%    |
-| Super Rod | Shellder | 15-25 | 40%    |
-| Super Rod | Gyarados | 15-25 | 15%    |
-| Super Rod | Seadra   | 25-35 | 4%     |
-| Super Rod | Psyduck  | 25-35 | 1%     |
+| Rod       | Pokémon   | Level | Chance |
+|-----------|-----------|-------|--------|
+| Old Rod   | Seadra    | 41    | 100%   |
+| Good Rod  | Lanturn   | 41    | 100%   |
+| Super Rod | Azumarill | 41    | 100%   |
 
 ## Cerulean Cave 1F (`MAP_CERULEAN_CAVE_1F`)
 
@@ -2366,7 +2360,7 @@ Revived at level 5 by the scientist in the Safari Zone West rest house. All five
 
 ## Only by evolving or breeding
 
-These six species can't be caught, received or traded for directly.
+These four species can't be caught, received or traded for directly.
 
 | Pokémon  | How to get it                                        |
 |----------|------------------------------------------------------|
@@ -2374,5 +2368,3 @@ These six species can't be caught, received or traded for directly.
 | Kabutops | Evolve Kabuto                                        |
 | Cradily  | Evolve Lileep                                        |
 | Armaldo  | Evolve Anorith                                       |
-| Lotad    | Breed Lombre or Ludicolo at the Four Island Day Care |
-| Spheal   | Breed Sealeo or Walrein at the Four Island Day Care  |
