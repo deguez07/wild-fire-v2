@@ -1047,7 +1047,7 @@ static void AsyncSave_PrepareSector(void)
 
     gSaveDataBufferPtr = &gSaveDataBuffer;
 
-    // Unused bytes are left at 0xFF, the erased value, so they don't need programming
+    // Unused bytes are left at 0xFF, the erased value, so they normally don't need programming
     CpuFill32(0xFFFFFFFF, gSaveDataBufferPtr, sizeof(struct SaveSector));
     // Copy whole words with the BIOS (much faster than a byte loop), then any
     // leftover bytes. The save blocks are word aligned.
