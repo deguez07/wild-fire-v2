@@ -168,6 +168,10 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
   screen fades, so the end has to wait for both. After changing warps, arrive through every
   warp of the game at both speeds and compare the map, position, music and tasks (a test ROM
   with the list from the `warp_events` in `data/maps/*/map.json` does it in a minute).
+- **Never move the player on the first frame of a new map.** The camera only starts to follow the
+  player at the end of that frame, so it misses those pixels and stays 2 off the grid. Later,
+  turning up or down makes it a column off, and old tiles stay at the right edge of the screen
+  (house exits, 2026-12-26). `gFieldCamera.x` and `.y` have to be 0 when the player stands still.
 - **Fanfares have a fixed length**, in `sFanfares` in `src/sound.c` (healing 160, level up
   80). Cutting one short needs a shorter song and its own entry.
 - **Two players.** In link battles and trades both games have to do the same at the same time.

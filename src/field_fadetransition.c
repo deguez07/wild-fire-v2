@@ -358,15 +358,21 @@ static void Task_ExitDoor(u8 taskId)
             PlaySE(GetDoorSoundEffect(task->data[12], task->data[13]));
             FieldSetDoorOpened(task->data[12], task->data[13]);
             WarpFadeInScreen();
-            SetPlayerVisibility(TRUE);
-            ObjectEventSetHeldMovement(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)], MOVEMENT_ACTION_WALK_FAST_DOWN);
-            task->data[14] = 8; // closes the door 6 frames from now
-            task->data[0] = 8;
+            task->data[0] = 10;
             break;
         }
         DoOutwardBarnDoorWipe();
         WarpFadeInScreenWithDelay();
         task->data[0] = 6;
+        break;
+    case 10: // FAST
+        // One frame after the map appears, not on it: the camera only starts to follow the player
+        // at the end of that first frame. If the player already moved in it, the camera misses
+        // those pixels and stays off the grid, which leaves old tiles at the edge of the screen.
+        SetPlayerVisibility(TRUE);
+        ObjectEventSetHeldMovement(&gObjectEvents[GetObjectEventIdByLocalIdAndMap(LOCALID_PLAYER, 0, 0)], MOVEMENT_ACTION_WALK_FAST_DOWN);
+        task->data[14] = 8; // closes the door 6 frames from now
+        task->data[0] = 8;
         break;
     case 6:
         task->data[15]++;
