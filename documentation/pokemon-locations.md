@@ -636,7 +636,7 @@ Encounter rate: 100. The data is identical for FireRed and LeafGreen.
 |-----------|-----------|-------|--------|
 | Old Rod   | Lotad     | 8     | 100%   |
 | Good Rod  | Spheal    | 8     | 100%   |
-| Super Rod | Feebas    | 8     | 100%   |
+| Super Rod | Chinchou  | 8     | 100%   |
 
 ### Surfing
 
