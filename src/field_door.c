@@ -4,6 +4,7 @@
 #include "new_menu_helpers.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
+#include "tilesets.h"
 #include "constants/songs.h"
 #include "constants/metatile_labels.h"
 
@@ -181,6 +182,16 @@ static const u16 sDoorNullPalette63[16] = {};
 static const u8 sDoorAnimTiles_TrainerTowerRoofElevator[] = INCBIN_U8("graphics/door_anims/trainer_tower_roof_elevator.4bpp");
 static const u16 sDoorNullPalette64[16] = {};
 
+// Battle Frontier doors, from Emerald
+static const u8 sDoorAnimTiles_FrontierPokeCenter[] = INCBIN_U8("graphics/door_anims/frontier/poke_center.4bpp");
+static const u8 sDoorAnimTiles_FrontierPokeMart[] = INCBIN_U8("graphics/door_anims/frontier/poke_mart.4bpp");
+static const u8 sDoorAnimTiles_BattleFrontier[] = INCBIN_U8("graphics/door_anims/frontier/battle_frontier.4bpp");
+static const u8 sDoorAnimTiles_BattleFrontierSliding[] = INCBIN_U8("graphics/door_anims/frontier/battle_frontier_sliding.4bpp");
+static const u8 sDoorAnimTiles_BattleDome[] = INCBIN_U8("graphics/door_anims/frontier/battle_dome.4bpp");
+static const u8 sDoorAnimTiles_BattleFactory[] = INCBIN_U8("graphics/door_anims/frontier/battle_factory.4bpp");
+static const u8 sDoorAnimTiles_BattleTower[] = INCBIN_U8("graphics/door_anims/frontier/battle_tower.4bpp");
+static const u8 sDoorAnimTiles_BattleArena[] = INCBIN_U8("graphics/door_anims/frontier/battle_arena.4bpp");
+
 #define CLOSED_DOOR_TILES_OFFSET 0xFFFF
 
 static const struct DoorAnimFrame sDoorAnimFrames_OpenSmall[] = {
@@ -248,6 +259,12 @@ static const u8 sDoorAnimPalettes_Teleporter[] = {8, 8, 8, 8, 8, 8, 8, 8};
 static const u8 sDoorAnimPalettes_TrainerTowerLobbyElevator[] = {8, 8, 2, 2, 2, 2, 2, 2};
 static const u8 sDoorAnimPalettes_TrainerTowerRoofElevator[] = {11, 11, 2, 2, 2, 2, 2, 2};
 
+static const u8 sDoorAnimPalettes_Frontier[] = {1, 1, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_FrontierPokeMart[] = {0, 0, 1, 1, 1, 1, 1, 1};
+static const u8 sDoorAnimPalettes_BattleFactory[] = {9, 9, 9, 9, 9, 9, 9, 9};
+static const u8 sDoorAnimPalettes_BattleTower[] = {0, 0, 0, 0, 0, 0, 0, 0};
+static const u8 sDoorAnimPalettes_BattleArena[] = {5, 5, 5, 5, 5, 5, 5, 5};
+
 static const struct DoorGraphics sDoorGraphics[] = {
     {METATILE_General_Door,                                DOOR_SOUND_NORMAL,  DOOR_SIZE_1x1, sDoorAnimTiles_General, sDoorAnimPalettes_General},
     {METATILE_General_SlidingSingleDoor,                   DOOR_SOUND_SLIDING, DOOR_SIZE_1x1, sDoorAnimTiles_SlidingSingle, sDoorAnimPalettes_SlidingSingle},
@@ -287,6 +304,35 @@ static const struct DoorGraphics sDoorGraphics[] = {
     {METATILE_TrainerTower_RoofElevatorDoor,               DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_TrainerTowerRoofElevator, sDoorAnimPalettes_TrainerTowerRoofElevator},
     {}
 };
+
+// Emerald's maps number their metatiles separately from FireRed's, so their
+// doors need tables of their own.
+static const struct DoorGraphics sDoorGraphics_FrontierOutsideWest[] = {
+    {METATILE_FrontierOutside_Door_PokeMart,            DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_FrontierPokeMart, sDoorAnimPalettes_FrontierPokeMart},
+    {METATILE_FrontierOutside_Door,                     DOOR_SOUND_NORMAL,  DOOR_SIZE_1x2, sDoorAnimTiles_BattleFrontier, sDoorAnimPalettes_Frontier},
+    {METATILE_FrontierOutside_Door_Sliding,             DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_BattleFrontierSliding, sDoorAnimPalettes_Frontier},
+    {METATILE_BattleFrontierOutsideWest_Door_BattleDome,    DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_BattleDome, sDoorAnimPalettes_Frontier},
+    {METATILE_BattleFrontierOutsideWest_Door_BattleFactory, DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_BattleFactory, sDoorAnimPalettes_BattleFactory},
+    {}
+};
+
+static const struct DoorGraphics sDoorGraphics_FrontierOutsideEast[] = {
+    {METATILE_FrontierOutside_Door_PokeCenter,          DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_FrontierPokeCenter, sDoorAnimPalettes_Frontier},
+    {METATILE_FrontierOutside_Door,                     DOOR_SOUND_NORMAL,  DOOR_SIZE_1x2, sDoorAnimTiles_BattleFrontier, sDoorAnimPalettes_Frontier},
+    {METATILE_FrontierOutside_Door_Sliding,             DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_BattleFrontierSliding, sDoorAnimPalettes_Frontier},
+    {METATILE_BattleFrontierOutsideEast_Door_BattleTower,   DOOR_SOUND_SLIDING, DOOR_SIZE_1x2, sDoorAnimTiles_BattleTower, sDoorAnimPalettes_BattleTower},
+    {METATILE_BattleFrontierOutsideEast_Door_BattleArena,   DOOR_SOUND_NORMAL,  DOOR_SIZE_1x2, sDoorAnimTiles_BattleArena, sDoorAnimPalettes_BattleArena},
+    {}
+};
+
+static const struct DoorGraphics *GetMapDoorGraphics(void)
+{
+    if (gMapHeader.mapLayout->secondaryTileset == &gTileset_BattleFrontierOutsideWest)
+        return sDoorGraphics_FrontierOutsideWest;
+    if (gMapHeader.mapLayout->secondaryTileset == &gTileset_BattleFrontierOutsideEast)
+        return sDoorGraphics_FrontierOutsideEast;
+    return sDoorGraphics;
+}
 
 static void DrawDoor(const struct DoorGraphics *gfx, const struct DoorAnimFrame *frames, int x, int y)
 {
@@ -481,27 +527,27 @@ static s8 StartDoorCloseAnimation(const struct DoorGraphics *gfx, int x, int y)
 void FieldSetDoorOpened(int x, int y)
 {
     if (MetatileBehavior_IsWarpDoor_2(MapGridGetMetatileBehaviorAt((s16)x, (s16)y)))
-        DrawOpenedDoor(sDoorGraphics, x, y);
+        DrawOpenedDoor(GetMapDoorGraphics(), x, y);
 }
 
 void FieldSetDoorClosed(int x, int y)
 {
     if (MetatileBehavior_IsWarpDoor_2(MapGridGetMetatileBehaviorAt((s16)x, (s16)y)))
-        DrawClosedDoor(sDoorGraphics, x, y);
+        DrawClosedDoor(GetMapDoorGraphics(), x, y);
 }
 
 s8 FieldAnimateDoorClose(int x, int y)
 {
     if (!MetatileBehavior_IsWarpDoor_2(MapGridGetMetatileBehaviorAt((s16)x, (s16)y)))
         return -1;
-    return StartDoorCloseAnimation(sDoorGraphics, x, y);
+    return StartDoorCloseAnimation(GetMapDoorGraphics(), x, y);
 }
 
 s8 FieldAnimateDoorOpen(int x, int y)
 {
     if (!MetatileBehavior_IsWarpDoor_2(MapGridGetMetatileBehaviorAt((s16)x, (s16)y)))
         return -1;
-    return AnimateDoorOpenInternal(sDoorGraphics, x, y);
+    return AnimateDoorOpenInternal(GetMapDoorGraphics(), x, y);
 }
 
 bool8 FieldIsDoorAnimationRunning(void)
@@ -511,7 +557,7 @@ bool8 FieldIsDoorAnimationRunning(void)
 
 u16 GetDoorSoundEffect(int x, int y)
 {
-    if (GetDoorSoundType(sDoorGraphics, x, y) == DOOR_SOUND_NORMAL)
+    if (GetDoorSoundType(GetMapDoorGraphics(), x, y) == DOOR_SOUND_NORMAL)
         return SE_DOOR;
     else // DOOR_SOUND_SLIDING
         return SE_SLIDING_DOOR;

@@ -746,3 +746,112 @@ const struct Tileset gTileset_HallOfFame =
     .callback = NULL,
 };
 
+const struct Tileset gTileset_FrontierOutsideWestPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_FrontierOutsideWestPrimary,
+    .palettes = gTilesetPalettes_FrontierOutsideWestPrimary,
+    .metatiles = gMetatiles_FrontierOutsideWestPrimary,
+    .metatileAttributes = gMetatileAttributes_FrontierOutsideWestPrimary,
+    .callback = InitTilesetAnim_HoennGeneral,
+};
+
+const struct Tileset gTileset_BattleFrontierOutsideWest =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleFrontierOutsideWest,
+    .palettes = gTilesetPalettes_BattleFrontierOutsideWest,
+    .metatiles = gMetatiles_BattleFrontierOutsideWest,
+    .metatileAttributes = gMetatileAttributes_BattleFrontierOutsideWest,
+    .callback = InitTilesetAnim_BattleFrontierOutsideWest,
+};
+
+const struct Tileset gTileset_FrontierOutsideEastPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_FrontierOutsideEastPrimary,
+    .palettes = gTilesetPalettes_FrontierOutsideEastPrimary,
+    .metatiles = gMetatiles_FrontierOutsideEastPrimary,
+    .metatileAttributes = gMetatileAttributes_FrontierOutsideEastPrimary,
+    .callback = InitTilesetAnim_HoennGeneral,
+};
+
+const struct Tileset gTileset_BattleFrontierOutsideEast =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleFrontierOutsideEast,
+    .palettes = gTilesetPalettes_BattleFrontierOutsideEast,
+    .metatiles = gMetatiles_BattleFrontierOutsideEast,
+    .metatileAttributes = gMetatileAttributes_BattleFrontierOutsideEast,
+    .callback = InitTilesetAnim_BattleFrontierOutsideEast,
+};
+
+const struct Tileset gTileset_FrontierBuildingPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_FrontierBuildingPrimary,
+    .palettes = gTilesetPalettes_FrontierBuildingPrimary,
+    .metatiles = gMetatiles_FrontierBuildingPrimary,
+    .metatileAttributes = gMetatileAttributes_FrontierBuildingPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattleFrontier =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleFrontier,
+    .palettes = gTilesetPalettes_BattleFrontier,
+    .metatiles = gMetatiles_BattleFrontier,
+    .metatileAttributes = gMetatileAttributes_BattleFrontier,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ArtisanCavePrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_ArtisanCavePrimary,
+    .palettes = gTilesetPalettes_ArtisanCavePrimary,
+    .metatiles = gMetatiles_ArtisanCavePrimary,
+    .metatileAttributes = gMetatileAttributes_ArtisanCavePrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_ArtisanCave =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_ArtisanCave,
+    .palettes = gTilesetPalettes_ArtisanCave,
+    .metatiles = gMetatiles_ArtisanCave,
+    .metatileAttributes = gMetatileAttributes_ArtisanCave,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_FrontierLoungePrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_FrontierLoungePrimary,
+    .palettes = gTilesetPalettes_FrontierLoungePrimary,
+    .metatiles = gMetatiles_FrontierLoungePrimary,
+    .metatileAttributes = gMetatileAttributes_FrontierLoungePrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_FrontierLounge =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FrontierLounge,
+    .palettes = gTilesetPalettes_FrontierLounge,
+    .metatiles = gMetatiles_FrontierLounge,
+    .metatileAttributes = gMetatileAttributes_FrontierLounge,
+    .callback = NULL,
+};

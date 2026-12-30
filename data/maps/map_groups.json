@@ -42,7 +42,8 @@
     "gMapGroup_IndoorFiveIslandRoute",
     "gMapGroup_IndoorTwoIslandRoute",
     "gMapGroup_IndoorSixIslandRoute",
-    "gMapGroup_IndoorSevenIslandRoute"
+    "gMapGroup_IndoorSevenIslandRoute",
+    "gMapGroup_BattleFrontier"
   ],
   "gMapGroup_Link": [
     "BattleColosseum_2P",
@@ -554,5 +555,21 @@
   ],
   "gMapGroup_IndoorSevenIslandRoute": [
     "SevenIsland_SevaultCanyon_House"
+  ],
+  "gMapGroup_BattleFrontier": [
+    "BattleFrontier_OutsideWest",
+    "BattleFrontier_OutsideEast",
+    "BattleFrontier_ReceptionGate",
+    "BattleFrontier_PokemonCenter_1F",
+    "BattleFrontier_PokemonCenter_2F",
+    "BattleFrontier_Mart",
+    "BattleFrontier_ScottsHouse",
+    "BattleFrontier_Lounge1",
+    "BattleFrontier_Lounge4",
+    "BattleFrontier_Lounge5",
+    "BattleFrontier_Lounge6",
+    "BattleFrontier_Lounge8",
+    "ArtisanCave_1F",
+    "ArtisanCave_B1F"
   ]
 }

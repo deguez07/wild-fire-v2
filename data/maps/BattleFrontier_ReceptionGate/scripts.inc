@@ -1,0 +1,262 @@
+BattleFrontier_ReceptionGate_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_ReceptionGate_OnFrame
+	.byte 0
+
+BattleFrontier_ReceptionGate_OnFrame:
+	map_script_2 VAR_MAP_SCENE_FRONTIER_RECEPTION_GATE, 0, BattleFrontier_ReceptionGate_EventScript_FirstTimeEntering
+	.2byte 0
+
+BattleFrontier_ReceptionGate_EventScript_FirstTimeEntering::
+	lockall
+	setvar VAR_MAP_SCENE_FRONTIER_RECEPTION_GATE, 1
+	playse SE_PIN
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_Delay48
+	waitmovement 0
+	msgbox BattleFrontier_ReceptionGate_Text_FirstTimeHereThisWay, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_PLAYER, BattleFrontier_ReceptionGate_Movement_PlayerApproachCounter
+	waitmovement 0
+	goto BattleFrontier_ReceptionGate_EventScript_ScottScene
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ScottScene::
+	msgbox BattleFrontier_ReceptionGate_Text_WelcomeToBattleFrontier, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_MayISeeFrontierPass, MSGBOX_DEFAULT
+	playse SE_CARD_FLIP
+	msgbox BattleFrontier_ReceptionGate_Text_PlacedTrainerCardInFrontierPass, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_ThatPassIsTheRealThing, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, Common_Movement_ExclamationMark
+	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, Common_Movement_ExclamationMark
+	applymovement LOCALID_PLAYER, Common_Movement_ExclamationMark
+	waitmovement 0
+	msgbox BattleFrontier_ReceptionGate_Text_OhMrScottGoodDay, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FRONTIER_RECEPTION_GREETER, BattleFrontier_ReceptionGate_Movement_GreeterFaceScott
+	applymovement LOCALID_FRONTIER_RECEPTION_GUIDE, BattleFrontier_ReceptionGate_Movement_FacilityGuideFaceScott
+	applymovement LOCALID_PLAYER, BattleFrontier_ReceptionGate_Movement_PlayerFaceScott
+	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, BattleFrontier_ReceptionGate_Movement_ScottEnter
+	waitmovement 0
+	msgbox BattleFrontier_ReceptionGate_Text_ScottGreatToMeetYou, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FRONTIER_RECEPTION_SCOTT, BattleFrontier_ReceptionGate_Movement_ScottExit
+	waitmovement 0
+	removeobject LOCALID_FRONTIER_RECEPTION_SCOTT
+	releaseall
+	end
+
+BattleFrontier_ReceptionGate_Movement_PlayerApproachCounter:
+	walk_up
+	walk_up
+	walk_left
+	walk_left
+	step_end
+
+BattleFrontier_ReceptionGate_Movement_PlayerFaceScott:
+	delay_16
+	delay_16
+	delay_16
+	delay_8
+	walk_in_place_faster_right
+	step_end
+
+BattleFrontier_ReceptionGate_Movement_ScottEnter:
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_left
+	step_end
+
+BattleFrontier_ReceptionGate_Movement_ScottExit:
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_ReceptionGate_Movement_GreeterFaceScott:
+	delay_16
+	delay_16
+	delay_16
+	delay_8
+	walk_in_place_faster_right
+	step_end
+
+BattleFrontier_ReceptionGate_Movement_FacilityGuideFaceScott:
+	delay_16
+	delay_16
+	delay_16
+	delay_8
+	walk_in_place_faster_left
+	step_end
+
+BattleFrontier_ReceptionGate_EventScript_Greeter::
+	lock
+	faceplayer
+	msgbox BattleFrontier_ReceptionGate_Text_WelcomeToBattleFrontier, MSGBOX_DEFAULT
+	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_ReceptionGate_EventScript_FacilityGuide::
+	lock
+	faceplayer
+	msgbox BattleFrontier_ReceptionGate_Text_YourGuideToFacilities, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout::
+	message BattleFrontier_ReceptionGate_Text_LearnAboutWhich2
+	waitmessage
+	setvar VAR_0x8004, LISTMENU_FRONTIER_FACILITIES
+	special ListMenu
+	waitstate
+	switch VAR_RESULT
+	case 0, BattleFrontier_ReceptionGate_EventScript_BattleTower
+	case 1, BattleFrontier_ReceptionGate_EventScript_BattleDome
+	case 2, BattleFrontier_ReceptionGate_EventScript_BattlePalace
+	case 3, BattleFrontier_ReceptionGate_EventScript_BattleArena
+	case 4, BattleFrontier_ReceptionGate_EventScript_BattleFactory
+	case 5, BattleFrontier_ReceptionGate_EventScript_BattlePike
+	case 6, BattleFrontier_ReceptionGate_EventScript_BattlePyramid
+	case 7, BattleFrontier_ReceptionGate_EventScript_RankingHall
+	case 8, BattleFrontier_ReceptionGate_EventScript_ExchangeCorner
+	case 9, BattleFrontier_ReceptionGate_EventScript_ExitFacilityGuide
+	case SCR_MENU_CANCEL, BattleFrontier_ReceptionGate_EventScript_ExitFacilityGuide
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattleTower::
+	msgbox BattleFrontier_ReceptionGate_Text_BattleTowerInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattleDome::
+	msgbox BattleFrontier_ReceptionGate_Text_BattleDomeInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattlePalace::
+	msgbox BattleFrontier_ReceptionGate_Text_BattlePalaceInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattleArena::
+	msgbox BattleFrontier_ReceptionGate_Text_BattleArenaInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattleFactory::
+	msgbox BattleFrontier_ReceptionGate_Text_BattleFactoryInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattlePike::
+	msgbox BattleFrontier_ReceptionGate_Text_BattlePikeInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattlePyramid::
+	msgbox BattleFrontier_ReceptionGate_Text_BattlePyramidInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_RankingHall::
+	msgbox BattleFrontier_ReceptionGate_Text_RankingHallInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ExchangeCorner::
+	msgbox BattleFrontier_ReceptionGate_Text_ExchangeCornerInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFacilityToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ExitFacilityGuide::
+	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_ReceptionGate_EventScript_RulesGuide::
+	lock
+	faceplayer
+	msgbox BattleFrontier_ReceptionGate_Text_YourGuideToRules, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseRuleToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ChooseRuleToLearnAbout::
+	message BattleFrontier_ReceptionGate_Text_LearnAboutWhat
+	waitmessage
+	multichoice 15, 5, MULTICHOICE_FRONTIER_RULES, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_ReceptionGate_EventScript_Levels
+	case 1, BattleFrontier_ReceptionGate_EventScript_MonEntry
+	case 2, BattleFrontier_ReceptionGate_EventScript_HoldItems
+	case 3, BattleFrontier_ReceptionGate_EventScript_ExitRulesGuide
+	case SCR_MENU_CANCEL, BattleFrontier_ReceptionGate_EventScript_ExitRulesGuide
+	end
+
+BattleFrontier_ReceptionGate_EventScript_Levels::
+	msgbox BattleFrontier_ReceptionGate_Text_LevelsInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseRuleToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_MonEntry::
+	msgbox BattleFrontier_ReceptionGate_Text_MonEntryInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseRuleToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_HoldItems::
+	msgbox BattleFrontier_ReceptionGate_Text_HoldItemsInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseRuleToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ExitRulesGuide::
+	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide::
+	lock
+	faceplayer
+	msgbox BattleFrontier_ReceptionGate_Text_YourGuideToFrontierPass, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout::
+	message BattleFrontier_ReceptionGate_Text_LearnAboutWhich1
+	waitmessage
+	multichoice 16, 6, MULTICHOICE_FRONTIER_PASS_INFO, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_ReceptionGate_EventScript_Symbols
+	case 1, BattleFrontier_ReceptionGate_EventScript_BattlePoints
+	case 2, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
+	case SCR_MENU_CANCEL, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
+	end
+
+BattleFrontier_ReceptionGate_EventScript_Symbols::
+	msgbox BattleFrontier_ReceptionGate_Text_SymbolsInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattlePoints::
+	msgbox BattleFrontier_ReceptionGate_Text_BattlePointsInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide::
+	msgbox BattleFrontier_ReceptionGate_Text_EnjoyBattleFrontier, MSGBOX_DEFAULT
+	release
+	end

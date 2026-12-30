@@ -104,11 +104,10 @@ u8 GetBattleSlideSteps(void)
 }
 
 // At FAST, the row of balls, the throw and the Pokemon coming out are shorter when a battle starts.
-// Linked battles and the Poke Dude's lesson keep the original, because their trainers don't have
-// a shorter version.
+// Linked battles keep the original, because their trainers don't have a shorter version.
 bool8 IsFastBattleStart(void)
 {
-    return IsGameSpeedFast() && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE));
+    return IsGameSpeedFast() && !(gBattleTypeFlags & BATTLE_TYPE_LINK);
 }
 
 void HandleIntroSlide(u8 terrain)

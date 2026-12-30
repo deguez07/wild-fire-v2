@@ -1,0 +1,247 @@
+BattleFrontier_OutsideWest_MapScripts::
+	.byte 0
+
+BattleFrontier_OutsideWest_EventScript_FerryAttendant::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	lock
+	faceplayer
+	message BattleFrontier_OutsideWest_Text_SailBackToVermilion
+	waitmessage
+	setvar VAR_0x8004, SEAGALLOP_BATTLE_FRONTIER
+	multichoice 20, 8, MULTICHOICE_SEAGALLOP_VERMILION, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_OutsideWest_EventScript_SailToVermilion
+	case 1, BattleFrontier_OutsideWest_EventScript_CancelSail
+	case SCR_MENU_CANCEL, BattleFrontier_OutsideWest_EventScript_CancelSail
+	end
+
+BattleFrontier_OutsideWest_EventScript_SailToVermilion::
+	msgbox BattleFrontier_OutsideWest_Text_PleaseBoardFerry
+	setvar VAR_0x8006, SEAGALLOP_VERMILION_CITY
+	goto EventScript_SetSail
+	end
+
+BattleFrontier_OutsideWest_EventScript_CancelSail::
+	msgbox BattleFrontier_OutsideWest_Text_SailWithUsAnotherTime
+	release
+	end
+
+@ Stands in front of the doors that are still closed
+BattleFrontier_EventScript_ClosedDoorAttendant::
+	msgbox BattleFrontier_Text_StillBeingPrepared, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_BattleDomeSign::
+	msgbox BattleFrontier_OutsideWest_Text_BattleDomeSign, MSGBOX_SIGN
+	end
+
+BattleFrontier_OutsideWest_EventScript_BattleFactorySign::
+	msgbox BattleFrontier_OutsideWest_Text_BattleFactorySign, MSGBOX_SIGN
+	end
+
+BattleFrontier_OutsideWest_EventScript_BattlePikeSign::
+	msgbox BattleFrontier_OutsideWest_Text_BattlePikeSign, MSGBOX_SIGN
+	end
+
+BattleFrontier_OutsideWest_EventScript_Boy1::
+	msgbox BattleFrontier_OutsideWest_Text_BestOutOfAllMyFriends, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Fisherman2::
+	lock
+	faceplayer
+	message BattleFrontier_OutsideWest_Text_GotSeasickOnWayHere
+	waitmessage
+	applymovement LOCALID_FRONTIER_FISHERMAN_2, Common_Movement_FaceAwayPlayer
+	waitmovement 0
+	waitbuttonpress
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_Man1::
+	msgbox BattleFrontier_OutsideWest_Text_OnlyToughTrainersBroughtHere, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Maniac1::
+	lock
+	goto BattleFrontier_OutsideWest_EventScript_FactoryChallengersTalk
+	end
+
+BattleFrontier_OutsideWest_EventScript_Maniac2::
+	lock
+	goto BattleFrontier_OutsideWest_EventScript_FactoryChallengersTalk
+	end
+
+BattleFrontier_OutsideWest_EventScript_FactoryChallengersTalk::
+	applymovement LOCALID_FRONTIER_MANIAC_1, Common_Movement_WalkInPlaceFasterRight
+	waitmovement 0
+	msgbox BattleFrontier_OutsideWest_Text_SureWeCanChallengeWithNoMons, MSGBOX_DEFAULT
+	applymovement LOCALID_FRONTIER_MANIAC_2, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	msgbox BattleFrontier_OutsideWest_Text_BigGuySaidIllLendYouMons, MSGBOX_DEFAULT
+	closemessage
+	delay 25
+	applymovement LOCALID_FRONTIER_MANIAC_1, Common_Movement_WalkInPlaceFasterUp
+	applymovement LOCALID_FRONTIER_MANIAC_2, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_Camper::
+	lock
+	faceplayer
+	delay 20
+	call_if_eq VAR_FACING, DIR_NORTH, BattleFrontier_OutsideWest_EventScript_CamperFaceFactory
+	call_if_eq VAR_FACING, DIR_SOUTH, BattleFrontier_OutsideWest_EventScript_CamperAlreadyFacingFactory
+	call_if_eq VAR_FACING, DIR_WEST, BattleFrontier_OutsideWest_EventScript_CamperFaceFactory
+	call_if_eq VAR_FACING, DIR_EAST, BattleFrontier_OutsideWest_EventScript_CamperFaceFactory
+	msgbox BattleFrontier_OutsideWest_Text_WhosRaisingThoseRentalMons, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_CamperFaceFactory::
+	applymovement LOCALID_FRONTIER_CAMPER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	return
+
+BattleFrontier_OutsideWest_EventScript_CamperAlreadyFacingFactory::
+	return
+
+BattleFrontier_OutsideWest_EventScript_Girl::
+	lock
+	faceplayer
+	message BattleFrontier_OutsideWest_Text_ScaredOfPikeBecauseSeviper
+	waitmessage
+	call_if_eq VAR_FACING, DIR_NORTH, BattleFrontier_OutsideWest_EventScript_GirlShudderNorth
+	call_if_eq VAR_FACING, DIR_SOUTH, BattleFrontier_OutsideWest_EventScript_GirlShudderSouth
+	call_if_eq VAR_FACING, DIR_WEST, BattleFrontier_OutsideWest_EventScript_GirlShudderWest
+	call_if_eq VAR_FACING, DIR_EAST, BattleFrontier_OutsideWest_EventScript_GirlShudderEast
+	waitbuttonpress
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_GirlShudderNorth::
+	applymovement LOCALID_FRONTIER_GIRL, BattleFrontier_OutsideWest_Movement_GirlShudderNorth
+	waitmovement 0
+	return
+
+BattleFrontier_OutsideWest_EventScript_GirlShudderSouth::
+	applymovement LOCALID_FRONTIER_GIRL, BattleFrontier_OutsideWest_Movement_GirlShudderSouth
+	waitmovement 0
+	return
+
+BattleFrontier_OutsideWest_EventScript_GirlShudderWest::
+	applymovement LOCALID_FRONTIER_GIRL, BattleFrontier_OutsideWest_Movement_GirlShudderWest
+	waitmovement 0
+	return
+
+BattleFrontier_OutsideWest_EventScript_GirlShudderEast::
+	applymovement LOCALID_FRONTIER_GIRL, BattleFrontier_OutsideWest_Movement_GirlShudderEast
+	waitmovement 0
+	return
+
+BattleFrontier_OutsideWest_Movement_GirlShudderNorth:
+	walk_in_place_faster_down
+	walk_in_place_faster_down
+	step_end
+
+BattleFrontier_OutsideWest_Movement_GirlShudderSouth:
+	walk_in_place_faster_up
+	walk_in_place_faster_up
+	step_end
+
+BattleFrontier_OutsideWest_Movement_GirlShudderWest:
+	walk_in_place_faster_right
+	walk_in_place_faster_right
+	step_end
+
+BattleFrontier_OutsideWest_Movement_GirlShudderEast:
+	walk_in_place_faster_left
+	walk_in_place_faster_left
+	step_end
+
+BattleFrontier_OutsideWest_EventScript_Woman2::
+	lock
+	faceplayer
+	msgbox BattleFrontier_OutsideWest_Text_LetsPlayRockPaperScissors, MSGBOX_DEFAULT
+	random 2
+	goto_if_eq VAR_RESULT, 1, BattleFrontier_OutsideWest_EventScript_WomanWonRockPaperScissors
+	goto BattleFrontier_OutsideWest_EventScript_WomanLostRockPaperScissors
+	end
+
+BattleFrontier_OutsideWest_EventScript_WomanWonRockPaperScissors::
+	msgbox BattleFrontier_OutsideWest_Text_WonIllTakePikeChallenge, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_WomanLostRockPaperScissors::
+	msgbox BattleFrontier_OutsideWest_Text_LostIllPutOffPikeChallenge, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_Fisherman1::
+	msgbox BattleFrontier_OutsideWest_Text_ChooseFishingOverBattling, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Gentleman::
+	msgbox BattleFrontier_OutsideWest_Text_YoureOffToChallengeDome, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Lass::
+	msgbox BattleFrontier_OutsideWest_Text_KeepBattlingUntilIGetSymbol, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_ExpertM::
+	msgbox BattleFrontier_OutsideWest_Text_WontLetGentlemenBeatMe, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Man2::
+	msgbox BattleFrontier_OutsideWest_Text_NothingHereNotLongAgo, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Woman1::
+	msgbox BattleFrontier_OutsideWest_Text_FinallyArrivedAtFrontier, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_FatMan1::
+	msgbox BattleFrontier_OutsideWest_Text_SquareFilledWithToughPeople, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_FatMan2::
+	msgbox BattleFrontier_OutsideWest_Text_MetOlderGirlAtPike, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Woman3::
+	lock
+	msgbox BattleFrontier_OutsideWest_Text_LastTimeOurEyesMet, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_Boy2::
+	lock
+	msgbox BattleFrontier_OutsideWest_Text_DomeAceLookedBecauseOfMyCheering, MSGBOX_DEFAULT
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_OldMan::
+	msgbox BattleFrontier_OutsideWest_Text_DomeAceIsMine, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Man4::
+	lock
+	faceplayer
+	msgbox BattleFrontier_OutsideWest_Text_FansOverThereUsedToBeTrainers, MSGBOX_DEFAULT
+	closemessage
+	applymovement LOCALID_FRONTIER_MAN_4, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end
+
+BattleFrontier_OutsideWest_EventScript_PokefanF::
+	msgbox BattleFrontier_OutsideWest_Text_MonWithLongTailInFrontier, MSGBOX_NPC
+	end
+
+BattleFrontier_OutsideWest_EventScript_Man3::
+	msgbox BattleFrontier_OutsideWest_Text_LongDreamedAboutBattleFrontier, MSGBOX_NPC
+	end

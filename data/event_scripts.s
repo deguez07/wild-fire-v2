@@ -18,7 +18,6 @@
 #include "constants/field_effects.h"
 #include "constants/trainers.h"
 #include "constants/trainer_tower.h"
-#include "constants/fame_checker.h"
 #include "constants/seagallop.h"
 #include "constants/game_stat.h"
 #include "constants/coins.h"
@@ -512,6 +511,20 @@ gStdScriptsEnd::
 	.include "data/maps/SixIsland_WaterPath_House1/scripts.inc"
 	.include "data/maps/SixIsland_WaterPath_House2/scripts.inc"
 	.include "data/maps/SevenIsland_SevaultCanyon_House/scripts.inc"
+	.include "data/maps/BattleFrontier_OutsideWest/scripts.inc"
+	.include "data/maps/BattleFrontier_OutsideEast/scripts.inc"
+	.include "data/maps/BattleFrontier_ReceptionGate/scripts.inc"
+	.include "data/maps/BattleFrontier_PokemonCenter_1F/scripts.inc"
+	.include "data/maps/BattleFrontier_PokemonCenter_2F/scripts.inc"
+	.include "data/maps/BattleFrontier_Mart/scripts.inc"
+	.include "data/maps/BattleFrontier_ScottsHouse/scripts.inc"
+	.include "data/maps/BattleFrontier_Lounge1/scripts.inc"
+	.include "data/maps/BattleFrontier_Lounge4/scripts.inc"
+	.include "data/maps/BattleFrontier_Lounge5/scripts.inc"
+	.include "data/maps/BattleFrontier_Lounge6/scripts.inc"
+	.include "data/maps/BattleFrontier_Lounge8/scripts.inc"
+	.include "data/maps/ArtisanCave_1F/scripts.inc"
+	.include "data/maps/ArtisanCave_B1F/scripts.inc"
 
 	.include "data/maps/ViridianForest/text.inc"
 	.include "data/maps/MtMoon_1F/text.inc"
@@ -804,6 +817,17 @@ gStdScriptsEnd::
 	.include "data/maps/SixIsland_WaterPath_House1/text.inc"
 	.include "data/maps/SixIsland_WaterPath_House2/text.inc"
 	.include "data/maps/SevenIsland_SevaultCanyon_House/text.inc"
+	.include "data/maps/BattleFrontier_OutsideWest/text.inc"
+	.include "data/maps/BattleFrontier_OutsideEast/text.inc"
+	.include "data/maps/BattleFrontier_ReceptionGate/text.inc"
+	.include "data/maps/BattleFrontier_PokemonCenter_1F/text.inc"
+	.include "data/maps/BattleFrontier_Mart/text.inc"
+	.include "data/maps/BattleFrontier_ScottsHouse/text.inc"
+	.include "data/maps/BattleFrontier_Lounge1/text.inc"
+	.include "data/maps/BattleFrontier_Lounge4/text.inc"
+	.include "data/maps/BattleFrontier_Lounge5/text.inc"
+	.include "data/maps/BattleFrontier_Lounge6/text.inc"
+	.include "data/maps/BattleFrontier_Lounge8/text.inc"
 
 	.include "data/scripts/std_msgbox.inc"
 	.include "data/scripts/trainer_battle.inc"
@@ -932,7 +956,6 @@ Text_GiveNicknameToThisMon::
 	.string "Do you want to give a nickname to\n"
 	.string "this {STR_VAR_1}?$"
 
-	.include "data/text/itemfinder.inc"
 	.include "data/text/route23.inc"
 	.include "data/text/aide.inc"
 	.include "data/text/ingame_trade.inc"
@@ -1241,7 +1264,6 @@ Common_EventScript_DirectCornerAttendant::
 	call CableClub_EventScript_DirectCornerAttendant
 	end
 
-	.include "data/scripts/itemfinder.inc"
 	.include "data/scripts/white_out.inc"
 
 Std_PutItemAway::
@@ -1312,8 +1334,8 @@ Text_TestMsg::
 	.string "テストよう　メッセージです！\n"
 	.string "ポケモンの　せかいへ　ようこそ！$"
 
-	.include "data/scripts/fame_checker.inc"
-	.include "data/text/fame_checker.inc"
+	.include "data/scripts/famous_people.inc"
+	.include "data/text/pokemon_journals.inc"
 	.include "data/text/sign_lady.inc"
 	.include "data/text/trainer_card.inc"
 	.include "data/scripts/trainer_card.inc"
@@ -1339,4 +1361,3 @@ Text_TestMsg::
 	.include "data/scripts/test.inc"
 	.include "data/text/save.inc"
 	.include "data/text/new_game_intro.inc"
-	.include "data/text/pokedude.inc"

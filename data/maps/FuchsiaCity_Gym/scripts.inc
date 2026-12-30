@@ -3,7 +3,6 @@ FuchsiaCity_Gym_MapScripts::
 
 FuchsiaCity_Gym_EventScript_Koga::
 	trainerbattle_double TRAINER_LEADER_KOGA, FuchsiaCity_Gym_Text_KogaIntro, FuchsiaCity_Gym_Text_KogaDefeat, FuchsiaCity_Gym_Text_KogaNotEnoughMons, FuchsiaCity_Gym_EventScript_DefeatedKoga, NO_MUSIC
-	famechecker FAMECHECKER_KOGA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_Gym_EventScript_KogaRematch
 	goto_if_unset FLAG_GOT_TM06_FROM_KOGA, FuchsiaCity_Gym_EventScript_GiveTM06
@@ -18,8 +17,6 @@ FuchsiaCity_Gym_EventScript_KogaRematch::
 	end
 
 FuchsiaCity_Gym_EventScript_DefeatedKoga::
-	famechecker FAMECHECKER_KOGA, 1
-	famechecker FAMECHECKER_KOGA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	clearflag FLAG_HIDE_FAME_CHECKER_KOGA_JOURNAL
 	setflag FLAG_DEFEATED_KOGA
 	setflag FLAG_BADGE05_GET
@@ -70,7 +67,6 @@ FuchsiaCity_Gym_EventScript_Kirk::
 	trainerbattle_double TRAINER_JUGGLER_KIRK, FuchsiaCity_Gym_Text_KirkIntro, FuchsiaCity_Gym_Text_KirkDefeat, FuchsiaCity_Gym_Text_KirkNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, FuchsiaCity_Gym_EventScript_KirkRematch
-	famechecker FAMECHECKER_KOGA, 2
 	msgbox FuchsiaCity_Gym_Text_KirkPostBattle, MSGBOX_AUTOCLOSE
 	end
 

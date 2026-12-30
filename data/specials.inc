@@ -165,7 +165,6 @@ gSpecials::
 	def_special NullFieldSpecial  @ Wall Clock specials
 	def_special NullFieldSpecial
 	def_special NullFieldSpecial
-	def_special StartOldManTutorialBattle
 	def_special ChangePokemonNickname
 	def_special ChoosePartyMon
 	def_special NullFieldSpecial  @ Berry Blender/Roulette specials
@@ -379,8 +378,6 @@ gSpecials::
 	def_special SetWalkingIntoSignVars
 	def_special DisableMsgBoxWalkaway
 	def_special VsSeekerFreezeObjectsAfterChargeComplete
-	def_special SetFlavorTextFlagFromSpecialVars
-	def_special UpdatePickStateFromSpecialVar8005
 	def_special OverworldWhiteOutGetMoneyLoss
 	def_special PutMonInRoute5Daycare
 	def_special GetCostToWithdrawRoute5DaycareMon
@@ -460,4 +457,6 @@ gSpecials::
 	def_special ChangeMonAbility
 	def_special HasCaughtEverySpecies
 	def_special IsFastMapChange
+	def_special BufferVarsForIVRater
+	def_special ShowNatureGirlMessage
 gSpecialsEnd::

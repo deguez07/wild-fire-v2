@@ -699,7 +699,7 @@ void LoadBattleMenuWindowGfx(void)
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 15] = RGB( 26,  26,  25);
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 12], &gPlttBufferFaded[BG_PLTT_ID(5) + 12], PLTT_SIZEOF(4));
 
-    if (gBattleTypeFlags & (BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_POKEDUDE))
+    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
     {
         Menu_LoadStdPalAt(BG_PLTT_ID(7));
         LoadMenuMessageWindowGfx(0, 0x030, BG_PLTT_ID(7));
@@ -998,10 +998,6 @@ void DrawBattleEntryBackground(void)
         gBattle_BG2_Y = -164;
         LoadCompressedSpriteSheetUsingHeap(&sVsLettersSpriteSheet);
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
-    {
-        LoadBattleTerrainEntryGfx(BATTLE_TERRAIN_GRASS);
-    }
     else if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
     {
         LoadBattleTerrainEntryGfx(BATTLE_TERRAIN_BUILDING);
@@ -1051,11 +1047,6 @@ static u8 GetBattleTerrainOverride(void)
     if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
     {
         return BATTLE_TERRAIN_LINK;
-    }
-    else if (gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
-    {
-        gBattleTerrain = BATTLE_TERRAIN_GRASS;
-        return BATTLE_TERRAIN_GRASS;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {

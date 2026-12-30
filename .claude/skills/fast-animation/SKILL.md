@@ -197,7 +197,7 @@ Don't "finish" these unless the user asks for them by name.
   blocks or a ghost dodges (no waiting in them).
 - Battle starts: the Elite Four's and the Champion's transitions, and the text, as the user
   asked. "... sent out ...!" still stays for about a second, but now while the Pokémon come out.
-  Linked battles and the Poké Dude's lesson keep the original throw.
+  Linked battles keep the original throw.
 - Battle endings: messages that go away by themselves ("A critical hit!", where a caught Pokémon
   was sent) keep their time, because that is for reading. The jingle after a catch plays in full
   unless the player presses a button. The evolution itself is under Scenes.

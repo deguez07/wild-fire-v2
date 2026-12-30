@@ -16,33 +16,3 @@ Route16_NorthEntrance_2F_Text_LongPathOverWater::
     .string "to show…\p"
     .string "There's a long path over water far\n"
     .string "away.$"
-
-Route16_NorthEntrance_2F_Text_GiveItemfinderIfCaughtEnough::
-    .string "Hi! Remember me?\n"
-    .string "I'm one of PROF. OAK's AIDES.\p"
-    .string "If your POKéDEX has complete data\n"
-    .string "on 200 species, I'm supposed to\l"
-    .string "give you a reward.\p"
-    .string "PROF. OAK entrusted me with the\n"
-    .string "ITEMFINDER for you.\p"
-    .string "So, {PLAYER}, let me ask you.\p"
-    .string "Have you gathered data on at least\n"
-    .string "200 kinds of POKéMON?$"
-
-Route16_NorthEntrance_2F_Text_GreatHereYouGo::
-    .string "Great! You have caught or owned\n"
-    .string "{STR_VAR_3} kinds of POKéMON!\p"
-    .string "Congratulations!\n"
-    .string "Here you go!$"
-
-Route16_NorthEntrance_2F_Text_ReceivedItemfinderFromAide::
-    .string "{PLAYER} received the ITEMFINDER\n"
-    .string "from the AIDE.$"
-
-Route16_NorthEntrance_2F_Text_ExplainItemfinder::
-    .string "There are items on the ground that\n"
-    .string "can't be seen.\p"
-    .string "The ITEMFINDER will detect an item\n"
-    .string "close to you.\p"
-    .string "It can't pinpoint it, so you'll have\n"
-    .string "to look yourself.$"

@@ -47,7 +47,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
 ## How to read the tables
 
 - **Overworld locations**: every source except shops. A plain map name is an item ball. Tags in parentheses give other sources:
-  - `(hidden)`: hidden item, found with the Itemfinder.
+  - `(hidden)`: hidden item, picked up by pressing A on its spot.
   - `(hidden, respawns)`: hidden item that can come back (see `src/renewable_hidden_items.c`).
   - `(gift)`: given by an NPC or a script event.
   - `(prize)`, `(reward)`: random prize from Trainer Tower or Resort Gorgeous.
@@ -95,7 +95,16 @@ SPECIAL = [
 ]
 
 
+# These two houses were swapped, so their folders are named after the wrong town
+SWAPPED_MAPS = {
+    'VermilionCity_House1': 'Two Island House',
+    'TwoIsland_House': 'Vermilion City House 1',
+}
+
+
 def pretty_map(folder):
+    if folder in SWAPPED_MAPS:
+        return SWAPPED_MAPS[folder]
     parts = []
     for p in folder.split('_'):
         if re.fullmatch(r'B?\d+F', p):
@@ -242,6 +251,9 @@ by_norm = collections.defaultdict(list)
 for c in CONSTS:
     by_norm[norm(GAME_NAME[c])].append(c)
     by_norm[norm(c[5:])].append(c)
+# On Serebii's page, but removed from this hack
+REMOVED = {'Fame Checker', 'Itemfinder', 'Teachy TV'}
+
 OVERRIDES = {
     'Parlyze Heal': 'ITEM_PARALYZE_HEAL', 'Pokéflute': 'ITEM_POKE_FLUTE',
     'Never-Melt Ice': 'ITEM_NEVER_MELT_ICE', 'Squirtbottle': None,
@@ -275,6 +287,8 @@ for cat in serebii:
     lines.append('| Item | Overworld locations | Buying locations |')
     lines.append('|------|---------------------|------------------|')
     for name in cat['items']:
+        if name in REMOVED:
+            continue
         const = to_const(name)
         if name not in OVERRIDES and const is None:
             missing_consts.append(name)

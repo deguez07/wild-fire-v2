@@ -2652,8 +2652,6 @@ extern const u32 gTrainerPalette_RSBrendan1[];
 extern const u32 gTrainerPalette_RSMay1[];
 extern const u32 gTrainerPalette_LeafBackPic[];
 extern const u32 gTrainerPalette_RedBackPic[];
-extern const u32 gTrainerPalette_PokedudeBackPic[];
-extern const u32 gTrainerPalette_OldManBackPic[];
 extern const u32 gTrainerPalette_RSPokemonBreederM[];
 extern const u32 gTrainerPalette_RSPokemonBreederF[];
 extern const u32 gTrainerPalette_RSPokemonRangerM[];
@@ -2752,12 +2750,6 @@ extern const u16 gMenuInfoElements2_Pal[];
 extern const u32 gItemIcon_QuestionMark[];
 extern const u32 gItemIconPalette_QuestionMark[];
 
-// fame_checker
-extern const u16 gFameCheckerBgPals[][16];
-extern const u16 gFameCheckerBgTiles[0xa50];
-extern const u16 gFameCheckerBg3Tilemap[0x400];
-extern const u16 gFameCheckerBg2Tilemap[0x400];
-
 // tm_case
 extern const u32 gTMCase_Gfx[];
 extern const u32 gTMCaseMenu_Tilemap[];
@@ -2774,12 +2766,6 @@ extern const u16 gStandardMenuPalette[];
 // egg_hatch
 extern const u32 gTradeGba2_Pal[];
 extern const u32 gTradeGba_Gfx[];
-
-// teachy_tv
-extern const u8 gTeachyTv_Gfx[];
-extern const u8 gTeachyTvScreen_Tilemap[];
-extern const u8 gTeachyTvTitle_Tilemap[];
-extern const u32 gTeachyTv_Pal[];
 
 // berry_fix_program
 extern const u8 gBerryFixGameboy_Gfx[];
@@ -3085,6 +3071,8 @@ extern const u32 gItemIcon_AquaAscender[];
 extern const u32 gItemIconPalette_AquaAscender[];
 extern const u32 gItemIcon_ExpBooster[];
 extern const u32 gItemIconPalette_ExpBooster[];
+extern const u32 gItemIcon_FrontierPass[];
+extern const u32 gItemIconPalette_FrontierPass[];
 extern const u32 gItemIcon_QuickClaw[];
 extern const u32 gItemIconPalette_QuickClaw[];
 extern const u32 gItemIcon_SootheBell[];
@@ -3181,8 +3169,6 @@ extern const u32 gItemIcon_MachBike[];
 extern const u32 gItemIconPalette_MachBike[];
 extern const u32 gItemIcon_CoinCase[];
 extern const u32 gItemIconPalette_CoinCase[];
-extern const u32 gItemIcon_Itemfinder[];
-extern const u32 gItemIconPalette_Itemfinder[];
 extern const u32 gItemIcon_OldRod[];
 extern const u32 gItemIconPalette_OldRod[];
 extern const u32 gItemIcon_GoodRod[];
@@ -3273,14 +3259,10 @@ extern const u32 gItemIcon_TownMap[];
 extern const u32 gItemIconPalette_TownMap[];
 extern const u32 gItemIcon_VSSeeker[];
 extern const u32 gItemIconPalette_VSSeeker[];
-extern const u32 gItemIcon_FameChecker[];
-extern const u32 gItemIconPalette_FameChecker[];
 extern const u32 gItemIcon_TMCase[];
 extern const u32 gItemIconPalette_TMCase[];
 extern const u32 gItemIcon_BerryPouch[];
 extern const u32 gItemIconPalette_BerryPouch[];
-extern const u32 gItemIcon_TeachyTV[];
-extern const u32 gItemIconPalette_TeachyTV[];
 extern const u32 gItemIcon_TriPass[];
 extern const u32 gItemIconPalette_TriPass[];
 extern const u32 gItemIcon_RainbowPass[];
@@ -3989,8 +3971,6 @@ extern const u8 gBerryPouchBg1Tilemap[];
 
 extern const u8 gTrainerBackPic_Red[];
 extern const u8 gTrainerBackPic_Leaf[];
-extern const u8 gTrainerBackPic_Pokedude[];
-extern const u8 gTrainerBackPic_OldMan[];
 extern const u8 gTrainerBackPic_RSBrendan[];
 extern const u8 gTrainerBackPic_RSMay[];
 

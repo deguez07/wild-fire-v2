@@ -589,6 +589,8 @@ static const u8 sSeviiMapsecs[3][30] = {
         MAPSEC_SCUFIB_CHAMBER,
         MAPSEC_RIXY_CHAMBER,
         MAPSEC_VIAPOIS_CHAMBER,
+        MAPSEC_KANTO_BATTLE_FRONTIER, // unmarked spot at sea
+        MAPSEC_KANTO_ARTISAN_CAVE,
         MAPSEC_NONE
     }
 };
@@ -935,6 +937,8 @@ static const u8 sMapFlyDestinations[][3] = {
     [MAPSEC_RIXY_CHAMBER        - KANTO_MAPSEC_START] = {MAP(MAP_PALLET_TOWN),                           HEAL_LOCATION_NONE},
     [MAPSEC_VIAPOIS_CHAMBER     - KANTO_MAPSEC_START] = {MAP(MAP_PALLET_TOWN),                           HEAL_LOCATION_NONE},
     [MAPSEC_EMBER_SPA           - KANTO_MAPSEC_START] = {MAP(MAP_PALLET_TOWN),                           HEAL_LOCATION_NONE},
+    [MAPSEC_KANTO_BATTLE_FRONTIER - KANTO_MAPSEC_START] = {MAP(MAP_BATTLE_FRONTIER_OUTSIDE_WEST),        HEAL_LOCATION_NONE},
+    [MAPSEC_KANTO_ARTISAN_CAVE  - KANTO_MAPSEC_START] = {MAP(MAP_ARTISAN_CAVE_1F),                       HEAL_LOCATION_NONE},
 };
 
 static void RegionMap_DarkenPalette(u16 *pal, u16 size, u16 tint)

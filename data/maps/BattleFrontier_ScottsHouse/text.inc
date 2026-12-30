@@ -1,0 +1,32 @@
+BattleFrontier_ScottsHouse_Text_WhyIGoSeekingTrainers::
+    .string "SCOTT: Every TRAINER is an\n"
+    .string "individual. They all lead lives of\l"
+    .string "their own.\p"
+    .string "But when they're in a battle,\n"
+    .string "it doesn't matter who they are.\p"
+    .string "They're all the same!\p"
+    .string "I love the purity of battle,\n"
+    .string "where everyone is equal.\p"
+    .string "That's why I go everywhere seeking\n"
+    .string "TRAINERS who are serious about\l"
+    .string "battling, and invite them here.$"
+
+BattleFrontier_ScottsHouse_Text_HaveYouMetFrontierBrain::
+    .string "SCOTT: Have you met any of\n"
+    .string "the FRONTIER BRAINS?\p"
+    .string "Better yet, have you obtained any\n"
+    .string "symbols from them?\p"
+    .string "I handpicked the FRONTIER BRAINS\n"
+    .string "as the toughest TRAINERS anywhere.\p"
+    .string "But I'm sure that seeing how tough\n"
+    .string "you are will startle even them!$"
+
+BattleFrontier_ScottsHouse_Text_MayFindWildMonsInFrontier::
+    .string "SCOTT: You don't just train for\n"
+    .string "battle, right?\p"
+    .string "I think I remember you working on\n"
+    .string "a POKéDEX as well.\p"
+    .string "Well, guess what?\p"
+    .string "You may run into wild POKéMON in\n"
+    .string "the BATTLE FRONTIER somewhere…\l"
+    .string "Fufufu!$"

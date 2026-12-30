@@ -29,7 +29,6 @@
 #include "script.h"
 #include "shop.h"
 #include "strings.h"
-#include "teachy_tv.h"
 #include "tm_case.h"
 #include "constants/items.h"
 #include "constants/songs.h"
@@ -52,17 +51,6 @@ struct BagMenuAlloc
     u8 data[4];
 };
 
-struct BagSlots
-{
-    struct ItemSlot bagPocket_Items[BAG_ITEMS_COUNT];
-    struct ItemSlot bagPocket_KeyItems[BAG_KEYITEMS_COUNT];
-    struct ItemSlot bagPocket_PokeBalls[BAG_POKEBALLS_COUNT];
-    u16 itemsAbove[NUM_BAG_POCKETS_NO_CASES];
-    u16 cursorPos[NUM_BAG_POCKETS_NO_CASES];
-    u16 registeredItem;
-    u16 pocket;
-};
-
 EWRAM_DATA struct BagStruct gBagMenuState = {};
 static EWRAM_DATA struct BagMenuAlloc * sBagMenuDisplay = NULL;
 static EWRAM_DATA void *sBagBgTilemapBuffer = NULL;
@@ -71,7 +59,6 @@ static EWRAM_DATA u8 (*sListMenuItemStrings)[19] = NULL;
 static EWRAM_DATA u8 sContextMenuItemsBuffer[4] = {};
 static EWRAM_DATA const u8 *sContextMenuItemsPtr = NULL;
 static EWRAM_DATA u8 sContextMenuNumItems = 0;
-static EWRAM_DATA struct BagSlots * sBackupPlayerBag = NULL;
 EWRAM_DATA u16 gSpecialVar_ItemId = ITEM_NONE;
 
 static void CB2_OpenBagMenu(void);
@@ -81,7 +68,6 @@ static void Task_WaitFadeOutOfBagMenu(u8 taskId);
 static void NullBagMenuBufferPtrs(void);
 static bool8 BagMenuInitBgsAndAllocTilemapBuffer(void);
 static bool8 DoLoadBagGraphics(void);
-static u8 CreateBagInputHandlerTask(u8 location);
 static bool8 TryAllocListMenuBuffers(void);
 static void Bag_BuildListMenuTemplate(u8 pocket);
 static void BagListMenuGetItemNameColored(u8 *dest, u16 itemId);
@@ -151,14 +137,6 @@ static void Task_WaitPressAB_AfterSell(u8 taskId);
 static void Task_ItemContext_Deposit(u8 taskId);
 static void Task_SelectQuantityToDeposit(u8 taskId);
 static void Task_TryDoItemDeposit(u8 taskId);
-static bool8 BagIsTutorial(void);
-static void Task_Bag_OldManTutorial(u8 taskId);
-static void Task_Pokedude_FadeFromBag(u8 taskId);
-static void Task_Pokedude_WaitFadeAndExitBag(u8 taskId);
-static void Task_Bag_TeachyTvRegister(u8 taskId);
-static void Task_Bag_TeachyTvCatching(u8 taskId);
-static void Task_Bag_TeachyTvStatus(u8 taskId);
-static void Task_Bag_TeachyTvTMs(u8 taskId);
 
 static const struct BgTemplate sBgTemplates[2] = {
     {
@@ -196,7 +174,7 @@ static const struct MenuAction sItemMenuContextActions[] = {
     [ITEMMENUACTION_TOSS] = {gOtherText_Toss, {.void_u8 = Task_ItemMenuAction_Toss}},
     [ITEMMENUACTION_REGISTER] = {gOtherText_Register, {.void_u8 = Task_ItemMenuAction_ToggleSelect}},
     [ITEMMENUACTION_GIVE] = {gOtherText_Give, {.void_u8 = Task_ItemMenuAction_Give}},
-    [ITEMMENUACTION_CANCEL] = {gFameCheckerText_Cancel, {.void_u8 = Task_ItemMenuAction_Cancel}},
+    [ITEMMENUACTION_CANCEL] = {gText_Cancel, {.void_u8 = Task_ItemMenuAction_Cancel}},
     [ITEMMENUACTION_BATTLE_USE] = {gOtherText_Use, {.void_u8 = Task_ItemMenuAction_BattleUse}},
     [ITEMMENUACTION_CHECK] = {gOtherText_Check, {.void_u8 = Task_ItemMenuAction_Use}},
     [ITEMMENUACTION_OPEN] = {gOtherText_Open, {.void_u8 = Task_ItemMenuAction_Use}},
@@ -266,8 +244,7 @@ static const TaskFunc sItemContextTaskFuncs[] = {
     [ITEMMENULOCATION_SHOP]   = Task_ItemContext_Sell,
     [ITEMMENULOCATION_ITEMPC] = Task_ItemContext_Deposit,
     [ITEMMENULOCATION_PCBOX]  = Task_ItemContext_PcBoxGive,
-    [ITEMMENULOCATION_BATTLE] = Task_ItemContext_FieldOrBattle,
-    [ITEMMENULOCATION_OLD_MAN] = NULL
+    [ITEMMENULOCATION_BATTLE] = Task_ItemContext_FieldOrBattle
 };
 
 static const struct YesNoFuncTable sYesNoMenu_Toss = {
@@ -326,8 +303,6 @@ void GoToBagMenu(u8 location, u8 pocket, MainCallback bagCallback)
         sBagMenuDisplay->pocketSwitchArrowsTask = TASK_NONE;
         if (location == ITEMMENULOCATION_ITEMPC)
             sBagMenuDisplay->pocketSwitchMode = 1;
-        else if (location == ITEMMENULOCATION_OLD_MAN)
-            sBagMenuDisplay->pocketSwitchMode = 2;
         else
             sBagMenuDisplay->pocketSwitchMode = 0;
         for (i = 0; i < 4; i++)
@@ -466,7 +441,7 @@ static bool8 LoadBagMenuGraphics(void)
         gMain.state++;
         break;
     case 14:
-        taskId = CreateBagInputHandlerTask(gBagMenuState.location);
+        taskId = CreateTask(Task_BagMenu_HandleInput, 0);
         gTasks[taskId].data[0] = ListMenuInit(&gMultiuseListMenuTemplate, gBagMenuState.cursorPos[gBagMenuState.pocket], gBagMenuState.itemsAbove[gBagMenuState.pocket]);
         gTasks[taskId].data[3] = 0;
         gTasks[taskId].data[8] = 0;
@@ -572,12 +547,12 @@ static bool8 DoLoadBagGraphics(void)
         break;
     case 2:
         LoadCompressedPalette(gBagBgPalette, BG_PLTT_ID(0), 3 * PLTT_SIZE_4BPP);
-        if (!BagIsTutorial() && gSaveBlock2Ptr->playerGender != MALE)
+        if (gSaveBlock2Ptr->playerGender != MALE)
             LoadCompressedPalette(gBagBgPalette_FemaleOverride, BG_PLTT_ID(0), PLTT_SIZE_4BPP);
         sBagMenuDisplay->data[0]++;
         break;
     case 3:
-        if (BagIsTutorial() == TRUE || gSaveBlock2Ptr->playerGender == MALE)
+        if (gSaveBlock2Ptr->playerGender == MALE)
             LoadCompressedSpriteSheet(&gSpriteSheet_BagMale);
         else
             LoadCompressedSpriteSheet(&gSpriteSheet_BagFemale);
@@ -598,25 +573,6 @@ static bool8 DoLoadBagGraphics(void)
     }
 
     return FALSE;
-}
-
-static u8 CreateBagInputHandlerTask(u8 location)
-{
-    switch (location)
-    {
-    case ITEMMENULOCATION_OLD_MAN:
-        return CreateTask(Task_Bag_OldManTutorial, 0);
-    case ITEMMENULOCATION_TTVSCR_REGISTER:
-        return CreateTask(Task_Bag_TeachyTvRegister, 0);
-    case ITEMMENULOCATION_TTVSCR_TMS:
-        return CreateTask(Task_Bag_TeachyTvTMs, 0);
-    case ITEMMENULOCATION_TTVSCR_STATUS:
-        return CreateTask(Task_Bag_TeachyTvStatus, 0);
-    case ITEMMENULOCATION_TTVSCR_CATCHING:
-        return CreateTask(Task_Bag_TeachyTvCatching, 0);
-    default:
-        return CreateTask(Task_BagMenu_HandleInput, 0);
-    }
 }
 
 static bool8 TryAllocListMenuBuffers(void)
@@ -642,7 +598,7 @@ static void Bag_BuildListMenuTemplate(u8 pocket)
         sListMenuItems[i].index = i;
     }
     StringCopy(sListMenuItemStrings[i], sListItemTextColor_RegularItem);
-    StringAppend(sListMenuItemStrings[i], gFameCheckerText_Cancel);
+    StringAppend(sListMenuItemStrings[i], gText_Cancel);
     sListMenuItems[i].label = sListMenuItemStrings[i];
     sListMenuItems[i].index = i;
     gMultiuseListMenuTemplate.items = sListMenuItems;
@@ -1169,7 +1125,7 @@ static void SwitchPockets(u8 taskId, s16 direction, bool16 a2)
 static void Task_AnimateSwitchPockets(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    if (!MenuHelpers_IsLinkActive() && !BagIsTutorial())
+    if (!MenuHelpers_IsLinkActive())
     {
         switch (ProcessPocketSwitchInput(taskId, gBagMenuState.pocket + tSwitchDir))
         {
@@ -1345,7 +1301,6 @@ static void OpenContextMenu(u8 taskId)
     switch (gBagMenuState.location)
     {
     case ITEMMENULOCATION_BATTLE:
-    case ITEMMENULOCATION_TTVSCR_STATUS:
         if (gSpecialVar_ItemId == ITEM_BERRY_POUCH)
         {
             sContextMenuItemsBuffer[0] = ITEMMENUACTION_OPEN_BERRIES;
@@ -1363,11 +1318,6 @@ static void OpenContextMenu(u8 taskId)
             sContextMenuItemsPtr = sContextMenuItems_Cancel;
             sContextMenuNumItems = 1;
         }
-        break;
-    case ITEMMENULOCATION_OLD_MAN:
-    case ITEMMENULOCATION_TTVSCR_CATCHING:
-        sContextMenuItemsPtr = sContextMenuItems_BattleUse;
-        sContextMenuNumItems = 2;
         break;
     default:
         if (MenuHelpers_IsLinkActive() == TRUE || InUnionRoom() == TRUE)
@@ -2046,355 +1996,4 @@ bool8 UseRegisteredKeyItemOnField(void)
     }
     ScriptContext_SetupScript(EventScript_BagItemCanBeRegistered);
     return TRUE;
-}
-
-static bool8 BagIsTutorial(void)
-{
-    if (
-        gBagMenuState.location == ITEMMENULOCATION_OLD_MAN 
-     || gBagMenuState.location == ITEMMENULOCATION_TTVSCR_CATCHING 
-     || gBagMenuState.location == ITEMMENULOCATION_TTVSCR_STATUS 
-     || gBagMenuState.location == ITEMMENULOCATION_TTVSCR_REGISTER 
-     || gBagMenuState.location == ITEMMENULOCATION_TTVSCR_TMS
-    )
-        return TRUE;
-    return FALSE;
-}
-
-static void BackUpPlayerBag(void)
-{
-    u32 i;
-    sBackupPlayerBag = AllocZeroed(sizeof(struct BagSlots));
-    memcpy(sBackupPlayerBag->bagPocket_Items, gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT * sizeof(struct ItemSlot));
-    memcpy(sBackupPlayerBag->bagPocket_KeyItems, gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT * sizeof(struct ItemSlot));
-    memcpy(sBackupPlayerBag->bagPocket_PokeBalls, gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT * sizeof(struct ItemSlot));
-    sBackupPlayerBag->registeredItem = gSaveBlock1Ptr->registeredItem;
-    sBackupPlayerBag->pocket = gBagMenuState.pocket;
-    for (i = 0; i < NUM_BAG_POCKETS_NO_CASES; i++)
-    {
-        sBackupPlayerBag->itemsAbove[i] = gBagMenuState.itemsAbove[i];
-        sBackupPlayerBag->cursorPos[i] = gBagMenuState.cursorPos[i];
-    }
-    ClearItemSlots(gSaveBlock1Ptr->bagPocket_Items, BAG_ITEMS_COUNT);
-    ClearItemSlots(gSaveBlock1Ptr->bagPocket_KeyItems, BAG_KEYITEMS_COUNT);
-    ClearItemSlots(gSaveBlock1Ptr->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT);
-    gSaveBlock1Ptr->registeredItem = ITEM_NONE;
-    ResetBagCursorPositions();
-}
-
-static void RestorePlayerBag(void)
-{
-    u32 i;
-    memcpy(gSaveBlock1Ptr->bagPocket_Items, sBackupPlayerBag->bagPocket_Items, BAG_ITEMS_COUNT * sizeof(struct ItemSlot));
-    memcpy(gSaveBlock1Ptr->bagPocket_KeyItems, sBackupPlayerBag->bagPocket_KeyItems, BAG_KEYITEMS_COUNT * sizeof(struct ItemSlot));
-    memcpy(gSaveBlock1Ptr->bagPocket_PokeBalls, sBackupPlayerBag->bagPocket_PokeBalls, BAG_POKEBALLS_COUNT * sizeof(struct ItemSlot));
-    gSaveBlock1Ptr->registeredItem = sBackupPlayerBag->registeredItem;
-    gBagMenuState.pocket = sBackupPlayerBag->pocket;
-    for (i = 0; i < NUM_BAG_POCKETS_NO_CASES; i++)
-    {
-        gBagMenuState.itemsAbove[i] = sBackupPlayerBag->itemsAbove[i];
-        gBagMenuState.cursorPos[i] = sBackupPlayerBag->cursorPos[i];
-    }
-    Free(sBackupPlayerBag);
-}
-
-void InitOldManBag(void)
-{
-    BackUpPlayerBag();
-    AddBagItem(ITEM_POTION, 1);
-    AddBagItem(ITEM_POKE_BALL, 1);
-    GoToBagMenu(ITEMMENULOCATION_OLD_MAN, OPEN_BAG_ITEMS, SetCB2ToReshowScreenAfterMenu2);
-}
-
-static void Task_Bag_OldManTutorial(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    if (!gPaletteFade.active)
-    {
-        switch (data[8])
-        {
-        case 102:
-        case 204:
-            PlaySE(SE_BAG_POCKET);
-            SwitchPockets(taskId, 1, FALSE);
-            break;
-        case 306:
-            PlaySE(SE_SELECT);
-            bag_menu_print_cursor_(data[0], 2);
-            Bag_FillMessageBoxWithPalette(1);
-            gSpecialVar_ItemId = ITEM_POKE_BALL;
-            OpenContextMenu(taskId);
-            break;
-        case 408:
-            PlaySE(SE_SELECT);
-            HideBagWindow(10);
-            HideBagWindow(6);
-            PutWindowTilemap(0);
-            PutWindowTilemap(1);
-            CopyWindowToVram(0, COPYWIN_MAP);
-            DestroyListMenuTask(data[0], NULL, NULL);
-            RestorePlayerBag();
-            Bag_BeginCloseWin0Animation();
-            gTasks[taskId].func = Task_Pokedude_FadeFromBag;
-            return;
-        }
-        data[8]++;
-    }
-}
-
-static void Task_Pokedude_FadeFromBag(u8 taskId)
-{
-    BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB_BLACK);
-    gTasks[taskId].func = Task_Pokedude_WaitFadeAndExitBag;
-}
-
-static void Task_Pokedude_WaitFadeAndExitBag(u8 taskId)
-{
-    if (!gPaletteFade.active && FuncIsActiveTask(Task_AnimateWin0v) != TRUE)
-    {
-        if (sBagMenuDisplay->exitCB != NULL)
-            SetMainCallback2(sBagMenuDisplay->exitCB);
-        else
-            SetMainCallback2(gBagMenuState.bagCallback);
-        BagDestroyPocketScrollArrowPair();
-        DestroyBagMenuResources();
-        DestroyTask(taskId);
-    }
-}
-
-void InitPokedudeBag(u8 a0)
-{
-    MainCallback cb2;
-    u8 location;
-    BackUpPlayerBag();
-    AddBagItem(ITEM_POTION, 1);
-    AddBagItem(ITEM_ANTIDOTE, 1);
-    AddBagItem(ITEM_TEACHY_TV, 1);
-    AddBagItem(ITEM_TM_CASE, 1);
-    AddBagItem(ITEM_POKE_BALL, 5);
-    AddBagItem(ITEM_GREAT_BALL, 1);
-    AddBagItem(ITEM_NEST_BALL, 1);
-    switch (a0)
-    {
-    default:
-        cb2 = CB2_ReturnToTeachyTV;
-        location = a0;
-        break;
-    case 7:
-        cb2 = SetCB2ToReshowScreenAfterMenu2;
-        location = ITEMMENULOCATION_TTVSCR_STATUS;
-        break;
-    case 8:
-        cb2 = SetCB2ToReshowScreenAfterMenu2;
-        location = ITEMMENULOCATION_TTVSCR_CATCHING;
-        break;
-    }
-    GoToBagMenu(location, OPEN_BAG_ITEMS, cb2);
-}
-
-static bool8 Task_BButtonInterruptTeachyTv(u8 taskId)
-{
-    if (JOY_NEW(B_BUTTON))
-    {
-        RestorePlayerBag();
-        SetTeachyTvControllerModeToResume();
-        sBagMenuDisplay->exitCB = CB2_ReturnToTeachyTV;
-        gTasks[taskId].func = Task_Pokedude_FadeFromBag;
-        return TRUE;
-    }
-    else
-    {
-        return FALSE;
-    }
-}
-
-static void Task_Bag_TeachyTvRegister(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    if (!gPaletteFade.active && Task_BButtonInterruptTeachyTv(taskId) != TRUE)
-    {
-        switch (data[8])
-        {
-        case 102:
-            PlaySE(SE_BAG_POCKET);
-            SwitchPockets(taskId, 1, FALSE);
-            break;
-        case 204:
-            PlaySE(SE_SELECT);
-            bag_menu_print_cursor_(data[0], 2);
-            Bag_FillMessageBoxWithPalette(1);
-            gSpecialVar_ItemId = ITEM_TEACHY_TV;
-            OpenContextMenu(taskId);
-            break;
-        case 306:
-            PlaySE(SE_SELECT);
-            Menu_MoveCursorNoWrapAround(1);
-            break;
-        case 408:
-            PlaySE(SE_SELECT);
-            gSaveBlock1Ptr->registeredItem = gSpecialVar_ItemId;
-            HideBagWindow(10);
-            HideBagWindow(6);
-            PutWindowTilemap(0);
-            PutWindowTilemap(1);
-            DestroyListMenuTask(data[0], &gBagMenuState.cursorPos[gBagMenuState.pocket], &gBagMenuState.itemsAbove[gBagMenuState.pocket]);
-            Bag_BuildListMenuTemplate(gBagMenuState.pocket);
-            data[0] = ListMenuInit(&gMultiuseListMenuTemplate, gBagMenuState.cursorPos[gBagMenuState.pocket], gBagMenuState.itemsAbove[gBagMenuState.pocket]);
-            Bag_FillMessageBoxWithPalette(0);
-            bag_menu_print_cursor_(data[0], 1);
-            CopyWindowToVram(0, COPYWIN_MAP);
-            break;
-        case 510:
-        case 612:
-            gMain.newKeys = 0;
-            gMain.newAndRepeatedKeys = DPAD_DOWN;
-            ListMenu_ProcessInput(data[0]);
-            break;
-        case 714:
-            PlaySE(SE_SELECT);
-            DestroyListMenuTask(data[0], NULL, NULL);
-            RestorePlayerBag();
-            Bag_BeginCloseWin0Animation();
-            gTasks[taskId].func = Task_Pokedude_FadeFromBag;
-            return;
-        }
-        data[8]++;
-    }
-}
-
-static void Task_Bag_TeachyTvCatching(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    if (!gPaletteFade.active)
-    {
-        if (Task_BButtonInterruptTeachyTv(taskId) == TRUE)
-        {
-            FreeRestoreBattleData();
-            LoadPlayerParty();
-            return;
-        }
-        switch (data[8])
-        {
-        case 102:
-        case 204:
-            PlaySE(SE_BAG_POCKET);
-            SwitchPockets(taskId, 1, FALSE);
-            break;
-        case 306:
-        case 408:
-            gMain.newKeys = 0;
-            gMain.newAndRepeatedKeys = DPAD_DOWN;
-            ListMenu_ProcessInput(data[0]);
-            break;
-        case 510:
-        case 612:
-            gMain.newKeys = 0;
-            gMain.newAndRepeatedKeys = DPAD_UP;
-            ListMenu_ProcessInput(data[0]);
-            break;
-        case 714:
-            PlaySE(SE_SELECT);
-            bag_menu_print_cursor_(data[0], 2);
-            Bag_FillMessageBoxWithPalette(1);
-            gSpecialVar_ItemId = ITEM_POKE_BALL;
-            OpenContextMenu(taskId);
-            break;
-        case 816:
-            PlaySE(SE_SELECT);
-            HideBagWindow(10);
-            HideBagWindow(6);
-            PutWindowTilemap(0);
-            PutWindowTilemap(1);
-            CopyWindowToVram(0, COPYWIN_MAP);
-            DestroyListMenuTask(data[0], NULL, NULL);
-            RestorePlayerBag();
-            Bag_BeginCloseWin0Animation();
-            gTasks[taskId].func = Task_Pokedude_FadeFromBag;
-            return;
-        }
-        data[8]++;
-    }
-}
-
-static void Task_Bag_TeachyTvStatus(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    if (!gPaletteFade.active)
-    {
-        if (Task_BButtonInterruptTeachyTv(taskId) == TRUE)
-        {
-            FreeRestoreBattleData();
-            LoadPlayerParty();
-            return;
-        }
-        switch (data[8])
-        {
-        case 102:
-            gMain.newKeys = 0;
-            gMain.newAndRepeatedKeys = DPAD_DOWN;
-            ListMenu_ProcessInput(data[0]);
-            break;
-        case 204:
-            PlaySE(SE_SELECT);
-            bag_menu_print_cursor_(data[0], 2);
-            Bag_FillMessageBoxWithPalette(1);
-            gSpecialVar_ItemId = ITEM_ANTIDOTE;
-            OpenContextMenu(taskId);
-            break;
-        case 306:
-            PlaySE(SE_SELECT);
-            HideBagWindow(10);
-            HideBagWindow(6);
-            PutWindowTilemap(0);
-            PutWindowTilemap(1);
-            CopyWindowToVram(0, COPYWIN_MAP);
-            DestroyListMenuTask(data[0], NULL, NULL);
-            RestorePlayerBag();
-            gItemUseCB = ItemUseCB_MedicineStep;
-            ItemMenu_SetExitCallback(Pokedude_ChooseMonForInBattleItem);
-            gTasks[taskId].func = Task_Pokedude_FadeFromBag;
-            return;
-        }
-        data[8]++;
-    }
-}
-
-static void Task_Bag_TeachyTvTMs(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-    if (!gPaletteFade.active && Task_BButtonInterruptTeachyTv(taskId) != TRUE)
-    {
-        switch (data[8])
-        {
-        case 102:
-            PlaySE(SE_BAG_POCKET);
-            SwitchPockets(taskId, 1, 0);
-            break;
-        case 204:
-            gMain.newKeys = 0;
-            gMain.newAndRepeatedKeys = DPAD_DOWN;
-            ListMenu_ProcessInput(data[0]);
-            break;
-        case 306:
-            PlaySE(SE_SELECT);
-            bag_menu_print_cursor_(data[0], 2);
-            Bag_FillMessageBoxWithPalette(1);
-            gSpecialVar_ItemId = ITEM_TM_CASE;
-            OpenContextMenu(taskId);
-            break;
-        case 408:
-            PlaySE(SE_SELECT);
-            HideBagWindow(10);
-            HideBagWindow(6);
-            PutWindowTilemap(0);
-            PutWindowTilemap(1);
-            CopyWindowToVram(0, COPYWIN_MAP);
-            DestroyListMenuTask(data[0], NULL, NULL);
-            RestorePlayerBag();
-            sBagMenuDisplay->exitCB = Pokedude_InitTMCase;
-            gTasks[taskId].func = Task_Pokedude_FadeFromBag;
-            return;
-        }
-        data[8]++;
-    }
 }

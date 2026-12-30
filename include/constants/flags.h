@@ -223,15 +223,16 @@
 #define FLAG_HIDE_GROUDON 0x0CD
 #define FLAG_FOUGHT_GROUDON 0x0CE
 #define FLAG_OAK_FINISHED_TIME_MACHINE 0x0CF // Set by Prof. Oak once all 386 species are caught. Also unlocks Master Balls in Celadon
-#define FLAG_0x0D0               0x0D0
-#define FLAG_0x0D1               0x0D1
-#define FLAG_0x0D2               0x0D2
-#define FLAG_0x0D3               0x0D3
-#define FLAG_0x0D4               0x0D4
-#define FLAG_0x0D5               0x0D5
-#define FLAG_0x0D6               0x0D6
-#define FLAG_0x0D7               0x0D7
-#define FLAG_0x0D8               0x0D8
+// Battle Frontier
+#define FLAG_GOT_FRONTIER_PASS                              0x0D0
+#define FLAG_SHOWN_FRONTIER_PASS                            0x0D1
+#define FLAG_HIDE_FRONTIER_RECEPTION_GATE_SCOTT             0x0D2
+#define FLAG_HIDE_FRONTIER_SUDOWOODO                        0x0D3
+#define FLAG_FOUGHT_FRONTIER_SUDOWOODO                      0x0D4
+#define FLAG_MET_FRONTIER_BREEDER                           0x0D5
+#define FLAG_DID_SKITTY_TRADE                               0x0D6
+#define FLAG_HIDE_ARTISAN_CAVE_1F_CARBOS                    0x0D7
+#define FLAG_HIDE_ARTISAN_CAVE_B1F_HP_UP                    0x0D8
 #define FLAG_0x0D9               0x0D9
 #define FLAG_0x0DA               0x0DA
 #define FLAG_0x0DB               0x0DB
@@ -1220,12 +1221,12 @@
 #define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY  (FLAG_HIDDEN_ITEMS_START + 188)
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE                     (FLAG_HIDDEN_ITEMS_START + 189)
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       (FLAG_HIDDEN_ITEMS_START + 190)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC                             (FLAG_HIDDEN_ITEMS_START + 191)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM                          (FLAG_HIDDEN_ITEMS_START + 192)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN                          (FLAG_HIDDEN_ITEMS_START + 193)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON                             (FLAG_HIDDEN_ITEMS_START + 194)
 
 // Unused hidden item flags
-#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8               0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9               0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA               0x4AA // Unused Flag
 #define FLAG_UNUSED_0x4AB               0x4AB // Unused Flag
 #define FLAG_UNUSED_0x4AC               0x4AC // Unused Flag
 #define FLAG_UNUSED_0x4AD               0x4AD // Unused Flag

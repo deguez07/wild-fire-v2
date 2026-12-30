@@ -1407,3 +1407,223 @@ const u16 gTilesetPalettes_HallOfFame[][16] =
 	INCBIN_U16("data/tilesets/secondary/hall_of_fame/palettes/14.gbapal"),
 	INCBIN_U16("data/tilesets/secondary/hall_of_fame/palettes/15.gbapal"),
 };
+
+const u32 gTilesetTiles_FrontierOutsideWestPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_outside_west/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_FrontierOutsideWestPrimary[][16] =
+{
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_BattleFrontierOutsideWest[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_outside_west/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_BattleFrontierOutsideWest[][16] =
+{
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_FrontierOutsideEastPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_outside_east/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_FrontierOutsideEastPrimary[][16] =
+{
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_BattleFrontierOutsideEast[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_outside_east/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_BattleFrontierOutsideEast[][16] =
+{
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_FrontierBuildingPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_FrontierBuildingPrimary[][16] =
+{
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_BattleFrontier[] = INCBIN_U32("data/tilesets/secondary/battle_frontier/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_BattleFrontier[][16] =
+{
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_ArtisanCavePrimary[] = INCBIN_U32("data/tilesets/primary/artisan_cave/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_ArtisanCavePrimary[][16] =
+{
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/primary/artisan_cave/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_ArtisanCave[] = INCBIN_U32("data/tilesets/secondary/artisan_cave/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_ArtisanCave[][16] =
+{
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/artisan_cave/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_FrontierLoungePrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_lounge/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_FrontierLoungePrimary[][16] =
+{
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/palettes/15.gbapal"),
+};
+
+const u32 gTilesetTiles_FrontierLounge[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_lounge/tiles.4bpp.lz");
+
+const u16 gTilesetPalettes_FrontierLounge[][16] =
+{
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/00.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/01.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/02.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/03.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/04.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/05.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/06.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/07.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/08.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/09.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/10.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/11.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/12.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/13.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/14.gbapal"),
+	INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/palettes/15.gbapal"),
+};

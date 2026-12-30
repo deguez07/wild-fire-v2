@@ -265,11 +265,8 @@ for number, (name, what) in enumerate([("Pokédex", "Pokédex"), ("Pokémon", "p
     if name == "Trainer card":
         menu(name, "Flip the card", inside, "A")
 
-for name, item in [("TM Case", "TM_CASE"), ("Berry Pouch", "BERRY_POUCH"), ("Town Map", "TOWN_MAP"), ("Fame Checker", "FAME_CHECKER"),
-                   ("Teachy TV", "TEACHY_TV"), ("Fly map", "FLIGHT_PASS")]:
-    # The Teachy TV's picture is never still.
-    opened = dict(done="Done_FadedIn", quiet=0) if item == "TEACHY_TV" else dict(done="Done_LeftField")
-    menu("Key items", f"Open the {name}", "", "SELECT", init="I_Item", arg=f"ITEM_{item}", **opened)
+for name, item in [("TM Case", "TM_CASE"), ("Berry Pouch", "BERRY_POUCH"), ("Town Map", "TOWN_MAP"), ("Fly map", "FLIGHT_PASS")]:
+    menu("Key items", f"Open the {name}", "", "SELECT", init="I_Item", arg=f"ITEM_{item}", done="Done_LeftField")
     menu("Key items", f"Close the {name}", "SELECT still", "B", init="I_Item", arg=f"ITEM_{item}", done="Done_OnField")
 menu("Key items", "Town Map: pick a region", "SELECT still START still", "A", init="I_Item", arg="ITEM_TOWN_MAP")
 
@@ -392,7 +389,6 @@ field("Field moves", "Sweet Scent", begin="F_FieldMove", arg="FLDEFF_SWEET_SCENT
 
 field("Items and machines", "Heal at the Pokémon Center", map="VIRIDIAN_CITY_POKEMON_CENTER_1F", at=(7, 4), face="UP", begin="F_FieldEffect", arg="FLDEFF_POKECENTER_HEAL", done="Done_Effect", fast=True)
 field("Items and machines", "Hall of Fame machine", map="POKEMON_LEAGUE_HALL_OF_FAME", at=(5, 4), face="UP", init="I_League", begin="F_FieldEffect", arg="FLDEFF_HALL_OF_FAME_RECORD", done="Done_Effect")
-field("Items and machines", "Itemfinder", map="ROUTE4", at=(7, 5), keys="SELECT still mash:A", init="I_Item", arg="ITEM_ITEMFINDER", done="Done_FieldFree")
 field("Items and machines", "Vs. Seeker", map="ROUTE3", at=(38, 11), keys="SELECT still mash:A", init="I_VsSeeker", arg="ITEM_VS_SEEKER", done="Done_FieldFree")
 field("Items and machines", "Camera flash", begin="F_FieldEffect", arg="FLDEFF_PHOTO_FLASH")
 field("Items and machines", "Bill's teleporter", map="ROUTE25_SEA_COTTAGE", at=(4, 6), face="UP", begin="F_Teleporter", keys="wait:20 mash:A", done="Done_FieldFree")

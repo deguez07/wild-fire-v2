@@ -419,6 +419,47 @@ static const struct MenuAction sMultichoiceList_SeviiNavelBirth[] = {
     { gOtherText_Exit }
 };
 
+static const struct MenuAction sMultichoiceList_SeviiFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_SeviiNavelFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_NavelRock },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_SeviiBirthFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_BirthIsland },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_SeviiNavelBirthFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_NavelRock },
+    { gText_BirthIsland },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierRules[] = {
+    { gText_FrontierLevels },
+    { gText_FrontierPokemonEntry },
+    { gText_FrontierHoldItems },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierPassInfo[] = {
+    { gText_FrontierSymbols },
+    { gText_FrontierBattlePoints },
+    { gOtherText_Exit }
+};
+
 static const struct MenuAction sMultichoiceList_Seagallop123[] = {
     { gText_OneIsland },
     { gText_TwoIsland },
@@ -540,6 +581,12 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_62]                                         = MULTICHOICE(sMultichoiceList_62),
     [MULTICHOICE_JOIN_OR_LEAD]                               = MULTICHOICE(sMultichoiceList_JoinOrLead),
     [MULTICHOICE_TRAINER_TOWER_MODE]                         = MULTICHOICE(sMultichoiceList_TrainerTowerMode),
+    [MULTICHOICE_SEVII_FRONTIER]                             = MULTICHOICE(sMultichoiceList_SeviiFrontier),
+    [MULTICHOICE_SEVII_NAVEL_FRONTIER]                       = MULTICHOICE(sMultichoiceList_SeviiNavelFrontier),
+    [MULTICHOICE_SEVII_BIRTH_FRONTIER]                       = MULTICHOICE(sMultichoiceList_SeviiBirthFrontier),
+    [MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER]                 = MULTICHOICE(sMultichoiceList_SeviiNavelBirthFrontier),
+    [MULTICHOICE_FRONTIER_RULES]                             = MULTICHOICE(sMultichoiceList_FrontierRules),
+    [MULTICHOICE_FRONTIER_PASS_INFO]                         = MULTICHOICE(sMultichoiceList_FrontierPassInfo),
 };
 
 // From Cool to Berries goes unused

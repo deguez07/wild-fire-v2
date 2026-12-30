@@ -1,5 +1,3 @@
-.equ REQUIRED_CAUGHT_MONS, 200
-
 Route16_NorthEntrance_2F_MapScripts::
 	.byte 0
 
@@ -18,34 +16,3 @@ Route16_NorthEntrance_2F_EventScript_LeftBinoculars::
 Route16_NorthEntrance_2F_EventScript_RightBinoculars::
 	msgbox Route16_NorthEntrance_2F_Text_LongPathOverWater, MSGBOX_SIGN
 	end
-
-Route16_NorthEntrance_2F_EventScript_Aide::
-	lock
-	faceplayer
-	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_set FLAG_GOT_ITEMFINDER_FROM_OAKS_AIDE, Route16_NorthEntrance_2F_EventScript_AlreadyGotItemfinder
-	msgbox Route16_NorthEntrance_2F_Text_GiveItemfinderIfCaughtEnough, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
-	setvar VAR_0x8004, 1
-	specialvar VAR_RESULT, GetPokedexCount
-	buffernumberstring STR_VAR_3, VAR_0x8006
-	call Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
-	msgbox Route16_NorthEntrance_2F_Text_GreatHereYouGo
-	checkitemspace ITEM_ITEMFINDER
-	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route16_NorthEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ITEMFINDER, 1, MUS_OBTAIN_KEY_ITEM
-	setflag FLAG_GOT_ITEMFINDER_FROM_OAKS_AIDE
-	msgbox Route16_NorthEntrance_2F_Text_ExplainItemfinder
-	release
-	end
-
-Route16_NorthEntrance_2F_EventScript_AlreadyGotItemfinder::
-	msgbox Route16_NorthEntrance_2F_Text_ExplainItemfinder
-	release
-	end
-
-Route16_NorthEntrance_2F_EventScript_GetAideRequestInfo::
-	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
-	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
-	return

@@ -33,9 +33,8 @@ the work. A fast script that only calls it is still needed, to turn `IsFastBattl
 
 ## C code: everything else
 
-`IsGameSpeedFast()`, from `new_menu_helpers.h`, is true at FAST, except in link battles and on
-the Teachy TV. The HP and EXP bars, the hit flash, thrown balls and
-switching use it.
+`IsGameSpeedFast()`, from `new_menu_helpers.h`, is true at FAST, except in link battles. The HP
+and EXP bars, the hit flash, thrown balls and switching use it.
 
 Menus have two helpers in the same file:
 
@@ -176,7 +175,6 @@ Weather and moving scenery (`loop` in `scenes.py`) never end, so there is nothin
   80). Cutting one short needs a shorter song and its own entry.
 - **Two players.** In link battles and trades both games have to do the same at the same time.
   Leave everything two consoles show together at its normal speed.
-- **The Teachy TV** plays a recorded battle with fixed button presses. Keep its battles normal.
 - **Before the save is loaded**, on the copyright screen, GAME SPEED isn't known yet.
 - **A step can end the screen it belongs to.** When several run per frame, check before each
   one that the screen is still there (`gMain.callback2`, the task's function): its memory may

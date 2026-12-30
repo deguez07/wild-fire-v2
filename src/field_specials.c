@@ -1287,6 +1287,16 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_FRONTIER_FACILITIES:
+        task->data[0] = 6;
+        task->data[1] = 10;
+        task->data[2] = 29; // Clamped to the right edge
+        task->data[3] = 1;
+        task->data[4] = 12;
+        task->data[5] = 11;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1461,6 +1471,19 @@ static const u8 *const sListMenuLabels[][22] = {
         sPrizeLabelB_19,
         gText_NoThanks_2,
     },
+    [LISTMENU_FRONTIER_FACILITIES] =
+    {
+        gText_BattleTower2,
+        gText_BattleDome,
+        gText_BattlePalace,
+        gText_BattleArena,
+        gText_BattleFactory,
+        gText_BattlePike,
+        gText_BattlePyramid,
+        gText_RankingHall,
+        gText_ExchangeCorner,
+        gOtherText_Exit,
+    },
     [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerMenuTypes
     {
         gTypeNames[TYPE_FIGHTING],
@@ -1479,7 +1502,7 @@ static const u8 *const sListMenuLabels[][22] = {
         gTypeNames[TYPE_ICE],
         gTypeNames[TYPE_DRAGON],
         gTypeNames[TYPE_DARK],
-        gFameCheckerText_Cancel,
+        gText_Cancel,
     },
 };
 
@@ -1520,7 +1543,7 @@ static const u8 *GetScriptListMenuLabel(u16 menu, u8 index)
     {
         if (index < NUM_NATURES)
             return gNatureNamePointers[sNatureMenuOrder[index]];
-        return gFameCheckerText_Cancel;
+        return gText_Cancel;
     }
     return sListMenuLabels[menu][index];
 }

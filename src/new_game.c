@@ -127,7 +127,6 @@ void NewGameInitData(void)
     Autosave_OnNewGame();
     ClearPokedexFlags();
     InitEventData();
-    ResetFameChecker();
     SetMoney(&gSaveBlock1Ptr->money, 3000);
     ResetGameStats();
     ClearPlayerLinkBattleRecords();

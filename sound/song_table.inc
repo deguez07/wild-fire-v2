@@ -64,7 +64,7 @@ gSongTable::
 	song se_note_c_high, 2, 2
 	song se_puddle, 2, 2
 	song se_bridge_walk, 2, 2
-	song se_itemfinder, 1, 1
+	song dummy_song_header, 1, 1
 	song se_ding_dong, 1, 1
 	song se_balloon_red, 2, 2
 	song se_balloon_blue, 2, 2
@@ -331,7 +331,7 @@ gSongTable::
 	song mus_mystery_gift, 0, 0
 	song mus_berry_pick, 0, 0
 	song mus_sevii_cave, 0, 0
-	song mus_teachy_tv_show, 0, 0
+	song mus_dummy, 0, 0
 	song mus_sevii_route, 0, 0
 	song mus_sevii_dungeon, 0, 0
 	song mus_sevii_123, 0, 0
@@ -345,7 +345,7 @@ gSongTable::
 	song mus_encounter_deoxys, 0, 0
 	song mus_trainer_tower, 0, 0
 	song mus_slow_pallet, 0, 0
-	song mus_teachy_tv_menu, 0, 0
+	song mus_dummy, 0, 0
 	song se_m_flamethrower_fast, 1, 1
 	song se_m_attract2_fast, 1, 1
 	song se_m_solar_beam_fast, 2, 2
@@ -384,6 +384,21 @@ gSongTable::
 	song se_m_fire_punch_fast, 1, 1
 	song se_m_stat_decrease_fast, 1, 1
 	song se_m_take_down_fast, 2, 2
+	song mus_b_frontier, 0, 0
+	song mus_b_tower_rs, 0, 0
+	song mus_b_tower, 0, 0
+	song mus_b_dome, 0, 0
+	song mus_b_dome_lobby, 0, 0
+	song mus_b_palace, 0, 0
+	song mus_b_arena, 0, 0
+	song mus_b_factory, 0, 0
+	song mus_b_pike, 0, 0
+	song mus_b_pyramid, 0, 0
+	song mus_b_pyramid_top, 0, 0
+	song mus_vs_frontier_brain, 0, 0
+	song mus_petalburg_woods, 0, 0
+	song mus_obtain_b_points, 2, 2
+	song mus_obtain_symbol, 2, 2
 
 dummy_song_header:
 	.byte 0, 0, 0, 0

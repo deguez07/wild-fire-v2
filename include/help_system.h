@@ -30,7 +30,6 @@ extern bool8 gHelpSystemEnabled;
 extern bool8 gHelpSystemToggleWithRButtonDisabled;
 
 // help_system_812B1E0
-void SetHelpContextDontCheckBattle(u8);
 void SetHelpContextForMap(void);
 void SetHelpContext(u8);
 bool8 HelpSystem_UpdateHasntSeenIntro(void);

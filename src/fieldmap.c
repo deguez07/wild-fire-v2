@@ -758,39 +758,6 @@ static s32 IsPosInConnectingMap(const struct MapConnection *connection, s32 x, s
     return FALSE;
 }
 
-const struct MapConnection *GetMapConnectionAtPos(s16 x, s16 y)
-{
-    s32 count;
-    const struct MapConnection *connection;
-    s32 i;
-    u8 direction;
-    if (!gMapHeader.connections)
-    {
-        return NULL;
-    }
-    else
-    {
-        count = gMapHeader.connections->count;
-        connection = gMapHeader.connections->connections;
-        for (i = 0; i < count; i++, connection++)
-        {
-            direction = connection->direction;
-            if ((direction == CONNECTION_DIVE || direction == CONNECTION_EMERGE)
-                || (direction == CONNECTION_NORTH && y > MAP_OFFSET - 1)
-                || (direction == CONNECTION_SOUTH && y < gMapHeader.mapLayout->height + MAP_OFFSET)
-                || (direction == CONNECTION_WEST && x > MAP_OFFSET - 1)
-                || (direction == CONNECTION_EAST && x < gMapHeader.mapLayout->width + MAP_OFFSET))
-            {
-                continue;
-            }
-
-            if (IsPosInConnectingMap(connection, x - MAP_OFFSET, y - MAP_OFFSET) == TRUE)
-                return connection;
-        }
-    }
-    return NULL;
-}
-
 void SetCameraFocusCoords(u16 x, u16 y)
 {
     gSaveBlock1Ptr->pos.x = x - MAP_OFFSET;
@@ -922,7 +889,12 @@ void CopySecondaryTilesetToVramUsingHeap(const struct MapLayout *mapLayout)
     CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY, NUM_TILES_IN_PRIMARY);
 }
 
-static void LoadPrimaryTilesetPalette(const struct MapLayout *mapLayout)
+void CopyPrimaryTilesetToVramUsingHeap(const struct MapLayout *mapLayout)
+{
+    CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, NUM_TILES_IN_PRIMARY, 0);
+}
+
+void LoadPrimaryTilesetPalette(const struct MapLayout *mapLayout)
 {
     LoadTilesetPalette(mapLayout->primaryTileset, BG_PLTT_ID(0), NUM_PALS_IN_PRIMARY * PLTT_SIZE_4BPP);
 }

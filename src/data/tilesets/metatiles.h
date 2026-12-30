@@ -201,3 +201,33 @@ const u32 gMetatileAttributes_PokemonLeague[] = INCBIN_U32("data/tilesets/second
 
 const u16 gMetatiles_HallOfFame[] = INCBIN_U16("data/tilesets/secondary/hall_of_fame/metatiles.bin");
 const u32 gMetatileAttributes_HallOfFame[] = INCBIN_U32("data/tilesets/secondary/hall_of_fame/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierOutsideWestPrimary[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/metatiles.bin");
+const u32 gMetatileAttributes_FrontierOutsideWestPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_outside_west/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierOutsideWest[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/metatiles.bin");
+const u32 gMetatileAttributes_BattleFrontierOutsideWest[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_outside_west/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierOutsideEastPrimary[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_east/metatiles.bin");
+const u32 gMetatileAttributes_FrontierOutsideEastPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_outside_east/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontierOutsideEast[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/metatiles.bin");
+const u32 gMetatileAttributes_BattleFrontierOutsideEast[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_outside_east/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierBuildingPrimary[] = INCBIN_U16("data/tilesets/primary/battle_frontier/metatiles.bin");
+const u32 gMetatileAttributes_FrontierBuildingPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFrontier[] = INCBIN_U16("data/tilesets/secondary/battle_frontier/metatiles.bin");
+const u32 gMetatileAttributes_BattleFrontier[] = INCBIN_U32("data/tilesets/secondary/battle_frontier/metatile_attributes.bin");
+
+const u16 gMetatiles_ArtisanCavePrimary[] = INCBIN_U16("data/tilesets/primary/artisan_cave/metatiles.bin");
+const u32 gMetatileAttributes_ArtisanCavePrimary[] = INCBIN_U32("data/tilesets/primary/artisan_cave/metatile_attributes.bin");
+
+const u16 gMetatiles_ArtisanCave[] = INCBIN_U16("data/tilesets/secondary/artisan_cave/metatiles.bin");
+const u32 gMetatileAttributes_ArtisanCave[] = INCBIN_U32("data/tilesets/secondary/artisan_cave/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierLoungePrimary[] = INCBIN_U16("data/tilesets/primary/battle_frontier_lounge/metatiles.bin");
+const u32 gMetatileAttributes_FrontierLoungePrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_lounge/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierLounge[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/metatiles.bin");
+const u32 gMetatileAttributes_FrontierLounge[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_lounge/metatile_attributes.bin");

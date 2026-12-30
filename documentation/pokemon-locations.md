@@ -2275,6 +2275,22 @@ Encounter rate: 7. The data is identical for FireRed and LeafGreen.
 | Rixy    | 25    | V 50%, W 30%, X 10%, M 8%, B 2%  |
 | Viapois | 25    | Z 99%, ! 1%                      |
 
+## Artisan Cave (`MAP_ARTISAN_CAVE_1F`, `MAP_ARTISAN_CAVE_B1F`)
+
+On the Battle Frontier island. Both floors have the same encounters.
+
+### Cave (land encounters)
+
+Encounter rate: 7. The data is identical for FireRed and LeafGreen.
+
+| Pokémon  | Level | Total chance |
+|----------|-------|--------------|
+| Smeargle | 90    | 100%         |
+
+### Water, rock smash, and fishing
+
+None.
+
 ## Fixed encounters
 
 Source: `setwildbattle` and `seteventmon` in `../data/maps/*/scripts.inc`
@@ -2314,6 +2330,7 @@ One of each. Once all 386 Pokémon are caught, Prof. Oak's time machine can brin
 | Snorlax   | 80    | Route 12, Route 16 (needs the Poké Flute)  |
 | Electrode | 34    | Power Plant (two, disguised as items)      |
 | Hypno     | 100   | Three Island Berry Forest (Lostelle event) |
+| Sudowoodo | 80    | Battle Frontier, southeast (the odd tree)  |
 
 ### Roaming Pokémon
 
@@ -2357,6 +2374,7 @@ Revived at level 5 by the scientist in the Safari Zone West rest house. All five
 | Electrode        | Raichu         | Cinnabar Pokémon Lab lounge          |
 | Tangela          | Venonat        | Cinnabar Pokémon Lab lounge          |
 | Seel             | Ponyta         | Cinnabar Pokémon Lab experiment room |
+| Meowth           | Skitty         | Battle Frontier lounge, northwest    |
 
 ## Only by evolving or breeding
 

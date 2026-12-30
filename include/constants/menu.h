@@ -67,6 +67,12 @@
 #define MULTICHOICE_62                                         62
 #define MULTICHOICE_JOIN_OR_LEAD                               63
 #define MULTICHOICE_TRAINER_TOWER_MODE                         64
+#define MULTICHOICE_SEVII_FRONTIER                             65
+#define MULTICHOICE_SEVII_NAVEL_FRONTIER                       66
+#define MULTICHOICE_SEVII_BIRTH_FRONTIER                       67
+#define MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER                 68
+#define MULTICHOICE_FRONTIER_RULES                             69
+#define MULTICHOICE_FRONTIER_PASS_INFO                         70
 
 #define MULTICHOICE_NONE                                      255
 
@@ -85,6 +91,7 @@
 #define LISTMENU_NATURES                   8
 #define LISTMENU_GAME_CORNER_PRIZES_1      9
 #define LISTMENU_GAME_CORNER_PRIZES_2      10
+#define LISTMENU_FRONTIER_FACILITIES       11
 
 // Nature list: 25 natures in alphabetical order (indexes 0-24), then CANCEL
 #define NATURE_MENU_CANCEL                 25

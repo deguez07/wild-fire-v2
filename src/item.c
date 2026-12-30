@@ -70,6 +70,42 @@ void SetBagPocketsPointers(void)
     gBagPockets[POCKET_BERRY_POUCH - 1].capacity = BAG_BERRIES_COUNT;
 }
 
+// For saves made when the fossils were still KEY ITEMS and the ITEMFINDER,
+// FAME CHECKER and TEACHY TV could be obtained
+void UpdateKeyItemsFromOldSave(void)
+{
+    s32 i;
+
+    for (i = 0; i < BAG_KEYITEMS_COUNT; i++)
+    {
+        struct ItemSlot *slot = &gSaveBlock1Ptr->bagPocket_KeyItems[i];
+        u16 itemId = slot->itemId;
+
+        switch (itemId)
+        {
+        case ITEM_ROOT_FOSSIL:
+        case ITEM_CLAW_FOSSIL:
+        case ITEM_OLD_AMBER:
+        case ITEM_HELIX_FOSSIL:
+        case ITEM_DOME_FOSSIL:
+        {
+            u16 quantity = GetBagItemQuantity(&slot->quantity);
+            // If there's no room anywhere, this is tried again on the next load
+            if (!AddBagItem(itemId, quantity) && !AddPCItem(itemId, quantity))
+                break;
+        }
+            // fallthrough
+        case ITEM_ITEMFINDER:
+        case ITEM_FAME_CHECKER:
+        case ITEM_TEACHY_TV:
+            ClearItemSlots(slot, 1);
+            if (gSaveBlock1Ptr->registeredItem == itemId)
+                gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+            break;
+        }
+    }
+}
+
 void CopyItemName(u16 itemId, u8 * dest)
 {
     if (itemId == ITEM_ENIGMA_BERRY)
@@ -547,7 +583,6 @@ void TrySetObtainedItemQuestLogEvent(u16 itemId)
      || itemId == ITEM_BICYCLE
      || itemId == ITEM_TOWN_MAP
      || itemId == ITEM_VS_SEEKER
-     || itemId == ITEM_TEACHY_TV
      || itemId == ITEM_RAINBOW_PASS
      || itemId == ITEM_TEA
      || itemId == ITEM_POWDER_JAR

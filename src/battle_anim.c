@@ -194,13 +194,13 @@ void ClearBattleAnimationVars(void)
 }
 
 // GAME SPEED: FAST swaps in the shorter version of the animations that have one.
-// Link and Teachy TV battles keep the normal ones, just like they ignore the
+// Link battles keep the normal ones, just like they ignore the
 // BATTLE SCENE option.
 static const u8 *GetFastAnimScript(const u8 *const animsTable[], u16 tableId)
 {
     if (gSaveBlock2Ptr->optionsTextSpeed != OPTIONS_TEXT_SPEED_FAST)
         return NULL;
-    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE))
+    if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         return NULL;
     if (animsTable == gBattleAnims_Moves)
         return sBattleAnims_MovesFast[tableId];

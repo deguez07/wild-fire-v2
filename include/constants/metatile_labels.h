@@ -303,4 +303,14 @@
 #define METATILE_RSCave_CrackedFloor                     0x22F
 #define METATILE_RSCave_CrackedFloor_Hole                0x206
 
+// Battle Frontier (Emerald's numbers)
+#define METATILE_FrontierOutside_Door_PokeMart                 0x041
+#define METATILE_FrontierOutside_Door_PokeCenter               0x061
+#define METATILE_FrontierOutside_Door_Sliding                  0x396
+#define METATILE_FrontierOutside_Door                          0x3FC
+#define METATILE_BattleFrontierOutsideWest_Door_BattleFactory  0x263
+#define METATILE_BattleFrontierOutsideWest_Door_BattleDome     0x28A
+#define METATILE_BattleFrontierOutsideEast_Door_BattleArena    0x291
+#define METATILE_BattleFrontierOutsideEast_Door_BattleTower    0x329
+
 #endif // GUARD_METATILE_LABELS_H
