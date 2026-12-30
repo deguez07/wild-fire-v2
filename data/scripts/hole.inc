@@ -10,6 +10,8 @@ EventScript_FixCrackedGround::
 
 EventScript_FallDownHole::
 	lockall
+	specialvar VAR_RESULT, IsFastMapChange
+	goto_if_eq VAR_RESULT, TRUE, EventScript_FallDownHoleFast
 	delay 20
 	applymovement LOCALID_PLAYER, Movement_SetInvisible
 	waitmovement 0
@@ -22,6 +24,8 @@ EventScript_FallDownHole::
 @ Differs from the script above by assuming the warp destination has already been set
 EventScript_DoFallWarp::
 	lockall
+	specialvar VAR_RESULT, IsFastMapChange
+	goto_if_eq VAR_RESULT, TRUE, EventScript_DoFallWarpFast
 	delay 20
 	applymovement LOCALID_PLAYER, Movement_SetInvisible
 	waitmovement 0
@@ -34,3 +38,24 @@ EventScript_DoFallWarp::
 Movement_SetInvisible:
 	set_invisible
 	step_end
+
+@ GAME SPEED: FAST
+EventScript_FallDownHoleFast::
+	delay 4
+	applymovement LOCALID_PLAYER, Movement_SetInvisible
+	waitmovement 0
+	playse SE_FALL
+	delay 6
+	warphole MAP_UNDEFINED
+	waitstate
+	end
+
+EventScript_DoFallWarpFast::
+	delay 4
+	applymovement LOCALID_PLAYER, Movement_SetInvisible
+	waitmovement 0
+	playse SE_FALL
+	delay 6
+	special DoFallWarp
+	waitstate
+	end

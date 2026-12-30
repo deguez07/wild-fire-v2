@@ -227,7 +227,7 @@ void AnimatePcTurnOn(void)
 static void Task_AnimatePcTurnOn(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    if (tTimer == 6)
+    if (tTimer == (IsGameSpeedFast() ? 2 : 6))
     {
         PcTurnOnUpdateMetatileId(tState & 1);
         DrawWholeMapView();
@@ -1068,6 +1068,13 @@ void AnimateElevator(void)
     if (nfloors > 8)
         nfloors = 8;
     data[5] = sElevatorAnimationDuration[nfloors];
+    if (IsFastMapChange())
+    {
+        // A quarter of the ride.
+        data[5] /= 4;
+        if (data[5] < 4)
+            data[5] = 4;
+    }
     SetCameraPanningCallback(NULL);
     AnimateElevatorWindowView(nfloors, data[6]);
     PlaySE(SE_ELEVATOR);
@@ -1128,6 +1135,8 @@ static void AnimateElevatorWindowView(u16 nfloors, u8 direction)
         gTasks[taskId].data[1] = 0;
         gTasks[taskId].data[2] = direction;
         gTasks[taskId].data[3] = sElevatorWindowAnimDuration[nfloors];
+        if (IsFastMapChange()) // it has to stay a multiple of 3 pictures
+            gTasks[taskId].data[3] = (gTasks[taskId].data[3] + 9) / 12 * 3;
     }
 }
 
@@ -1136,7 +1145,7 @@ static void Task_AnimateElevatorWindowView(u8 taskId)
     u8 i;
     u8 j;
     s16 *data = gTasks[taskId].data;
-    if (data[1] == 6)
+    if (data[1] == (IsFastMapChange() ? 3 : 6))
     {
         data[0]++;
         if (data[2] == 0)

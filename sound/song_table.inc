@@ -346,6 +346,44 @@ gSongTable::
 	song mus_trainer_tower, 0, 0
 	song mus_slow_pallet, 0, 0
 	song mus_teachy_tv_menu, 0, 0
+	song se_m_flamethrower_fast, 1, 1
+	song se_m_attract2_fast, 1, 1
+	song se_m_solar_beam_fast, 2, 2
+	song se_m_surf_fast, 1, 1
+	song se_m_perish_song_fast, 1, 1
+	song se_m_earthquake_fast, 2, 2
+	song se_m_sing_fast, 1, 1
+	song se_m_grasswhistle_fast, 1, 1
+	song se_m_cosmic_power_fast, 2, 2
+	song se_m_encore2_fast, 2, 2
+	song se_m_sacred_fire2_fast, 2, 2
+	song se_m_leer_fast, 1, 1
+	song se_m_mega_kick_fast, 1, 1
+	song se_m_haze_fast, 1, 1
+	song se_m_twister_fast, 2, 2
+	song se_m_rain_dance_fast, 1, 1
+	song se_m_morning_sun_fast, 1, 1
+	song se_m_nightmare_fast, 1, 1
+	song se_m_sweet_scent_fast, 1, 1
+	song se_m_petal_dance_fast, 1, 1
+	song se_m_sandstorm_fast, 1, 1
+	song se_m_heat_wave_fast, 1, 1
+	song se_m_hydro_pump_fast, 1, 1
+	song se_m_whirlpool_fast, 1, 1
+	song se_m_stat_increase_fast, 1, 1
+	song se_m_sand_tomb_fast, 1, 1
+	song se_m_teleport_fast, 1, 1
+	song se_m_acid_armor_fast, 1, 1
+	song se_m_gust_fast, 2, 2
+	song se_m_minimize_fast, 1, 1
+	song se_m_tri_attack2_fast, 1, 1
+	song se_m_reflect_fast, 1, 1
+	song se_m_barrier_fast, 1, 1
+	song se_m_swords_dance_fast, 1, 1
+	song se_m_baton_pass_fast, 1, 1
+	song se_m_fire_punch_fast, 1, 1
+	song se_m_stat_decrease_fast, 1, 1
+	song se_m_take_down_fast, 2, 2
 
 dummy_song_header:
 	.byte 0, 0, 0, 0

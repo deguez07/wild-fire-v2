@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "task.h"
 #include "event_data.h"
 #include "text_window.h"
@@ -63,7 +64,7 @@ static void Task_MapNamePopup(u8 taskId)
             break;
         // fallthrough
     case 2:
-        task->tPos -= 2;
+        task->tPos -= IsFastMapChange() ? 6 : 2;
         if (task->tPos <= -24)
         {
             task->tState = 3;
@@ -72,14 +73,14 @@ static void Task_MapNamePopup(u8 taskId)
         break;
     case 3:
         task->tTimer++;
-        if (task->tTimer > 120)
+        if (task->tTimer > (IsFastMapChange() ? 60 : 120))
         {
             task->tTimer = 0;
             task->tState = 4;
         }
         break;
     case 4:
-        task->tPos += 2;
+        task->tPos += IsFastMapChange() ? 6 : 2;
         if (task->tPos >= 0)
         {
             if (task->tReshow)

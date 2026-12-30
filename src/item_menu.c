@@ -921,7 +921,7 @@ static void ShowBagOrBeginWin0OpenTask(void)
     SetGpuReg(REG_OFFSET_WININ, 0);
     SetGpuReg(REG_OFFSET_WINOUT, WININ_WIN0_BG_ALL | WININ_WIN0_OBJ | WININ_WIN0_CLR);
     BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
     if (gBagMenuState.bagOpen == TRUE)
     {
         SetGpuReg(REG_OFFSET_WIN0H, WIN_RANGE(0, DISPLAY_WIDTH));
@@ -1191,10 +1191,13 @@ static void Task_AnimateSwitchPockets(u8 taskId)
         // Animate the item list being revealed from the bottom row up
         if (tSwitchCounter != SHRT_MAX)
         {
-            tSwitchCounter++;
-            DrawItemListRow(tSwitchCounter);
-            if (tSwitchCounter == LIST_TILES_HEIGHT)
-                tSwitchCounter = SHRT_MAX;
+            do
+            {
+                tSwitchCounter++;
+                DrawItemListRow(tSwitchCounter);
+                if (tSwitchCounter == LIST_TILES_HEIGHT)
+                    tSwitchCounter = SHRT_MAX;
+            } while (tSwitchCounter != SHRT_MAX && IsGameSpeedFast()); // all rows in one go at FAST
         }
         if (tSwitchCounter == SHRT_MAX)
             tSwitchState++;

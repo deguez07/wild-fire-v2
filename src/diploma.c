@@ -2,6 +2,7 @@
 #include "gflib.h"
 #include "dynamic_placeholder_text_util.h"
 #include "menu.h"
+#include "m4a.h"
 #include "new_menu_helpers.h"
 #include "overworld.h"
 #include "pokedex.h"
@@ -147,7 +148,7 @@ static void Task_DiplomaInit(u8 taskId)
         CopyBgTilemapBufferToVram(BG_DIPLOMA);
         break;
     case 7:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         break;
     case 8:
         SetVBlankCallback(VBlankCB_Diploma);
@@ -166,13 +167,23 @@ static void Task_HandleDiplomaInput(u8 taskId)
     switch (sDiploma->mainState)
     {
     case 0:
-        if (WaitFanfare(FALSE))
+        if (IsGameSpeedFast() && JOY_NEW(A_BUTTON))
+        {
+            // At FAST, A closes it without waiting for the fanfare.
+            StopFanfareByFanfareNum(FANFARE_OBTAIN_BADGE);
+            m4aMPlayContinue(&gMPlayInfo_BGM);
+            BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+            sDiploma->mainState = 2;
+        }
+        else if (WaitFanfare(FALSE))
+        {
             sDiploma->mainState++;
+        }
         break;
     case 1:
         if (JOY_NEW(A_BUTTON))
         {
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
             sDiploma->mainState++;
         }
         break;

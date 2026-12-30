@@ -1750,7 +1750,7 @@ void EggHatch(void)
 {
     LockPlayerFieldControls();
     CreateTask(Task_EggHatch, 10);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+    BeginNormalPaletteFade(PALETTES_ALL, IsFastScene() ? -6 : 0, 0, 16, 0);
     HelpSystem_Disable();
 }
 
@@ -1887,7 +1887,7 @@ static void CB2_EggHatch_1(void)
     switch (sEggHatchData->CB2_state)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, IsFastScene() ? -2 : 0, 0x10, 0, RGB_BLACK);
         sEggHatchData->eggSpriteID = CreateSprite(&sSpriteTemplate_EggHatch, 120, 75, 5);
         ShowBg(0);
         ShowBg(1);
@@ -1903,7 +1903,7 @@ static void CB2_EggHatch_1(void)
         }
         break;
     case 2:
-        if (++sEggHatchData->CB2_PalCounter > 30)
+        if (++sEggHatchData->CB2_PalCounter > (IsFastScene() ? 2 : 30))
         {
             sEggHatchData->CB2_state++;
             gSprites[sEggHatchData->eggSpriteID].callback = SpriteCB_Egg_0;
@@ -1932,6 +1932,9 @@ static void CB2_EggHatch_1(void)
         CopyWindowToVram(sEggHatchData->windowId, COPYWIN_FULL);
         break;
     case 6:
+        // At FAST, a button goes on without waiting for the fanfare.
+        if (IsFastScene() && JOY_NEW(A_BUTTON | B_BUTTON))
+            SkipFanfare(MUS_EVOLVED);
         if (IsFanfareTaskInactive())
             sEggHatchData->CB2_state++;
         break;
@@ -1969,7 +1972,7 @@ static void CB2_EggHatch_1(void)
         }
         break;
     case 11:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, IsFastScene() ? -6 : 0, 0, 0x10, RGB_BLACK);
         sEggHatchData->CB2_state++;
         break;
     case 12:
@@ -1990,6 +1993,12 @@ static void CB2_EggHatch_1(void)
     AnimateSprites();
     BuildOamBuffer();
     UpdatePaletteFade();
+}
+
+// How long the egg stays still between two wobbles
+static u8 GetEggWobblePause(void)
+{
+    return IsFastScene() ? 5 : 30;
 }
 
 static void SpriteCB_Egg_0(struct Sprite* sprite)
@@ -2014,7 +2023,7 @@ static void SpriteCB_Egg_0(struct Sprite* sprite)
 
 static void SpriteCB_Egg_1(struct Sprite* sprite)
 {
-    if (++sprite->data[2] > 30)
+    if (++sprite->data[2] > GetEggWobblePause())
     {
         if (++sprite->data[0] > 20)
         {
@@ -2037,7 +2046,7 @@ static void SpriteCB_Egg_1(struct Sprite* sprite)
 
 static void SpriteCB_Egg_2(struct Sprite* sprite)
 {
-    if (++sprite->data[2] > 30)
+    if (++sprite->data[2] > GetEggWobblePause())
     {
         if (++sprite->data[0] > 38)
         {
@@ -2068,7 +2077,7 @@ static void SpriteCB_Egg_2(struct Sprite* sprite)
 
 static void SpriteCB_Egg_3(struct Sprite* sprite)
 {
-    if (++sprite->data[0] > 50)
+    if (++sprite->data[0] > (IsFastScene() ? 5 : 50))
     {
         sprite->callback = SpriteCB_Egg_4;
         sprite->data[0] = 0;
@@ -2106,7 +2115,7 @@ static void SpriteCB_Egg_5(struct Sprite* sprite)
         BeginNormalPaletteFade(PALETTES_ALL, -1, 0x10, 0, 0xFFFF);
     if (sprite->data[0] <= 9)
         gSprites[sEggHatchData->pokeSpriteID].y -= 1;
-    if (sprite->data[0] > 40)
+    if (sprite->data[0] > (IsFastScene() ? 20 : 40))
         sprite->callback = SpriteCallbackDummy;
     sprite->data[0]++;
 }

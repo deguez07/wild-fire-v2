@@ -58,6 +58,29 @@ static const union AffineAnimCmd *const sAffineAnims_GustToTarget[] =
     sAffineAnim_GustToTarget,
 };
 
+static const union AffineAnimCmd sAffineAnim_GustToTargetFast[] =
+{
+    AFFINEANIMCMD_FRAME(0x10, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(0xF, 0x0, 0, 16),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_GustToTargetFast[] =
+{
+    sAffineAnim_GustToTargetFast,
+};
+
+const struct SpriteTemplate gGustToTargetFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_GUST,
+    .paletteTag = ANIM_TAG_GUST,
+    .oam = &gOamData_AffineNormal_ObjNormal_32x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sAffineAnims_GustToTargetFast,
+    .callback = AnimGustToTarget,
+};
+
 const struct SpriteTemplate gGustToTargetSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GUST,
@@ -370,9 +393,9 @@ static void AnimEllipticalGust_Step(struct Sprite *sprite)
 {
     sprite->x2 = Sin(sprite->data[1], 32);
     sprite->y2 = Cos(sprite->data[1], 8);
-    sprite->data[1] += 5;
+    sprite->data[1] += IsFastBattleAnim() ? 8 : 5;
     sprite->data[1] &= 0xFF;
-    if (++sprite->data[0] == 71)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 44 : 71))
         DestroyAnimSprite(sprite);
 }
 
@@ -1037,7 +1060,7 @@ void AnimTask_DrillPeckHitSplats(u8 taskId)
                                3);
     }
     gTasks[taskId].data[0] += 8;
-    if (gTasks[taskId].data[0] > 255)
+    if (gTasks[taskId].data[0] > (IsFastBattleAnim() ? 191 : 255)) // six hits instead of eight
         DestroyAnimVisualTask(taskId);
 }
 
@@ -1105,7 +1128,7 @@ static void AnimDiveBall_Step1(struct Sprite *sprite)
     else
     {
         sprite->invisible = TRUE;
-        if (sprite->data[3]++ > 20)
+        if (sprite->data[3]++ > (IsFastBattleAnim() ? 6 : 20))
             sprite->callback = AnimDiveBall_Step2;
     }
 }

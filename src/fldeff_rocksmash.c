@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "field_player_avatar.h"
 #include "field_effect.h"
 #include "party_menu.h"
@@ -58,9 +59,9 @@ static void Task_FieldEffectShowMon_Init(u8 taskId)
             FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
             gTasks[taskId].func = Task_FieldEffectShowMon_WaitFldeff;
         }
-        else if (gMapHeader.mapType == MAP_TYPE_UNDERWATER)
+        else if (gMapHeader.mapType == MAP_TYPE_UNDERWATER || IsFastMapChange())
         {
-            // Leftover from RS, inhibits the player anim while underwater.
+            // Leftover from RS, inhibits the player anim while underwater. Also at FAST.
             FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
             gTasks[taskId].func = Task_FieldEffectShowMon_WaitFldeff;
         }

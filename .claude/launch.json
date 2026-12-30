@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "anim-viewer",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "tools/anim_viewer", "run", "dev"],
+      "port": 5178
+    }
+  ]
+}

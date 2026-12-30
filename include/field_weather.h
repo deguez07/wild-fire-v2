@@ -88,7 +88,8 @@ struct Weather
     bool8 ashSpritesCreated;
     u32 sandstormXOffset;
     u32 sandstormYOffset;
-    u8 filler_70C[2];
+    bool8 fadeInFast; // twice as fast
+    u8 filler_70D;
     u16 sandstormBaseSpritesX;
     u16 sandstormPosY;
     u16 sandstormWaveIndex;

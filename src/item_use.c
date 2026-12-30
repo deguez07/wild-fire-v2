@@ -172,7 +172,7 @@ static void SetUpItemUseOnFieldCallback(u8 taskId)
 
 static void FieldCB_FadeInFromBlack(void)
 {
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_WaitFadeIn_CallItemUseOnFieldCB, 8);
 }
 
@@ -223,7 +223,7 @@ static bool8 FieldCB2_UseItemFromField(void)
 {
     FreezeObjectEvents();
     LockPlayerFieldControls();
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_ItemUseWaitForFade, 10);
     gExitStairsMovementDisabled = FALSE;
     return TRUE;
@@ -461,7 +461,7 @@ void FieldUseFunc_TmCase(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_InitTMCaseFromField;
     }
 }
@@ -492,7 +492,7 @@ void FieldUseFunc_BerryPouch(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_InitBerryPouchFromField;
     }
 }
@@ -535,7 +535,7 @@ void FieldUseFunc_TeachyTv(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_InitTeachyTvFromField;
     }
 }
@@ -665,7 +665,7 @@ void FieldUseFunc_TownMap(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_UseTownMapFromField;
     }
 }
@@ -726,7 +726,7 @@ void FieldUseFunc_FieldMoveItem(u8 taskId)
         else
         {
             StopPokemonLeagueLightingEffectTask();
-            FadeScreen(FADE_TO_BLACK, 0);
+            FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
             gTasks[taskId].func = Task_OpenFlyMapFromField;
         }
     }
@@ -775,7 +775,7 @@ void FieldUseFunc_FameChecker(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_UseFameCheckerFromField;
     }
 }

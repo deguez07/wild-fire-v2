@@ -387,7 +387,7 @@ static void AnimTask_FrozenIceCube_Step2(u8 taskId)
 {
     u8 palIndex = IndexOfSpritePaletteTag(ANIM_TAG_ICE_CUBE);
 
-    if (gTasks[taskId].data[1]++ > 13)
+    if (gTasks[taskId].data[1]++ > (IsFastBattleAnim() ? 8 : 13))
     {
         gTasks[taskId].data[2]++;
         if (gTasks[taskId].data[2] == 3)
@@ -434,15 +434,17 @@ static void AnimTask_FrozenIceCube_Step3(u8 taskId)
 
 static void AnimTask_FrozenIceCube_Step4(u8 taskId)
 {
+    s16 wait = IsFastBattleAnim() ? 2 : 37; // Nothing is visible by now
+
     gTasks[taskId].data[1]++;
-    if (gTasks[taskId].data[1] == 37)
+    if (gTasks[taskId].data[1] == wait)
     {
         u8 spriteId = gTasks[taskId].data[15];
 
         FreeSpriteOamMatrix(&gSprites[spriteId]);
         DestroySprite(&gSprites[spriteId]);
     }
-    else if (gTasks[taskId].data[1] == 39)
+    else if (gTasks[taskId].data[1] == wait + 2)
     {
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);

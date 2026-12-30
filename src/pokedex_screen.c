@@ -950,7 +950,7 @@ bool8 DoClosePokedex(void)
     switch (gMain.state)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
         gMain.state++;
         return FALSE;
     case 1:
@@ -1023,7 +1023,7 @@ static void Task_PokedexScreen(u8 taskId)
             BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0, RGB_WHITEALPHA);
         }
         else
-            BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 16, 0, RGB_WHITEALPHA);
         sPokedexScreenData->state = 5;
         break;
     case 5:
@@ -1057,7 +1057,7 @@ static void Task_PokedexScreen(u8 taskId)
                 {
                     RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
                     sPokedexScreenData->category = sPokedexScreenData->modeSelectInput;
-                    BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+                    BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
                     sPokedexScreenData->state = 7;
                 }
                 break;
@@ -1065,7 +1065,7 @@ static void Task_PokedexScreen(u8 taskId)
             case DEX_MODE(NUMERICAL_NATIONAL):
                 RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
                 sPokedexScreenData->dexOrderId = sPokedexScreenData->modeSelectInput - DEX_CATEGORY_COUNT;
-                BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+                BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
                 sPokedexScreenData->state = 9;
                 break;
             case DEX_MODE(ATOZ):
@@ -1075,7 +1075,7 @@ static void Task_PokedexScreen(u8 taskId)
                 RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
                 sPokedexScreenData->dexOrderId = sPokedexScreenData->modeSelectInput - DEX_CATEGORY_COUNT;
                 sPokedexScreenData->characteristicOrderMenuItemsAbove = sPokedexScreenData->characteristicOrderMenuCursorPos = 0;
-                BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+                BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
                 sPokedexScreenData->state = 8;
                 break;
             }
@@ -1218,7 +1218,7 @@ static void Task_DexScreen_NumericalOrder(u8 taskId)
         break;
     case 4:
         ShowBg(1);
-        BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 16, 0, RGB_WHITEALPHA);
         sPokedexScreenData->state = 5;
         break;
     case 5:
@@ -1235,14 +1235,14 @@ static void Task_DexScreen_NumericalOrder(u8 taskId)
             {
                 sPokedexScreenData->dexSpecies = sPokedexScreenData->characteristicMenuInput;
                 RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
-                BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+                BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
                 sPokedexScreenData->state = 7;
             }
         }
         else if (JOY_NEW(B_BUTTON))
         {
             RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
-            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 1;
         }
         break;
@@ -1304,7 +1304,7 @@ static void Task_DexScreen_CharacteristicOrder(u8 taskId)
         break;
     case 4:
         ShowBg(1);
-        BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 16, 0, RGB_WHITEALPHA);
         sPokedexScreenData->state = 5;
         break;
     case 5:
@@ -1320,14 +1320,14 @@ static void Task_DexScreen_CharacteristicOrder(u8 taskId)
             if (((sPokedexScreenData->characteristicMenuInput >> 16) & 1) && !DexScreen_LookUpCategoryBySpecies(sPokedexScreenData->characteristicMenuInput))
             {
                 RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
-                BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+                BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
                 sPokedexScreenData->state = 7;
             }
         }
         else if (JOY_NEW(B_BUTTON))
         {
             RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
-            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 1;
         }
         break;
@@ -1596,7 +1596,7 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
         sPokedexScreenData->state = 3;
         break;
     case 3:
-        BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 16, 0, RGB_WHITEALPHA);
         ShowBg(3);
         ShowBg(2);
         ShowBg(1);
@@ -1683,7 +1683,7 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
     case 7:
         RemoveScrollIndicatorArrowPair(sPokedexScreenData->scrollArrowsTaskId);
         ListMenuRemoveCursorObject(sPokedexScreenData->categoryPageCursorTaskId, 0);
-        BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
         sPokedexScreenData->state = 1;
         break;
     case 8:
@@ -1724,7 +1724,7 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
         break;
     case 15:
         sPokedexScreenData->data[0] = 0;
-        sPokedexScreenData->data[1] = 0;
+        sPokedexScreenData->data[1] = IsGameSpeedFast() ? 6 : 0; // 6 is where the zoom ends
         sPokedexScreenData->state++;
         // fallthrough
     case 16:
@@ -1773,7 +1773,8 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
         break;
     case 18:
         DexScreen_CreateCategoryListGfx(FALSE);
-        DexScreen_DexPageZoomEffectFrame(0, 6);
+        if (!IsGameSpeedFast())
+            DexScreen_DexPageZoomEffectFrame(0, 6);
         CopyBgTilemapBufferToVram(3);
         CopyBgTilemapBufferToVram(2);
         CopyBgTilemapBufferToVram(1);
@@ -1782,7 +1783,7 @@ static void Task_DexScreen_CategorySubmenu(u8 taskId)
         break;
     case 19:
         sPokedexScreenData->data[0] = 0;
-        sPokedexScreenData->data[1] = 6;
+        sPokedexScreenData->data[1] = IsGameSpeedFast() ? 0 : 6;
         sPokedexScreenData->state++;
         // fallthrough
     case 20:
@@ -1929,7 +1930,7 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
         sPokedexScreenData->state = 4;
         break;
     case 4:
-        BeginNormalPaletteFade(~0x8000, 0, 16, 0, RGB_WHITEALPHA);
+        BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 16, 0, RGB_WHITEALPHA);
         ShowBg(3);
         ShowBg(2);
         ShowBg(1);
@@ -1946,19 +1947,19 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
         else if (JOY_NEW(B_BUTTON))
         {
             RemoveDexPageWindows();
-            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 1;
         }
         else if (JOY_NEW(DPAD_UP) && DexScreen_TryScrollMonsVertical(1))
         {
             RemoveDexPageWindows();
-            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 6;
         }
         else if (JOY_NEW(DPAD_DOWN) && DexScreen_TryScrollMonsVertical(0))
         {
             RemoveDexPageWindows();
-            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 6;
         }
         else
@@ -1986,7 +1987,7 @@ static void Task_DexScreen_ShowMonPage(u8 taskId)
     case 9:
         if (JOY_NEW(A_BUTTON))
         {
-            BeginNormalPaletteFade(~0x8000, 0, 0, 16, RGB_WHITEALPHA);
+            BeginNormalPaletteFade(~0x8000, GetMenuFadeDelay(), 0, 16, RGB_WHITEALPHA);
             sPokedexScreenData->state = 12;
         }
         else if (JOY_NEW(B_BUTTON))

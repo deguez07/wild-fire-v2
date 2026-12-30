@@ -1,6 +1,7 @@
 #include "global.h"
 #include "field_camera.h"
 #include "task.h"
+#include "new_menu_helpers.h"
 #include "fieldmap.h"
 #include "metatile_behavior.h"
 #include "constants/songs.h"
@@ -379,7 +380,8 @@ static bool32 AnimateDoorFrame(const struct DoorGraphics *gfx, const struct Door
     if (tCounter == 0)
         DrawDoor(gfx, &frames[tFrameId], tX, tY);
 
-    if (tCounter == frames[tFrameId].duration)
+    // At FAST each picture of the door stays for 1 frame instead of 5.
+    if (tCounter == (IsFastMapChange() ? 0 : frames[tFrameId].duration))
     {
         tCounter = 0;
         tFrameId++;

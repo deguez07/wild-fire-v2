@@ -43,6 +43,7 @@ static void SpriteCB_Star(struct Sprite *sprite);
 static void PSAScene_SeedRandomInTask(struct PokemonSpecialAnimScene * scene);
 static void StopMakingOutwardSpiralDots(void);
 static void Task_UseItem_OutwardSpiralDots(u8 taskId);
+static void MakeOutwardSpiralDot(u8 taskId);
 static u16 PSAScene_RandomFromTask(u8 taskId);
 static void SpriteCallback_UseItem_OutwardSpiralDots(struct Sprite *sprite);
 static void LoadOutwardSpiralDotsGfx(void);
@@ -518,7 +519,7 @@ bool8 PSA_UseTM_RunZoomOutAnim(void)
         break;
     case 2:
         scene->field_0004++;
-        if (scene->field_0004 > 20)
+        if (scene->field_0004 > (IsGameSpeedFast() ? 2 : 20))
             scene->state++;
         break;
     case 3:
@@ -532,24 +533,24 @@ bool8 PSA_UseTM_RunZoomOutAnim(void)
         {
             scene->field_0004 = 0;
             PlaySE(SE_M_MEGA_KICK);
-            BeginNormalPaletteFade(0x00000001, 2, 0, 12, RGB(8, 13, 31));
+            BeginNormalPaletteFade(0x00000001, IsGameSpeedFast() ? 0 : 2, 0, 12, RGB(8, 13, 31));
             PSAScene_SeedRandomInTask(scene);
             scene->state++;
         }
         break;
     case 5:
         scene->field_0004++;
-        if (scene->field_0004 > 70)
+        if (scene->field_0004 > (IsGameSpeedFast() ? 32 : 70))
         {
             StopMonWiggleAnim(scene);
-            BeginNormalPaletteFade(0x00000001, 6, 12, 0, RGB(8, 13, 31));
+            BeginNormalPaletteFade(0x00000001, IsGameSpeedFast() ? 0 : 6, 12, 0, RGB(8, 13, 31));
             scene->field_0004 = 0;
             scene->state++;
         }
         break;
     case 6:
         scene->field_0004++;
-        if (!IsOutwardSpiralDotsTaskRunning() && scene->field_0004 > 40)
+        if (!IsOutwardSpiralDotsTaskRunning() && scene->field_0004 > (IsGameSpeedFast() ? 8 : 40))
         {
             scene->field_0004 = 0;
             scene->state++;
@@ -557,7 +558,7 @@ bool8 PSA_UseTM_RunZoomOutAnim(void)
         break;
     case 7:
         scene->field_0004++;
-        if (scene->field_0004 > 20)
+        if (scene->field_0004 > (IsGameSpeedFast() ? 6 : 20))
         {
             scene->state++;
         }
@@ -709,7 +710,7 @@ void PSA_SetUpZoomAnim(u8 closeness)
         SetWordTaskArg(taskId, tOff_MonSprite, (uintptr_t)scene->monSprite);
         gTasks[taskId].tCurrCloseness = scene->lastCloseness;
         gTasks[taskId].tFinalCloseness = closeness;
-        gTasks[taskId].tDelay = 6;
+        gTasks[taskId].tDelay = IsGameSpeedFast() ? 1 : 6;
         if (closeness > scene->lastCloseness)
             gTasks[taskId].tDeltaCloseness = 1;
         else
@@ -938,7 +939,7 @@ static void Task_ItemUseOnMonAnim(u8 taskId)
     {
     case 0:
         tTimer++;
-        if (tTimer > 20)
+        if (tTimer > (IsGameSpeedFast() ? 4 : 20))
         {
             tTimer = 0;
             PlaySE(SE_M_SWAGGER2);
@@ -950,7 +951,7 @@ static void Task_ItemUseOnMonAnim(u8 taskId)
         break;
     case 1:
         tTimer++;
-        if (tTimer > 30)
+        if (tTimer > (IsGameSpeedFast() ? 12 : 30))
         {
             tTimer = 0;
             sprite->affineAnims = sAffineAnimTable_ItemZoom;
@@ -964,7 +965,7 @@ static void Task_ItemUseOnMonAnim(u8 taskId)
         if (sprite->affineAnimEnded)
         {
             sprite->invisible = TRUE;
-            tTimerReset = 20;
+            tTimerReset = IsGameSpeedFast() ? 6 : 20;
             tState = 3;
         }
         break;
@@ -1134,7 +1135,7 @@ static void SpriteCB_MachineSetWobble(struct Sprite *sprite)
         break;
     case 1:
         sprite->data[1]++;
-        if (sprite->data[1] > 30)
+        if (sprite->data[1] > (IsGameSpeedFast() ? 8 : 30))
         {
             sprite->x -= 3;
             sprite->callback = SpriteCallbackDummy;
@@ -1166,7 +1167,7 @@ static void StartZoomOutAnimForUseTM(u8 closeness)
         gTasks[taskId].tCurrCloseness = scene->lastCloseness;
         gTasks[taskId].tFinalCloseness = closeness;
         gTasks[taskId].tHasItemSprite = 1;
-        gTasks[taskId].tDelay = 6;
+        gTasks[taskId].tDelay = IsGameSpeedFast() ? 1 : 6;
         if (closeness > scene->lastCloseness)
             gTasks[taskId].tDeltaCloseness = 1;
         else
@@ -1264,7 +1265,15 @@ static void StopMakingOutwardSpiralDots(void)
         gTasks[taskId].tState = 1;
 }
 
+// At FAST, twice as many dots per frame fly twice as fast.
 static void Task_UseItem_OutwardSpiralDots(u8 taskId)
+{
+    MakeOutwardSpiralDot(taskId);
+    if (IsGameSpeedFast() && gTasks[taskId].isActive)
+        MakeOutwardSpiralDot(taskId);
+}
+
+static void MakeOutwardSpiralDot(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
 
@@ -1320,7 +1329,7 @@ static void SpriteCallback_UseItem_OutwardSpiralDots(struct Sprite *sprite)
 {
     int x;
     int y;
-    sprite->tsRadius += sprite->tsSpeed;
+    sprite->tsRadius += IsGameSpeedFast() ? sprite->tsSpeed * 2 : sprite->tsSpeed;
     if (sprite->tsRadius > 255)
     {
         gTasks[sprite->tsTaskId].tActiveSprCt--;
@@ -1406,6 +1415,11 @@ bool8 LevelUpVerticalSpritesTaskIsRunning(void)
     return FuncIsActiveTask(Task_LevelUpVerticalSprites);
 }
 
+static bool8 IsFastBattleLevelUp(void)
+{
+    return gMain.inBattle && IsGameSpeedFast();
+}
+
 static void Task_LevelUpVerticalSprites(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1414,7 +1428,9 @@ static void Task_LevelUpVerticalSprites(u8 taskId)
     case 0:
         if (tTimer == 0)
         {
-            tTimer++;
+            // In battles at FAST, a stripe rises every frame, twice as fast.
+            if (!IsFastBattleLevelUp())
+                tTimer++;
             CreateLevelUpVerticalSprite(taskId, data);
             if (tMadeSprCt > 17)
                 tState++;
@@ -1450,6 +1466,8 @@ static void CreateLevelUpVerticalSprite(u8 taskId, s16 *data)
         gSprites[spriteId].oam.priority = tPriority;
         gSprites[spriteId].tsYsubpixel = 0;
         gSprites[spriteId].tsSpeed = (ISO_RANDOMIZE1(tMadeSprCt) & 0x3F) + 0x20;
+        if (IsFastBattleLevelUp())
+            gSprites[spriteId].tsSpeed *= 2;
         gSprites[spriteId].tsTaskId = taskId;
         tActiveSprCt++;
     }

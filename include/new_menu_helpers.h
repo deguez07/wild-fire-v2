@@ -42,6 +42,12 @@ void DisplayItemMessageOnField(u8 taskId, u8 fontId, const u8 *src, TaskFunc cal
 void DisplayYesNoMenuDefaultYes(void);
 void DisplayYesNoMenuDefaultNo(void);
 u8 GetTextSpeedSetting(void);
+bool8 IsGameSpeedFast(void);
+s8 GetMenuFadeDelay(void);
+u8 GetMenuLoadSteps(void);
+bool8 IsFastMapChange(void);
+s8 GetWarpFadeDelay(void);
+bool8 IsFastScene(void);
 u8 CreateStartMenuWindow(u8 height);
 u8 GetStartMenuWindowId(void);
 void RemoveStartMenuWindow(void);

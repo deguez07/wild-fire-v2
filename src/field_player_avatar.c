@@ -2048,7 +2048,7 @@ static void Task_TeleportWarpOutPlayerAnim(u8 taskId)
     case 1:
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tYdeflection -= tDeltaY;
-        tDeltaY += 3;
+        tDeltaY += IsFastMapChange() ? 20 : 3;
         sprite->y = tYdeflection >> 4;
         if (sprite->y + (s16)gTotalCameraPixelOffsetY < -32)
         {
@@ -2084,7 +2084,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
         tFinalFacingDirection = GetTeleportSavedFacingDirection();
         ObjectEventForceSetHeldMovement(object, GetFaceDirectionMovementAction(sTeleportFacingDirectionSequence[tFinalFacingDirection]));
         tRotationTimer = 0;
-        tDeltaY = 116;
+        tDeltaY = IsFastMapChange() ? 232 : 116;
         tYpos = sprite->y;
         tPriority = sprite->oam.priority;
         tSubpriority = sprite->subpriority;
@@ -2099,7 +2099,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
     case 1:
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tYdeflection += tDeltaY;
-        tDeltaY -= 3;
+        tDeltaY -= IsFastMapChange() ? 12 : 3;
         if (tDeltaY < 4)
         {
             tDeltaY = 4;
@@ -2115,7 +2115,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
     case 2:
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tLandingDelay++;
-        if (tLandingDelay > 8)
+        if (tLandingDelay > 8 || IsFastMapChange())
         {
             tState++;
         }
@@ -2135,7 +2135,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
 
 static u8 TeleportAnim_RotatePlayer(struct ObjectEvent *object, s16 *a1)
 {
-    if (*a1 < 8 && ++(*a1) < 8)
+    if (*a1 < 8 && ++(*a1) < (IsFastMapChange() ? 2 : 8))
     {
         return object->facingDirection;
     }

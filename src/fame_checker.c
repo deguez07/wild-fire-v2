@@ -635,7 +635,7 @@ void UseFameChecker(MainCallback savedCallback)
     SetMainCallback2(MainCB2_LoadFameChecker);
 }
 
-static void MainCB2_LoadFameChecker(void)
+static void LoadFameCheckerStep(void)
 {
     switch (gMain.state)
     {
@@ -695,7 +695,7 @@ static void MainCB2_LoadFameChecker(void)
             LoadUISpriteSheetsAndPalettes();
             CreateAllFlavorTextIcons(FAMECHECKER_OAK);
             WipeMsgBoxAndTransfer();
-            BeginNormalPaletteFade(PALETTES_ALL,0, 16, 0, 0);
+            BeginNormalPaletteFade(PALETTES_ALL,GetMenuFadeDelay(), 16, 0, 0);
             gMain.state++;
             break;
         case 7:
@@ -712,6 +712,14 @@ static void MainCB2_LoadFameChecker(void)
             gMain.state = 0;
             break;
     }
+}
+
+static void MainCB2_LoadFameChecker(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == MainCB2_LoadFameChecker)
+        LoadFameCheckerStep();
 }
 
 static void LoadUISpriteSheetsAndPalettes(void)
@@ -1010,7 +1018,7 @@ static bool8 SetMessageSelectorIconObjMode(u8 spriteId, u8 objMode)
 static void Task_StartToCloseFameChecker(u8 taskId)
 {
     PlaySE(SE_M_SWIFT);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, 0);
     gTasks[taskId].func = Task_DestroyAssetsAndCloseFameChecker;
 }
 

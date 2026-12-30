@@ -18,11 +18,25 @@ FourIsland_IcefallCave_1F_OnFrame::
 
 FourIsland_IcefallCave_1F_EventScript_FallDownHole::
 	lockall
+	specialvar VAR_RESULT, IsFastMapChange
+	goto_if_eq VAR_RESULT, TRUE, FourIsland_IcefallCave_1F_EventScript_FallDownHoleFast
 	delay 20
 	applymovement LOCALID_PLAYER, FourIsland_IcefallCave_1F_Movement_SetInvisible
 	waitmovement 0
 	playse SE_FALL
 	delay 60
+	warphole MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F
+	waitstate
+	releaseall
+	end
+
+@ GAME SPEED: FAST
+FourIsland_IcefallCave_1F_EventScript_FallDownHoleFast::
+	delay 4
+	applymovement LOCALID_PLAYER, FourIsland_IcefallCave_1F_Movement_SetInvisible
+	waitmovement 0
+	playse SE_FALL
+	delay 6
 	warphole MAP_FOUR_ISLAND_ICEFALL_CAVE_B1F
 	waitstate
 	releaseall

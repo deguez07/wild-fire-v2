@@ -57,6 +57,7 @@ static void EvoDummyFunc(void);
 static void VBlankCB_EvolutionScene(void);
 static void VBlankCB_TradeEvolutionScene(void);
 static void StartBgAnimation(bool8 isLink);
+static void StopBgAnimationTasks(void);
 static void StopBgAnimation(void);
 static void Task_AnimateBg(u8 taskId);
 static void RestoreBgAfterAnim(void);
@@ -92,6 +93,15 @@ static const u8 sBgAnim_PaletteControl[][4] =
     { 13, 36, 5, 2 },
     { 13, 24, 1, 2 },
     { 37, 49, 1, 6 },
+};
+
+// The same for FAST, where the background has to turn black again sooner.
+static const u8 sBgAnim_PaletteControlFast[][4] =
+{
+    {  0, 12, 1, 2 },
+    { 13, 36, 2, 1 },
+    { 13, 24, 1, 1 },
+    { 37, 49, 1, 1 },
 };
 
 // Indexes into sBgAnim_Pal, 0 is black, transitioning to a bright light blue (172, 213, 255) at 13
@@ -148,6 +158,17 @@ static const u8 sBgAnim_PalIndexes[][16] = {
     {  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0,  0 }
 };
 
+bool8 IsEvolutionSceneActive(void)
+{
+    return sEvoStructPtr != NULL;
+}
+
+// At FAST the screen fades in 9 frames instead of 17.
+static s8 GetEvolutionFadeDelay(void)
+{
+    return IsFastScene() ? -2 : 0;
+}
+
 static void CB2_BeginEvolutionScene(void)
 {
     UpdatePaletteFade();
@@ -175,7 +196,7 @@ static void Task_BeginEvolutionScene(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetEvolutionFadeDelay(), 0, 0x10, RGB_BLACK);
         gTasks[taskId].tState++;
         break;
     case 1:
@@ -373,7 +394,7 @@ static void CB2_EvolutionSceneLoadGraphics(void)
     SetVBlankCallback(VBlankCB_EvolutionScene);
     SetMainCallback2(CB2_EvolutionSceneUpdate);
 
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, GetEvolutionFadeDelay(), 0x10, 0, RGB_BLACK);
 
     ShowBg(0);
     ShowBg(1);
@@ -584,6 +605,12 @@ static void CreateShedinja(u16 preEvoSpecies, struct Pokemon* mon)
     }
 }
 
+// It ends long after the last note one can hear, so FAST doesn't wait for all of it.
+static bool8 IsIntroJingleOver(void)
+{
+    return !IsSEPlaying() || (IsFastScene() && ++sEvoStructPtr->delayTimer > 14);
+}
+
 // States for the main switch in Task_EvolutionScene
 enum {
     EVOSTATE_FADE_IN,
@@ -654,7 +681,7 @@ static void Task_EvolutionScene(u8 taskId)
     switch (gTasks[taskId].tState)
     {
     case EVOSTATE_FADE_IN:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetEvolutionFadeDelay(), 0x10, 0, RGB_BLACK);
         gSprites[sEvoStructPtr->preEvoSpriteId].invisible = FALSE;
         gTasks[taskId].tState++;
         ShowBg(0);
@@ -674,23 +701,27 @@ static void Task_EvolutionScene(u8 taskId)
         if (!IsTextPrinterActive(0))
         {
             PlayCry_Normal(gTasks[taskId].tPreEvoSpecies, 0);
+            // At FAST, the background goes black while it cries, not after that.
+            if (IsFastScene())
+                BeginNormalPaletteFade(0x1C, 0, 0, 0x10, RGB_BLACK);
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_INTRO_SOUND:
-        if (IsCryFinished()) // wait for animation, play tu du SE
+        if (IsFastScene() ? !gPaletteFade.active : IsCryFinished()) // wait for animation, play tu du SE
         {
             PlaySE(MUS_EVOLUTION_INTRO);
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_START_MUSIC:
-        if (!IsSEPlaying())
+        if (IsIntroJingleOver())
         {
             // Start music, fade background to black
             PlayNewMapMusic(MUS_EVOLUTION);
             gTasks[taskId].tState++;
-            BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
+            if (!IsFastScene())
+                BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
         }
         break;
     case EVOSTATE_START_BG_AND_SPARKLE_SPIRAL:
@@ -747,13 +778,15 @@ static void Task_EvolutionScene(u8 taskId)
         {
             m4aMPlayAllStop();
             memcpy(&gPlttBufferUnfaded[BG_PLTT_ID(2)], sEvoStructPtr->savedPalette, sizeof(sEvoStructPtr->savedPalette));
+            if (IsFastScene())
+                StopBgAnimationTasks();
             RestoreBgAfterAnim();
             BeginNormalPaletteFade(0x1C, 0, 0x10, 0, RGB_BLACK);
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_EVO_MON_ANIM:
-        if (!gPaletteFade.active)
+        if (!gPaletteFade.active || IsFastScene())
         {
             PlayCry_Normal(gTasks[taskId].tPostEvoSpecies, 0);
             gTasks[taskId].tState++;
@@ -777,6 +810,8 @@ static void Task_EvolutionScene(u8 taskId)
     case EVOSTATE_TRY_LEARN_MOVE:
         if (!IsTextPrinterActive(0))
         {
+            if (IsFastScene())
+                m4aSongNumStop(MUS_EVOLVED);
             HelpSystem_Enable();
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
             if (var != MOVE_NONE && !gTasks[taskId].tEvoWasStopped)
@@ -800,7 +835,7 @@ static void Task_EvolutionScene(u8 taskId)
             }
             else // no move to learn, or evolution was canceled
             {
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetEvolutionFadeDelay(), 0, 0x10, RGB_BLACK);
                 gTasks[taskId].tState++;
             }
         }
@@ -839,7 +874,7 @@ static void Task_EvolutionScene(u8 taskId)
         }
         break;
     case EVOSTATE_CANCEL_MSG:
-        if (IsCryFinished())
+        if (IsCryFinished() || IsFastScene())
         {
             if (gTasks[taskId].tEvoWasStopped)
                 StringExpandPlaceholders(gStringVar4, gText_EllipsisQuestionMark);
@@ -858,11 +893,13 @@ static void Task_EvolutionScene(u8 taskId)
             PlayFanfare(MUS_LEVEL_UP);
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
             BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
-            gTasks[taskId].tLearnsFirstMove = 0x40; // re-used as a counter
+            gTasks[taskId].tLearnsFirstMove = IsFastScene() ? 1 : 0x40; // re-used as a counter
             gTasks[taskId].tState++;
         }
         break;
     case EVOSTATE_TRY_LEARN_ANOTHER_MOVE:
+        if (!IsTextPrinterActive(0) && IsFastScene())
+            SkipFanfare(MUS_LEVEL_UP);
         if (!IsTextPrinterActive(0) && !IsSEPlaying() && --gTasks[taskId].tLearnsFirstMove == 0)
             gTasks[taskId].tState = EVOSTATE_TRY_LEARN_MOVE;
         break;
@@ -943,7 +980,7 @@ static void Task_EvolutionScene(u8 taskId)
                     // YES
                     gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveYesState;
                     if (gTasks[taskId].tLearnMoveState == MVSTATE_SHOW_MOVE_SELECT)
-                        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+                        BeginNormalPaletteFade(PALETTES_ALL, GetEvolutionFadeDelay(), 0, 0x10, RGB_BLACK);
                 }
             }
             if (JOY_NEW(B_BUTTON))
@@ -987,7 +1024,7 @@ static void Task_EvolutionScene(u8 taskId)
             }
             break;
         case MVSTATE_FORGET_MSG_1:
-            BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
+            BattleStringExpandPlaceholdersToDisplayedString(IsFastScene() ? gText_123PoofFast : gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
             BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
             gTasks[taskId].tLearnMoveState++;
             break;
@@ -1088,11 +1125,13 @@ static void Task_TradeEvolutionScene(u8 taskId)
         if (!IsTextPrinterActive(0))
         {
             PlayCry_Normal(gTasks[taskId].tPreEvoSpecies, 0);
+            if (IsFastScene())
+                BeginNormalPaletteFade(0x1C, 0, 0, 0x10, RGB_BLACK);
             gTasks[taskId].tState++;
         }
         break;
     case T_EVOSTATE_INTRO_SOUND:
-        if (IsCryFinished())
+        if (IsFastScene() ? !gPaletteFade.active : IsCryFinished())
         {
             m4aSongNumStop(MUS_EVOLUTION);
             PlaySE(MUS_EVOLUTION_INTRO);
@@ -1100,11 +1139,12 @@ static void Task_TradeEvolutionScene(u8 taskId)
         }
         break;
     case T_EVOSTATE_START_MUSIC:
-        if (!IsSEPlaying())
+        if (IsIntroJingleOver())
         {
             PlayBGM(MUS_EVOLUTION);
             gTasks[taskId].tState++;
-            BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
+            if (!IsFastScene())
+                BeginNormalPaletteFade(0x1C, 4, 0, 0x10, RGB_BLACK);
         }
         break;
     case T_EVOSTATE_START_BG_AND_SPARKLE_SPIRAL:
@@ -1187,6 +1227,8 @@ static void Task_TradeEvolutionScene(u8 taskId)
         }
         break;
     case T_EVOSTATE_TRY_LEARN_MOVE:
+        if (!IsTextPrinterActive(0) && IsFastScene())
+            SkipFanfare(MUS_EVOLVED);
         if (!IsTextPrinterActive(0) && IsFanfareTaskInactive() == TRUE)
         {
             var = MonTryLearningNewMove(mon, gTasks[taskId].tLearnsFirstMove);
@@ -1241,7 +1283,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
         }
         break;
     case T_EVOSTATE_CANCEL_MSG:
-        if (IsCryFinished())
+        if (IsCryFinished() || IsFastScene())
         {
             StringExpandPlaceholders(gStringVar4, gText_EllipsisQuestionMark);
             DrawTextOnTradeWindow(0, gStringVar4, 1);
@@ -1256,11 +1298,13 @@ static void Task_TradeEvolutionScene(u8 taskId)
             PlayFanfare(MUS_LEVEL_UP);
             BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_PKMNLEARNEDMOVE - BATTLESTRINGS_TABLE_START]);
             DrawTextOnTradeWindow(0, gDisplayedStringBattle, 1);
-            gTasks[taskId].tLearnsFirstMove = 0x40; // re-used as a counter
+            gTasks[taskId].tLearnsFirstMove = IsFastScene() ? 1 : 0x40; // re-used as a counter
             gTasks[taskId].tState++;
         }
         break;
     case T_EVOSTATE_TRY_LEARN_ANOTHER_MOVE:
+        if (!IsTextPrinterActive(0) && IsFastScene())
+            SkipFanfare(MUS_LEVEL_UP);
         if (!IsTextPrinterActive(0) && IsFanfareTaskInactive() == TRUE && --gTasks[taskId].tLearnsFirstMove == 0)
             gTasks[taskId].tState = T_EVOSTATE_TRY_LEARN_MOVE;
         break;
@@ -1315,7 +1359,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
                 DrawTextOnTradeWindow(0, gDisplayedStringBattle, 1);
                 gTasks[taskId].tLearnMoveState = gTasks[taskId].tLearnMoveYesState;
                 if (gTasks[taskId].tLearnMoveState == T_MVSTATE_SHOW_MOVE_SELECT)
-                    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 0x10, RGB_BLACK);
+                    BeginNormalPaletteFade(PALETTES_ALL, GetEvolutionFadeDelay(), 0, 0x10, RGB_BLACK);
                 break;
             case 1: // NO
             case MENU_B_PRESSED:
@@ -1361,7 +1405,7 @@ static void Task_TradeEvolutionScene(u8 taskId)
 
                     RemoveMonPPBonus(mon, var);
                     SetMonMoveSlot(mon, gMoveToLearn, var);
-                    BattleStringExpandPlaceholdersToDisplayedString(gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
+                    BattleStringExpandPlaceholdersToDisplayedString(IsFastScene() ? gText_123PoofFast : gBattleStringsTable[STRINGID_123POOF - BATTLESTRINGS_TABLE_START]);
                     DrawTextOnTradeWindow(0, gDisplayedStringBattle, 1);
                     gTasks[taskId].tLearnMoveState++;
                 }
@@ -1462,20 +1506,21 @@ static void VBlankCB_TradeEvolutionScene(void)
 #define tPaused       data[6]
 
 // See comments above sBgAnim_PaletteControl
-#define START_PAL sBgAnim_PaletteControl[tControlStage][0]
-#define END_PAL   sBgAnim_PaletteControl[tControlStage][1]
-#define CYCLES    sBgAnim_PaletteControl[tControlStage][2]
-#define DELAY     sBgAnim_PaletteControl[tControlStage][3]
+#define START_PAL control[tControlStage][0]
+#define END_PAL   control[tControlStage][1]
+#define CYCLES    control[tControlStage][2]
+#define DELAY     control[tControlStage][3]
 
 // Cycles the background through a set range of palettes in a series
 // of stages, each stage having a different palette range and timing
 static void Task_UpdateBgPalette(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
+    const u8 (*control)[4] = IsFastScene() ? sBgAnim_PaletteControlFast : sBgAnim_PaletteControl;
 
     if (tPaused)
         return;
-    if (tStartTimer++ < 20)
+    if (tStartTimer++ < (IsFastScene() ? 2 : 20))
         return;
 
     if (tCycleTimer++ > DELAY)
@@ -1636,7 +1681,7 @@ void IsMovingBackgroundTaskRunning(void) // unused
 
 #undef tPaused
 
-static void StopBgAnimation(void)
+static void StopBgAnimationTasks(void)
 {
     u8 taskId;
 
@@ -1644,7 +1689,11 @@ static void StopBgAnimation(void)
         DestroyTask(taskId);
     if ((taskId = FindTaskIdByFunc(Task_AnimateBg)) != TASK_NONE)
         DestroyTask(taskId);
+}
 
+static void StopBgAnimation(void)
+{
+    StopBgAnimationTasks();
     FillPalette(RGB_BLACK, BG_PLTT_ID(10), PLTT_SIZE_4BPP);
     RestoreBgAfterAnim();
 }

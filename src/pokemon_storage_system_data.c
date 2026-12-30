@@ -228,9 +228,9 @@ static void InitCursorMove(void)
     int yDistance, xDistance;
 
     if (gStorage->cursorVerticalWrap != 0 || gStorage->cursorHorizontalWrap != 0)
-        gStorage->cursorMoveSteps = 12;
+        gStorage->cursorMoveSteps = IsGameSpeedFast() ? 6 : 12;
     else
-        gStorage->cursorMoveSteps = 6;
+        gStorage->cursorMoveSteps = IsGameSpeedFast() ? 3 : 6;
 
     if (gStorage->cursorFlipTimer)
         gStorage->cursorFlipTimer = gStorage->cursorMoveSteps / 2;
@@ -535,10 +535,10 @@ static bool8 MonPlaceChange_MoveCursorDown(void)
     switch (gStorage->cursorSprite->y2)
     {
     default:
-        gStorage->cursorSprite->y2++;
+        gStorage->cursorSprite->y2 += IsGameSpeedFast() ? 4 : 1;
         break;
     case 0:
-        gStorage->cursorSprite->y2++;
+        gStorage->cursorSprite->y2 += IsGameSpeedFast() ? 4 : 1;
         break;
     case 8: // Cursor has reached bottom
         return FALSE;
@@ -554,7 +554,7 @@ static bool8 MonPlaceChange_MoveCursorUp(void)
     case 0: // Cursor has reached top
         return FALSE;
     default:
-        gStorage->cursorSprite->y2--;
+        gStorage->cursorSprite->y2 -= IsGameSpeedFast() ? 4 : 1;
         break;
     }
 

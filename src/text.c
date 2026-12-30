@@ -4,6 +4,8 @@
 #include "quest_log.h"
 #include "graphics.h"
 #include "dynamic_placeholder_text_util.h"
+#include "evolution_scene.h"
+#include "new_menu_helpers.h"
 #include "constants/songs.h"
 
 #define TAG_CURSOR 0x8000
@@ -901,7 +903,25 @@ u16 RenderText(struct TextPrinter *textPrinter)
         return RENDER_UPDATE;
     case RENDER_STATE_WAIT_SE:
         if (!IsSEPlaying())
+        {
             textPrinter->state = RENDER_STATE_HANDLE_CHAR;
+        }
+        else if ((gMain.inBattle && IsGameSpeedFast()) || (IsEvolutionSceneActive() && IsFastScene()))
+        {
+            // At FAST, battles and evolutions don't hold back the arrow until a jingle ends, for instance when
+            // a Pokemon grows a level. The jingle plays on.
+            if (*textPrinter->printerTemplate.currentChar == CHAR_PROMPT_CLEAR)
+            {
+                textPrinter->state = RENDER_STATE_HANDLE_CHAR;
+            }
+            // Where music follows it, as after a catch, a button cuts the jingle short.
+            else if (JOY_NEW(A_BUTTON | B_BUTTON))
+            {
+                m4aMPlayStop(&gMPlayInfo_SE1);
+                m4aMPlayStop(&gMPlayInfo_SE2);
+                textPrinter->state = RENDER_STATE_HANDLE_CHAR;
+            }
+        }
         return RENDER_UPDATE;
     case RENDER_STATE_PAUSE:
         if (textPrinter->delayCounter != 0)

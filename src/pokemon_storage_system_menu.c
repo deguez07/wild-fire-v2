@@ -304,7 +304,7 @@ static void Task_PCMainMenu(u8 taskId)
             else
             {
                 // Enter PC
-                FadeScreen(FADE_TO_BLACK, 0);
+                FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
                 task->tState = STATE_ENTER_PC;
             }
             break;
@@ -370,7 +370,7 @@ static void FieldTask_ReturnToPcMenu(void)
     gTasks[taskId].tSelectedOption = sPreviousBoxOption;
     Task_PCMainMenu(taskId);
     SetVBlankCallback(vblankCb);
-    FadeInFromBlack();
+    FadeInFromMenu();
 }
 
 static const struct WindowTemplate sWindowTemplate_MainMenu = {

@@ -262,6 +262,14 @@ static const union AffineAnimCmd sAffineAnim_HydroCannonCharge[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sAffineAnim_HydroCannonChargeFast[] =
+{
+    AFFINEANIMCMD_FRAME(0x5, 0x5, 14, 30),
+    AFFINEANIMCMD_FRAME(0x0, 0x0, 0, 6),
+    AFFINEANIMCMD_FRAME(-0x14, -0x14, -10, 20),
+    AFFINEANIMCMD_END,
+};
+
 static const union AffineAnimCmd sAffineAnim_HydroCannonBeam[] =
 {
     AFFINEANIMCMD_FRAME(0x150, 0x150, 0, 0),
@@ -271,6 +279,7 @@ static const union AffineAnimCmd sAffineAnim_HydroCannonBeam[] =
 static const union AffineAnimCmd *const sAffineAnims_HydroCannonCharge[] =
 {
     sAffineAnim_HydroCannonCharge,
+    sAffineAnim_HydroCannonChargeFast,
 };
 
 static const union AffineAnimCmd *const sAffineAnims_HydroCannonBeam[] =
@@ -727,6 +736,8 @@ static void AnimHydroCannonCharge(struct Sprite *sprite)
         sprite->x2 = -10;
         sprite->subpriority = priority + 2;
     }
+    if (IsFastBattleAnim())
+        StartSpriteAffineAnim(sprite, 1);
     sprite->callback = AnimHydroCannonCharge_Step;
 }
 
@@ -880,14 +891,17 @@ static void AnimTask_CreateSurfWave_Step1(u8 taskId)
     u8 i;
     u16 *BGptrX, *BGptrY;
     struct BattleAnimBgData animBg;
+    s16 steps = 1;
 
     BGptrX = &gBattle_BG1_X;
     BGptrY = &gBattle_BG1_Y;
 
-    *BGptrX += gTasks[taskId].data[0];
-    *BGptrY += gTasks[taskId].data[1];
+    if (IsFastBattleAnim() && gTasks[taskId].data[6] == 1) // 3 steps every 2 frames
+        steps = 2;
+    *BGptrX += gTasks[taskId].data[0] * steps;
+    *BGptrY += gTasks[taskId].data[1] * steps;
     GetBattleAnimBg1Data(&animBg);
-    gTasks[taskId].data[2] += gTasks[taskId].data[1];
+    gTasks[taskId].data[2] += gTasks[taskId].data[1] * steps;
     if (++gTasks[taskId].data[5] == 4)
     {
         rgbBuffer = gPlttBufferFaded[16 * animBg.paletteId + 7];
@@ -906,7 +920,7 @@ static void AnimTask_CreateSurfWave_Step1(u8 taskId)
             gTasks[gTasks[taskId].data[15]].data[1] = (s16)((gTasks[taskId].data[3]) | ((16 - gTasks[taskId].data[3]) << 8));
             gTasks[taskId].data[4]++;
         }
-        if (gTasks[taskId].data[3] > 54)
+        if (gTasks[taskId].data[3] > (IsFastBattleAnim() ? 34 : 54))
         {
             gTasks[taskId].data[4]--;
             gTasks[gTasks[taskId].data[15]].data[1] = (s16)((gTasks[taskId].data[4]) | ((16 - gTasks[taskId].data[4]) << 8));
@@ -971,6 +985,13 @@ static void AnimTask_SurfWaveScanlineEffect(u8 taskId)
         task->data[0]++;
         break;
     case 1:
+        if (IsFastBattleAnim() && (task->data[6] ^= 1)) // keeps up with the wave
+        {
+            if (task->data[3] == 0)
+                --task->data[4];
+            else
+                ++task->data[5];
+        }
         if (task->data[3] == 0)
         {
             if (--task->data[4] <= 0)
@@ -1055,7 +1076,7 @@ static void AnimTask_WaterSpoutLaunch_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        BattleAnimHelper_SetSpriteSquashParams(task, task->data[15], 0x100, 0x100, 224, 0x200, 32);
+        BattleAnimHelper_SetSpriteSquashParams(task, task->data[15], 0x100, 0x100, 224, 0x200, IsFastBattleAnim() ? 18 : 32);
         task->data[0]++;
     case 1:
         if (++task->data[3] > 1)
@@ -1107,7 +1128,7 @@ static void AnimTask_WaterSpoutLaunch_Step(u8 taskId)
                 gSprites[task->data[15]].y2 += 2;
             else
                 gSprites[task->data[15]].y2 -= 2;
-            if (task->data[4] == 10)
+            if (task->data[4] == (IsFastBattleAnim() ? 6 : 10))
             {
                 BattleAnimHelper_SetSpriteSquashParams(task, task->data[15], 384, 224, 0x100, 0x100, 8);
                 task->data[3] = 0;
@@ -1247,11 +1268,12 @@ static void AnimTask_WaterSpoutRain_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
     u8 taskId2;
+    TaskFunc shakeTask = IsFastBattleAnim() ? AnimTask_HorizontalShakeFast : AnimTask_HorizontalShake;
 
     switch (task->data[0])
     {
     case 0:
-        if (++task->data[2] > 2)
+        if (++task->data[2] > (IsFastBattleAnim() ? 1 : 2))
         {
             task->data[2] = 0;
             CreateWaterSpoutRainDroplet(task, taskId);
@@ -1259,16 +1281,16 @@ static void AnimTask_WaterSpoutRain_Step(u8 taskId)
         if (task->data[10] != 0 && task->data[13] == 0)
         {
             gBattleAnimArgs[0] = ANIM_TARGET;
-            gBattleAnimArgs[1] = 0;
+            gBattleAnimArgs[1] = IsFastBattleAnim() ? 8 : 0; // 0 uses the move's power
             gBattleAnimArgs[2] = 12;
-            taskId2 = CreateTask(AnimTask_HorizontalShake, 80);
+            taskId2 = CreateTask(shakeTask, 80);
             if (taskId2 != 0xFF)
             {
                 gTasks[taskId2].func(taskId2);
                 gAnimVisualTaskCount++;
             }
             gBattleAnimArgs[0] = ANIM_DEF_PARTNER;
-            taskId2 = CreateTask(AnimTask_HorizontalShake, 80);
+            taskId2 = CreateTask(shakeTask, 80);
             if (taskId2 != 0xFF)
             {
                 gTasks[taskId2].func(taskId2);
@@ -1360,6 +1382,8 @@ void AnimTask_WaterSport(u8 taskId)
 static void AnimTask_WaterSport_Step(u8 taskId)
 {
     struct Task *task = &gTasks[taskId];
+    s16 sweepSpeed = IsFastBattleAnim() ? 10 : 6;
+    s16 turnTime = IsFastBattleAnim() ? 4 : 8;
 
     switch (task->data[0])
     {
@@ -1370,7 +1394,7 @@ static void AnimTask_WaterSport_Step(u8 taskId)
         break;
     case 1:
         CreateWaterSportDroplet(task);
-        if (++task->data[1] > 16)
+        if (++task->data[1] > (IsFastBattleAnim() ? 8 : 16))
         {
             task->data[1] = 0;
             task->data[0]++;
@@ -1378,7 +1402,7 @@ static void AnimTask_WaterSport_Step(u8 taskId)
         break;
     case 2:
         CreateWaterSportDroplet(task);
-        task->data[5] += task->data[7] * 6;
+        task->data[5] += task->data[7] * sweepSpeed;
         if (!(task->data[5] >= -16 && task->data[5] <= 256))
         {
             if (++task->data[12] > 2)
@@ -1396,13 +1420,13 @@ static void AnimTask_WaterSport_Step(u8 taskId)
         break;
     case 3:
         CreateWaterSportDroplet(task);
-        task->data[6] -= task->data[7] * 2;
-        if (++task->data[1] > 7)
+        task->data[6] -= task->data[7] * 16 / turnTime;
+        if (++task->data[1] >= turnTime)
             task->data[0]++;
         break;
     case 4:
         CreateWaterSportDroplet(task);
-        task->data[5] -= task->data[7] * 6;
+        task->data[5] -= task->data[7] * sweepSpeed;
         if (!(task->data[5] >= -16 && task->data[5] <= 256))
         {
             task->data[12]++;
@@ -1412,8 +1436,8 @@ static void AnimTask_WaterSport_Step(u8 taskId)
         break;
     case 5:
         CreateWaterSportDroplet(task);
-        task->data[6] -= task->data[7] * 2;
-        if (++task->data[1] > 7)
+        task->data[6] -= task->data[7] * 16 / turnTime;
+        if (++task->data[1] >= turnTime)
             task->data[0] = 2;
         break;
     case 6:
@@ -1430,7 +1454,7 @@ static void CreateWaterSportDroplet(struct Task *task)
 {
     u8 spriteId;
 
-    if (++task->data[2] > 1)
+    if (++task->data[2] > (IsFastBattleAnim() ? 0 : 1))
     {
         task->data[2] = 0;
         spriteId = CreateSprite(&gSmallWaterOrbSpriteTemplate, task->data[3], task->data[4], 10);

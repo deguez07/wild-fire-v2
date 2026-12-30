@@ -11101,3 +11101,5 @@ Special_SubstituteToMon:
 Special_MonToSubstitute:
 	createvisualtask AnimTask_SwapMonSpriteToFromSubstitute, 2, FALSE
 	end
+
+	.include "data/battle_anim_scripts_fast.inc"

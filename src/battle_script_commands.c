@@ -15,6 +15,7 @@
 #include "task.h"
 #include "naming_screen.h"
 #include "overworld.h"
+#include "new_menu_helpers.h"
 #include "party_menu.h"
 #include "trainer_pokemon_sprites.h"
 #include "field_specials.h"
@@ -2046,6 +2047,18 @@ static void Cmd_printselectionstring(void)
     gBattleCommunication[MSG_DISPLAY] = 1;
 }
 
+// Whether the last message ended by waiting for a button, so the player has read it already.
+static bool8 HasPlayerClosedLastMessage(void)
+{
+    u16 length = StringLength(gDisplayedStringBattle);
+
+    if (length != 0 && gDisplayedStringBattle[length - 1] == CHAR_PROMPT_CLEAR)
+        return TRUE;
+    return length > 1
+        && gDisplayedStringBattle[length - 2] == EXT_CTRL_CODE_BEGIN
+        && gDisplayedStringBattle[length - 1] == EXT_CTRL_CODE_PAUSE_UNTIL_PRESS;
+}
+
 static void Cmd_waitmessage(void)
 {
     if (gBattleControllerExecFlags == 0)
@@ -2057,7 +2070,9 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = T2_READ_16(gBattlescriptCurrInstr + 1);
-            if (++gPauseCounterBattle >= toWait)
+
+            // At FAST, there is no time to read a message that is gone.
+            if (++gPauseCounterBattle >= toWait || (IsGameSpeedFast() && HasPlayerClosedLastMessage()))
             {
                 gPauseCounterBattle = 0;
                 gBattlescriptCurrInstr += 3;
@@ -3152,7 +3167,7 @@ static void ApplyEVGainToStats(u8 monId)
     }
 }
 
-static void Cmd_getexp(void)
+static void GetExpStep(void)
 {
     u16 item;
     s32 i; // also used as stringId
@@ -3446,6 +3461,18 @@ static void Cmd_getexp(void)
         }
         break;
     }
+}
+
+static void Cmd_getexp(void)
+{
+    const u8 *instr = gBattlescriptCurrInstr;
+
+    // At FAST, party members that get nothing are skipped in one frame instead of two each.
+    // It stops at everything there is to show or to wait for: the next message, the bar, a level.
+    do
+    {
+        GetExpStep();
+    } while (IsGameSpeedFast() && gBattleControllerExecFlags == 0 && gBattlescriptCurrInstr == instr);
 }
 
 // For battles that aren't BATTLE_TYPE_LINK, the only thing this
@@ -5147,6 +5174,11 @@ static void Cmd_playfaintcry(void)
     BtlController_EmitFaintingCry(BUFFER_A);
     MarkBattlerForControllerExec(gActiveBattler);
 
+    // The pause of B_WAIT_TIME_LONG that follows is 16 frames at FAST: the Pokemon falls and its
+    // message appears while the cry sounds.
+    if (IsGameSpeedFast())
+        gPauseCounterBattle = B_WAIT_TIME_LONG - 16;
+
     gBattlescriptCurrInstr += 2;
 }
 
@@ -5242,7 +5274,7 @@ static void Cmd_yesnoboxlearnmove(void)
             if (gBattleCommunication[1] == 0)
             {
                 HandleBattleWindow(23, 8, 29, 13, WINDOW_CLEAR);
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
                 gBattleScripting.learnMoveState++;
             }
             else
@@ -5867,7 +5899,7 @@ static bool8 SlideInLevelUpBanner(void)
     if (gBattle_BG2_X == LEVEL_UP_BANNER_START)
         DrawLevelUpBannerText();
 
-    gBattle_BG2_X += 8;
+    gBattle_BG2_X += IsGameSpeedFast() ? 32 : 8;
     if (gBattle_BG2_X >= LEVEL_UP_BANNER_END)
         gBattle_BG2_X = LEVEL_UP_BANNER_END;
 
@@ -9734,7 +9766,7 @@ static void Cmd_displaydexinfo(void)
     switch (gBattleCommunication[0])
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_WHITE);
         gBattleCommunication[0]++;
         break;
     case 1:
@@ -9773,7 +9805,7 @@ static void Cmd_displaydexinfo(void)
                                             0,
                                             0xFFFF);
             CpuFill32(0, gPlttBufferFaded, BG_PLTT_SIZE);
-            BeginNormalPaletteFade(0x1FFFF, 0, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(0x1FFFF, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
             ShowBg(0);
             ShowBg(3);
             gBattleCommunication[0]++;
@@ -9886,7 +9918,15 @@ static void Cmd_trygivecaughtmonnick(void)
             if (gBattleCommunication[CURSOR_POSITION] == 0)
             {
                 gBattleCommunication[MULTIUSE_STATE]++;
-                BeginFastPaletteFade(3);
+                if (IsGameSpeedFast())
+                {
+                    ResetPaletteFadeControl(); // or a fade of the Ball's would keep this one out
+                    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+                }
+                else
+                {
+                    BeginFastPaletteFade(3);
+                }
             }
             else
             {

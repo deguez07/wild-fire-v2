@@ -48,6 +48,29 @@ const struct SpriteTemplate gPsychUpSpiralSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+static const union AffineAnimCmd sAffineAnim_PsychUpSpiralFast[] =
+{
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_FRAME(-0x4, -0x4, -16, 60),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_PsychUpSpiralFast[] =
+{
+    sAffineAnim_PsychUpSpiralFast,
+};
+
+const struct SpriteTemplate gPsychUpSpiralFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_SPIRAL,
+    .paletteTag = ANIM_TAG_SPIRAL,
+    .oam = &gOamData_AffineNormal_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sAffineAnims_PsychUpSpiralFast,
+    .callback = AnimSpriteOnMonPos,
+};
+
 const struct SpriteTemplate gLightScreenWallSpriteTemplate =
 {
     .tileTag = ANIM_TAG_GREEN_LIGHT_WALL,
@@ -205,10 +228,49 @@ static const union AnimCmd sAnim_BentSpoon_1[] =
     ANIMCMD_END,
 };
 
+// GAME SPEED: FAST. Wobbles twice instead of three times, with shorter pauses.
+static const union AnimCmd sAnim_BentSpoon_Fast0[] =
+{
+    ANIMCMD_FRAME(8, 24, .hFlip = TRUE),
+    ANIMCMD_FRAME(16, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(8, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(0, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(8, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(16, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(8, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(0, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(8, 5, .hFlip = TRUE),
+    ANIMCMD_FRAME(8, 8, .hFlip = TRUE),
+    ANIMCMD_FRAME(24, 3, .hFlip = TRUE),
+    ANIMCMD_FRAME(32, 3, .hFlip = TRUE),
+    ANIMCMD_FRAME(40, 14, .hFlip = TRUE),
+    ANIMCMD_END,
+};
+
+static const union AnimCmd sAnim_BentSpoon_Fast1[] =
+{
+    ANIMCMD_FRAME(8, 24),
+    ANIMCMD_FRAME(16, 5),
+    ANIMCMD_FRAME(8, 5),
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(8, 8),
+    ANIMCMD_FRAME(16, 5),
+    ANIMCMD_FRAME(8, 5),
+    ANIMCMD_FRAME(0, 5),
+    ANIMCMD_FRAME(8, 5),
+    ANIMCMD_FRAME(8, 8),
+    ANIMCMD_FRAME(24, 3),
+    ANIMCMD_FRAME(32, 3),
+    ANIMCMD_FRAME(40, 14),
+    ANIMCMD_END,
+};
+
 static const union AnimCmd *const sAnims_BentSpoon[] =
 {
     sAnim_BentSpoon_0,
     sAnim_BentSpoon_1,
+    sAnim_BentSpoon_Fast0,
+    sAnim_BentSpoon_Fast1,
 };
 
 const struct SpriteTemplate gBentSpoonSpriteTemplate =
@@ -234,9 +296,23 @@ static const union AnimCmd sAnim_QuestionMark[] =
     ANIMCMD_END,
 };
 
+// GAME SPEED: FAST
+static const union AnimCmd sAnim_QuestionMark_Fast[] =
+{
+    ANIMCMD_FRAME(0, 4),
+    ANIMCMD_FRAME(16, 4),
+    ANIMCMD_FRAME(32, 4),
+    ANIMCMD_FRAME(48, 4),
+    ANIMCMD_FRAME(64, 4),
+    ANIMCMD_FRAME(80, 4),
+    ANIMCMD_FRAME(96, 8),
+    ANIMCMD_END,
+};
+
 static const union AnimCmd *const sAnims_QuestionMark[] =
 {
     sAnim_QuestionMark,
+    sAnim_QuestionMark_Fast,
 };
 
 static const union AffineAnimCmd sAffineAnim_QuestionMark[] =
@@ -251,6 +327,21 @@ static const union AffineAnimCmd sAffineAnim_QuestionMark[] =
 static const union AffineAnimCmd *const sAffineAnims_QuestionMark[] =
 {
     sAffineAnim_QuestionMark,
+};
+
+// GAME SPEED: FAST. Tilts twice instead of three times.
+static const union AffineAnimCmd sAffineAnim_QuestionMark_Fast[] =
+{
+    AFFINEANIMCMD_FRAME(0, 0, 4, 4),
+    AFFINEANIMCMD_FRAME(0, 0, -4, 8),
+    AFFINEANIMCMD_FRAME(0, 0, 4, 4),
+    AFFINEANIMCMD_LOOP(1),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd *const sAffineAnims_QuestionMark_Fast[] =
+{
+    sAffineAnim_QuestionMark_Fast,
 };
 
 const struct SpriteTemplate gQuestionMarkSpriteTemplate =
@@ -268,6 +359,14 @@ static const union AffineAnimCmd sAffineAnim_MeditateStretchAttacker[] =
 {
     AFFINEANIMCMD_FRAME(-8, 10, 0, 16),
     AFFINEANIMCMD_FRAME(18, -18, 0, 16),
+    AFFINEANIMCMD_FRAME(-20, 16, 0, 8),
+    AFFINEANIMCMD_END,
+};
+
+static const union AffineAnimCmd sAffineAnim_MeditateStretchAttackerFast[] =
+{
+    AFFINEANIMCMD_FRAME(-16, 20, 0, 8),
+    AFFINEANIMCMD_FRAME(36, -36, 0, 8),
     AFFINEANIMCMD_FRAME(-20, 16, 0, 8),
     AFFINEANIMCMD_END,
 };
@@ -377,6 +476,30 @@ const struct SpriteTemplate gLusterPurgeCircleSpriteTemplate =
     .callback = AnimSpriteOnMonPos,
 };
 
+// GAME SPEED: FAST. Grows twice as fast.
+static const union AffineAnimCmd sAffineAnim_LusterPurgeCircleFast[] =
+{
+    AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),
+    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 44),
+    AFFINEANIMCMD_END_ALT(1),
+};
+
+static const union AffineAnimCmd *const sAffineAnims_LusterPurgeCircleFast[] =
+{
+    sAffineAnim_LusterPurgeCircleFast,
+};
+
+const struct SpriteTemplate gLusterPurgeCircleFastSpriteTemplate =
+{
+    .tileTag = ANIM_TAG_WHITE_CIRCLE_OF_LIGHT,
+    .paletteTag = ANIM_TAG_WHITE_CIRCLE_OF_LIGHT,
+    .oam = &gOamData_AffineDouble_ObjBlend_64x64,
+    .anims = gDummySpriteAnimTable,
+    .images = NULL,
+    .affineAnims = sAffineAnims_LusterPurgeCircleFast,
+    .callback = AnimSpriteOnMonPos,
+};
+
 static const union AffineAnimCmd sAffineAnim_PsychoBoostOrb_0[] =
 {
     AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),
@@ -398,10 +521,27 @@ static const union AffineAnimCmd sAffineAnim_PsychoBoostOrb_1[] =
     AFFINEANIMCMD_END,
 };
 
+// GAME SPEED: FAST. 2 slow and 4 quick pulses instead of 5 and 8.
+static const union AffineAnimCmd sAffineAnim_PsychoBoostOrb_Fast[] =
+{
+    AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 17),
+    AFFINEANIMCMD_LOOP(0),
+    AFFINEANIMCMD_FRAME(-0x8, -0x8, 0, 10),
+    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 10),
+    AFFINEANIMCMD_LOOP(1),
+    AFFINEANIMCMD_LOOP(0),
+    AFFINEANIMCMD_FRAME(-0x10, -0x10, 0, 5),
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 5),
+    AFFINEANIMCMD_LOOP(3),
+    AFFINEANIMCMD_END,
+};
+
 static const union AffineAnimCmd *const sAffineAnims_PsychoBoostOrb[] =
 {
     sAffineAnim_PsychoBoostOrb_0,
     sAffineAnim_PsychoBoostOrb_1,
+    sAffineAnim_PsychoBoostOrb_Fast,
 };
 
 const struct SpriteTemplate gPsychoBoostOrbSpriteTemplate =
@@ -481,7 +621,7 @@ static void AnimDefensiveWall_Step3(struct Sprite *sprite)
     u16 startOffset;
     s32 i;
 
-    if (++sprite->data[1] == 2)
+    if (++sprite->data[1] == (IsFastBattleAnim() ? 1 : 2))
     {
         sprite->data[1] = 0;
         startOffset = sprite->data[0];
@@ -589,6 +729,8 @@ static void AnimBentSpoon(struct Sprite *sprite)
         sprite->y -= 10;
         sprite->data[1] = 1;
     }
+    if (IsFastBattleAnim())
+        StartSpriteAnim(sprite, sprite->animNum + 2);
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
     sprite->callback = RunStoredCallbackWhenAnimEnds;
 }
@@ -605,6 +747,8 @@ static void AnimQuestionMark(struct Sprite *sprite)
     sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET) + y;
     if (sprite->y < 16)
         sprite->y = 16;
+    if (IsFastBattleAnim())
+        StartSpriteAnim(sprite, 1);
     StoreSpriteCallbackInData6(sprite, AnimQuestionMark_Step1);
     sprite->callback = RunStoredCallbackWhenAnimEnds;
 }
@@ -612,7 +756,7 @@ static void AnimQuestionMark(struct Sprite *sprite)
 static void AnimQuestionMark_Step1(struct Sprite *sprite)
 {
     sprite->oam.affineMode = ST_OAM_AFFINE_NORMAL;
-    sprite->affineAnims = sAffineAnims_QuestionMark;
+    sprite->affineAnims = IsFastBattleAnim() ? sAffineAnims_QuestionMark_Fast : sAffineAnims_QuestionMark;
     sprite->data[0] = 0;
     InitSpriteAffineAnim(sprite);
     sprite->callback = AnimQuestionMark_Step2;
@@ -627,7 +771,7 @@ static void AnimQuestionMark_Step2(struct Sprite *sprite)
         {
             FreeOamMatrix(sprite->oam.matrixNum);
             sprite->oam.affineMode = ST_OAM_AFFINE_OFF;
-            sprite->data[1] = 18;
+            sprite->data[1] = IsFastBattleAnim() ? 6 : 18;
             ++sprite->data[0];
         }
         break;
@@ -644,7 +788,7 @@ void AnimTask_MeditateStretchAttacker(u8 taskId)
     u8 spriteId = GetAnimBattlerSpriteId(ANIM_ATTACKER);
 
     task->data[0] = spriteId;
-    PrepareAffineAnimInTaskData(task, spriteId, sAffineAnim_MeditateStretchAttacker);
+    PrepareAffineAnimInTaskData(task, spriteId, IsFastBattleAnim() ? sAffineAnim_MeditateStretchAttackerFast : sAffineAnim_MeditateStretchAttacker);
     task->func = AnimTask_MeditateStretchAttacker_Step;
 }
 
@@ -721,7 +865,7 @@ static void AnimTask_ImprisonOrbs_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        if (++task->data[1] > 8)
+        if (++task->data[1] > (IsFastBattleAnim() ? 5 : 8))
         {
             task->data[1] = 0;
             spriteId = CreateSprite(&sImprisonOrbSpriteTemplate, task->data[13], task->data[14], 0);
@@ -754,7 +898,13 @@ static void AnimTask_ImprisonOrbs_Step(u8 taskId)
         }
         break;
     case 1:
-        if (task->data[1] & 1)
+        if (IsFastBattleAnim()) // both at once, so it takes half as long
+        {
+            --task->data[3];
+            ++task->data[4];
+            ++task->data[1];
+        }
+        else if (task->data[1] & 1)
             --task->data[3];
         else
             ++task->data[4];
@@ -852,7 +1002,7 @@ static void AnimTask_SkillSwap_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        if (++task->data[1] > 6)
+        if (++task->data[1] > (IsFastBattleAnim() ? 4 : 6))
         {
             task->data[1] = 0;
             spriteId = CreateSprite(&sSkillSwapOrbSpriteTemplate, task->data[11], task->data[12], 0);
@@ -866,7 +1016,7 @@ static void AnimTask_SkillSwap_Step(u8 taskId)
                 StartSpriteAffineAnim(&gSprites[spriteId], task->data[2] & 3);
             }
 
-            if (++task->data[2] == 12)
+            if (++task->data[2] == (IsFastBattleAnim() ? 9 : 12))
                 ++task->data[0];
         }
         break;
@@ -963,7 +1113,7 @@ static void AnimTask_ExtrasensoryDistortion_Step(u8 taskId)
             gScanlineEffectRegBuffers[1][i] = task->data[10] + var2;
             sineIndex += task->data[11];
         }
-        if (++task->data[1] > 23)
+        if (++task->data[1] > (IsFastBattleAnim() ? 17 : 23))
             ++task->data[0];
         break;
     case 1:
@@ -1017,7 +1167,7 @@ static void AnimTask_TransparentCloneGrowAndShrink_Step(u8 taskId)
     switch (task->data[0])
     {
     case 0:
-        task->data[1] += 4;
+        task->data[1] += IsFastBattleAnim() ? 6 : 4;
         task->data[2] = 256 - (gSineTable[task->data[1]] >> 1);
         SetSpriteRotScale(task->data[15], task->data[2], task->data[2], 0);
         SetBattlerSpriteYOffsetFromOtherYScale(task->data[15], task->data[13]);
@@ -1025,7 +1175,7 @@ static void AnimTask_TransparentCloneGrowAndShrink_Step(u8 taskId)
             ++task->data[0];
         break;
     case 1:
-        task->data[1] -= 4;
+        task->data[1] -= IsFastBattleAnim() ? 6 : 4;
         task->data[2] = 256 - (gSineTable[task->data[1]] >> 1);
         SetSpriteRotScale(task->data[15], task->data[2], task->data[2], 0);
         SetBattlerSpriteYOffsetFromOtherYScale(task->data[15], task->data[13]);
@@ -1053,6 +1203,8 @@ static void AnimPsychoBoost(struct Sprite *sprite)
         if (IsContest())
             sprite->y += 12;
         sprite->data[1] = 8;
+        if (IsFastBattleAnim())
+            StartSpriteAffineAnim(sprite, 2);
         SetGpuReg(REG_OFFSET_BLDCNT, BLDCNT_TGT2_ALL | BLDCNT_EFFECT_BLEND);
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(sprite->data[1], 16 - sprite->data[1]));
         ++sprite->data[0];

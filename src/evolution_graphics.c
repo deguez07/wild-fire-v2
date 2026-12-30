@@ -6,6 +6,7 @@
 #include "task.h"
 #include "evolution_scene.h"
 #include "evolution_graphics.h"
+#include "new_menu_helpers.h"
 #include "constants/songs.h"
 
 static void SpriteCallbackDummy_EvoSparkles(struct Sprite *sprite);
@@ -90,6 +91,14 @@ static const s16 sUnused[][2] = {
     { 4, 0x10}
 };
 
+// At FAST, sparkles move twice as fast.
+static void MoveEvoSparkle(struct Sprite *sprite, void (*move)(struct Sprite *))
+{
+    move(sprite);
+    if (sprite->inUse && IsFastScene())
+        move(sprite);
+}
+
 static void SpriteCallbackDummy_EvoSparkles(struct Sprite *sprite)
 {
 
@@ -102,7 +111,7 @@ static void SetEvoSparklesMatrices(void)
         SetOamMatrix(i + 20, sEvolutionSparkleMatrixScales[i], 0, 0, sEvolutionSparkleMatrixScales[i]);
 }
 
-static void SpriteCB_PreEvoSparkleSet1(struct Sprite *sprite)
+static void MovePreEvoSparkleSet1(struct Sprite *sprite)
 {
     u8 mnum;
     if (sprite->y > 8)
@@ -127,6 +136,11 @@ static void SpriteCB_PreEvoSparkleSet1(struct Sprite *sprite)
     {
         DestroySprite(sprite);
     }
+}
+
+static void SpriteCB_PreEvoSparkleSet1(struct Sprite *sprite)
+{
+    MoveEvoSparkle(sprite, MovePreEvoSparkleSet1);
 }
 
 static void CreatePreEvoSparkleSet1(u8 a0)
@@ -205,7 +219,7 @@ static void CreatePostEvoSparkleSet1(u8 a0, u8 a1)
     }
 }
 
-static void SpriteCB_PostEvoSparkleSet2(struct Sprite *sprite)
+static void MovePostEvoSparkleSet2(struct Sprite *sprite)
 {
     u8 mnum;
     if ((sprite->data[7] & 3) == 0)
@@ -236,6 +250,11 @@ static void SpriteCB_PostEvoSparkleSet2(struct Sprite *sprite)
     {
         DestroySprite(sprite);
     }
+}
+
+static void SpriteCB_PostEvoSparkleSet2(struct Sprite *sprite)
+{
+    MoveEvoSparkle(sprite, MovePostEvoSparkleSet2);
 }
 
 static void CreatePostEvoSparkleSet2(u8 unused)
@@ -270,7 +289,7 @@ static void EvoTask_PreEvoSparkleSet1Init(u8 taskId)
 {
     SetEvoSparklesMatrices();
     gTasks[taskId].data[15] = 0;
-    BeginNormalPaletteFade(3 << gTasks[taskId].data[1], 10, 0, 16, RGB_WHITE);
+    BeginNormalPaletteFade(3 << gTasks[taskId].data[1], IsFastScene() ? 2 : 10, 0, 16, RGB_WHITE);
     gTasks[taskId].func = EvoTask_CreatePreEvoSparkleSet1;
     PlaySE(SE_M_MEGA_KICK);
 }
@@ -278,7 +297,7 @@ static void EvoTask_PreEvoSparkleSet1Init(u8 taskId)
 static void EvoTask_CreatePreEvoSparkleSet1(u8 taskId)
 {
     u8 i;
-    if (gTasks[taskId].data[15] < 64)
+    if (gTasks[taskId].data[15] < (IsFastScene() ? 40 : 64))
     {
         if ((gTasks[taskId].data[15] & 7) == 0)
         {
@@ -289,7 +308,7 @@ static void EvoTask_CreatePreEvoSparkleSet1(u8 taskId)
     }
     else
     {
-        gTasks[taskId].data[15] = 96;
+        gTasks[taskId].data[15] = IsFastScene() ? 24 : 96;
         gTasks[taskId].func = EvoTask_WaitForPre1SparklesToGoUp;
     }
 }
@@ -319,7 +338,7 @@ static void EvoTask_PreEvoSparkleSet2Init(u8 taskId)
 static void EvoTask_CreatePreEvoSparklesSet2(u8 taskId)
 {
     u8 i;
-    if (gTasks[taskId].data[15] < 96)
+    if (gTasks[taskId].data[15] < (IsFastScene() ? 24 : 96)) // they fall for 20 frames
     {
         if (gTasks[taskId].data[15] < 6)
         {
@@ -356,7 +375,7 @@ static void EvoTask_PostEvoSparklesSet1Init(u8 taskId)
 static void EvoTask_CreatePostEvoSparklesSet1(u8 taskId)
 {
     u8 i;
-    if (gTasks[taskId].data[15] < 48)
+    if (gTasks[taskId].data[15] < (IsFastScene() ? 32 : 48))
     {
         if (gTasks[taskId].data[15] == 0)
         {
@@ -365,7 +384,7 @@ static void EvoTask_CreatePostEvoSparklesSet1(u8 taskId)
                 CreatePostEvoSparkleSet1(i * 16, 4);
             }
         }
-        if (gTasks[taskId].data[15] == 32)
+        if (gTasks[taskId].data[15] == (IsFastScene() ? 16 : 32))
         {
             for (i = 0; i < 16; i++)
             {
@@ -406,21 +425,21 @@ static void EvoTask_PostEvoSparklesSet2Init(u8 taskId)
 static void EvoTask_CreatePostEvoSparklesSet2(u8 taskId)
 {
     u8 i;
-    if (gTasks[taskId].data[15] < 128)
+    bool8 fast = IsFastScene();
+    if (gTasks[taskId].data[15] < (fast ? 60 : 128))
     {
-        switch (gTasks[taskId].data[15])
+        if (gTasks[taskId].data[15] == 0)
         {
-        default:
-            if (gTasks[taskId].data[15] < 50)
-                CreatePostEvoSparkleSet2(Random() & 7);
-            break;
-        case 0:
             for (i = 0; i < 8; i++)
                 CreatePostEvoSparkleSet2(i);
-            break;
-        case 32:
-            BeginNormalPaletteFade(0xFFFF0F1C, 16, 16, 0, RGB_WHITE);
-            break;
+        }
+        else if (gTasks[taskId].data[15] == (fast ? 24 : 32)) // the screen has just turned white
+        {
+            BeginNormalPaletteFade(0xFFFF0F1C, fast ? 3 : 16, 16, 0, RGB_WHITE);
+        }
+        else if (gTasks[taskId].data[15] < 50)
+        {
+            CreatePostEvoSparkleSet2(Random() & 7);
         }
         gTasks[taskId].data[15]++;
     }
@@ -457,21 +476,21 @@ static void EvoTask_PostEvoSparklesSet2TradeInit(u8 taskId)
 static void EvoTask_CreatePostEvoSparklesSet2Trade(u8 taskId)
 {
     u8 i;
-    if (gTasks[taskId].data[15] < 128)
+    bool8 fast = IsFastScene();
+    if (gTasks[taskId].data[15] < (fast ? 60 : 128))
     {
-        switch (gTasks[taskId].data[15])
+        if (gTasks[taskId].data[15] == 0)
         {
-        default:
-            if (gTasks[taskId].data[15] < 50)
-                CreatePostEvoSparkleSet2(Random() & 7);
-            break;
-        case 0:
             for (i = 0; i < 8; i++)
                 CreatePostEvoSparkleSet2(i);
-            break;
-        case 32:
-            BeginNormalPaletteFade(0xFFFF0F00, 16, 16, 0, RGB_WHITE);
-            break;
+        }
+        else if (gTasks[taskId].data[15] == (fast ? 24 : 32)) // the screen has just turned white
+        {
+            BeginNormalPaletteFade(0xFFFF0F00, fast ? 3 : 16, 16, 0, RGB_WHITE);
+        }
+        else if (gTasks[taskId].data[15] < 50)
+        {
+            CreatePostEvoSparkleSet2(Random() & 7);
         }
         gTasks[taskId].data[15]++;
     }
@@ -540,7 +559,7 @@ static void EvoTask_ChooseNextEvoSpriteAnim(u8 taskId)
     }
     else
     {
-        gTasks[taskId].tSpeed += 2;
+        gTasks[taskId].tSpeed += IsFastScene() ? 4 : 2; // has to reach 128 exactly
         gTasks[taskId].tDirection ^= TRUE;
         gTasks[taskId].func = EvoTask_ShrinkOrExpandEvoSprites;
     }

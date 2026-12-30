@@ -1107,6 +1107,8 @@ void Overworld_ChangeMusicTo(u16 newMusic)
 static u8 GetMapMusicFadeoutSpeed(void)
 {
     const struct MapHeader *mapHeader = GetDestinationWarpMapHeader();
+    if (IsFastMapChange())
+        return 1;
     if (IsMapTypeIndoors(mapHeader->mapType) == TRUE)
         return 2;
     else
@@ -1127,9 +1129,16 @@ bool8 BGMusicStopped(void)
     return IsNotWaitingForBGMStop();
 }
 
+// Warps wait in the dark for the old map's music to fade out. At FAST it goes on fading while
+// the new map loads: the new music takes over from it.
+bool8 IsOldMapMusicDone(void)
+{
+    return IsFastMapChange() || BGMusicStopped();
+}
+
 void Overworld_FadeOutMapMusic(void)
 {
-    FadeOutMapMusic(4);
+    FadeOutMapMusic(IsFastMapChange() ? 1 : 4);
 }
 
 static void PlayAmbientCry(void)
@@ -1551,7 +1560,7 @@ void CB2_WhiteOut(void)
 {
     u8 val;
 
-    if (++gMain.state >= 120)
+    if (++gMain.state >= (IsFastMapChange() ? 8 : 120))
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
@@ -1918,7 +1927,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 inLink)
         (*state)++;
         break;
     case 12:
-        if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId && MapHasPreviewScreen_HandleQLState2(gMapHeader.regionMapSectionId, MPS_TYPE_FOREST) == TRUE)
+        if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId && MapHasPreviewScreen_HandleQLState2(gMapHeader.regionMapSectionId, MPS_TYPE_FOREST) == TRUE && !MapPreview_IsSkipped(gMapHeader.regionMapSectionId))
         {
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             MapPreview_StartForestTransition(gMapHeader.regionMapSectionId);

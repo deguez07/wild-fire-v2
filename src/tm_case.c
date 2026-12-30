@@ -554,7 +554,7 @@ static bool8 DoSetUpTMCaseUI(void)
         gMain.state++;
         break;
     case 18:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         gMain.state++;
         break;
     default:

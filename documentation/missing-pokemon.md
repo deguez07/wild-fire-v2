@@ -10,4 +10,4 @@ Capture rates come from the `gen3` database (`pokemons` table) and don't include
 
 Total missing: 0
 
-All 386 are obtainable. Six have no direct encounter and need evolving or breeding (Omastar, Kabutops, Cradily, Armaldo, Lotad and Spheal): see [the list](pokemon-locations.md#only-by-evolving-or-breeding).
+All 386 are obtainable. Four have no direct encounter and need evolving or breeding (Omastar, Kabutops, Cradily and Armaldo): see [the list](pokemon-locations.md#only-by-evolving-or-breeding).

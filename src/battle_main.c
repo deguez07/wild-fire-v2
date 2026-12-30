@@ -7,6 +7,7 @@
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "new_menu_helpers.h"
 #include "battle_message.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
@@ -1973,7 +1974,7 @@ static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
 {
     if ((gIntroSlideFlags & 1) == 0)
     {
-        sprite->x2 += 2;
+        sprite->x2 += 2 * GetBattleSlideSteps();
         if (sprite->x2 == 0)
         {
             sprite->callback = SpriteCB_WildMonShowHealthbox;
@@ -3943,8 +3944,17 @@ static void HandleEndTurn_FinishBattle(void)
         TrySetQuestLogBattleEvent();
         if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
             ClearRematchStateByTrainerId();
-        BeginFastPaletteFade(3);
-        FadeOutMapMusic(5);
+        if (IsGameSpeedFast())
+        {
+            ResetPaletteFadeControl(); // or a fade of a single sprite would keep this one out
+            BeginNormalPaletteFade(PALETTES_ALL, GetWarpFadeDelay(), 0, 16, RGB_BLACK);
+            FadeOutMapMusic(2);
+        }
+        else
+        {
+            BeginFastPaletteFade(3);
+            FadeOutMapMusic(5);
+        }
         gBattleMainFunc = FreeResetData_ReturnToOvOrDoEvolutions;
         gCB2_AfterEvolution = BattleMainCB2;
     }

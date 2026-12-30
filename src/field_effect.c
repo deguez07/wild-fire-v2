@@ -901,12 +901,18 @@ static const u8 sPokeballGlowReds[]   = {16, 12,  8,  0};
 static const u8 sPokeballGlowGreens[] = {16, 12,  8,  0};
 static const u8 sPokeballGlowBlues[]  = { 0,  0,  0,  0};
 
+// At FAST the Pokémon Center's machine is quicker, but not the Hall of Fame's.
+static bool8 IsFastHealing(struct Sprite *sprite)
+{
+    return sprite->sPlayHealSe && IsFastMapChange();
+}
+
 static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
 {
     u8 spriteId;
     if (sprite->sTimer == 0 || (--sprite->sTimer) == 0)
     {
-        sprite->sTimer = 25;
+        sprite->sTimer = IsFastHealing(sprite) ? 4 : 25;
         spriteId = CreateSpriteAtEnd(&sSpriteTemplate_PokeballGlow, sPokeballCoordOffsets[sprite->sCounter].x + sprite->x2, sPokeballCoordOffsets[sprite->sCounter].y + sprite->y2, 0xFF);
         gSprites[spriteId].oam.priority = 2;
         gSprites[spriteId].sGlowEffectSpriteId = sprite->sSpriteId;
@@ -916,7 +922,7 @@ static void PokeballGlowEffect_PlaceBalls(struct Sprite *sprite)
     }
     if (sprite->sNumMons == 0)
     {
-        sprite->sTimer = 32;
+        sprite->sTimer = IsFastHealing(sprite) ? 6 : 32;
         sprite->sState++;
     }
 }
@@ -926,7 +932,7 @@ static void PokeballGlowEffect_TryPlaySe(struct Sprite *sprite)
     if ((--sprite->sTimer) == 0)
     {
         sprite->sState++;
-        sprite->sTimer = 8;
+        sprite->sTimer = IsFastHealing(sprite) ? 3 : 8;
         sprite->sCounter = 0;
         sprite->sNumFlashed = 0;
         if (sprite->sPlayHealSe)
@@ -939,7 +945,7 @@ static void PokeballGlowEffect_FlashFirstThree(struct Sprite *sprite)
     u8 phase;
     if ((--sprite->sTimer) == 0)
     {
-        sprite->sTimer = 8;
+        sprite->sTimer = IsFastHealing(sprite) ? 3 : 8;
         sprite->sCounter++;
         sprite->sCounter &= 3;
         if (sprite->sCounter == 0)
@@ -954,10 +960,10 @@ static void PokeballGlowEffect_FlashFirstThree(struct Sprite *sprite)
     phase = sprite->sCounter;
     MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(0x1007)) + 5, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
     MultiplyInvertedPaletteRGBComponents(OBJ_PLTT_ID(IndexOfSpritePaletteTag(0x1007)) + 3, sPokeballGlowReds[phase], sPokeballGlowGreens[phase], sPokeballGlowBlues[phase]);
-    if (sprite->sNumFlashed >= 3)
+    if (sprite->sNumFlashed >= (IsFastHealing(sprite) ? 1 : 3))
     {
         sprite->sState++;
-        sprite->sTimer = 8;
+        sprite->sTimer = IsFastHealing(sprite) ? 3 : 8;
         sprite->sCounter = 0;
     }
 }
@@ -967,13 +973,13 @@ static void PokeballGlowEffect_FlashLast(struct Sprite *sprite)
     u8 phase;
     if ((--sprite->sTimer) == 0)
     {
-        sprite->sTimer = 8;
+        sprite->sTimer = IsFastHealing(sprite) ? 3 : 8;
         sprite->sCounter++;
         sprite->sCounter &= 3;
         if (sprite->sCounter == 3)
         {
             sprite->sState++;
-            sprite->sTimer = 30;
+            sprite->sTimer = IsFastHealing(sprite) ? 4 : 30;
         }
     }
     phase = sprite->sCounter;
@@ -997,7 +1003,8 @@ static void PokeballGlowEffect_Dummy(struct Sprite *sprite)
 
 static void PokeballGlowEffect_WaitForSound(struct Sprite *sprite)
 {
-    if (sprite->sPlayHealSe == FALSE || IsFanfareTaskInactive())
+    // At FAST the jingle goes on while the nurse talks.
+    if (sprite->sPlayHealSe == FALSE || IsFanfareTaskInactive() || IsFastHealing(sprite))
         sprite->sState++;
 }
 
@@ -1071,7 +1078,7 @@ void ReturnToFieldFromFlyMapSelect(void)
 
 static void FieldCallback_UseFly(void)
 {
-    FadeInFromBlack();
+    FadeInFromBlackAfterWarp();
     CreateTask(Task_UseFly, 0);
     LockPlayerFieldControls();
     FreezeObjectEvents();
@@ -1084,7 +1091,7 @@ static void Task_UseFly(u8 taskId)
     task = &gTasks[taskId];
     if (task->data[0] == 0)
     {
-        if (!IsWeatherNotFadingIn())
+        if (!IsWeatherNotFadingIn() && !IsFastMapChange())
             return;
         gFieldEffectArguments[0] = FIELD_MOVE_USER_KEY_ITEM; // FLIGHT PASS
         FieldEffectStart(FLDEFF_FLY_OUT);
@@ -1103,7 +1110,7 @@ static void Task_UseFly(u8 taskId)
 static void FieldCallback_FlyIntoMap(void)
 {
     Overworld_PlaySpecialMapMusic();
-    FadeInFromBlack();
+    FadeInFromBlackAfterWarp();
     CreateTask(Task_FlyIntoMap, 0);
     gObjectEvents[gPlayerAvatar.objectEventId].invisible = TRUE;
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
@@ -1119,7 +1126,7 @@ static void Task_FlyIntoMap(u8 taskId)
     task = &gTasks[taskId];
     if (task->data[0] == 0)
     {
-        if (gPaletteFade.active)
+        if (gPaletteFade.active && !IsFastMapChange())
             return;
         FieldEffectStart(FLDEFF_FLY_IN);
         task->data[0]++;
@@ -1189,7 +1196,7 @@ static bool8 FallWarpEffect_1(struct Task *task)
 
 static bool8 FallWarpEffect_2(struct Task *task)
 {
-    if (IsWeatherNotFadingIn())
+    if (IsWeatherNotFadingIn() || IsFastMapChange())
     {
         task->data[0]++;
     }
@@ -1219,7 +1226,7 @@ static bool8 FallWarpEffect_4(struct Task *task)
     objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     sprite = &gSprites[gPlayerAvatar.spriteId];
     sprite->y2 += task->data[1];
-    if (task->data[1] < 8)
+    if (task->data[1] < (IsFastMapChange() ? 16 : 8))
     {
         task->data[2] += task->data[1];
         if (task->data[2] & 0xf)
@@ -1259,7 +1266,7 @@ static bool8 FallWarpEffect_6(struct Task *task)
     SetCameraPanning(0, task->data[1]);
     task->data[1] = -task->data[1];
     task->data[2]++;
-    if ((task->data[2] & 3) == 0)
+    if ((task->data[2] & (IsFastMapChange() ? 1 : 3)) == 0)
     {
         task->data[1] >>= 1;
     }
@@ -1366,7 +1373,7 @@ static bool8 EscalatorWarpEffect_2(struct Task *task)
 static bool8 EscalatorWarpEffect_3(struct Task *task)
 {
     Escalator_AnimatePlayerGoingDown(task);
-    if (task->data[2] > 3)
+    if (task->data[2] > (IsFastMapChange() ? 0 : 3))
     {
         Escalator_BeginFadeOutToNewMap();
         task->data[0]++;
@@ -1384,7 +1391,7 @@ static bool8 EscalatorWarpEffect_4(struct Task *task)
 static bool8 EscalatorWarpEffect_5(struct Task *task)
 {
     Escalator_AnimatePlayerGoingUp(task);
-    if (task->data[2] > 3)
+    if (task->data[2] > (IsFastMapChange() ? 0 : 3))
     {
         Escalator_BeginFadeOutToNewMap();
         task->data[0]++;
@@ -1407,7 +1414,7 @@ static void Escalator_AnimatePlayerGoingDown(struct Task *task)
     sprite->x2 = Cos(0x84, task->data[2]);
     sprite->y2 = Sin(0x94, task->data[2]);
     task->data[3]++;
-    if (task->data[3] & 1)
+    if ((task->data[3] & 1) || IsFastMapChange())
     {
         task->data[2]++;
     }
@@ -1420,7 +1427,7 @@ static void Escalator_AnimatePlayerGoingUp(struct Task *task)
     sprite->x2 = Cos(0x7c, task->data[2]);
     sprite->y2 = Sin(0x76, task->data[2]);
     task->data[3]++;
-    if (task->data[3] & 1)
+    if ((task->data[3] & 1) || IsFastMapChange())
     {
         task->data[2]++;
     }
@@ -1434,7 +1441,7 @@ static void Escalator_BeginFadeOutToNewMap(void)
 
 static void Escalator_TransitionToWarpInEffect(void)
 {
-    if (!gPaletteFade.active && BGMusicStopped() == TRUE)
+    if (!gPaletteFade.active && IsOldMapMusicDone() == TRUE)
     {
         StopEscalator();
         WarpIntoMap();
@@ -1484,7 +1491,7 @@ static bool8 EscalatorWarpInEffect_1(struct Task *task)
     PlayerGetDestCoords(&x, &y);
     behavior = MapGridGetMetatileBehaviorAt(x, y);
     task->data[0]++;
-    task->data[1] = 16;
+    task->data[1] = IsFastMapChange() ? 8 : 16;
     if (behavior == MB_DOWN_ESCALATOR)
     {
         behavior = 1;
@@ -1514,7 +1521,7 @@ static bool8 EscalatorWarpInEffect_3(struct Task *task)
     sprite->x2 = Cos(0x84, task->data[1]);
     sprite->y2 = Sin(0x94, task->data[1]);
     task->data[2]++;
-    if (task->data[2] & 1)
+    if ((task->data[2] & 1) || IsFastMapChange())
     {
         task->data[1]--;
     }
@@ -1545,7 +1552,7 @@ static bool8 EscalatorWarpInEffect_5(struct Task *task)
     sprite->x2 = Cos(0x7c, task->data[1]);
     sprite->y2 = Sin(0x76, task->data[1]);
     task->data[2]++;
-    if (task->data[2] & 1)
+    if ((task->data[2] & 1) || IsFastMapChange())
     {
         task->data[1]--;
     }
@@ -1578,7 +1585,7 @@ static bool8 EscalatorWarpInEffect_7(struct Task *task)
         CameraObjectReset1();
         UnlockPlayerFieldControls();
         UnfreezeObjectEvents();
-        ObjectEventSetHeldMovement(objectEvent, GetWalkNormalMovementAction(DIR_EAST));
+        ObjectEventSetHeldMovement(objectEvent, IsFastMapChange() ? GetWalkFastMovementAction(DIR_EAST) : GetWalkNormalMovementAction(DIR_EAST));
         DestroyTask(FindTaskIdByFunc(Task_EscalatorWarpInFieldEffect));
         QuestLog_OnEscalatorWarp(QL_ESCALATOR_IN);
     }
@@ -1847,7 +1854,7 @@ static bool8 LavaridgeGymB1FWarpEffect_5(struct Task *task, struct ObjectEvent *
 
 static bool8 LavaridgeGymB1FWarpEffect_6(struct Task *task, struct ObjectEvent * objectEvent, struct Sprite *sprite)
 {
-    if (!gPaletteFade.active && BGMusicStopped() == TRUE)
+    if (!gPaletteFade.active && IsOldMapMusicDone() == TRUE)
     {
         WarpIntoMap();
         gFieldCallback = FieldCB_LavaridgeGymB1FWarpExit;
@@ -2028,7 +2035,7 @@ static bool8 LavaridgeGym1FWarpEffect_4(struct Task *task, struct ObjectEvent * 
 
 static bool8 LavaridgeGym1FWarpEffect_5(struct Task *task, struct ObjectEvent * objectEvent, struct Sprite *sprite)
 {
-    if (!gPaletteFade.active && BGMusicStopped() == TRUE)
+    if (!gPaletteFade.active && IsOldMapMusicDone() == TRUE)
     {
         WarpIntoMap();
         gFieldCallback = FieldCB_FallWarpExit;
@@ -2100,6 +2107,8 @@ static void EscapeRopeWarpOutEffect_Init(struct Task *task)
     task->data[13] = 64; // unused
     task->data[14] = GetPlayerFacingDirection(); // unused
     task->tDirection = DIR_NONE;
+    if (IsFastMapChange())
+        task->tNumTurns = 3; // spins fast from the start
 }
 
 static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
@@ -2107,10 +2116,10 @@ static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
     struct ObjectEvent *playerObj = &gObjectEvents[gPlayerAvatar.objectEventId];
     s16 *data = task->data;
     SpinObjectEvent(playerObj, &task->tSpinDelay, &task->tNumTurns);
-    if (tTimer < 60)
+    if (tTimer < (IsFastMapChange() ? 12 : 60))
     {
         tTimer++;
-        if (tTimer == 20)
+        if (tTimer == (IsFastMapChange() ? 1 : 20))
             PlaySE(SE_WARP_IN);
     }
     else if (tOffscreen == FALSE && !WarpOutObjectEventUpwards(playerObj, &task->tMovingState, &task->tOffsetY))
@@ -2119,7 +2128,7 @@ static void EscapeRopeWarpOutEffect_Spin(struct Task *task)
         WarpFadeOutScreen();
         tOffscreen = TRUE;
     }
-    if (tOffscreen == TRUE && !gPaletteFade.active && BGMusicStopped() == TRUE)
+    if (tOffscreen == TRUE && !gPaletteFade.active && IsOldMapMusicDone() == TRUE)
     {
         SetObjectEventDirection(playerObj, task->tDirection); // always DIR_NONE
         SetWarpDestinationToEscapeWarp();
@@ -2157,6 +2166,7 @@ static u8 SpinObjectEvent(struct ObjectEvent *playerObj, s16 *spinDelay, s16 *nu
 static bool32 WarpOutObjectEventUpwards(struct ObjectEvent *playerObj, s16 *movingState, s16 *offsetY)
 {
     struct Sprite *sprite = &gSprites[playerObj->spriteId];
+    s16 speed = IsFastMapChange() ? 16 : 8;
     switch (*movingState)
     {
     case 0:
@@ -2164,8 +2174,8 @@ static bool32 WarpOutObjectEventUpwards(struct ObjectEvent *playerObj, s16 *movi
         (*movingState)++;
         // fallthrough
     case 1:
-        sprite->y2 -= 8;
-        (*offsetY) -= 8;
+        sprite->y2 -= speed;
+        (*offsetY) -= speed;
         if (*offsetY <= -16)
         {
             playerObj->fixedPriority = TRUE;
@@ -2176,8 +2186,8 @@ static bool32 WarpOutObjectEventUpwards(struct ObjectEvent *playerObj, s16 *movi
         }
         break;
     case 2:
-        sprite->y2 -= 8;
-        (*offsetY) -= 8;
+        sprite->y2 -= speed;
+        (*offsetY) -= speed;
         if (*offsetY <= -88)
         {
             (*movingState)++;
@@ -2222,6 +2232,7 @@ static void (*const sEscapeRopeWarpInEffectFuncs[])(struct Task *task) =
 static bool32 WarpInObjectEventDownwards(struct ObjectEvent *playerObj, s16 *movingState, s16 *offsetY, s16 *priority, s16 *subpriority, s16 *subspriteMode)
 {
     struct Sprite *sprite = &gSprites[playerObj->spriteId];
+    s16 speed = IsFastMapChange() ? 8 : 4;
     switch (*movingState)
     {
     case 0:
@@ -2238,8 +2249,8 @@ static bool32 WarpInObjectEventDownwards(struct ObjectEvent *playerObj, s16 *mov
         (*movingState)++;
         // fallthrough
     case 1:
-        sprite->y2 += 4;
-        (*offsetY) += 4;
+        sprite->y2 += speed;
+        (*offsetY) += speed;
         if (*offsetY >= -16)
         {
             sprite->oam.priority = *priority;
@@ -2249,8 +2260,8 @@ static bool32 WarpInObjectEventDownwards(struct ObjectEvent *playerObj, s16 *mov
         }
         break;
     case 2:
-        sprite->y2 += 4;
-        (*offsetY) += 4;
+        sprite->y2 += speed;
+        (*offsetY) += speed;
         if (*offsetY >= 0)
         {
             PlaySE(SE_CLICK);
@@ -2288,6 +2299,8 @@ static void EscapeRopeWarpInEffect_Init(struct Task *task)
     {
         PlaySE(SE_WARP_OUT);
         task->tOriginalDir = GetPlayerFacingDirection();
+        if (IsFastMapChange())
+            task->tNumTurns = 3;
         task->tState++;
     }
 }
@@ -2304,7 +2317,7 @@ static void EscapeRopeWarpInEffect_Spin(struct Task *task)
     {
         tTimer++;
         tCurrentDir = SpinObjectEvent(playerObj, &tSpinDelay, &tNumTurns);
-        if (tTimer >= 50 && tCurrentDir == tOriginalDir)
+        if (tTimer >= (IsFastMapChange() ? 10 : 50) && tCurrentDir == tOriginalDir)
             tSpinEnded = TRUE;
     }
     if (!moving && tCurrentDir == tOriginalDir && ObjectEventCheckHeldMovementStatus(playerObj) == TRUE)
@@ -2380,14 +2393,14 @@ static void TeleportFieldEffectTask2(struct Task *task)
     if (task->data[1] == 0 || (--task->data[1]) == 0)
     {
         ObjectEventTurn(objectEvent, spinDirections[objectEvent->facingDirection]);
-        task->data[1] = 8;
+        task->data[1] = IsFastMapChange() ? 2 : 8;
         task->data[2]++;
     }
-    if (task->data[2] > 7 && task->data[15] == objectEvent->facingDirection)
+    if (task->data[2] > (IsFastMapChange() ? 3 : 7) && task->data[15] == objectEvent->facingDirection)
     {
         task->data[0]++;
         task->data[1] = 4;
-        task->data[2] = 8;
+        task->data[2] = IsFastMapChange() ? 1 : 8;
         task->data[3] = 1;
         PlaySE(SE_WARP_IN);
     }
@@ -2405,7 +2418,7 @@ static void TeleportFieldEffectTask3(struct Task *task)
     }
     sprite->y -= task->data[3];
     task->data[4] += task->data[3];
-    if ((--task->data[2]) <= 0 && (task->data[2] = 4, task->data[3] < 8))
+    if ((--task->data[2]) <= 0 && (task->data[2] = IsFastMapChange() ? 1 : 4, task->data[3] < (IsFastMapChange() ? 16 : 8)))
     {
         task->data[3] <<= 1;
     }
@@ -2425,7 +2438,7 @@ static void TeleportFieldEffectTask4(struct Task *task)
 {
     if (!gPaletteFade.active)
     {
-        if (BGMusicStopped() == TRUE)
+        if (IsOldMapMusicDone() == TRUE)
         {
             SetWarpDestinationToLastHealLocation();
             WarpIntoMap();
@@ -2471,7 +2484,7 @@ static void TeleportInFieldEffectTask1(struct Task *task)
         sprite->y2 = -(sprite->y + sprite->centerToCornerVecY + gSpriteCoordOffsetY + centerToCornerVecY);
         gObjectEvents[gPlayerAvatar.objectEventId].invisible = FALSE;
         task->data[0]++;
-        task->data[1] = 8;
+        task->data[1] = IsFastMapChange() ? 16 : 8;
         task->data[2] = 1;
         task->data[14] = sprite->subspriteMode;
         task->data[15] = GetPlayerFacingDirection();
@@ -2500,7 +2513,7 @@ static void TeleportInFieldEffectTask2(struct Task *task)
             sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
         }
     }
-    if (sprite->y2 >= -0x30 && task->data[1] > 1 && !(sprite->y2 & 1))
+    if (!IsFastMapChange() && sprite->y2 >= -0x30 && task->data[1] > 1 && !(sprite->y2 & 1))
     {
         task->data[1]--;
     }
@@ -2525,8 +2538,8 @@ static void TeleportInFieldEffectTask3(struct Task *task)
     if ((--task->data[1]) == 0)
     {
         ObjectEventTurn(objectEvent, spinDirections[objectEvent->facingDirection]);
-        task->data[1] = 8;
-        if ((++task->data[2]) > 4 && task->data[14] == objectEvent->facingDirection)
+        task->data[1] = IsFastMapChange() ? 2 : 8;
+        if ((++task->data[2]) > (IsFastMapChange() ? 0 : 4) && task->data[14] == objectEvent->facingDirection)
         {
             UnlockPlayerFieldControls();
             CameraObjectReset1();
@@ -2646,9 +2659,9 @@ static void ShowMonEffect_Outdoors_3(struct Task *task)
     win0h_lo = ((u16)task->data[1] >> 8);
     win0v_lo = ((u16)task->data[2] >> 8);
     win0v_hi = ((u16)task->data[2] & 0xff);
-    win0h_lo -= 16;
-    win0v_lo -= 2;
-    win0v_hi += 2;
+    win0h_lo -= IsFastMapChange() ? 48 : 16;
+    win0v_lo -= IsFastMapChange() ? 8 : 2;
+    win0v_hi += IsFastMapChange() ? 8 : 2;
     if (win0h_lo < 0)
     {
         win0h_lo = 0;
@@ -2686,8 +2699,8 @@ static void ShowMonEffect_Outdoors_5(struct Task *task)
     task->data[5] -= 16;
     win0v_lo = (task->data[2] >> 8);
     win0v_hi = (task->data[2] & 0xff);
-    win0v_lo += 6;
-    win0v_hi -= 6;
+    win0v_lo += IsFastMapChange() ? 20 : 6;
+    win0v_hi -= IsFastMapChange() ? 20 : 6;
     if (win0v_lo > 0x50)
     {
         win0v_lo = 0x50;
@@ -2789,6 +2802,11 @@ static void ShowMonEffect_Indoors_2(struct Task *task)
 
 static void ShowMonEffect_Indoors_3(struct Task *task)
 {
+    if (IsFastMapChange()) // twice as fast
+    {
+        SlideIndoorBannerOnscreen(task);
+        AnimateIndoorShowMonBg(task);
+    }
     if (SlideIndoorBannerOnscreen(task))
     {
         task->data[5] = GetGpuReg(REG_OFFSET_WININ);
@@ -2823,6 +2841,11 @@ static void ShowMonEffect_Indoors_5(struct Task *task)
 
 static void ShowMonEffect_Indoors_6(struct Task *task)
 {
+    if (IsFastMapChange()) // twice as fast
+    {
+        AnimateIndoorShowMonBg(task);
+        SlideIndoorBannerOffscreen(task);
+    }
     AnimateIndoorShowMonBg(task);
     if (SlideIndoorBannerOffscreen(task))
     {
@@ -2934,10 +2957,10 @@ static u8 InitFieldMoveMonSprite(u32 species, u32 otId, u32 personality)
 
 static void SpriteCB_FieldMoveMonSlideOnscreen(struct Sprite *sprite)
 {
-    if ((sprite->x -= 20) <= 0x78)
+    if ((sprite->x -= IsFastMapChange() ? 50 : 20) <= 0x78)
     {
         sprite->x = 0x78;
-        sprite->data[1] = 30;
+        sprite->data[1] = IsFastMapChange() ? 12 : 30;
         sprite->callback = SpriteCB_FieldMoveMonWaitAfterCry;
         if (sprite->data[6])
         {
@@ -2966,7 +2989,7 @@ static void SpriteCB_FieldMoveMonSlideOffscreen(struct Sprite *sprite)
     }
     else
     {
-        sprite->x -= 20;
+        sprite->x -= IsFastMapChange() ? 50 : 20;
     }
 }
 
@@ -3287,7 +3310,7 @@ static void FlyOutFieldEffect_WaitBirdLeave(struct Task *task)
     if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
     {
         task->tState++;
-        task->tTimer = 16;
+        task->tTimer = IsFastMapChange() ? 1 : 16;
         SetPlayerAvatarTransitionFlags(PLAYER_AVATAR_FLAG_ON_FOOT);
         ObjectEventSetHeldMovement(&gObjectEvents[gPlayerAvatar.objectEventId], MOVEMENT_ACTION_FACE_LEFT);
     }
@@ -3306,7 +3329,7 @@ static void FlyOutFieldEffect_BirdSwoopDown(struct Task *task)
 
 static void FlyOutFieldEffect_JumpOnBird(struct Task *task)
 {
-    if ((++task->tTimer) >= 8)
+    if ((++task->tTimer) >= (IsFastMapChange() ? 4 : 8))
     {
         struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         ObjectEventSetGraphicsId(objectEvent, GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_GFX_RIDE));
@@ -3320,7 +3343,7 @@ static void FlyOutFieldEffect_JumpOnBird(struct Task *task)
 
 static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task)
 {
-    if ((++task->tTimer) >= 10)
+    if ((++task->tTimer) >= (IsFastMapChange() ? 5 : 10))
     {
         struct ObjectEvent *objectEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
         ObjectEventClearHeldMovementIfActive(objectEvent);
@@ -3337,7 +3360,9 @@ static void FlyOutFieldEffect_FlyOffWithBird(struct Task *task)
 
 static void FlyOutFieldEffect_WaitFlyOff(struct Task *task)
 {
-    if (GetFlyBirdAnimCompleted(task->tBirdSpriteId))
+    // At FAST the screen fades out before the bird is gone.
+    if (GetFlyBirdAnimCompleted(task->tBirdSpriteId)
+     || (IsFastMapChange() && gSprites[task->tBirdSpriteId].data[2] >= 80))
     {
         WarpFadeOutScreen();
         task->tState++;
@@ -3415,6 +3440,12 @@ static const union AffineAnimCmd *const sAffineAnims_FlyBirdBall[] =
 
 static void SpriteCB_FlyBirdLeaveBall(struct Sprite *sprite)
 {
+    if (IsFastMapChange())
+    {
+        // Straight to the swoop: this part only shows it leaving.
+        sprite->y = -64;
+        sprite->sAnimCompleted = TRUE;
+    }
     if (sprite->sAnimCompleted == FALSE)
     {
         if (sprite->sInitData == FALSE)
@@ -3451,7 +3482,7 @@ static void SpriteCB_FlyBirdSwoopDown(struct Sprite *sprite)
 {
     sprite->x2 = Cos(sprite->data[2], 140);
     sprite->y2 = Sin(sprite->data[2], 72);
-    sprite->data[2] = (sprite->data[2] + 4) & 0xFF;
+    sprite->data[2] = (sprite->data[2] + (IsFastMapChange() ? 8 : 4)) & 0xFF;
     if (sprite->sPlayerSpriteId != MAX_SPRITES)
     {
         struct Sprite *playerSprite = &gSprites[sprite->sPlayerSpriteId];
@@ -3551,7 +3582,7 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
     if (!ObjectEventIsMovementOverridden(playerObj) || ObjectEventClearHeldMovementIfFinished(playerObj))
     {
         task->tState++;
-        task->tTimer = 33;
+        task->tTimer = IsFastMapChange() ? 17 : 33;
         task->tAvatarFlags = gPlayerAvatar.flags;
         gPlayerAvatar.preventStep = TRUE;
         SetPlayerAvatarStateMask(PLAYER_AVATAR_FLAG_ON_FOOT);
@@ -3566,7 +3597,7 @@ static void FlyInFieldEffect_BirdSwoopDown(struct Task *task)
         StartFlyBirdSwoopDown(task->tBirdSpriteId);
         SetFlyBirdPlayerSpriteId(task->tBirdSpriteId, playerObj->spriteId);
         StartSpriteAnim(&gSprites[task->tBirdSpriteId], gSaveBlock2Ptr->playerGender * 2 + 2);
-        DoBirdSpriteWithPlayerAffineAnim(&gSprites[task->tBirdSpriteId], 1);
+        DoBirdSpriteWithPlayerAffineAnim(&gSprites[task->tBirdSpriteId], IsFastMapChange() ? 2 : 1);
         gSprites[task->tBirdSpriteId].callback = SpriteCB_FlyBirdWithPlayer;
     }
 }
@@ -3595,7 +3626,8 @@ static void FlyInFieldEffect_JumpOffBird(struct Task *task)
     s16 yOffsets[18] = {-2, -4, -5, -6, -7, -8, -8, -8, -7, -7, -6, -5, -3, -2, 0, 2, 4, 8};
     struct Sprite *sprite = &gSprites[gPlayerAvatar.spriteId];
     sprite->y2 = yOffsets[task->tTimer];
-    if ((++task->tTimer) >= 18)
+    task->tTimer += IsFastMapChange() ? 2 : 1;
+    if (task->tTimer >= 18)
         task->tState++;
 }
 
@@ -3612,6 +3644,14 @@ static void FlyInFieldEffect_FieldMovePose(struct Task *task)
         playerSprite->x2 = 0;
         playerSprite->y2 = 0;
         playerSprite->coordOffsetEnabled = TRUE;
+        if (IsFastMapChange())
+        {
+            // No pose and no return to the ball: the bird has already flown off.
+            DestroySprite(&gSprites[task->tBirdSpriteId]);
+            task->tState += 3; // FlyInFieldEffect_End
+            task->data[1] = 1;
+            return;
+        }
         StartPlayerAvatarSummonMonForFieldMoveAnim();
         ObjectEventSetHeldMovement(playerObj, MOVEMENT_ACTION_START_ANIM_IN_DIRECTION);
         task->tState++;
@@ -3678,10 +3718,18 @@ static const union AffineAnimCmd sAffineAnim_FlyBirdIntoMap[] =
     AFFINEANIMCMD_JUMP(1)
 };
 
+static const union AffineAnimCmd sAffineAnim_FlyBirdIntoMapFast[] =
+{
+    AFFINEANIMCMD_FRAME(512, 512, 0, 1),
+    AFFINEANIMCMD_FRAME(-32, -32, 0, 1),
+    AFFINEANIMCMD_JUMP(1)
+};
+
 static const union AffineAnimCmd *const sAffineAnims_FlyBirdWithPlayer[] =
 {
     sAffineAnim_FlyBirdOutOfMap,
-    sAffineAnim_FlyBirdIntoMap
+    sAffineAnim_FlyBirdIntoMap,
+    sAffineAnim_FlyBirdIntoMapFast
 };
 
 static void DoBirdSpriteWithPlayerAffineAnim(struct Sprite *sprite, u8 affineAnimId)
@@ -3696,7 +3744,7 @@ static void SpriteCB_FlyBirdWithPlayer(struct Sprite *sprite)
 {
     sprite->x2 = Cos(sprite->data[2], 180);
     sprite->y2 = Sin(sprite->data[2], 72);
-    sprite->data[2] = (sprite->data[2] + 2) & 0xFF;
+    sprite->data[2] = (sprite->data[2] + (IsFastMapChange() ? 4 : 2)) & 0xFF;
     if (sprite->sPlayerSpriteId != MAX_SPRITES)
     {
         struct Sprite *playerSprite;

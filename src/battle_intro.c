@@ -3,6 +3,7 @@
 #include "battle.h"
 #include "battle_anim.h"
 #include "battle_setup.h"
+#include "new_menu_helpers.h"
 #include "scanline_effect.h"
 #include "task.h"
 #include "trig.h"
@@ -12,6 +13,7 @@ static EWRAM_DATA u16 sBgCnt = 0;
 extern const u8 gBattleAnimRegOffsBgCnt[];
 extern const u8 gBattleIntroRegOffsBgCnt[];
 
+static void Task_BattleIntroSlide(u8 taskId);
 static void BattleIntroSlide1(u8 taskId);
 static void BattleIntroSlide2(u8 taskId);
 static void BattleIntroSlide3(u8 taskId);
@@ -92,6 +94,23 @@ s32 GetAnimBgAttribute(u8 bgId, u8 attributeId)
     return 0;
 }
 
+// How many steps trainers and wild Pokemon slide in per frame, and the ground they stand on when
+// a battle starts, so that they all arrive together. It has to divide 120, the number of steps in
+// that slide, 32, the steps in which the screen opens before it, and 48, the steps in which a
+// trainer comes back when the battle ends.
+u8 GetBattleSlideSteps(void)
+{
+    return IsGameSpeedFast() ? 4 : 1;
+}
+
+// At FAST, the row of balls, the throw and the Pokemon coming out are shorter when a battle starts.
+// Linked battles and the Poke Dude's lesson keep the original, because their trainers don't have
+// a shorter version.
+bool8 IsFastBattleStart(void)
+{
+    return IsGameSpeedFast() && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE));
+}
+
 void HandleIntroSlide(u8 terrain)
 {
     u8 taskId;
@@ -103,11 +122,11 @@ void HandleIntroSlide(u8 terrain)
     else if ((gBattleTypeFlags & BATTLE_TYPE_KYOGRE_GROUDON) && gGameVersion != VERSION_RUBY)
     {
         terrain = BATTLE_TERRAIN_UNDERWATER;
-        taskId = CreateTask(BattleIntroSlide2, 0);
+        taskId = CreateTask(Task_BattleIntroSlide, 0);
     }
     else
     {
-        taskId = CreateTask(sBattleIntroSlideFuncs[terrain], 0);
+        taskId = CreateTask(Task_BattleIntroSlide, 0);
     }
     gTasks[taskId].data[0] = 0;
     gTasks[taskId].data[1] = terrain;
@@ -116,6 +135,19 @@ void HandleIntroSlide(u8 terrain)
     gTasks[taskId].data[4] = 0;
     gTasks[taskId].data[5] = 0;
     gTasks[taskId].data[6] = 0;
+}
+
+static void Task_BattleIntroSlide(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    s16 state = task->data[0];
+    u8 steps = GetBattleSlideSteps();
+
+    // A new part always begins on a new frame, which is when the trainers and Pokemon notice it.
+    do
+    {
+        sBattleIntroSlideFuncs[task->data[1]](taskId);
+    } while (--steps != 0 && task->isActive && task->data[0] == state);
 }
 
 void BattleIntroSlideEnd(u8 taskId)

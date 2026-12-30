@@ -975,6 +975,44 @@ SECTIONS {
         sound/songs/midi/mus_trainer_tower.o(.rodata);
         sound/songs/midi/mus_slow_pallet.o(.rodata);
         sound/songs/midi/mus_teachy_tv_menu.o(.rodata);
+        sound/songs/midi/se_m_flamethrower_fast.o(.rodata);
+        sound/songs/midi/se_m_attract2_fast.o(.rodata);
+        sound/songs/midi/se_m_solar_beam_fast.o(.rodata);
+        sound/songs/midi/se_m_surf_fast.o(.rodata);
+        sound/songs/midi/se_m_perish_song_fast.o(.rodata);
+        sound/songs/midi/se_m_earthquake_fast.o(.rodata);
+        sound/songs/midi/se_m_sing_fast.o(.rodata);
+        sound/songs/midi/se_m_grasswhistle_fast.o(.rodata);
+        sound/songs/midi/se_m_cosmic_power_fast.o(.rodata);
+        sound/songs/midi/se_m_encore2_fast.o(.rodata);
+        sound/songs/midi/se_m_sacred_fire2_fast.o(.rodata);
+        sound/songs/midi/se_m_leer_fast.o(.rodata);
+        sound/songs/midi/se_m_mega_kick_fast.o(.rodata);
+        sound/songs/midi/se_m_haze_fast.o(.rodata);
+        sound/songs/midi/se_m_twister_fast.o(.rodata);
+        sound/songs/midi/se_m_rain_dance_fast.o(.rodata);
+        sound/songs/midi/se_m_morning_sun_fast.o(.rodata);
+        sound/songs/midi/se_m_nightmare_fast.o(.rodata);
+        sound/songs/midi/se_m_sweet_scent_fast.o(.rodata);
+        sound/songs/midi/se_m_petal_dance_fast.o(.rodata);
+        sound/songs/midi/se_m_sandstorm_fast.o(.rodata);
+        sound/songs/midi/se_m_heat_wave_fast.o(.rodata);
+        sound/songs/midi/se_m_hydro_pump_fast.o(.rodata);
+        sound/songs/midi/se_m_whirlpool_fast.o(.rodata);
+        sound/songs/midi/se_m_stat_increase_fast.o(.rodata);
+        sound/songs/midi/se_m_sand_tomb_fast.o(.rodata);
+        sound/songs/midi/se_m_teleport_fast.o(.rodata);
+        sound/songs/midi/se_m_acid_armor_fast.o(.rodata);
+        sound/songs/midi/se_m_gust_fast.o(.rodata);
+        sound/songs/midi/se_m_minimize_fast.o(.rodata);
+        sound/songs/midi/se_m_tri_attack2_fast.o(.rodata);
+        sound/songs/midi/se_m_reflect_fast.o(.rodata);
+        sound/songs/midi/se_m_barrier_fast.o(.rodata);
+        sound/songs/midi/se_m_swords_dance_fast.o(.rodata);
+        sound/songs/midi/se_m_baton_pass_fast.o(.rodata);
+        sound/songs/midi/se_m_fire_punch_fast.o(.rodata);
+        sound/songs/midi/se_m_stat_decrease_fast.o(.rodata);
+        sound/songs/midi/se_m_take_down_fast.o(.rodata);
     } > ROM =0
 
     lib_rodata :

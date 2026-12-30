@@ -251,9 +251,20 @@ static const union AffineAnimCmd sAffineAnim_SuperpowerOrb[] =
     AFFINEANIMCMD_JUMP(2),
 };
 
+// GAME SPEED: FAST. Grows twice as fast.
+static const union AffineAnimCmd sAffineAnim_SuperpowerOrb_Fast[] =
+{
+    AFFINEANIMCMD_FRAME(0x20, 0x20, 0, 0),
+    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 32),
+    AFFINEANIMCMD_FRAME(-0x6, -0x6, 0, 8),
+    AFFINEANIMCMD_FRAME(0x6, 0x6, 0, 8),
+    AFFINEANIMCMD_JUMP(2),
+};
+
 static const union AffineAnimCmd *const sAffineAnims_SuperpowerOrb[] =
 {
     sAffineAnim_SuperpowerOrb,
+    sAffineAnim_SuperpowerOrb_Fast,
 };
 
 const struct SpriteTemplate gSuperpowerOrbSpriteTemplate =
@@ -529,7 +540,7 @@ static void AnimCrossChopHand(struct Sprite *sprite)
 
 static void AnimCrossChopHand_Step(struct Sprite *sprite)
 {
-    if (++sprite->data[5] == 11)
+    if (++sprite->data[5] == (IsFastBattleAnim() ? 3 : 11))
     {
         sprite->data[2] = sprite->x - sprite->x2;
         sprite->data[4] = sprite->y - sprite->y2;
@@ -595,7 +606,7 @@ static void AnimSpinningKickOrPunchFinish(struct Sprite *sprite)
 {
     StartSpriteAffineAnim(sprite, 0);
     sprite->affineAnimPaused = 1;
-    sprite->data[0] = 20;
+    sprite->data[0] = IsFastBattleAnim() ? 12 : 20;
     sprite->callback = WaitAnimForDuration;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
@@ -625,7 +636,7 @@ static void AnimStompFootStep(struct Sprite *sprite)
 
 static void AnimStompFootEnd(struct Sprite *sprite)
 {
-    sprite->data[0] = 15;
+    sprite->data[0] = IsFastBattleAnim() ? 8 : 15;
     sprite->callback = WaitAnimForDuration;
     StoreSpriteCallbackInData6(sprite, DestroyAnimSprite);
 }
@@ -635,7 +646,7 @@ static void AnimDizzyPunchDuck(struct Sprite *sprite)
     if (sprite->data[0] == 0)
     {
         InitSpritePosToAnimTarget(sprite, TRUE);
-        sprite->data[1] = gBattleAnimArgs[2];
+        sprite->data[1] = IsFastBattleAnim() ? gBattleAnimArgs[2] * 4 / 3 : gBattleAnimArgs[2];
         sprite->data[2] = gBattleAnimArgs[3];
         ++sprite->data[0];
     }
@@ -644,9 +655,9 @@ static void AnimDizzyPunchDuck(struct Sprite *sprite)
         sprite->data[4] += sprite->data[1];
         sprite->x2 = sprite->data[4] >> 8;
         sprite->y2 = Sin(sprite->data[3], sprite->data[2]);
-        sprite->data[3] = (sprite->data[3] + 3) & 0xFF;
+        sprite->data[3] = (sprite->data[3] + (IsFastBattleAnim() ? 4 : 3)) & 0xFF;
         if (sprite->data[3] > 100)
-            sprite->invisible = sprite->data[3] % 2;
+            sprite->invisible = (sprite->data[3] / (IsFastBattleAnim() ? 4 : 1)) % 2;
         if (sprite->data[3] > 120)
             DestroyAnimSprite(sprite);
     }
@@ -748,7 +759,13 @@ static void AnimBrickBreakWallShard_Step(struct Sprite *sprite)
 {
     sprite->x += sprite->data[6];
     sprite->y += sprite->data[7];
-    if (++sprite->data[0] > 40)
+    if (IsFastBattleAnim() && (sprite->data[0] & 1))
+    {
+        // Half as fast again, so it gets as far in fewer frames
+        sprite->x += sprite->data[6];
+        sprite->y += sprite->data[7];
+    }
+    if (++sprite->data[0] > (IsFastBattleAnim() ? 26 : 40))
         DestroyAnimSprite(sprite);
 }
 
@@ -769,12 +786,14 @@ static void AnimSuperpowerOrb(struct Sprite *sprite)
     sprite->data[0] = 0;
     sprite->data[1] = 12;
     sprite->data[2] = 8;
+    if (IsFastBattleAnim())
+        StartSpriteAffineAnim(sprite, 1);
     sprite->callback = AnimSuperpowerOrb_Step;
 }
 
 static void AnimSuperpowerOrb_Step(struct Sprite *sprite)
 {
-    if (++sprite->data[0] == 180)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 90 : 180))
     {
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         sprite->data[0] = 16;
@@ -926,7 +945,7 @@ static void AnimFocusPunchFist(struct Sprite *sprite)
     {
         sprite->data[1] = (sprite->data[1] + 40) & 0xFF;
         sprite->x2 = Sin(sprite->data[1], 2);
-        if (++sprite->data[0] > 40)
+        if (++sprite->data[0] > (IsFastBattleAnim() ? 28 : 40))
             DestroyAnimSprite(sprite);
     }
 }
