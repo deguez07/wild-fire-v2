@@ -454,10 +454,86 @@ static const struct MenuAction sMultichoiceList_FrontierRules[] = {
     { gOtherText_Exit }
 };
 
+static const struct MenuAction sMultichoiceList_FrontierBet[] = {
+    { gText_Bet5BP },
+    { gText_Bet10BP },
+    { gText_Bet15BP },
+    { gOtherText_Exit }
+};
+
 static const struct MenuAction sMultichoiceList_FrontierPassInfo[] = {
     { gText_FrontierSymbols },
     { gText_FrontierBattlePoints },
+    { gText_FrontierPassRecords },
     { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierGoOnRestRetire[] = {
+    { gText_FrontierGoOn },
+    { gText_FrontierRest },
+    { gText_FrontierRetire }
+};
+
+static const struct MenuAction sMultichoiceList_BattleTowerRules[] = {
+    { gText_BattleTower2 },
+    { gText_FrontierPokemonEntry },
+    { gText_FrontierBattleSalon },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleFactoryRules[] = {
+    { gText_FrontierBasics },
+    { gText_FrontierSwapPartner },
+    { gText_FrontierSwapNumber },
+    { gText_FrontierSwapNotes },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleArenaRules[] = {
+    { gText_ArenaBattleRules },
+    { gText_ArenaJudgeMind },
+    { gText_ArenaJudgeSkill },
+    { gText_ArenaJudgeBody },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattlePikeRules[] = {
+    { gText_PikeBag },
+    { gText_PikeHeldItems },
+    { gText_PikePokemonOrder },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattlePyramidRules[] = {
+    { gText_PyramidPokemon },
+    { gText_PyramidTrainers },
+    { gText_PyramidMaze },
+    { gText_BattleBag },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattlePalaceRules[] = {
+    { gText_PalaceBattleBasics },
+    { gText_PalacePokemonNature },
+    { gText_PalacePokemonMoves },
+    { gText_PalaceUnderpowered },
+    { gText_PalaceWhenInDanger },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleDomeRules[] = {
+    { gText_DomeMatchup },
+    { gText_DomeTourneyTree },
+    { gText_DomeDoubleKO },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleDomeWaitingRoom[] = {
+    { gText_DomeOpponentInfo },
+    { gText_DomeTourneyTree },
+    { gText_FrontierGoOn },
+    { gText_FrontierRest },
+    { gText_FrontierRetire }
 };
 
 static const struct MenuAction sMultichoiceList_Seagallop123[] = {
@@ -587,6 +663,16 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER]                 = MULTICHOICE(sMultichoiceList_SeviiNavelBirthFrontier),
     [MULTICHOICE_FRONTIER_RULES]                             = MULTICHOICE(sMultichoiceList_FrontierRules),
     [MULTICHOICE_FRONTIER_PASS_INFO]                         = MULTICHOICE(sMultichoiceList_FrontierPassInfo),
+    [MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE]                 = MULTICHOICE(sMultichoiceList_FrontierGoOnRestRetire),
+    [MULTICHOICE_BATTLE_TOWER_RULES]                         = MULTICHOICE(sMultichoiceList_BattleTowerRules),
+    [MULTICHOICE_BATTLE_FACTORY_RULES]                       = MULTICHOICE(sMultichoiceList_BattleFactoryRules),
+    [MULTICHOICE_BATTLE_ARENA_RULES]                         = MULTICHOICE(sMultichoiceList_BattleArenaRules),
+    [MULTICHOICE_BATTLE_PALACE_RULES]                        = MULTICHOICE(sMultichoiceList_BattlePalaceRules),
+    [MULTICHOICE_BATTLE_DOME_RULES]                          = MULTICHOICE(sMultichoiceList_BattleDomeRules),
+    [MULTICHOICE_BATTLE_DOME_WAITING_ROOM]                   = MULTICHOICE(sMultichoiceList_BattleDomeWaitingRoom),
+    [MULTICHOICE_BATTLE_PIKE_RULES]                          = MULTICHOICE(sMultichoiceList_BattlePikeRules),
+    [MULTICHOICE_BATTLE_PYRAMID_RULES]                       = MULTICHOICE(sMultichoiceList_BattlePyramidRules),
+    [MULTICHOICE_FRONTIER_BET]                               = MULTICHOICE(sMultichoiceList_FrontierBet),
 };
 
 // From Cool to Berries goes unused
@@ -806,7 +892,8 @@ static void CreateMCMenuInputHandlerTask(u8 ignoreBpress, u8 count, u8 windowId,
     u8 taskId;
     if (mcId == MULTICHOICE_TRADE_CENTER_COLOSSEUM
      || mcId == MULTICHOICE_TRADE_COLOSSEUM_CRUSH
-     || mcId == MULTICHOICE_TRADE_COLOSSEUM_2)
+     || mcId == MULTICHOICE_TRADE_COLOSSEUM_2
+     || mcId == MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE) // Easy to choose by accident, after a battle
         sDelay = 12;
     else
         sDelay = 0;

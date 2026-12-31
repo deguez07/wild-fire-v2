@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "gflib.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -626,6 +627,11 @@ static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileB
 {
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
+    if (IsPyramidExitAt(position->x, position->y))
+    {
+        ScriptContext_SetupScript(BattlePyramid_EventScript_NextFloor);
+        return TRUE;
+    }
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
         return TRUE;
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)

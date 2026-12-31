@@ -12,6 +12,36 @@ can still be added on top, e.g. `AI_LEVEL(5) | AI_SCRIPT_PREFER_BATON_PASS`.
 Trainers without `AI_LEVEL` keep their `AI_SCRIPT_*` flags exactly as before
 (only unused trainers are left that way).
 
+The Battle Frontier's trainers aren't in that file. Their level depends on the
+win streak: 4 for the first seven battles, and one more for every seven wins,
+up to 8. The Frontier Brains have level 9 when they give their Silver Symbol
+and 10 for the Gold one (`GetFrontierAiLevel` in `src/frontier_util.c`).
+In the Battle Tower's Multi Battles, your partner plays at the same level as the
+opponents. There are no Frontier Brains there.
+In the Battle Arena nobody can switch, so the AI sends its Pokémon in order. It also
+plays for the referee (`AI_BattleArena` in `src/battle_ai_main.c`): it avoids moves
+that fail there or protect it, and status moves and two-turn moves near the third turn.
+
+In the Battle Palace each Pokémon's nature picks the kind of move (`src/battle_palace.c`),
+and the AI picks the best move of that kind. Your Pokémon use the same AI level as the
+opponent's. In double battles the nature also picks the target.
+
+In the Battle Dome the streak counts tournaments, so the level goes up by one for each
+tournament won in a row. Before a battle, each opponent chooses two of their three Pokémon
+(`ChooseOpponentMons` in `src/battle_dome.c`). They look at the three that you entered, not at
+the two that you chose. The higher their level, the more often they choose the two with the
+best moves against your team instead of the worst: half of the time at level 4, almost always
+at level 8, and always for Tucker.
+
+In the Battle Pike the streak counts rooms, so the level goes up by one for each challenge of
+14 rooms completed in a row. The trainer in the room with the "somewhat-tough" battle has a
+better team, but the same level as the others. The wild Pokémon there pick any of their moves,
+like all wild Pokémon.
+
+In the Battle Pyramid the streak counts floors, so the level goes up by one for each challenge
+of seven floors completed in a row. Every Trainer on the floors of one challenge has the same
+level. The wild Pokémon there also pick any of their moves.
+
 ## What each level does
 
 Levels 1-3 use the vanilla FireRed AI scripts. From level 4 on, moves are
@@ -63,6 +93,11 @@ partner:
   Fire partner, Swagger or Flatter on a partner that can't be confused or holds a berry that
   cures confusion.
 - Smart switching (level 6+) checks its moves against both foes.
+
+In a Multi Battle, your partner's AI treats you the same way: it knows the move
+you just picked, and helps or avoids hitting your Pokémon by the rules above.
+Each trainer only switches among their own two Pokémon. Your partner remembers
+what it has seen of the foes, separately from what the foes remember of you.
 
 Level 5+ picks switch-ins by type matchup and damage in double battles; the
 full matchup check is for single battles, as in the expansion AI.

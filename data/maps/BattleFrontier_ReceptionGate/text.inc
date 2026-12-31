@@ -159,6 +159,14 @@ BattleFrontier_ReceptionGate_Text_BattlePointsInfo::
     .string "for prizes at the EXCHANGE SERVICE\l"
     .string "CORNER.$"
 
+BattleFrontier_ReceptionGate_Text_BattleRecordsInfo::
+    .string "The FRONTIER PASS keeps track of\n"
+    .string "your latest streak and your best\l"
+    .string "one at each of the facilities.\p"
+    .string "To open the pass, use it from your\n"
+    .string "BAG or choose your name in the\l"
+    .string "START menu.$"
+
 BattleFrontier_ReceptionGate_Text_MayISeeFrontierPass::
     .string "May I see your FRONTIER PASS,\n"
     .string "please?\p"

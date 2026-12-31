@@ -233,10 +233,10 @@
 #define FLAG_DID_SKITTY_TRADE                               0x0D6
 #define FLAG_HIDE_ARTISAN_CAVE_1F_CARBOS                    0x0D7
 #define FLAG_HIDE_ARTISAN_CAVE_B1F_HP_UP                    0x0D8
-#define FLAG_0x0D9               0x0D9
-#define FLAG_0x0DA               0x0DA
-#define FLAG_0x0DB               0x0DB
-#define FLAG_0x0DC               0x0DC
+#define FLAG_MET_FRONTIER_MANIAC                    0x0D9
+#define FLAG_MET_FRONTIER_GAMBLER                   0x0DA
+#define FLAG_MET_FRONTIER_LEFT_TUTOR                0x0DB
+#define FLAG_MET_FRONTIER_RIGHT_TUTOR               0x0DC
 #define FLAG_0x0DD               0x0DD
 #define FLAG_0x0DE               0x0DE
 #define FLAG_0x0DF               0x0DF
@@ -1475,23 +1475,23 @@
 #define FLAG_0x8CD                                                  (SYS_FLAGS + 0xCD)
 #define FLAG_0x8CE                                                  (SYS_FLAGS + 0xCE)
 #define FLAG_0x8CF                                                  (SYS_FLAGS + 0xCF)
-#define FLAG_0x8D0                                                  (SYS_FLAGS + 0xD0)
-#define FLAG_0x8D1                                                  (SYS_FLAGS + 0xD1)
-#define FLAG_0x8D2                                                  (SYS_FLAGS + 0xD2)
-#define FLAG_0x8D3                                                  (SYS_FLAGS + 0xD3)
-#define FLAG_0x8D4                                                  (SYS_FLAGS + 0xD4)
-#define FLAG_0x8D5                                                  (SYS_FLAGS + 0xD5)
-#define FLAG_0x8D6                                                  (SYS_FLAGS + 0xD6)
-#define FLAG_0x8D7                                                  (SYS_FLAGS + 0xD7)
-#define FLAG_0x8D8                                                  (SYS_FLAGS + 0xD8)
-#define FLAG_0x8D9                                                  (SYS_FLAGS + 0xD9)
-#define FLAG_0x8DA                                                  (SYS_FLAGS + 0xDA)
-#define FLAG_0x8DB                                                  (SYS_FLAGS + 0xDB)
-#define FLAG_0x8DC                                                  (SYS_FLAGS + 0xDC)
-#define FLAG_0x8DD                                                  (SYS_FLAGS + 0xDD)
-#define FLAG_0x8DE                                                  (SYS_FLAGS + 0xDE)
-#define FLAG_0x8DF                                                  (SYS_FLAGS + 0xDF)
-#define FLAG_0x8E0                                                  (SYS_FLAGS + 0xE0)
+#define FLAG_SYS_TOWER_SILVER                                       (SYS_FLAGS + 0xD0)
+#define FLAG_SYS_TOWER_GOLD                                         (SYS_FLAGS + 0xD1)
+#define FLAG_SYS_DOME_SILVER                                        (SYS_FLAGS + 0xD2)
+#define FLAG_SYS_DOME_GOLD                                          (SYS_FLAGS + 0xD3)
+#define FLAG_SYS_PALACE_SILVER                                      (SYS_FLAGS + 0xD4)
+#define FLAG_SYS_PALACE_GOLD                                        (SYS_FLAGS + 0xD5)
+#define FLAG_SYS_ARENA_SILVER                                       (SYS_FLAGS + 0xD6)
+#define FLAG_SYS_ARENA_GOLD                                         (SYS_FLAGS + 0xD7)
+#define FLAG_SYS_FACTORY_SILVER                                     (SYS_FLAGS + 0xD8)
+#define FLAG_SYS_FACTORY_GOLD                                       (SYS_FLAGS + 0xD9)
+#define FLAG_SYS_PIKE_SILVER                                        (SYS_FLAGS + 0xDA)
+#define FLAG_SYS_PIKE_GOLD                                          (SYS_FLAGS + 0xDB)
+#define FLAG_SYS_PYRAMID_SILVER                                     (SYS_FLAGS + 0xDC)
+#define FLAG_SYS_PYRAMID_GOLD                                       (SYS_FLAGS + 0xDD)
+#define FLAG_SCOTT_GAVE_BATTLE_POINTS                               (SYS_FLAGS + 0xDE)
+#define FLAG_SCOTT_GAVE_SILVER_PRIZE                                (SYS_FLAGS + 0xDF)
+#define FLAG_SCOTT_GAVE_GOLD_PRIZE                                  (SYS_FLAGS + 0xE0)
 #define FLAG_0x8E1                                                  (SYS_FLAGS + 0xE1)
 #define FLAG_0x8E2                                                  (SYS_FLAGS + 0xE2)
 #define FLAG_0x8E3                                                  (SYS_FLAGS + 0xE3)

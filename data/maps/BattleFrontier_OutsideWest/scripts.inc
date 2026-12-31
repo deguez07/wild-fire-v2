@@ -27,11 +27,6 @@ BattleFrontier_OutsideWest_EventScript_CancelSail::
 	release
 	end
 
-@ Stands in front of the doors that are still closed
-BattleFrontier_EventScript_ClosedDoorAttendant::
-	msgbox BattleFrontier_Text_StillBeingPrepared, MSGBOX_NPC
-	end
-
 BattleFrontier_OutsideWest_EventScript_BattleDomeSign::
 	msgbox BattleFrontier_OutsideWest_Text_BattleDomeSign, MSGBOX_SIGN
 	end

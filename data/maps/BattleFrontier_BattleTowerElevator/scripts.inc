@@ -1,0 +1,72 @@
+BattleFrontier_BattleTowerElevator_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerElevator_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerElevator_OnWarp
+	.byte 0
+
+BattleFrontier_BattleTowerElevator_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerElevator_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattleTowerElevator_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+BattleFrontier_BattleTowerElevator_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTowerElevator_EventScript_RideElevator
+	.2byte 0
+
+BattleFrontier_BattleTowerElevator_EventScript_RideElevator::
+	lockall
+	setvar VAR_TEMP_0, 1
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTowerElevator_Movement_AttendantEnter
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerElevator_Movement_PlayerEnter
+	waitmovement 0
+	special BufferBattleTowerElevatorFloors
+	waitse
+	special AnimateElevator
+	waitstate
+	delay 24
+	applymovement LOCALID_TOWER_ELEVATOR_ATTENDANT, BattleFrontier_BattleTowerElevator_Movement_AttendantExit
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerElevator_Movement_PlayerExit
+	waitmovement 0
+	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, BattleFrontier_BattleTowerElevator_EventScript_WarpMultis
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_CORRIDOR, 8, 1
+	waitstate
+	end
+
+BattleFrontier_BattleTowerElevator_EventScript_WarpMultis::
+	frontier_get FRONTIER_DATA_HAS_PARTNER
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerElevator_EventScript_WarpToMultiCorridor
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM, 10, 1
+	waitstate
+	end
+
+BattleFrontier_BattleTowerElevator_EventScript_WarpToMultiCorridor::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_CORRIDOR, 7, 2
+	waitstate
+	end
+
+BattleFrontier_BattleTowerElevator_Movement_AttendantEnter::
+	walk_up
+	walk_right
+	face_down
+	step_end
+
+BattleFrontier_BattleTowerElevator_Movement_PlayerEnter::
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+BattleFrontier_BattleTowerElevator_Movement_AttendantExit::
+	walk_down
+	walk_down
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTowerElevator_Movement_PlayerExit::
+	walk_right
+	walk_down
+	walk_down
+	step_end

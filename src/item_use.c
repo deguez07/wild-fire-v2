@@ -13,6 +13,7 @@
 #include "field_specials.h"
 #include "field_weather.h"
 #include "fieldmap.h"
+#include "frontier_pass.h"
 #include "item.h"
 #include "item_menu.h"
 #include "item_use.h"
@@ -62,6 +63,8 @@ static void Task_UsedBlackWhiteFlute(u8 taskId);
 static void ItemUseOnFieldCB_EscapeRope(u8 taskId);
 static void UseTownMapFromBag(void);
 static void Task_UseTownMapFromField(u8 taskId);
+static void UseFrontierPassFromBag(void);
+static void Task_UseFrontierPassFromField(u8 taskId);
 static void OpenFlyMapFromBag(void);
 static void Task_OpenFlyMapFromField(u8 taskId);
 static void Task_BattleUse_StatBooster_DelayAndPrint(u8 taskId);
@@ -637,6 +640,37 @@ static void Task_UseTownMapFromField(u8 taskId)
         CleanupOverworldWindowsAndTilemaps();
         SetFieldCallback2ForItemUse();
         InitRegionMapWithExitCB(REGIONMAP_TYPE_NORMAL, CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
+
+void FieldUseFunc_FrontierPass(u8 taskId)
+{
+    if (gTasks[taskId].data[3] == 0)
+    {
+        ItemMenu_SetExitCallback(UseFrontierPassFromBag);
+        ItemMenu_StartFadeToExitCallback(taskId);
+    }
+    else
+    {
+        StopPokemonLeagueLightingEffectTask();
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
+        gTasks[taskId].func = Task_UseFrontierPassFromField;
+    }
+}
+
+static void UseFrontierPassFromBag(void)
+{
+    ShowFrontierPass(CB2_BagMenuFromStartMenu);
+}
+
+static void Task_UseFrontierPassFromField(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        SetFieldCallback2ForItemUse();
+        ShowFrontierPass(CB2_ReturnToField);
         DestroyTask(taskId);
     }
 }

@@ -1,0 +1,31 @@
+BattleFrontier_BattlePikeRoomFinal_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeRoomFinal_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeRoomFinal_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeRoomFinal_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePikeRoomFinal_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattlePikeRoomFinal_EventScript_EnterRoom
+	.2byte 0
+
+BattleFrontier_BattlePikeRoomFinal_EventScript_EnterRoom::
+	lockall
+	setvar VAR_TEMP_0, 1
+	delay 16
+	applymovement LOCALID_PIKE_FINAL_ROOM_ATTENDANT, BattleFrontier_BattlePikeRoomFinal_Movement_AttendantApproachPlayer
+	waitmovement 0
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_WON
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattlePikeRoomFinal_Text_CongratsThisWayPlease
+	closemessage
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 6
+	waitstate
+	end
+
+BattleFrontier_BattlePikeRoomFinal_Movement_AttendantApproachPlayer::
+	walk_down
+	walk_down
+	step_end

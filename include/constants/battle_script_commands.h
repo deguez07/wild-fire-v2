@@ -89,6 +89,18 @@
 #define VARIOUS_RETURN_OPPONENT_MON2            10
 #define VARIOUS_CHECK_POKEFLUTE                 11
 #define VARIOUS_WAIT_FANFARE                    12
+#define VARIOUS_WAIT_CRY                        13
+#define VARIOUS_VOLUME_DOWN                     14
+#define VARIOUS_VOLUME_UP                       15
+#define VARIOUS_SET_REPEATED_STATUS             16
+#define VARIOUS_ARENA_JUDGMENT_WINDOW           17
+#define VARIOUS_ARENA_MON_LOST                  18
+#define VARIOUS_ARENA_DRAW_REFEREE_BOX          19
+#define VARIOUS_ARENA_ERASE_REFEREE_BOX         20
+#define VARIOUS_ARENA_REFEREE_TEXT              21
+#define VARIOUS_ARENA_WAIT_REFEREE_TEXT         22
+#define VARIOUS_PALACE_PINCH_MESSAGE            23
+#define VARIOUS_PALACE_TRY_ESCAPE_STATUS        24
 
 // Cmd_manipulatedmg
 #define DMG_CHANGE_SIGN            0

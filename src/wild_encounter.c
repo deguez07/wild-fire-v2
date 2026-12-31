@@ -6,6 +6,8 @@
 #include "random.h"
 #include "roamer.h"
 #include "field_player_avatar.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "overworld.h"
 #include "metatile_behavior.h"
@@ -68,7 +70,7 @@ void DisableWildEncounters(bool8 state)
     sWildEncountersDisabled = state;
 }
 
-static u8 ChooseWildMonIndex_Land(void)
+u8 ChooseWildMonIndex_Land(void)
 {
     u8 rand = Random() % ENCOUNTER_CHANCE_LAND_MONS_TOTAL;
 
@@ -316,9 +318,9 @@ static bool8 DoWildEncounterRateDiceRoll(u16 encounterRate)
     return FALSE;
 }
 
-static bool8 DoWildEncounterRateTest(u32 encounterRate, bool8 ignoreAbility)
+// Expects the rate out of MAX_ENCOUNTER_RATE
+static bool8 DoScaledEncounterRateTest(u32 encounterRate, bool8 ignoreAbility)
 {
-    encounterRate *= 16;
     if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
         encounterRate = encounterRate * 80 / 100;
     encounterRate += sWildEncounterData.encounterRateBuff * 16 / 200;
@@ -329,7 +331,7 @@ static bool8 DoWildEncounterRateTest(u32 encounterRate, bool8 ignoreAbility)
         switch (sWildEncounterData.abilityEffect)
         {
         case 1:
-            encounterRate /= 2;
+            encounterRate = InBattlePyramid() ? encounterRate * 3 / 4 : encounterRate / 2;
             break;
         case 2:
             encounterRate *= 2;
@@ -339,6 +341,11 @@ static bool8 DoWildEncounterRateTest(u32 encounterRate, bool8 ignoreAbility)
     if (encounterRate > MAX_ENCOUNTER_RATE)
         encounterRate = MAX_ENCOUNTER_RATE;
     return DoWildEncounterRateDiceRoll(encounterRate);
+}
+
+static bool8 DoWildEncounterRateTest(u32 encounterRate, bool8 ignoreAbility)
+{
+    return DoScaledEncounterRateTest(encounterRate * 16, ignoreAbility);
 }
 
 static u8 GetAbilityEncounterRateModType(void)
@@ -359,6 +366,33 @@ static bool8 DoGlobalWildEncounterDiceRoll(void)
 {
     if ((Random() % 100) >= 60)
         return FALSE;
+    return TRUE;
+}
+
+// Emerald's rates are out of a higher number
+#define EMERALD_RATE(rate) ((rate) * 16 * MAX_ENCOUNTER_RATE / 2880)
+
+// Anywhere in the Battle Pike's room and on the Battle Pyramid's floors, as often as in Emerald
+static bool8 TryFrontierWildEncounter(void)
+{
+    u32 encounterRate = InBattlePyramidFloor() ? EMERALD_RATE(GetPyramidWildEncounterRate()) : EMERALD_RATE(10);
+
+    if (sWildEncountersDisabled == TRUE)
+        return FALSE;
+    if (sWildEncounterData.stepsSinceLastEncounter < 4)
+    {
+        sWildEncounterData.stepsSinceLastEncounter++;
+        return FALSE;
+    }
+    sWildEncounterData.encounterRateBuff = 0;
+    sWildEncounterData.leadMonHeldItem = GetMonData(&gPlayerParty[0], MON_DATA_HELD_ITEM);
+    GetAbilityEncounterRateModType();
+    if (!DoScaledEncounterRateTest(encounterRate, FALSE))
+        return FALSE;
+    if (!(InBattlePyramidFloor() ? TryGeneratePyramidWildMon(TRUE) : TryGeneratePikeWildMon(TRUE)))
+        return FALSE;
+    sWildEncounterData.stepsSinceLastEncounter = 0;
+    StartFrontierWildBattle();
     return TRUE;
 }
 
@@ -476,6 +510,19 @@ bool8 SweetScentWildEncounter(void)
     s16 x, y;
     u16 headerId;
 
+    if (InPikeWildMonRoom())
+    {
+        TryGeneratePikeWildMon(FALSE);
+        StartFrontierWildBattle();
+        return TRUE;
+    }
+    if (InBattlePyramidFloor())
+    {
+        TryGeneratePyramidWildMon(FALSE);
+        StartFrontierWildBattle();
+        return TRUE;
+    }
+
     PlayerGetDestCoords(&x, &y);
     headerId = GetCurrentMapWildMonHeaderId();
     if (headerId != HEADER_NONE)
@@ -587,7 +634,7 @@ bool8 UpdateRepelCounter(void)
 {
     u16 steps;
 
-    if (InUnionRoom() == TRUE)
+    if (InUnionRoom() == TRUE || InBattlePike() || InBattlePyramid())
         return FALSE;
 
     if (gQuestLogState == QL_STATE_PLAYBACK)
@@ -766,6 +813,9 @@ static bool8 HandleWildEncounterCooldown(u32 currMetatileAttrs)
 
 bool8 TryStandardWildEncounter(u32 currMetatileAttrs)
 {
+    if (InPikeWildMonRoom() || InBattlePyramidFloor())
+        return TryFrontierWildEncounter();
+
     if (!HandleWildEncounterCooldown(currMetatileAttrs))
     {
         sWildEncounterData.prevMetatileBehavior = ExtractMetatileAttribute(currMetatileAttrs, METATILE_ATTRIBUTE_BEHAVIOR);

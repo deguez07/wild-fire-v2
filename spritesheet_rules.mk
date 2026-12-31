@@ -606,6 +606,9 @@ $(OBJEVENTGFXDIR)/frontier/tuber_m.4bpp: %.4bpp: %.png
 $(OBJEVENTGFXDIR)/frontier/woman_1.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 
+$(OBJEVENTGFXDIR)/frontier/reporter_m.4bpp: %.4bpp: %.png
+	$(GFX) $< $@ -mwidth 2 -mheight 4
+
 $(OBJEVENTGFXDIR)/frontier/woman_2.4bpp: %.4bpp: %.png
 	$(GFX) $< $@ -mwidth 2 -mheight 4
 

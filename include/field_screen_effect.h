@@ -11,5 +11,6 @@ void FieldCB_RushInjuredPokemonToCenter(void);
 void WriteFlashScanlineEffectBuffer(u8 flashLevel);
 
 extern const s32 gMaxFlashLevel;
+void SetFlashScanlineEffectWindowBoundaries(u16 *dest, s32 centerX, s32 centerY, s32 radius);
 
 #endif // GUARD_FIELD_SCREEN_EFFECT_H

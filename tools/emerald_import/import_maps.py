@@ -110,6 +110,8 @@ for name in MAPS:
     d = json.load(open(os.path.join(EM, 'data/maps', name, 'map.json')))
     with open(os.path.join(folder, 'map.json'), 'w') as f:
         f.write(json.dumps(convert_json(d), indent=2) + '\n')
+    if 'shared_scripts_map' in d:
+        continue
     scripts, text = convert_scripts(name, open(os.path.join(EM, 'data/maps', name, 'scripts.inc'), encoding='utf-8').read())
     open(os.path.join(folder, 'scripts.inc'), 'w', encoding='utf-8').write(scripts)
     if text:

@@ -6213,7 +6213,7 @@
       "registrability": 1,
       "pocket": "POCKET_KEY_ITEMS",
       "type": "ITEM_TYPE_BAG_MENU",
-      "fieldUseFunc": "FieldUseFunc_OakStopsYou",
+      "fieldUseFunc": "FieldUseFunc_FrontierPass",
       "battleUsage": 0,
       "battleUseFunc": "NULL",
       "secondaryId": 0

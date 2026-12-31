@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_pyramid.h"
 #include "berry.h"
 #include "event_data.h"
 #include "item.h"
@@ -49,6 +50,18 @@ void ApplyNewEncryptionKeyToBagItems(u32 key)
             ApplyNewEncryptionKeyToHword(&gBagPockets[i].itemSlots[j].quantity, key);
         }
     }
+
+    // The bag that the player doesn't have now
+    if (IsUsingBattleBag())
+    {
+        for (j = 0; j < BAG_ITEMS_COUNT; j++)
+            ApplyNewEncryptionKeyToHword(&gSaveBlock1Ptr->bagPocket_Items[j].quantity, key);
+    }
+    else
+    {
+        for (j = 0; j < BATTLE_BAG_ITEMS_COUNT; j++)
+            ApplyNewEncryptionKeyToHword(&gSaveBlock2Ptr->frontier.battleBag[j].quantity, key);
+    }
 }
 
 void ApplyNewEncryptionKeyToBagItems_(u32 key)
@@ -56,10 +69,20 @@ void ApplyNewEncryptionKeyToBagItems_(u32 key)
     ApplyNewEncryptionKeyToBagItems(key);
 }
 
+// In the Battle Pyramid, the BATTLE BAG takes the place of the ITEMS pocket, and the other pockets
+// can't be opened
 void SetBagPocketsPointers(void)
 {
-    gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
-    gBagPockets[POCKET_ITEMS - 1].capacity = BAG_ITEMS_COUNT;
+    if (IsUsingBattleBag())
+    {
+        gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock2Ptr->frontier.battleBag;
+        gBagPockets[POCKET_ITEMS - 1].capacity = BATTLE_BAG_ITEMS_COUNT;
+    }
+    else
+    {
+        gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
+        gBagPockets[POCKET_ITEMS - 1].capacity = BAG_ITEMS_COUNT;
+    }
     gBagPockets[POCKET_KEY_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_KeyItems;
     gBagPockets[POCKET_KEY_ITEMS - 1].capacity = BAG_KEYITEMS_COUNT;
     gBagPockets[POCKET_POKE_BALLS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_PokeBalls;
@@ -651,6 +674,9 @@ u8 ItemId_GetRegistrability(u16 itemId)
 
 u8 ItemId_GetPocket(u16 itemId)
 {
+    // Everything goes together in the BATTLE BAG
+    if (IsUsingBattleBag())
+        return POCKET_ITEMS;
     return gItems[SanitizeItemId(itemId)].pocket;
 }
 

@@ -1,5 +1,7 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "bag.h"
 #include "battle_controllers.h"
 #include "berry_pouch.h"
@@ -301,7 +303,7 @@ void GoToBagMenu(u8 location, u8 pocket, MainCallback bagCallback)
         sBagMenuDisplay->inhibitItemDescriptionPrint = FALSE;
         sBagMenuDisplay->pocketScrollArrowsTask = TASK_NONE;
         sBagMenuDisplay->pocketSwitchArrowsTask = TASK_NONE;
-        if (location == ITEMMENULOCATION_ITEMPC)
+        if (location == ITEMMENULOCATION_ITEMPC || IsUsingBattleBag())
             sBagMenuDisplay->pocketSwitchMode = 1;
         else
             sBagMenuDisplay->pocketSwitchMode = 0;
@@ -552,14 +554,16 @@ static bool8 DoLoadBagGraphics(void)
         sBagMenuDisplay->data[0]++;
         break;
     case 3:
-        if (gSaveBlock2Ptr->playerGender == MALE)
+        if (IsUsingBattleBag())
+            LoadCompressedSpriteSheet(&gSpriteSheet_BattleBag);
+        else if (gSaveBlock2Ptr->playerGender == MALE)
             LoadCompressedSpriteSheet(&gSpriteSheet_BagMale);
         else
             LoadCompressedSpriteSheet(&gSpriteSheet_BagFemale);
         sBagMenuDisplay->data[0]++;
         break;
     case 4:
-        LoadCompressedSpritePalette(&gSpritePalette_Bag);
+        LoadCompressedSpritePalette(IsUsingBattleBag() ? &gSpritePalette_BattleBag : &gSpritePalette_Bag);
         sBagMenuDisplay->data[0]++;
         break;
     case 5:
@@ -698,7 +702,7 @@ static void bag_menu_print_cursor(u8 y, u8 colorIdx)
 static void PrintBagPocketName(void)
 {
     FillWindowPixelBuffer(2, PIXEL_FILL(0));
-    BagPrintTextOnWin1CenteredColor0(sPocketNames[gBagMenuState.pocket], gBagMenuState.pocket);
+    BagPrintTextOnWin1CenteredColor0(IsUsingBattleBag() ? gText_BattleBag : sPocketNames[gBagMenuState.pocket], gBagMenuState.pocket);
 }
 
 static void PrintItemDescriptionOnMessageWindow(s32 itemIndex)
@@ -1975,7 +1979,7 @@ static void Task_TryDoItemDeposit(u8 taskId)
 bool8 UseRegisteredKeyItemOnField(void)
 {
     u8 taskId;
-    if (InUnionRoom() == TRUE)
+    if (InUnionRoom() == TRUE || InBattlePike() || InBattlePyramid())
         return FALSE;
     DismissMapNamePopup();
     ChangeBgY(0, 0, 0);

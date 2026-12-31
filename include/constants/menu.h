@@ -73,6 +73,16 @@
 #define MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER                 68
 #define MULTICHOICE_FRONTIER_RULES                             69
 #define MULTICHOICE_FRONTIER_PASS_INFO                         70
+#define MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE                 71
+#define MULTICHOICE_BATTLE_TOWER_RULES                         72
+#define MULTICHOICE_BATTLE_FACTORY_RULES                       73
+#define MULTICHOICE_BATTLE_ARENA_RULES                         74
+#define MULTICHOICE_BATTLE_PALACE_RULES                        75
+#define MULTICHOICE_BATTLE_DOME_RULES                          76
+#define MULTICHOICE_BATTLE_DOME_WAITING_ROOM                   77
+#define MULTICHOICE_BATTLE_PIKE_RULES                          78
+#define MULTICHOICE_BATTLE_PYRAMID_RULES                       79
+#define MULTICHOICE_FRONTIER_BET                               80
 
 #define MULTICHOICE_NONE                                      255
 
@@ -92,6 +102,10 @@
 #define LISTMENU_GAME_CORNER_PRIZES_1      9
 #define LISTMENU_GAME_CORNER_PRIZES_2      10
 #define LISTMENU_FRONTIER_FACILITIES       11
+#define LISTMENU_FRONTIER_VITAMINS         12
+#define LISTMENU_FRONTIER_HOLD_ITEMS       13
+#define LISTMENU_FRONTIER_LEFT_TUTOR       14
+#define LISTMENU_FRONTIER_RIGHT_TUTOR      15
 
 // Nature list: 25 natures in alphabetical order (indexes 0-24), then CANCEL
 #define NATURE_MENU_CANCEL                 25

@@ -14,6 +14,8 @@ void InitTilesetAnim_SilphCo(void);
 void InitTilesetAnim_MtEmber(void);
 void InitTilesetAnim_HoennGeneral(void);
 void InitTilesetAnim_BattleFrontierOutsideWest(void);
+void InitTilesetAnim_BattleDome(void);
+void InitTilesetAnim_BattlePyramid(void);
 void InitTilesetAnim_BattleFrontierOutsideEast(void);
 
 #endif // GUARD_TILESET_ANIMS_H

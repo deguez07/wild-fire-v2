@@ -1019,6 +1019,11 @@ SECTIONS {
         sound/songs/midi/mus_petalburg_woods.o(.rodata);
         sound/songs/midi/mus_obtain_b_points.o(.rodata);
         sound/songs/midi/mus_obtain_symbol.o(.rodata);
+        sound/songs/midi/se_arena_timeup1.o(.rodata);
+        sound/songs/midi/se_arena_timeup2.o(.rodata);
+        sound/songs/midi/se_pike_curtain_close.o(.rodata);
+        sound/songs/midi/se_pike_curtain_open.o(.rodata);
+        sound/songs/midi/mus_lilycove_museum.o(.rodata);
     } > ROM =0
 
     lib_rodata :

@@ -4,6 +4,8 @@
 #include "battle_anim.h"
 #include "battle_ai_engine.h"
 #include "battle_ai_script_commands.h"
+#include "battle_arena.h"
+#include "battle_pyramid.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_main.h"
@@ -67,6 +69,7 @@ static void HandleEndTurn_MonFled(void);
 static void HandleEndTurn_FinishBattle(void);
 static void CB2_InitBattleInternal(void);
 static void CB2_PreInitMultiBattle(void);
+static void CB2_PreInitIngamePartnerBattle(void);
 static void CB2_HandleStartMultiBattle(void);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
 static u8 GetTrainerMonFixedIV(u16 iv)
@@ -626,7 +629,13 @@ void CB2_InitBattle(void)
     AllocateBattleResources();
     AllocateBattleSpritesData();
     AllocateMonSpritesGfx();
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        SetHelpContext(HELPCONTEXT_TRAINER_BATTLE_DOUBLE);
+        SetMainCallback2(CB2_PreInitIngamePartnerBattle);
+        gBattleCommunication[MULTIUSE_STATE] = 0;
+    }
+    else if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
         HandleLinkBattleSetup();
         SetMainCallback2(CB2_PreInitMultiBattle);
@@ -672,20 +681,30 @@ static void CB2_InitBattleInternal(void)
     SetGpuReg(REG_OFFSET_WINOUT, 0);
 
     gBattle_WIN0H = DISPLAY_WIDTH;
-    gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
-    ScanlineEffect_Clear();
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        // Each half of the screen has its own background in this intro (see BattleIntroSlidePartner).
+        gBattle_WIN0V = WIN_RANGE(0, DISPLAY_HEIGHT - 1);
+        gBattle_WIN1H = DISPLAY_WIDTH;
+        gBattle_WIN1V = WIN_RANGE(0, 32);
+    }
+    else
+    {
+        gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
+        ScanlineEffect_Clear();
 
-    for (i = 0; i < 80; ++i)
-    {
-        gScanlineEffectRegBuffers[0][i] = 0xF0;
-        gScanlineEffectRegBuffers[1][i] = 0xF0;
+        for (i = 0; i < 80; ++i)
+        {
+            gScanlineEffectRegBuffers[0][i] = 0xF0;
+            gScanlineEffectRegBuffers[1][i] = 0xF0;
+        }
+        for (; i < 160; ++i)
+        {
+            gScanlineEffectRegBuffers[0][i] = 0xFF10;
+            gScanlineEffectRegBuffers[1][i] = 0xFF10;
+        }
+        ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
     }
-    for (; i < 160; ++i)
-    {
-        gScanlineEffectRegBuffers[0][i] = 0xFF10;
-        gScanlineEffectRegBuffers[1][i] = 0xFF10;
-    }
-    ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
 
     ResetPaletteFade();
     gBattle_BG0_X = 0;
@@ -709,7 +728,7 @@ static void CB2_InitBattleInternal(void)
     SetVBlankCallback(VBlankCB_Battle);
     SetUpBattleVars();
 
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    if ((gBattleTypeFlags & BATTLE_TYPE_MULTI) && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))
         SetMainCallback2(CB2_HandleStartMultiBattle);
     else
         SetMainCallback2(CB2_HandleStartBattle);
@@ -1095,25 +1114,25 @@ static void CB2_HandleStartBattle(void)
     }
 }
 
-static void PrepareOwnMultiPartnerBuffer(void)
+static void PrepareMultiPartnerBuffer(struct Pokemon *party)
 {
     s32 i, j;
     u8 *nick, *cur;
 
     for (i = 0; i < 3; i++)
     {
-        gMultiPartnerParty[i].species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
-        gMultiPartnerParty[i].heldItem = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
+        gMultiPartnerParty[i].species = GetMonData(&party[i], MON_DATA_SPECIES);
+        gMultiPartnerParty[i].heldItem = GetMonData(&party[i], MON_DATA_HELD_ITEM);
         nick = gMultiPartnerParty[i].nickname;
-        GetMonData(&gPlayerParty[i], MON_DATA_NICKNAME, nick);
-        gMultiPartnerParty[i].level = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
-        gMultiPartnerParty[i].hp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
-        gMultiPartnerParty[i].maxhp = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
-        gMultiPartnerParty[i].status = GetMonData(&gPlayerParty[i], MON_DATA_STATUS);
-        gMultiPartnerParty[i].personality = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
-        gMultiPartnerParty[i].gender = GetMonGender(&gPlayerParty[i]);
+        GetMonData(&party[i], MON_DATA_NICKNAME, nick);
+        gMultiPartnerParty[i].level = GetMonData(&party[i], MON_DATA_LEVEL);
+        gMultiPartnerParty[i].hp = GetMonData(&party[i], MON_DATA_HP);
+        gMultiPartnerParty[i].maxhp = GetMonData(&party[i], MON_DATA_MAX_HP);
+        gMultiPartnerParty[i].status = GetMonData(&party[i], MON_DATA_STATUS);
+        gMultiPartnerParty[i].personality = GetMonData(&party[i], MON_DATA_PERSONALITY);
+        gMultiPartnerParty[i].gender = GetMonGender(&party[i]);
         StripExtCtrlCodes(nick);
-        if (GetMonData(&gPlayerParty[i], MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
+        if (GetMonData(&party[i], MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
         {
             for (cur = nick, j = 0; cur[j] != EOS; j++)
                 ;
@@ -1125,12 +1144,39 @@ static void PrepareOwnMultiPartnerBuffer(void)
     memcpy(gBattleStruct->multiBuffer.multiBattleMons, gMultiPartnerParty, sizeof(gMultiPartnerParty));
 }
 
+// Shows the partner's Pokémon next to the player's before the battle.
+static void CB2_PreInitIngamePartnerBattle(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    switch (gBattleCommunication[MULTIUSE_STATE])
+    {
+    case 0:
+        PrepareMultiPartnerBuffer(&gPlayerParty[MULTI_PARTY_SIZE]);
+        gBattleCommunication[MULTIUSE_STATE]++;
+        gBattleStruct->savedCallback = gMain.savedCallback;
+        gBattleStruct->savedBattleTypeFlags = gBattleTypeFlags;
+        gMain.savedCallback = CB2_PreInitIngamePartnerBattle;
+        ShowPartyMenuToShowcaseMultiBattleParty();
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            gBattleTypeFlags = gBattleStruct->savedBattleTypeFlags;
+            gMain.savedCallback = gBattleStruct->savedCallback;
+            SetMainCallback2(CB2_InitBattleInternal);
+        }
+        break;
+    }
+}
+
 static void CB2_PreInitMultiBattle(void)
 {
     s32 i;
     u8 playerMultiplierId;
     u8 r4 = 0xF;
-    u16 *savedBattleTypeFlags;
+    u32 *savedBattleTypeFlags;
     void (**savedCallback)(void);
 
     playerMultiplierId = GetMultiplayerId();
@@ -1146,7 +1192,7 @@ static void CB2_PreInitMultiBattle(void)
     case 0:
         if (gReceivedRemoteLinkPlayers && IsLinkTaskFinished())
         {
-            PrepareOwnMultiPartnerBuffer();
+            PrepareMultiPartnerBuffer(gPlayerParty);
             SendBlock(BitmaskAllOtherLinkPlayers(), gBattleStruct->multiBuffer.multiBattleMons, sizeof(gBattleStruct->multiBuffer.multiBattleMons));
             gBattleCommunication[MULTIUSE_STATE]++;
         }
@@ -2347,8 +2393,8 @@ static void BattleStartClearSetData(void)
         *(i + 2 * 8 + (u8 *)(gBattleStruct->lastTakenMoveFrom) + 0) = 0;
         *(i + 3 * 8 + (u8 *)(gBattleStruct->lastTakenMoveFrom) + 0) = 0;
     }
-    *(gBattleStruct->AI_monToSwitchIntoId + 0) = PARTY_SIZE;
-    *(gBattleStruct->AI_monToSwitchIntoId + 1) = PARTY_SIZE;
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        gBattleStruct->AI_monToSwitchIntoId[i] = PARTY_SIZE;
     *(&gBattleStruct->givenExpMons) = 0;
     for (i = 0; i < 11; i++)
         gBattleResults.catchAttempts[i] = 0;
@@ -2476,6 +2522,7 @@ void SwitchInClearSetData(void)
 
     gBattleResources->flags->flags[gActiveBattler] = 0;
     gCurrentMove = MOVE_NONE;
+    gBattleStruct->arenaTurnCounter = 0xFF; // 0 when the next turn starts
 }
 
 void FaintClearSetData(void)
@@ -2488,6 +2535,7 @@ void FaintClearSetData(void)
 
     gBattleMons[gActiveBattler].status2 = 0;
     gStatuses3[gActiveBattler] = 0;
+    gBattleStruct->palacePinchBattlers &= ~gBitTable[gActiveBattler];
 
     for (i = 0; i < gBattlersCount; i++)
     {
@@ -2672,6 +2720,7 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
             }
             if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
                 && !(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
+                                    | BATTLE_TYPE_BATTLE_TOWER
                                     | BATTLE_TYPE_LINK
                                     | BATTLE_TYPE_GHOST
                                     | BATTLE_TYPE_LEGENDARY)))
@@ -2689,6 +2738,7 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                         HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
                 }
                 else if (!(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
+                                            | BATTLE_TYPE_BATTLE_TOWER
                                             | BATTLE_TYPE_LINK
                                             | BATTLE_TYPE_GHOST
                                             | BATTLE_TYPE_LEGENDARY)))
@@ -2699,13 +2749,15 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                 MarkBattlerForControllerExec(gActiveBattler);
             }
         }
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI
-            && (GetBattlerPosition(gActiveBattler) == B_POSITION_PLAYER_RIGHT || GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT))
+        if ((gBattleTypeFlags & BATTLE_TYPE_MULTI && GetBattlerPosition(gActiveBattler) == B_POSITION_PLAYER_RIGHT)
+         || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS) && GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT))
         {
             BtlController_EmitDrawTrainerPic(BUFFER_A);
             MarkBattlerForControllerExec(gActiveBattler);
         }
     }
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_InitPoints();
     gBattleMainFunc = BattleIntroDrawPartySummaryScreens;
 }
 
@@ -2826,7 +2878,7 @@ static void BattleIntroOpponentSendsOutMonAnimation(void)
                 BtlController_EmitIntroTrainerBallThrow(0);
                 MarkBattlerForControllerExec(gActiveBattler);
             }
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI && GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT)
+            if (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS) && GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT)
             {
                 BtlController_EmitIntroTrainerBallThrow(0);
                 MarkBattlerForControllerExec(gActiveBattler);
@@ -2843,6 +2895,7 @@ static void BattleIntroRecordMonsToDex(void)
         for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
             if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
              && !(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
+                                   | BATTLE_TYPE_BATTLE_TOWER
                                    | BATTLE_TYPE_LINK
                                    | BATTLE_TYPE_GHOST
                                    | BATTLE_TYPE_LEGENDARY)))
@@ -2988,6 +3041,11 @@ static void TryDoEventsBeforeFirstTurn(void)
     gBattleStruct->turnCountersTracker = 0;
     gMoveResultFlags = 0;
     gRandomTurnNumber = Random();
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+    {
+        StopCryAndClearCrySongs();
+        BattleScriptExecute(BattleScript_ArenaTurnBeginning);
+    }
 }
 
 static void HandleEndTurn_ContinueBattle(void)
@@ -3051,6 +3109,7 @@ void BattleTurnPassed(void)
     }
     if (gBattleResults.battleTurnCounter < 0xFF)
         ++gBattleResults.battleTurnCounter;
+    gBattleStruct->arenaTurnCounter++;
     for (i = 0; i < gBattlersCount; i++)
     {
         gChosenActionByBattler[i] = B_ACTION_NONE;
@@ -3061,6 +3120,14 @@ void BattleTurnPassed(void)
     *(&gBattleStruct->absentBattlerFlags) = gAbsentBattlerFlags;
     gBattleMainFunc = HandleTurnActionSelectionState;
     gRandomTurnNumber = Random();
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA && gBattleStruct->arenaTurnCounter == 0)
+        BattleScriptExecute(BattleScript_ArenaTurnBeginning);
+    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+    {
+        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+            gBattleStruct->palaceFailScripts[i] = NULL;
+        BattleScriptExecute(BattleScript_PalacePinchMessages);
+    }
 }
 
 u8 IsRunningFromBattleImpossible(void)
@@ -3171,7 +3238,8 @@ static void HandleTurnActionSelectionState(void)
         {
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
             *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI
+            // A partner run by the computer waits for the player's choice, like a second Pokémon of the player would.
+            if ((gBattleTypeFlags & BATTLE_TYPE_MULTI && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))
              || (position & BIT_FLANK) == B_FLANK_LEFT
              || gBattleStruct->absentBattlerFlags & gBitTable[GetBattlerAtPosition(BATTLE_PARTNER(position))]
              || gBattleCommunication[GetBattlerAtPosition(BATTLE_PARTNER(position))] == STATE_WAIT_ACTION_CONFIRMED)
@@ -3243,7 +3311,9 @@ static void HandleTurnActionSelectionState(void)
                     }
                     break;
                 case B_ACTION_USE_ITEM:
-                    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
+                    // The BATTLE BAG can be used against wild Pokémon
+                    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER)
+                     && !(InBattlePyramid() && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)))
                     {
                         gSelectionBattleScripts[gActiveBattler] = BattleScript_ActionSelectionItemsCantBeUsed;
                         gBattleCommunication[gActiveBattler] = STATE_SELECTION_SCRIPT;
@@ -3259,7 +3329,9 @@ static void HandleTurnActionSelectionState(void)
                     break;
                 case B_ACTION_SWITCH:
                     *(gBattleStruct->battlerPartyIndexes + gActiveBattler) = gBattlerPartyIndexes[gActiveBattler];
-                    if (gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION) || gStatuses3[gActiveBattler] & STATUS3_ROOTED)
+                    if (gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION)
+                     || gStatuses3[gActiveBattler] & STATUS3_ROOTED
+                     || gBattleTypeFlags & BATTLE_TYPE_ARENA)
                     {
                         BtlController_EmitChoosePokemon(BUFFER_A, PARTY_ACTION_CANT_SWITCH, 6, ABILITY_NONE, gBattleStruct->battlerPartyOrders[gActiveBattler]);
                     }
@@ -3375,7 +3447,7 @@ static void HandleTurnActionSelectionState(void)
                     else
                     {
                         *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = gBattleBufferB[gActiveBattler][1];
-                        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+                        if (IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
                         {
                             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) &= 0xF;
                             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) |= (gBattleBufferB[gActiveBattler][2] & 0xF0);
@@ -3731,7 +3803,8 @@ static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void)
             if (gChosenMoveByBattler[gActiveBattler] == MOVE_FOCUS_PUNCH
              && !(gBattleMons[gActiveBattler].status1 & STATUS1_SLEEP)
              && !(gDisableStructs[gBattlerAttacker].truantCounter)
-             && !(gProtectStructs[gActiveBattler].noValidMoves))
+             && !(gProtectStructs[gActiveBattler].noValidMoves)
+             && gBattleStruct->palaceFailScripts[gActiveBattler] == NULL)
             {
                 BattleScriptExecute(BattleScript_FocusPunchSetUp);
                 return;
@@ -3787,10 +3860,13 @@ static void HandleEndTurn_BattleWon(void)
         gBattlescriptCurrInstr = BattleScript_LinkBattleWonOrLost;
         gBattleOutcome &= ~(B_OUTCOME_LINK_BATTLE_RAN);
     }
-    else if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER))
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER))
     {
         BattleStopLowHpSound();
-        PlayBGM(MUS_VICTORY_TRAINER);
+        if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER && gTrainerBattleOpponent_A == TRAINER_FRONTIER_BRAIN)
+            PlayBGM(MUS_VICTORY_GYM_LEADER);
+        else
+            PlayBGM(MUS_VICTORY_TRAINER);
         gBattlescriptCurrInstr = BattleScript_BattleTowerTrainerBattleWon;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
@@ -3898,9 +3974,13 @@ static void HandleEndTurn_FinishBattle(void)
                 }
             }
         }
-        TrySetQuestLogBattleEvent();
-        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-            ClearRematchStateByTrainerId();
+        // The Battle Frontier has its own trainer ids
+        if (!(gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER))
+        {
+            TrySetQuestLogBattleEvent();
+            if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                ClearRematchStateByTrainerId();
+        }
         if (IsGameSpeedFast())
         {
             ResetPaletteFadeControl(); // or a fade of a single sprite would keep this one out
@@ -4193,6 +4273,19 @@ static void HandleAction_UseMove(void)
         }
     }
     gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_AddMindPoints(gBattlerAttacker);
+    if (gBattleStruct->palaceFailScripts[gBattlerAttacker] != NULL)
+    {
+        if (gBattleMons[gBattlerAttacker].hp == 0)
+        {
+            gCurrentActionFuncId = B_ACTION_FINISHED;
+            return;
+        }
+        gBattleScripting.battler = gBattlerAttacker;
+        gBattlescriptCurrInstr = gBattleStruct->palaceFailScripts[gBattlerAttacker];
+        gBattleStruct->palaceFailScripts[gBattlerAttacker] = NULL;
+    }
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
@@ -4306,6 +4399,15 @@ bool8 TryRunFromBattle(u8 battler)
         gLastUsedItem = gBattleMons[battler].item;
         gProtectStructs[battler].fleeType = FLEE_ITEM;
         effect++;
+    }
+    else if (InBattlePyramid())
+    {
+        // Harder on the higher floors, also for the faster ones
+        u32 chance = gBattleMons[battler].speed * GetPyramidRunMultiplier() / gBattleMons[BATTLE_OPPOSITE(battler)].speed + gBattleStruct->runTries * 30;
+
+        if (chance > (Random() & 0xFF))
+            effect++;
+        ++gBattleStruct->runTries;
     }
     else if (gBattleMons[battler].ability == ABILITY_RUN_AWAY)
     {

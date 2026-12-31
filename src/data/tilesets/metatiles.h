@@ -231,3 +231,51 @@ const u32 gMetatileAttributes_FrontierLoungePrimary[] = INCBIN_U32("data/tileset
 
 const u16 gMetatiles_FrontierLounge[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_lounge/metatiles.bin");
 const u32 gMetatileAttributes_FrontierLounge[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_lounge/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFactoryPrimary[] = INCBIN_U16("data/tilesets/primary/battle_factory/metatiles.bin");
+const u32 gMetatileAttributes_BattleFactoryPrimary[] = INCBIN_U32("data/tilesets/primary/battle_factory/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleFactory[] = INCBIN_U16("data/tilesets/secondary/battle_factory/metatiles.bin");
+const u32 gMetatileAttributes_BattleFactory[] = INCBIN_U32("data/tilesets/secondary/battle_factory/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleArenaPrimary[] = INCBIN_U16("data/tilesets/primary/battle_arena/metatiles.bin");
+const u32 gMetatileAttributes_BattleArenaPrimary[] = INCBIN_U32("data/tilesets/primary/battle_arena/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleArena[] = INCBIN_U16("data/tilesets/secondary/battle_arena/metatiles.bin");
+const u32 gMetatileAttributes_BattleArena[] = INCBIN_U32("data/tilesets/secondary/battle_arena/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePalaceLobbyPrimary[] = INCBIN_U16("data/tilesets/primary/battle_palace_lobby/metatiles.bin");
+const u32 gMetatileAttributes_BattlePalaceLobbyPrimary[] = INCBIN_U32("data/tilesets/primary/battle_palace_lobby/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePalaceLobby[] = INCBIN_U16("data/tilesets/secondary/battle_palace_lobby/metatiles.bin");
+const u32 gMetatileAttributes_BattlePalaceLobby[] = INCBIN_U32("data/tilesets/secondary/battle_palace_lobby/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePalacePrimary[] = INCBIN_U16("data/tilesets/primary/battle_palace/metatiles.bin");
+const u32 gMetatileAttributes_BattlePalacePrimary[] = INCBIN_U32("data/tilesets/primary/battle_palace/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePalace[] = INCBIN_U16("data/tilesets/secondary/battle_palace/metatiles.bin");
+const u32 gMetatileAttributes_BattlePalace[] = INCBIN_U32("data/tilesets/secondary/battle_palace/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleDomePrimary[] = INCBIN_U16("data/tilesets/primary/battle_dome/metatiles.bin");
+const u32 gMetatileAttributes_BattleDomePrimary[] = INCBIN_U32("data/tilesets/primary/battle_dome/metatile_attributes.bin");
+
+const u16 gMetatiles_BattleDome[] = INCBIN_U16("data/tilesets/secondary/battle_dome/metatiles.bin");
+const u32 gMetatileAttributes_BattleDome[] = INCBIN_U32("data/tilesets/secondary/battle_dome/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePikePrimary[] = INCBIN_U16("data/tilesets/primary/battle_pike/metatiles.bin");
+const u32 gMetatileAttributes_BattlePikePrimary[] = INCBIN_U32("data/tilesets/primary/battle_pike/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePike[] = INCBIN_U16("data/tilesets/secondary/battle_pike/metatiles.bin");
+const u32 gMetatileAttributes_BattlePike[] = INCBIN_U32("data/tilesets/secondary/battle_pike/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePyramidPrimary[] = INCBIN_U16("data/tilesets/primary/battle_pyramid/metatiles.bin");
+const u32 gMetatileAttributes_BattlePyramidPrimary[] = INCBIN_U32("data/tilesets/primary/battle_pyramid/metatile_attributes.bin");
+
+const u16 gMetatiles_BattlePyramid[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/metatiles.bin");
+const u32 gMetatileAttributes_BattlePyramid[] = INCBIN_U32("data/tilesets/secondary/battle_pyramid/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierRankingHallPrimary[] = INCBIN_U16("data/tilesets/primary/battle_frontier_ranking_hall/metatiles.bin");
+const u32 gMetatileAttributes_FrontierRankingHallPrimary[] = INCBIN_U32("data/tilesets/primary/battle_frontier_ranking_hall/metatile_attributes.bin");
+
+const u16 gMetatiles_FrontierRankingHall[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_ranking_hall/metatiles.bin");
+const u32 gMetatileAttributes_FrontierRankingHall[] = INCBIN_U32("data/tilesets/secondary/battle_frontier_ranking_hall/metatile_attributes.bin");

@@ -11,6 +11,11 @@ extern const u32 gTilesetTiles_DepartmentStore[];
 extern const u16 gTilesetPalettes_DepartmentStore[][16];
 
 extern const struct Tileset gTileset_BattleFrontierOutsideWest;
+extern const struct Tileset gTileset_BattleFrontier;
+extern const struct Tileset gTileset_BattleArena;
+extern const struct Tileset gTileset_BattlePalaceLobby;
+extern const struct Tileset gTileset_BattlePalace;
+extern const struct Tileset gTileset_BattleDome;
 extern const struct Tileset gTileset_BattleFrontierOutsideEast;
 
 #endif // GUARD_TILESETS_H

@@ -1,4 +1,6 @@
 #include "global.h"
+#include "palette.h"
+#include "blend_palette.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -486,4 +488,65 @@ void InitTilesetAnim_BattleFrontierOutsideEast(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 256;
     sSecondaryTilesetAnimCallback = TilesetAnim_BattleFrontierOutsideEast;
+}
+
+// The Battle Dome's floor lights only change color, with the palette they're in
+static const u16 sTilesetAnims_BattlePyramid_Torch_Frame0[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/torch/0.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_Torch_Frame1[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/torch/1.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_Torch_Frame2[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/torch/2.4bpp");
+
+static const u16 *const sTilesetAnims_BattlePyramid_Torch[] = {
+    sTilesetAnims_BattlePyramid_Torch_Frame0,
+    sTilesetAnims_BattlePyramid_Torch_Frame1,
+    sTilesetAnims_BattlePyramid_Torch_Frame2
+};
+
+static const u16 sTilesetAnims_BattlePyramid_StatueShadow_Frame0[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/0.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_StatueShadow_Frame1[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/1.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_StatueShadow_Frame2[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/2.4bpp");
+
+static const u16 *const sTilesetAnims_BattlePyramid_StatueShadow[] = {
+    sTilesetAnims_BattlePyramid_StatueShadow_Frame0,
+    sTilesetAnims_BattlePyramid_StatueShadow_Frame1,
+    sTilesetAnims_BattlePyramid_StatueShadow_Frame2
+};
+
+static void TilesetAnim_BattlePyramid(u16 timer)
+{
+    if (timer % 8 == 0)
+    {
+        QUEUE_ANIM_TILES(sTilesetAnims_BattlePyramid_Torch, timer / 8, 663, 8);
+        QUEUE_ANIM_TILES(sTilesetAnims_BattlePyramid_StatueShadow, timer / 8, 647, 8);
+    }
+}
+
+void InitTilesetAnim_BattlePyramid(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 240;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattlePyramid;
+}
+
+static const u16 sTilesetAnims_BattleDome_FloorLights[][16] = {
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/0.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/1.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/2.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/3.gbapal")
+};
+
+static void TilesetAnim_BattleDome(u16 timer)
+{
+    if (timer % 4 == 0)
+    {
+        CpuCopy16(sTilesetAnims_BattleDome_FloorLights[timer / 4 % ARRAY_COUNT(sTilesetAnims_BattleDome_FloorLights)],
+                  &gPlttBufferUnfaded[BG_PLTT_ID(8)], PLTT_SIZE_4BPP);
+        BlendPalette(BG_PLTT_ID(8), 16, gPaletteFade.y, gPaletteFade.blendColor);
+    }
+}
+
+void InitTilesetAnim_BattleDome(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattleDome;
 }

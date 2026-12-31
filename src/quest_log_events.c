@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "gflib.h"
 #include "battle.h"
 #include "data.h"
@@ -550,6 +551,10 @@ void SetQuestLogEvent(u16 eventId, const u16 * data)
 
 static bool8 InQuestLogDisabledLocation(void)
 {
+    // The floors are different every time
+    if (InBattlePyramid())
+        return TRUE;
+
     // In Trainer Tower
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_1F)
         && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRAINER_TOWER_1F)

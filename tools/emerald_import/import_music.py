@@ -17,7 +17,7 @@ import sys
 # (song, Emerald's player and priority). Append only: the order sets the song ids.
 SONGS = """mus_b_frontier mus_b_tower_rs mus_b_tower mus_b_dome mus_b_dome_lobby mus_b_palace mus_b_arena
 mus_b_factory mus_b_pike mus_b_pyramid mus_b_pyramid_top mus_vs_frontier_brain mus_petalburg_woods
-mus_obtain_b_points mus_obtain_symbol""".split()
+mus_obtain_b_points mus_obtain_symbol mus_lilycove_museum""".split()
 OUT = "sound/frontier_voice_groups.inc"
 
 
@@ -80,9 +80,12 @@ def main(em):
     s = open(path).read().rstrip("\n") + "\n"
     for song in SONGS:
         shutil.copy(f"{em}/sound/songs/midi/{song}.mid", f"sound/songs/midi/{song}.mid")
-        if f"{song}.mid:" not in s:
-            args = re.sub(r"-G_(\w+)", lambda m: f"-G{number[m.group(1)]}", cfg[song]).strip()
-            s += f"{song + '.mid:':<31}{args}\n"
+        args = re.sub(r"-G_(\w+)", lambda m: f"-G{number[m.group(1)]}", cfg[song]).strip()
+        line = f"{song + '.mid:':<31}{args}\n"
+        if f"{song}.mid:" in s:  # A new song can change the numbers of the others' instruments
+            s = re.sub(rf"^{song}\.mid:.*\n", line, s, flags=re.M)
+        else:
+            s += line
     open(path, "w").write(s)
 
     players = {"MUSIC_PLAYER_BGM": "0, 0", "MUSIC_PLAYER_SE2": "2, 2"}

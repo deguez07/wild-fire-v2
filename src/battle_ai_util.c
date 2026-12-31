@@ -65,7 +65,7 @@ struct Pokemon *AI_GetBattlerParty(u8 battler)
 // predicts moves (level 7+), else the last move the target used.
 u16 GetIncomingMove(u8 battlerAtk, u8 battlerDef)
 {
-    if (AI_DATA->predictingMove && AI_DATA->predictedMove[battlerDef] != MOVE_NONE)
+    if (AI_DATA->predictingMove && AI_IsFoe(battlerDef) && AI_DATA->predictedMove[battlerDef] != MOVE_NONE)
         return AI_DATA->predictedMove[battlerDef];
     return AI_DATA->lastUsedMove[battlerDef];
 }
@@ -77,7 +77,7 @@ u16 GetIncomingMoveSpeedCheck(u8 battlerAtk, u8 battlerDef)
 {
     u16 move;
 
-    if (!AI_DATA->predictingMove)
+    if (!AI_DATA->predictingMove || !AI_IsFoe(battlerDef))
         return MOVE_NONE;
     move = AI_DATA->predictedMove[battlerDef];
     if (gBattleMoves[move].power != 0 && gBattleMoves[move].effect != EFFECT_FAKE_OUT)
@@ -88,12 +88,13 @@ u16 GetIncomingMoveSpeedCheck(u8 battlerAtk, u8 battlerDef)
 // The move the AI's partner will use this turn (double battles). The left
 // battler of a side chooses first, so the right one knows its partner's
 // choice; the left one expects the move its partner used last, like the
-// expansion AI. The AI never knows what the player's partner chose.
+// expansion AI. The AI never knows what the other side chose, but when it's
+// the player's partner, it does know the player's move, which was chosen first.
 u16 GetAllyChosenMove(u8 battler)
 {
     u8 partner = BATTLE_PARTNER(battler);
 
-    if (!IsDoubleBattle() || !IsBattlerAlive(partner) || GetBattlerSide(battler) == B_SIDE_PLAYER)
+    if (!IsDoubleBattle() || !IsBattlerAlive(partner) || AI_IsFoe(battler))
         return MOVE_NONE;
     if (partner > battler)
         return AI_DATA->lastUsedMove[partner];
@@ -202,7 +203,7 @@ bool32 HasTrappingMoveEffect(u8 battler)
 // Does the AI act on a predicted switch of this battler this turn?
 bool32 IsBattlerPredictedToSwitch(u8 battler)
 {
-    return AI_DATA->predictingSwitch && (AI_DATA->predictedSwitches & gBitTable[battler]);
+    return AI_DATA->predictingSwitch && AI_IsFoe(battler) && (AI_DATA->predictedSwitches & gBitTable[battler]);
 }
 
 // Party members that could still be sent in (alive and not on the field).
@@ -211,7 +212,7 @@ s32 CountUsablePartyMons(u8 battler)
 {
     struct Pokemon *party = AI_GetBattlerParty(battler);
     u8 onField1, onField2;
-    s32 i, count = 0;
+    s32 firstId, endId, i, count = 0;
 
     onField1 = gBattlerPartyIndexes[battler];
     if (IsDoubleBattle())
@@ -219,7 +220,8 @@ s32 CountUsablePartyMons(u8 battler)
     else
         onField2 = onField1;
 
-    for (i = 0; i < PARTY_SIZE; i++)
+    GetBattlerPartyRange(battler, &firstId, &endId);
+    for (i = firstId; i < endId; i++)
     {
         if (i == onField1 || i == onField2)
             continue;

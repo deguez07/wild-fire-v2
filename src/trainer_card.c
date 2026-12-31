@@ -7,6 +7,7 @@
 #include "menu.h"
 #include "event_data.h"
 #include "easy_chat.h"
+#include "frontier_pass.h"
 #include "money.h"
 #include "strings.h"
 #include "trainer_card.h"
@@ -471,6 +472,12 @@ static void CB2_TrainerCard(void)
     UpdatePaletteFade();
 }
 
+// The FRONTIER PASS zooms into the card until everything is white
+static u16 GetFadeColor(void)
+{
+    return sTrainerCardDataPtr->callback2 == CB2_ReshowFrontierPass ? RGB_WHITE : RGB_BLACK;
+}
+
 static void CloseTrainerCard(u8 taskId)
 {
     SetMainCallback2(sTrainerCardDataPtr->callback2);
@@ -533,7 +540,7 @@ static void TrainerCardStep(u8 taskId)
             LoadWirelessStatusIndicatorSpriteGfx();
             CreateWirelessStatusIndicatorSprite(230, 150);
         }
-        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, GetFadeColor());
         SetVBlankCallback(VBlankCB_TrainerCard);
         sTrainerCardDataPtr->mainState++;
         break;
@@ -572,7 +579,7 @@ static void TrainerCardStep(u8 taskId)
             }
             else
             {
-                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, GetFadeColor());
                 sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
             }
         }
@@ -593,7 +600,7 @@ static void TrainerCardStep(u8 taskId)
             }
             else if (gReceivedRemoteLinkPlayers)
             {
-                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, GetFadeColor());
                 sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
             }
             else
@@ -612,7 +619,7 @@ static void TrainerCardStep(u8 taskId)
            }
            else
            {
-               BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+               BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, GetFadeColor());
                sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
            }
         }
@@ -627,7 +634,7 @@ static void TrainerCardStep(u8 taskId)
     case STATE_CLOSE_CARD_LINK:
         if (!gReceivedRemoteLinkPlayers)
         {
-            BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, GetFadeColor());
             sTrainerCardDataPtr->mainState = STATE_CLOSE_CARD;
         }
         break;
@@ -927,6 +934,14 @@ void TrainerCard_GenerateCardForLinkPlayer(struct TrainerCard *trainerCard)
     trainerCard->monSpecies[5] = MailSpeciesToIconSpecies(VarGet(VAR_TRAINER_CARD_MON_ICON_6));
 }
 
+u8 CountPlayerTrainerCardStars(void)
+{
+    struct TrainerCard trainerCard;
+
+    TrainerCard_GenerateCardForLinkPlayer(&trainerCard);
+    return trainerCard.rse.stars;
+}
+
 static void SetDataFromTrainerCard(void)
 {
     u32 badgeFlag;
@@ -1012,7 +1027,7 @@ static void DmaClearOam(void)
 
 static void DmaClearPltt(void)
 {
-    DmaClear16(3, (void *)PLTT, PLTT_SIZE);
+    DmaFill16(3, GetFadeColor(), (void *)PLTT, PLTT_SIZE);
 }
 
 static void ResetBgRegs(void)

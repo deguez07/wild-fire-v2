@@ -60,6 +60,7 @@ static const u32 sHoennObjectEventPic_Azumarill[] = INCBIN_U32("graphics/object_
 static const u32 sHoennObjectEventPic_Kirlia[] = INCBIN_U32("graphics/object_events/pics/frontier/kirlia.4bpp");
 static const u32 sHoennObjectEventPic_Dusclops[] = INCBIN_U32("graphics/object_events/pics/frontier/dusclops.4bpp");
 static const u32 sHoennObjectEventPic_Wingull[] = INCBIN_U32("graphics/object_events/pics/frontier/wingull.4bpp");
+static const u32 sHoennObjectEventPic_ReporterM[] = INCBIN_U32("graphics/object_events/pics/frontier/reporter_m.4bpp");
 static const u32 sHoennObjectEventPic_Beauty[] = INCBIN_U32("graphics/object_events/pics/frontier/beauty.4bpp");
 static const u32 sHoennObjectEventPic_BlackBelt[] = INCBIN_U32("graphics/object_events/pics/frontier/black_belt.4bpp");
 static const u32 sHoennObjectEventPic_BugCatcher[] = INCBIN_U32("graphics/object_events/pics/frontier/bug_catcher.4bpp");
@@ -683,6 +684,18 @@ static const struct SpriteFrameImage sPicTable_HoennWingull[] = {
     overworld_frame(sHoennObjectEventPic_Wingull, 2, 2, 3),
     overworld_frame(sHoennObjectEventPic_Wingull, 2, 2, 5),
     overworld_frame(sHoennObjectEventPic_Wingull, 2, 2, 5),
+};
+
+static const struct SpriteFrameImage sPicTable_HoennReporterM[] = {
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 0),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 1),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 2),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 3),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 4),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 5),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 6),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 7),
+    overworld_frame(sHoennObjectEventPic_ReporterM, 2, 4, 8),
 };
 
 static const struct SpriteFrameImage sPicTable_HoennBeauty[] = {
@@ -1913,6 +1926,25 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennWingull = {
     .subspriteTables = gObjectEventSpriteOamTables_16x16,
     .anims = sAnimTable_Standard,
     .images = sPicTable_HoennWingull,
+    .affineAnims = gDummySpriteAffineAnimTable,
+};
+
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennReporterM = {
+    .tileTag = TAG_NONE,
+    .paletteTag = OBJ_EVENT_PAL_TAG_HOENN_NPC_4,
+    .reflectionPaletteTag = OBJ_EVENT_PAL_TAG_NONE,
+    .size = 256,
+    .width = 16,
+    .height = 32,
+    .paletteSlot = PALSLOT_NPC_4,
+    .shadowSize = SHADOW_SIZE_M,
+    .inanimate = FALSE,
+    .disableReflectionPaletteLoad = FALSE,
+    .tracks = TRACKS_FOOT,
+    .oam = &gObjectEventBaseOam_16x32,
+    .subspriteTables = gObjectEventSpriteOamTables_16x32,
+    .anims = sAnimTable_Standard,
+    .images = sPicTable_HoennReporterM,
     .affineAnims = gDummySpriteAffineAnimTable,
 };
 

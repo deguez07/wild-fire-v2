@@ -19,8 +19,13 @@
 #include "party_menu.h"
 #include "trainer_pokemon_sprites.h"
 #include "field_specials.h"
+#include "m4a.h"
+#include "battle_arena.h"
+#include "battle_palace.h"
 #include "battle.h"
 #include "battle_message.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "battle_anim.h"
 #include "battle_ai_engine.h"
 #include "battle_ai_script_commands.h"
@@ -310,6 +315,7 @@ static void Cmd_subattackerhpbydmg(void);
 static void Cmd_removeattackerstatus1(void);
 static void Cmd_finishaction(void);
 static void Cmd_finishturn(void);
+static void Cmd_trainerslideout(void);
 
 void (* const gBattleScriptingCommandsTable[])(void) =
 {
@@ -561,6 +567,7 @@ void (* const gBattleScriptingCommandsTable[])(void) =
     Cmd_removeattackerstatus1,                   //0xF5
     Cmd_finishaction,                            //0xF6
     Cmd_finishturn,                              //0xF7
+    Cmd_trainerslideout,                         //0xF8
 };
 
 struct StatFractions
@@ -3884,6 +3891,9 @@ static void Cmd_return(void)
 
 static void Cmd_end(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_AddSkillPoints(gBattlerAttacker);
+
     gMoveResultFlags = 0;
     gActiveBattler = 0;
     gCurrentActionFuncId = B_ACTION_TRY_FINISH;
@@ -4589,6 +4599,12 @@ static void Cmd_switchindataupdate(void)
 
     SwitchInClearSetData();
 
+    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+    {
+        gBattleStruct->palacePinchBattlers &= ~gBitTable[gActiveBattler];
+        BattlePalace_StartsActingInPinch(gActiveBattler); // Without a message
+    }
+
     gBattleScripting.battler = gActiveBattler;
 
     PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, gActiveBattler, gBattlerPartyIndexes[gActiveBattler]);
@@ -4607,6 +4623,7 @@ static void Cmd_switchinanim(void)
         && !(gBattleTypeFlags & (BATTLE_TYPE_LINK
                                  | BATTLE_TYPE_LEGENDARY
                                  | BATTLE_TYPE_EREADER_TRAINER
+                                 | BATTLE_TYPE_BATTLE_TOWER
                                  | BATTLE_TYPE_GHOST)))
         HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
 
@@ -4616,6 +4633,9 @@ static void Cmd_switchinanim(void)
     MarkBattlerForControllerExec(gActiveBattler);
 
     gBattlescriptCurrInstr += 3;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_InitPoints();
 }
 
 static void Cmd_jumpifcantswitch(void)
@@ -4631,17 +4651,15 @@ static void Cmd_jumpifcantswitch(void)
     {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 2);
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    else if (IsBattlerPartyShared(gActiveBattler))
     {
         if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT)
             party = gEnemyParty;
         else
             party = gPlayerParty;
 
-        i = 0;
-        if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gActiveBattler)) == TRUE)
-            i = 3;
-        for (lastMonId = i + 3; i < lastMonId; i++)
+        i = GetBattlerMultiPartyStart(gActiveBattler);
+        for (lastMonId = i + MULTI_PARTY_SIZE; i < lastMonId; i++)
         {
             if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
              && !GetMonData(&party[i], MON_DATA_IS_EGG)
@@ -5013,14 +5031,14 @@ static void Cmd_switchhandleorder(void)
         }
         break;
     case 1:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             UpdatePartyOwnerOnSwitch_NonMulti(gActiveBattler);
         break;
     case 2:
         gBattleCommunication[0] = gBattleBufferB[gActiveBattler][1];
         *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = gBattleBufferB[gActiveBattler][1];
 
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        if (IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
         {
             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) &= 0xF;
             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) |= (gBattleBufferB[gActiveBattler][2] & 0xF0);
@@ -5129,10 +5147,7 @@ static void Cmd_switchineffects(void)
 
 static void Cmd_trainerslidein(void)
 {
-    if (!gBattlescriptCurrInstr[1])
-        gActiveBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-    else
-        gActiveBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    gActiveBattler = GetBattlerAtPosition(gBattlescriptCurrInstr[1]);
     BtlController_EmitTrainerSlide(BUFFER_A);
     MarkBattlerForControllerExec(gActiveBattler);
 
@@ -6296,6 +6311,56 @@ static void Cmd_various(void)
         if (!IsFanfareTaskInactive())
             return;
         break;
+    case VARIOUS_WAIT_CRY:
+        if (!IsCryFinished())
+            return;
+        break;
+    case VARIOUS_VOLUME_DOWN:
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 85);
+        break;
+    case VARIOUS_VOLUME_UP:
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
+        break;
+    case VARIOUS_SET_REPEATED_STATUS:
+        BattleArena_SetRepeatedStatus(gActiveBattler);
+        break;
+    case VARIOUS_ARENA_JUDGMENT_WINDOW:
+        i = BattleArena_ShowJudgmentWindow(&gBattleCommunication[0]);
+        if (i == ARENA_RESULT_RUNNING)
+            return;
+        gBattleCommunication[1] = i;
+        break;
+    case VARIOUS_ARENA_MON_LOST:
+        BattleArena_LoseMon(gActiveBattler);
+        break;
+    case VARIOUS_ARENA_DRAW_REFEREE_BOX:
+        BtlCtrl_DrawVoiceoverMessageFrame();
+        break;
+    case VARIOUS_ARENA_ERASE_REFEREE_BOX:
+        BtlCtrl_RemoveVoiceoverMessageFrame();
+        break;
+    case VARIOUS_ARENA_REFEREE_TEXT:
+        BattleArena_PrintRefereeText(gBattlescriptCurrInstr[1]);
+        break;
+    case VARIOUS_ARENA_WAIT_REFEREE_TEXT:
+        if (IsTextPrinterActive(B_WIN_OAK_OLD_MAN))
+            return;
+        break;
+    case VARIOUS_PALACE_PINCH_MESSAGE:
+        for (; gBattleCommunication[0] < gBattlersCount; gBattleCommunication[0]++)
+        {
+            if (BattlePalace_StartsActingInPinch(gBattleCommunication[0]))
+            {
+                gBattleScripting.battler = gBattleCommunication[0];
+                PrepareStringBattle(BattlePalace_GetPinchStringId(gBattleScripting.battler), gBattleScripting.battler);
+                break;
+            }
+        }
+        break;
+    case VARIOUS_PALACE_TRY_ESCAPE_STATUS:
+        if (BattlePalace_TryEscapeStatus(gActiveBattler))
+            return;
+        break;
     }
 
     gBattlescriptCurrInstr += 3;
@@ -7001,12 +7066,10 @@ static void Cmd_forcerandomswitch(void)
         else
             party = gEnemyParty;
 
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        if (IsBattlerPartyShared(gBattlerTarget))
         {
             valid = 0;
-            val = 0;
-            if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
-                val = PARTY_SIZE / 2;
+            val = GetBattlerMultiPartyStart(gBattlerTarget);
             for (i = val; i < val + (PARTY_SIZE / 2); i++)
             {
                 if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
@@ -7027,23 +7090,18 @@ static void Cmd_forcerandomswitch(void)
             }
         }
 
-        // Fails if there's only 1 mon left in single battle or there's less than 3 left in non-multi double battle.
-        if ((valid < 2 && (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI)) != BATTLE_TYPE_DOUBLE)
-         || (valid < 3 && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI)))
+        // Fails if the trainer has only 1 mon left, or less than 3 in a double battle where both on the field are theirs.
+        if (valid < (gBattleTypeFlags & BATTLE_TYPE_DOUBLE && !IsBattlerPartyShared(gBattlerTarget) ? 3 : 2))
         {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         }
         else if (TryDoForceSwitchOut())
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+            if (IsBattlerPartyShared(gBattlerTarget))
             {
                 do
                 {
-                    val = Random() % (PARTY_SIZE / 2);
-                    if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
-                        i = val + (PARTY_SIZE / 2);
-                    else
-                        i = val;
+                    i = GetBattlerMultiPartyStart(gBattlerTarget) + Random() % (PARTY_SIZE / 2);
                 }
                 while (i == gBattlerPartyIndexes[gBattlerTarget]
                       || i == gBattlerPartyIndexes[gBattlerTarget ^ 2]
@@ -7072,7 +7130,7 @@ static void Cmd_forcerandomswitch(void)
                 }
             }
             *(gBattleStruct->monToSwitchIntoId + gBattlerTarget) = i;
-            if (!IsMultiBattle())
+            if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
                 UpdatePartyOwnerOnSwitch_NonMulti(gBattlerTarget);
             SwitchPartyOrderLinkMulti(gBattlerTarget, i, 0);
             SwitchPartyOrderLinkMulti(gBattlerTarget ^ BIT_FLANK, i, 1);
@@ -8443,6 +8501,7 @@ static void Cmd_jumpifnopursuitswitchdmg(void)
         && !(gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
         && gBattleMons[gBattlerAttacker].hp
         && !gDisableStructs[gBattlerTarget].truantCounter
+        && gBattleStruct->palaceFailScripts[gBattlerTarget] == NULL
         && gChosenMoveByBattler[gBattlerTarget] == MOVE_PURSUIT)
     {
         s32 i;
@@ -9352,6 +9411,13 @@ static void Cmd_pickup(void)
     u16 species, heldItem;
     u32 ability;
 
+    // The other facilities give back the held items from before the battle anyway
+    if (InBattlePike())
+    {
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
         species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
@@ -9364,6 +9430,12 @@ static void Cmd_pickup(void)
         {
             s32 random = Random() % 100;
 
+            if (InBattlePyramid())
+            {
+                heldItem = GetPyramidPickupItem();
+                SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &heldItem);
+                continue;
+            }
             for (j = 0; j < 15; ++j)
                 if (sPickupItems[j].chance > random)
                     break;
@@ -9974,4 +10046,13 @@ static void Cmd_finishturn(void)
 {
     gCurrentActionFuncId = B_ACTION_FINISHED;
     gCurrentTurnActionNumber = gBattlersCount;
+}
+
+static void Cmd_trainerslideout(void)
+{
+    gActiveBattler = GetBattlerAtPosition(gBattlescriptCurrInstr[1]);
+    BtlController_EmitTrainerSlideBack(BUFFER_A);
+    MarkBattlerForControllerExec(gActiveBattler);
+
+    gBattlescriptCurrInstr += 2;
 }

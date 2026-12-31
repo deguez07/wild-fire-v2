@@ -1,0 +1,141 @@
+BattleFrontier_Lounge3_MapScripts::
+	.byte 0
+
+@ He bets the player's Battle Points on their next challenge at the event he wants, and gives back
+@ twice as many if they complete it. Only for players with three Silver Symbols
+BattleFrontier_Lounge3_EventScript_Gambler::
+	lock
+	faceplayer
+	goto_if_set FLAG_MET_FRONTIER_GAMBLER, BattleFrontier_Lounge3_EventScript_AlreadyMetGambler
+	call BattleFrontier_Lounge3_EventScript_CountSilverSymbols
+	goto_if_le VAR_0x8004, 2, BattleFrontier_Lounge3_EventScript_NotEnoughSilverSymbols
+	setflag FLAG_MET_FRONTIER_GAMBLER
+	msgbox BattleFrontier_Lounge3_Text_YouLookToughExplainGambling
+BattleFrontier_Lounge3_EventScript_AskToEnterChallenge::
+	special BufferFrontierGamblerEvent
+	msgbox BattleFrontier_Lounge3_Text_LookingForTrainer
+	msgbox BattleFrontier_Lounge3_Text_HowAboutEnteringEventForMe, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BattleFrontier_Lounge3_EventScript_DeclineChallenge
+	msgbox BattleFrontier_Lounge3_Text_SpotMeSomeBattlePoints, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, BattleFrontier_Lounge3_EventScript_DeclineChallenge
+	message BattleFrontier_Lounge3_Text_HowMuchCanYouSpot
+	waitmessage
+	special ShowBattlePointsWindow
+BattleFrontier_Lounge3_EventScript_ChooseBetAmount::
+	multichoice 21, 4, MULTICHOICE_FRONTIER_BET, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_Lounge3_EventScript_Bet5
+	case 1, BattleFrontier_Lounge3_EventScript_Bet10
+	case 2, BattleFrontier_Lounge3_EventScript_Bet15
+	special CloseBattlePointsWindow
+BattleFrontier_Lounge3_EventScript_DeclineChallenge::
+	msgbox BattleFrontier_Lounge3_Text_NotInterested
+	release
+	end
+
+BattleFrontier_Lounge3_EventScript_Bet5::
+	setvar VAR_0x8004, 5
+	goto BattleFrontier_Lounge3_EventScript_TryPlaceBet
+	end
+
+BattleFrontier_Lounge3_EventScript_Bet10::
+	setvar VAR_0x8004, 10
+	goto BattleFrontier_Lounge3_EventScript_TryPlaceBet
+	end
+
+BattleFrontier_Lounge3_EventScript_Bet15::
+	setvar VAR_0x8004, 15
+BattleFrontier_Lounge3_EventScript_TryPlaceBet::
+	specialvar VAR_TEMP_1, GetFrontierBattlePoints
+	goto_if_ge VAR_TEMP_1, VAR_0x8004, BattleFrontier_Lounge3_EventScript_PlaceBet
+	msgbox BattleFrontier_Lounge3_Text_YouDontHaveEnoughPoints
+	message BattleFrontier_Lounge3_Text_HowMuchCanYouSpot
+	waitmessage
+	goto BattleFrontier_Lounge3_EventScript_ChooseBetAmount
+	end
+
+BattleFrontier_Lounge3_EventScript_PlaceBet::
+	special PlaceFrontierBet
+	special UpdateBattlePointsWindow
+	playse SE_SHOP
+	msgbox BattleFrontier_Lounge3_Text_ThanksOffYouGo
+	special CloseBattlePointsWindow
+BattleFrontier_Lounge3_EventScript_GetToChallenge::
+	special BufferFrontierGamblerEvent
+	msgbox BattleFrontier_Lounge3_Text_GetToChallenge
+	release
+	end
+
+BattleFrontier_Lounge3_EventScript_CountSilverSymbols::
+	setvar VAR_0x8004, 0
+	call_if_set FLAG_SYS_TOWER_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	call_if_set FLAG_SYS_DOME_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	call_if_set FLAG_SYS_PALACE_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	call_if_set FLAG_SYS_ARENA_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	call_if_set FLAG_SYS_FACTORY_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	call_if_set FLAG_SYS_PIKE_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	call_if_set FLAG_SYS_PYRAMID_SILVER, BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount
+	return
+
+BattleFrontier_Lounge3_EventScript_AddSilverSymbolCount::
+	addvar VAR_0x8004, 1
+	return
+
+BattleFrontier_Lounge3_EventScript_NotEnoughSilverSymbols::
+	msgbox BattleFrontier_Lounge3_Text_CantYouSeeWereBusyHere
+	goto BattleFrontier_Lounge3_EventScript_FaceOriginalDirection
+	end
+
+BattleFrontier_Lounge3_EventScript_AlreadyMetGambler::
+	msgbox BattleFrontier_Lounge3_Text_Oh
+	specialvar VAR_RESULT, GetFrontierBetStatus
+	switch VAR_RESULT
+	case FRONTIER_BET_PLACED, BattleFrontier_Lounge3_EventScript_GetToChallenge
+	case FRONTIER_BET_WON, BattleFrontier_Lounge3_EventScript_WonBet
+	case FRONTIER_BET_LOST, BattleFrontier_Lounge3_EventScript_LostBet
+	goto BattleFrontier_Lounge3_EventScript_AskToEnterChallenge
+	end
+
+BattleFrontier_Lounge3_EventScript_WonBet::
+	msgbox BattleFrontier_Lounge3_Text_HelloChampHeresYourPoints
+	special SettleFrontierBet
+	special GiveFrontierBattlePoints
+	call BattleFrontier_EventScript_ObtainedBattlePoints
+	msgbox BattleFrontier_Lounge3_Text_ThinkOfMeForAnotherChallenge
+	release
+	end
+
+BattleFrontier_Lounge3_EventScript_LostBet::
+	special SettleFrontierBet
+	msgbox BattleFrontier_Lounge3_Text_NiceTryCantReturnPoints
+	release
+	end
+
+BattleFrontier_Lounge3_EventScript_Man::
+	msgbox BattleFrontier_Lounge3_Text_ShouldBeTakingChallenges, MSGBOX_NPC
+	end
+
+BattleFrontier_Lounge3_EventScript_Woman::
+	lock
+	faceplayer
+	msgbox BattleFrontier_Lounge3_Text_BackedWrongTrainer
+	goto BattleFrontier_Lounge3_EventScript_FaceOriginalDirection
+	end
+
+BattleFrontier_Lounge3_EventScript_PokefanF::
+	lock
+	faceplayer
+	msgbox BattleFrontier_Lounge3_Text_KnowWinnerWhenISeeOne
+	goto BattleFrontier_Lounge3_EventScript_FaceOriginalDirection
+	end
+
+BattleFrontier_Lounge3_EventScript_FatMan::
+	lock
+	faceplayer
+	msgbox BattleFrontier_Lounge3_Text_TrainerGoodButRattled
+BattleFrontier_Lounge3_EventScript_FaceOriginalDirection::
+	closemessage
+	applymovement VAR_LAST_TALKED, Common_Movement_FaceOriginalDirection
+	waitmovement 0
+	release
+	end

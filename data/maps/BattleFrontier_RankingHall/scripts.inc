@@ -1,0 +1,104 @@
+BattleFrontier_RankingHall_MapScripts::
+	.byte 0
+
+BattleFrontier_RankingHall_EventScript_TowerSinglesRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_TOWER
+	setvar VAR_0x8006, FRONTIER_MODE_SINGLES
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_TowerDoublesRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_TOWER
+	setvar VAR_0x8006, FRONTIER_MODE_DOUBLES
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_TowerMultisRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_TOWER
+	setvar VAR_0x8006, FRONTIER_MODE_MULTIS
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_ArenaRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_ARENA
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_PalaceRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_PALACE
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_FactoryRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_FACTORY
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_DomeRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_DOME
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_PikeRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_PIKE
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_PyramidRecords::
+	lockall
+	setvar VAR_0x8005, FRONTIER_FACILITY_PYRAMID
+	goto BattleFrontier_RankingHall_EventScript_ShowBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_ShowBoard::
+	special ShowRankingHallBoard
+BattleFrontier_RankingHall_EventScript_CloseBoard::
+	waitbuttonpress
+	special CloseRankingHallBoard
+	releaseall
+	end
+
+@ In Emerald, it had the records of the Battle Tower's link battles
+BattleFrontier_RankingHall_EventScript_BestStreaks::
+	lockall
+	special ShowRankingHallOverview
+	goto BattleFrontier_RankingHall_EventScript_CloseBoard
+	end
+
+BattleFrontier_RankingHall_EventScript_Attendant::
+	msgbox BattleFrontier_RankingHall_Text_ExplainRankingHall, MSGBOX_NPC
+	end
+
+BattleFrontier_RankingHall_EventScript_DomePikeFactoryRecordsSign::
+	msgbox BattleFrontier_RankingHall_Text_DomePikeFactoryRecords, MSGBOX_SIGN
+	end
+
+BattleFrontier_RankingHall_EventScript_PalaceArenaPyramidRecordsSign::
+	msgbox BattleFrontier_RankingHall_Text_PalaceArenaPyramidRecords, MSGBOX_SIGN
+	end
+
+BattleFrontier_RankingHall_EventScript_NinjaBoy::
+	lock
+	faceplayer
+	msgbox BattleFrontier_RankingHall_Text_IsYourNameOnThisList, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, BattleFrontier_RankingHall_EventScript_NinjaBoyNameOnList
+	msgbox BattleFrontier_RankingHall_Text_WorkHarderIfYouSawFriendsName
+	release
+	end
+
+BattleFrontier_RankingHall_EventScript_NinjaBoyNameOnList::
+	msgbox BattleFrontier_RankingHall_Text_WowThatsSuper
+	release
+	end
+
+BattleFrontier_RankingHall_EventScript_Boy::
+	msgbox BattleFrontier_RankingHall_Text_MyNamesNotUpThere, MSGBOX_NPC
+	end

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "gflib.h"
 #include "overworld.h"
 #include "script.h"
@@ -108,7 +109,10 @@ static void InitMapLayoutData(struct MapHeader * mapHeader)
     VMap.Xsize = mapLayout->width + MAP_OFFSET_W;
     VMap.Ysize = mapLayout->height + MAP_OFFSET_H;
     AGB_ASSERT_EX(VMap.Xsize * VMap.Ysize <= VIRTUAL_MAP_SIZE, ABSPATH("fieldmap.c"), 158);
-    InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
+    if (InBattlePyramidFloor())
+        GeneratePyramidFloor(); // Bigger than its layout
+    else
+        InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
     InitBackupMapLayoutConnections(mapHeader);
 }
 
@@ -897,6 +901,8 @@ void CopyPrimaryTilesetToVramUsingHeap(const struct MapLayout *mapLayout)
 void LoadPrimaryTilesetPalette(const struct MapLayout *mapLayout)
 {
     LoadTilesetPalette(mapLayout->primaryTileset, BG_PLTT_ID(0), NUM_PALS_IN_PRIMARY * PLTT_SIZE_4BPP);
+    if (InBattlePyramidFloor())
+        LoadPyramidFloorPalette();
 }
 
 void LoadSecondaryTilesetPalette(const struct MapLayout *mapLayout)

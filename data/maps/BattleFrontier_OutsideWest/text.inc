@@ -195,9 +195,3 @@ BattleFrontier_OutsideWest_Text_LongDreamedAboutBattleFrontier::
     .string "The BATTLE FRONTIER…\n"
     .string "I've long dreamed about a place\l"
     .string "like it.$"
-
-BattleFrontier_Text_StillBeingPrepared::
-    .string "I'm terribly sorry.\p"
-    .string "This building is still being prepared\n"
-    .string "for its grand opening.\p"
-    .string "Please come back another time!$"

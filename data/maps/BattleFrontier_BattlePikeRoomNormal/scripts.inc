@@ -1,0 +1,586 @@
+@ The rooms 2, 4, 6... of a challenge, except the one with the wild Pokémon. What's inside is one of PIKE_ROOM_*
+BattleFrontier_BattlePikeRoomNormal_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattlePikeRoomNormal_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeRoomNormal_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeRoomNormal_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeRoomNormal_OnTransition::
+	pike_setroomobjects
+	pike_getroomtype
+	switch VAR_RESULT
+	case PIKE_ROOM_NPC, BattleFrontier_BattlePikeRoomNormal_EventScript_PlaceNpc
+	case PIKE_ROOM_DOUBLE_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_PlaceTwoTrainers
+	case PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeRoomNormal_EventScript_PlacePikeQueen
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PlaceNpc::
+	setobjectxyperm LOCALID_PIKE_ROOM_NPC_1, 5, 5
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PlaceTwoTrainers::
+	setobjectxyperm LOCALID_PIKE_ROOM_NPC_1, 2, 5
+	setobjectxyperm LOCALID_PIKE_ROOM_NPC_2, 6, 5
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PlacePikeQueen::
+	setobjectxyperm LOCALID_PIKE_ROOM_NPC_1, 4, 3
+	setobjectxyperm LOCALID_PIKE_ROOM_NPC_2, 4, 4
+	end
+
+BattleFrontier_BattlePikeRoomNormal_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_InitRoom
+	.2byte 0
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_InitRoom::
+	setvar VAR_TEMP_4, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	pike_getroomtype
+	switch VAR_RESULT
+	case PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeRoomNormal_EventScript_HidePikeQueen
+	case PIKE_ROOM_STATUS, BattleFrontier_BattlePikeRoomNormal_EventScript_EndInitRoom
+	case PIKE_ROOM_HARD_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_EndInitRoom
+	case PIKE_ROOM_DOUBLE_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_EndInitRoom
+	hideobjectat LOCALID_PIKE_ROOM_NPC_2, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL
+	setobjectxy LOCALID_PIKE_ROOM_NPC_2, 0, 0
+BattleFrontier_BattlePikeRoomNormal_EventScript_EndInitRoom::
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_HidePikeQueen::
+	hideobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL
+	end
+
+BattleFrontier_BattlePikeRoomNormal_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_EnterRoom
+	.2byte 0
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_EnterRoom::
+	setvar VAR_TEMP_0, 1
+	pike_getroomtype
+	switch VAR_RESULT
+	case PIKE_ROOM_SINGLE_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_SingleBattle
+	case PIKE_ROOM_HEAL_FULL, BattleFrontier_BattlePikeRoomNormal_EventScript_FullHeal
+	case PIKE_ROOM_STATUS, BattleFrontier_BattlePikeRoomNormal_EventScript_StatusMonAttack
+	case PIKE_ROOM_HARD_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_HardBattle
+	case PIKE_ROOM_DOUBLE_BATTLE, BattleFrontier_BattlePikeRoomNormal_EventScript_DoubleBattle
+	case PIKE_ROOM_BRAIN, BattleFrontier_BattlePikeRoomNormal_EventScript_PikeQueen
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_SingleBattle::
+	lockall
+	delay 16
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_BattleTrainer
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattlePike_EventScript_WarpToLobbyLost
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectLeave
+	releaseall
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_HardBattle::
+	lockall
+	delay 16
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_BattleSomewhatToughTrainer
+	closemessage
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_BattleTrainer
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattlePike_EventScript_WarpToLobbyLost
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectLeave
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_HealerApproachPlayer
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_RestoreToFullHealth
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge
+	closemessage
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_Leave
+	waitmovement 0
+	releaseall
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_BattleTrainer::
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectApproachPlayer
+	frontier_getopponentintro
+	msgbox gStringVar4
+	closemessage
+	setvar VAR_0x8004, SPECIAL_BATTLE_TOWER
+BattleFrontier_BattlePikeRoomNormal_EventScript_DoBattle::
+	special StartSpecialBattle
+	waitstate
+	frontier_resetsketch
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectApproachPlayer::
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_WalkDown2
+	waitmovement 0
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectLeave::
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_Leave
+	waitmovement 0
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_FullHeal::
+	lockall
+	delay 16
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectApproachPlayer
+	textcolor NPC_TEXT_COLOR_FEMALE
+	message BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreToFullHealth
+	waitmessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_EnjoyRestOfChallenge
+	closemessage
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObjectLeave
+	releaseall
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_DoubleBattle::
+	lockall
+	delay 16
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_Trainer1ApproachPlayer
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_Trainer2ApproachPlayer
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoomNormal_Movement_FaceLeft
+	waitmovement 0
+	frontier_getopponentintro 0
+	msgbox gStringVar4
+	closemessage
+	delay 16
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoomNormal_Movement_FaceRight
+	waitmovement 0
+	frontier_getopponentintro 1
+	msgbox gStringVar4
+	closemessage
+	setvar VAR_0x8004, SPECIAL_BATTLE_TWO_TRAINERS
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_DoBattle
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattlePike_EventScript_WarpToLobbyLost
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_Trainer1Leave
+	waitmovement 0
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_Trainer2Leave
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoomNormal_Movement_FaceUp
+	waitmovement 0
+	releaseall
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_StatusMonAttack::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	message BattleFrontier_BattlePikeRoomNormal_Text_WatchOut
+	waitmessage
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_MonApproachPlayer
+	waitmovement 0
+	pike_getstatusmon
+	copyvar VAR_TEMP_F, VAR_RESULT
+	call_if_eq VAR_TEMP_F, PIKE_STATUSMON_KIRLIA, BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaAttack
+	call_if_eq VAR_TEMP_F, PIKE_STATUSMON_DUSCLOPS, BattleFrontier_BattlePikeRoomNormal_EventScript_DusclopsAttack
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_AttacksWhenStartled
+	closemessage
+	releaseall
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaAttack::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_KirliaStop
+	closemessage
+	playmoncry SPECIES_KIRLIA, CRY_MODE_NORMAL
+	waitmoncry
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	pike_getstatus
+	call_if_eq VAR_RESULT, PIKE_STATUS_TOXIC, BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedToxic
+	call_if_eq VAR_RESULT, PIKE_STATUS_BURN, BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedWillOWisp
+	call_if_eq VAR_RESULT, PIKE_STATUS_PARALYSIS, BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedThunderWave
+	call_if_eq VAR_RESULT, PIKE_STATUS_SLEEP, BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedHypnosis
+	waitmessage
+	pike_flashscreen
+	waitstate
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_OwnerApproachMon
+	waitmovement 0
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_KIRLIA, CRY_MODE_NORMAL
+	waitmoncry
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ThatsEnough
+	playmoncry SPECIES_KIRLIA, CRY_MODE_NORMAL
+	waitmoncry
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_OwnerApproachPlayer
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ApologizeForKirlia
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedToxic::
+	message BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedToxic
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedWillOWisp::
+	message BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedWillOWisp
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedThunderWave::
+	message BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedThunderWave
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_KirliaUsedHypnosis::
+	message BattleFrontier_BattlePikeRoomNormal_Text_KirliaUsedHypnosis
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_DusclopsAttack::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_DusclopsStop
+	closemessage
+	playmoncry SPECIES_DUSCLOPS, CRY_MODE_NORMAL
+	waitmoncry
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	pike_getstatus
+	call_if_eq VAR_RESULT, PIKE_STATUS_FREEZE, BattleFrontier_BattlePikeRoomNormal_EventScript_DusclopsUsedIceBeam
+	call_if_eq VAR_RESULT, PIKE_STATUS_BURN, BattleFrontier_BattlePikeRoomNormal_EventScript_DusclopsUsedWillOWisp
+	waitmessage
+	pike_flashscreen
+	waitstate
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_OwnerApproachMon
+	waitmovement 0
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_FaceUp
+	waitmovement 0
+	playmoncry SPECIES_DUSCLOPS, CRY_MODE_NORMAL
+	waitmoncry
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ThatsEnough
+	playmoncry SPECIES_DUSCLOPS, CRY_MODE_NORMAL
+	waitmoncry
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_OwnerApproachPlayer
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ApologizeForDusclops
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_DusclopsUsedIceBeam::
+	message BattleFrontier_BattlePikeRoomNormal_Text_DusclopsUsedIceBeam
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_DusclopsUsedWillOWisp::
+	message BattleFrontier_BattlePikeRoomNormal_Text_DusclopsUsedWillOWisp
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_OwnerApproachPlayer::
+	closemessage
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_MonMoveAside
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_OwnerApproachPlayer
+	waitmovement 0
+	return
+
+@ Whichever door the player took, the Pike Queen is here. The camera shows her come out of the curtain
+BattleFrontier_BattlePikeRoomNormal_EventScript_PikeQueen::
+	lockall
+	delay 22
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_WalkDown2
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	pike_prequeenheal
+	call_if_eq VAR_RESULT, 0, BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenNoHeal
+	call_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealOneMon
+	call_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealTwoMons
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ShallFetchOurMaster
+	closemessage
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, BattleFrontier_BattlePikeRoomNormal_Movement_WalkUp2
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_AttendantFetchPikeQueen
+	waitmovement 0
+	playse SE_PIKE_CURTAIN_CLOSE
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainLittleClosed
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainMostlyClosed
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainClosed
+	waitse
+	delay 60
+	playse SE_PIKE_CURTAIN_OPEN
+	delay 65
+	showobjectat LOCALID_PIKE_ROOM_NPC_1, MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainMostlyClosed
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainLittleClosed
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainOpen
+	waitse
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_WalkDown
+	waitmovement 0
+	frontier_getbrainstatus
+	copyvar VAR_TEMP_F, VAR_RESULT
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePikeRoomNormal_EventScript_HopeYouDidntUseUpLuck
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePikeRoomNormal_EventScript_NowComeOn
+	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeRoomNormal_EventScript_SkipLucySpeech
+	call_if_eq VAR_TEMP_F, FRONTIER_BRAIN_SILVER, BattleFrontier_BattlePikeRoomNormal_EventScript_LucyFirstSpeech
+	call_if_eq VAR_TEMP_F, FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_LucySecondSpeech
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+BattleFrontier_BattlePikeRoomNormal_EventScript_SkipLucySpeech::
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_NowComeOn
+BattleFrontier_BattlePikeRoomNormal_EventScript_HopeYouDidntUseUpLuck::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_HopeYouDidntUseUpLuck
+	goto BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucy
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_NowComeOn::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_NowComeOn
+BattleFrontier_BattlePikeRoomNormal_EventScript_BattleLucy::
+	closemessage
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoomNormal_Movement_WalkUp2
+	waitmovement 0
+	special RemoveCameraObject
+	setvar VAR_0x8004, SPECIAL_BATTLE_TOWER
+	call BattleFrontier_BattlePikeRoomNormal_EventScript_DoBattle
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattlePike_EventScript_WarpToLobbyLost
+	textcolor NPC_TEXT_COLOR_FEMALE
+	call_if_eq VAR_TEMP_F, FRONTIER_BRAIN_SILVER, BattleFrontier_BattlePikeRoomNormal_EventScript_GiveSilverSymbol
+	call_if_eq VAR_TEMP_F, FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePikeRoomNormal_EventScript_GiveGoldSymbol
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_LucyMoveAside
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeRoomNormal_Movement_WalkUp2
+	waitmovement 0
+	frontier_battlewon
+	goto BattleFrontier_BattlePike_EventScript_GoToFinalRoom
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_LucyFirstSpeech::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ImThePikeQueen
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_LucySecondSpeech::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LucyYouAgain
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_GiveSilverSymbol::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LucyShowMeFrontierPass
+	message BattleFrontier_BattlePikeRoomNormal_Text_ReceivedLuckSymbol
+	call BattleFrontier_EventScript_GiveSymbol
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_AllThereIsDisappear
+	closemessage
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_GiveGoldSymbol::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_LucyFrontierPass
+	message BattleFrontier_BattlePikeRoomNormal_Text_LuckSymbolTookGoldenShine
+	call BattleFrontier_EventScript_GiveSymbol
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_IWontForget
+	closemessage
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenNoHeal::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomNoHeal
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealOneMon::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealOne
+	playfanfare MUS_HEAL
+	waitfanfare
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PreQueenHealTwoMons::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ChoseRoomHealTwo
+	playfanfare MUS_HEAL
+	waitfanfare
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_FirstObject::
+	lock
+	faceplayer
+	pike_getroomtype
+	goto_if_eq VAR_RESULT, PIKE_ROOM_STATUS, BattleFrontier_BattlePikeRoomNormal_EventScript_StatusMonOwner
+	goto_if_eq VAR_RESULT, PIKE_ROOM_HEAL_PART, BattleFrontier_BattlePikeRoomNormal_EventScript_PartialHeal
+	pike_getnpcspeech
+	msgbox gStringVar4
+	release
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_StatusMonOwner::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_ApologizeHopeMonsAreFine
+	release
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_PartialHeal::
+	pike_healmons
+	call_if_eq VAR_RESULT, 1, BattleFrontier_BattlePikeRoomNormal_EventScript_WillRestoreOneMon
+	call_if_eq VAR_RESULT, 2, BattleFrontier_BattlePikeRoomNormal_EventScript_WillRestoreTwoMons
+	closemessage
+	playfanfare MUS_HEAL
+	waitfanfare
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_BestOfLuckFarewell
+	closemessage
+	applymovement LOCALID_PIKE_ROOM_NPC_1, BattleFrontier_BattlePikeRoomNormal_Movement_HealerLeave
+	waitmovement 0
+	release
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_WillRestoreOneMon::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreOneMon
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_WillRestoreTwoMons::
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_WillRestoreTwoMons
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_StatusMon::
+	lock
+	faceplayer
+	msgbox BattleFrontier_BattlePikeRoomNormal_Text_Silence
+	closemessage
+	applymovement LOCALID_PIKE_ROOM_NPC_2, BattleFrontier_BattlePikeRoomNormal_Movement_FaceRight
+	waitmovement 0
+	release
+	end
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainClosed::
+	setmetatile 4, 1, METATILE_BattlePike_Curtain_Stage0_Tile0, TRUE
+	setmetatile 3, 2, METATILE_BattlePike_Curtain_Stage0_Tile1, TRUE
+	setmetatile 4, 2, METATILE_BattlePike_Curtain_Stage0_Tile2, TRUE
+	setmetatile 5, 2, METATILE_BattlePike_Curtain_Stage0_Tile3, TRUE
+	setmetatile 3, 3, METATILE_BattlePike_Curtain_Stage0_Tile4, TRUE
+	setmetatile 4, 3, METATILE_BattlePike_Curtain_Stage0_Tile5, FALSE
+	setmetatile 5, 3, METATILE_BattlePike_Curtain_Stage0_Tile6, TRUE
+	special DrawWholeMapView
+	delay 4
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainMostlyClosed::
+	setmetatile 4, 1, METATILE_BattlePike_Curtain_Stage1_Tile0, TRUE
+	setmetatile 3, 2, METATILE_BattlePike_Curtain_Stage1_Tile1, TRUE
+	setmetatile 4, 2, METATILE_BattlePike_Curtain_Stage1_Tile2, TRUE
+	setmetatile 5, 2, METATILE_BattlePike_Curtain_Stage1_Tile3, TRUE
+	setmetatile 3, 3, METATILE_BattlePike_Curtain_Stage1_Tile4, TRUE
+	setmetatile 4, 3, METATILE_BattlePike_Curtain_Stage1_Tile5, FALSE
+	setmetatile 5, 3, METATILE_BattlePike_Curtain_Stage1_Tile6, TRUE
+	special DrawWholeMapView
+	delay 4
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainLittleClosed::
+	setmetatile 4, 1, METATILE_BattlePike_Curtain_Stage2_Tile0, TRUE
+	setmetatile 3, 2, METATILE_BattlePike_Curtain_Stage2_Tile1, TRUE
+	setmetatile 4, 2, METATILE_BattlePike_Curtain_Stage2_Tile2, TRUE
+	setmetatile 5, 2, METATILE_BattlePike_Curtain_Stage2_Tile3, TRUE
+	setmetatile 3, 3, METATILE_BattlePike_Curtain_Stage2_Tile4, TRUE
+	setmetatile 4, 3, METATILE_BattlePike_Curtain_Stage2_Tile5, FALSE
+	setmetatile 5, 3, METATILE_BattlePike_Curtain_Stage2_Tile6, TRUE
+	special DrawWholeMapView
+	delay 4
+	return
+
+BattleFrontier_BattlePikeRoomNormal_EventScript_CurtainOpen::
+	setmetatile 4, 1, METATILE_BattlePike_Curtain_Stage3_Tile0, TRUE
+	setmetatile 3, 2, METATILE_BattlePike_Curtain_Stage3_Tile1, TRUE
+	setmetatile 4, 2, METATILE_BattlePike_Curtain_Stage3_Tile2, TRUE
+	setmetatile 5, 2, METATILE_BattlePike_Curtain_Stage3_Tile3, TRUE
+	setmetatile 3, 3, METATILE_BattlePike_Curtain_Stage3_Tile4, TRUE
+	setmetatile 4, 3, METATILE_BattlePike_Curtain_Stage3_Tile5, FALSE
+	setmetatile 5, 3, METATILE_BattlePike_Curtain_Stage3_Tile6, TRUE
+	special DrawWholeMapView
+	delay 4
+	return
+
+BattleFrontier_BattlePikeRoomNormal_Movement_WalkDown2::
+	walk_down
+BattleFrontier_BattlePikeRoomNormal_Movement_WalkDown::
+	walk_down
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_WalkUp2::
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_FaceUp::
+	face_up
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_FaceLeft::
+	face_left
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_Leave::
+	walk_up
+	walk_up
+	walk_up
+	set_invisible
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_HealerLeave::
+	walk_up
+	set_invisible
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_HealerApproachPlayer::
+	walk_down
+	walk_down
+	walk_right
+	face_down
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_Trainer1ApproachPlayer::
+	walk_right
+	walk_down
+	walk_down
+	face_right
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_Trainer2ApproachPlayer::
+	walk_left
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_Trainer1Leave::
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_up
+	set_invisible
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_Trainer2Leave::
+	walk_up
+	walk_up
+	walk_up
+	walk_left
+	walk_up
+	set_invisible
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_MonApproachPlayer::
+	walk_fast_down
+	walk_fast_right
+	walk_fast_right
+	walk_fast_down
+	walk_fast_left
+	face_down
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_OwnerApproachMon::
+	walk_down
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_MonMoveAside::
+	walk_left
+BattleFrontier_BattlePikeRoomNormal_Movement_FaceRight::
+	face_right
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_OwnerApproachPlayer::
+	walk_down
+	face_left
+	delay_16
+	delay_16
+	face_down
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_AttendantFetchPikeQueen::
+	walk_up
+	walk_up
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattlePikeRoomNormal_Movement_LucyMoveAside::
+	walk_left
+	face_right
+	step_end

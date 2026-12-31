@@ -5,7 +5,7 @@
 	.align 2
 	.global voicegroup191
 voicegroup191:
-	voice_keysplit_all voicegroup203
+	voice_keysplit_all voicegroup204
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_unknown_koto_high, 255, 0, 206, 242
@@ -118,7 +118,7 @@ voicegroup191:
 	.align 2
 	.global voicegroup192
 voicegroup192:
-	voice_keysplit_all voicegroup204
+	voice_keysplit_all voicegroup205
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -251,7 +251,7 @@ voicegroup192:
 	.align 2
 	.global voicegroup193
 voicegroup193:
-	voice_keysplit_all voicegroup204
+	voice_keysplit_all voicegroup205
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_23, 0, 7, 15, 1
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_25, 0, 7, 15, 1
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_24, 0, 7, 15, 1
@@ -307,11 +307,11 @@ voicegroup193:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup205, KeySplitTable_Hoenn_trumpet
+	voice_keysplit voicegroup206, KeySplitTable_Hoenn_trumpet
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -385,7 +385,7 @@ voicegroup193:
 	.global voicegroup194
 voicegroup194:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit_all voicegroup204
+	voice_keysplit_all voicegroup205
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -432,7 +432,7 @@ voicegroup194:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 0, 180, 239
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -440,11 +440,11 @@ voicegroup194:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup205, KeySplitTable_Hoenn_trumpet
+	voice_keysplit voicegroup206, KeySplitTable_Hoenn_trumpet
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -517,8 +517,8 @@ voicegroup194:
 	.align 2
 	.global voicegroup195
 voicegroup195:
-	voice_keysplit_all voicegroup208
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	voice_keysplit_all voicegroup209
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -650,8 +650,8 @@ voicegroup195:
 	.align 2
 	.global voicegroup196
 voicegroup196:
-	voice_keysplit_all voicegroup203
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	voice_keysplit_all voicegroup204
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_21, 0, 7, 15, 1
@@ -698,7 +698,7 @@ voicegroup196:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -710,7 +710,7 @@ voicegroup196:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -783,8 +783,8 @@ voicegroup196:
 	.align 2
 	.global voicegroup197
 voicegroup197:
-	voice_keysplit_all voicegroup204
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	voice_keysplit_all voicegroup205
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -831,7 +831,7 @@ voicegroup197:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 0, 180, 246
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -839,11 +839,11 @@ voicegroup197:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup205, KeySplitTable_Hoenn_trumpet
+	voice_keysplit voicegroup206, KeySplitTable_Hoenn_trumpet
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 0, 255, 127
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -916,7 +916,7 @@ voicegroup197:
 	.align 2
 	.global voicegroup198
 voicegroup198:
-	voice_keysplit_all voicegroup204
+	voice_keysplit_all voicegroup205
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -964,7 +964,7 @@ voicegroup198:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -976,7 +976,7 @@ voicegroup198:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1049,8 +1049,8 @@ voicegroup198:
 	.align 2
 	.global voicegroup199
 voicegroup199:
-	voice_keysplit_all voicegroup204
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	voice_keysplit_all voicegroup205
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1097,7 +1097,7 @@ voicegroup199:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 0, 180, 239
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1105,11 +1105,11 @@ voicegroup199:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup205, KeySplitTable_Hoenn_trumpet
+	voice_keysplit voicegroup206, KeySplitTable_Hoenn_trumpet
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1182,8 +1182,8 @@ voicegroup199:
 	.align 2
 	.global voicegroup200
 voicegroup200:
-	voice_keysplit_all voicegroup210
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	voice_keysplit_all voicegroup211
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_2_alt 60, 0, 2, 0, 1, 7, 1
@@ -1230,7 +1230,7 @@ voicegroup200:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1238,11 +1238,11 @@ voicegroup200:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup205, KeySplitTable_Hoenn_trumpet
+	voice_keysplit voicegroup206, KeySplitTable_Hoenn_trumpet
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1268,12 +1268,104 @@ voicegroup200:
 	voice_programmable_wave_alt 60, 0, ProgrammableWaveData_7, 0, 7, 15, 0
 	voice_square_1_alt 60, 0, 0, 3, 0, 0, 6, 1
 
-@ petalburg_woods
+@ lilycove_museum
 	.align 2
 	.global voicegroup201
 voicegroup201:
-	voice_keysplit_all voicegroup211
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 216, 0, 165
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_keysplit voicegroup212, KeySplitTable_Hoenn_tuba
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_2 60, 0, 2, 0, 1, 7, 1
+	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
+	voice_square_1 60, 0, 0, 2, 0, 1, 7, 1
+	voice_square_2_alt 60, 0, 1, 0, 1, 6, 2
+	voice_square_1_alt 60, 0, 0, 1, 0, 1, 6, 2
+	voice_square_1_alt 60, 0, 0, 1, 0, 0, 6, 2
+	voice_square_1 60, 0, 0, 2, 0, 0, 7, 1
+
+@ petalburg_woods
+	.align 2
+	.global voicegroup202
+voicegroup202:
+	voice_keysplit_all voicegroup213
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_2_alt 60, 0, 0, 0, 1, 7, 1
@@ -1320,7 +1412,7 @@ voicegroup201:
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 216, 0, 165
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1403,10 +1495,10 @@ voicegroup201:
 
 @ vs_frontier_brain
 	.align 2
-	.global voicegroup202
-voicegroup202:
-	voice_keysplit_all voicegroup204
-	voice_keysplit voicegroup209, KeySplitTable_Hoenn_piano
+	.global voicegroup203
+voicegroup203:
+	voice_keysplit_all voicegroup205
+	voice_keysplit voicegroup210, KeySplitTable_Hoenn_piano
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_detuned_ep1_low, 128, 249, 0, 188
@@ -1453,7 +1545,7 @@ voicegroup202:
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_pizzicato_strings, 255, 216, 0, 165
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_harp, 255, 242, 51, 242
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_timpani, 255, 246, 0, 226
-	voice_keysplit voicegroup207, KeySplitTable_Hoenn_strings
+	voice_keysplit voicegroup208, KeySplitTable_Hoenn_strings
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1461,11 +1553,11 @@ voicegroup202:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup205, KeySplitTable_Hoenn_trumpet
+	voice_keysplit voicegroup206, KeySplitTable_Hoenn_trumpet
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
-	voice_keysplit voicegroup206, KeySplitTable_Hoenn_french_horn
+	voice_keysplit voicegroup207, KeySplitTable_Hoenn_french_horn
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound 60, 0, DirectSoundWaveData_sd90_classical_distortion_guitar_low, 255, 165, 180, 165
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1536,8 +1628,8 @@ voicegroup202:
 
 @ emerald_drumset_1
 	.align 2
-	.global voicegroup203
-	.set voicegroup203, . - 36 * 12
+	.global voicegroup204
+	.set voicegroup204, . - 36 * 12
 	voice_directsound_no_resample 60, 64, DirectSoundWaveData_sc88pro_taiko, 255, 0, 255, 0
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 180, 175, 228
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 0, 255, 242
@@ -1595,8 +1687,8 @@ voicegroup202:
 
 @ frlg_drumset
 	.align 2
-	.global voicegroup204
-	.set voicegroup204, . - 36 * 12
+	.global voicegroup205
+	.set voicegroup205, . - 36 * 12
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_drum_and_percussion_kick, 255, 0, 255, 0
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 180, 175, 228
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 0, 255, 242
@@ -1654,31 +1746,31 @@ voicegroup202:
 
 @ trumpet_keysplit
 	.align 2
-	.global voicegroup205
-voicegroup205:
+	.global voicegroup206
+voicegroup206:
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_trumpet_60, 255, 0, 193, 127
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_trumpet_72, 255, 0, 193, 127
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_trumpet_84, 255, 0, 193, 127
 
 @ french_horn_keysplit
 	.align 2
-	.global voicegroup206
-voicegroup206:
+	.global voicegroup207
+voicegroup207:
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_french_horn_60, 255, 0, 224, 165
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_french_horn_72, 255, 0, 218, 165
 
 @ strings_keysplit
 	.align 2
-	.global voicegroup207
-voicegroup207:
+	.global voicegroup208
+voicegroup208:
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_string_ensemble_60, 255, 0, 255, 196
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_string_ensemble_72, 255, 0, 255, 196
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_string_ensemble_84, 255, 0, 255, 196
 
 @ emerald_drumset_2
 	.align 2
-	.global voicegroup208
-	.set voicegroup208, . - 36 * 12
+	.global voicegroup209
+	.set voicegroup209, . - 36 * 12
 	voice_directsound 62, 64, DirectSoundWaveData_drum_and_percussion_kick, 255, 0, 255, 0
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 180, 175, 228
 	voice_directsound_no_resample 64, 64, DirectSoundWaveData_sd90_solo_snare, 255, 0, 255, 242
@@ -1736,8 +1828,8 @@ voicegroup207:
 
 @ piano_keysplit
 	.align 2
-	.global voicegroup209
-voicegroup209:
+	.global voicegroup210
+voicegroup210:
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_piano1_48, 255, 252, 0, 239
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_piano1_60, 255, 250, 0, 221
 	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_piano1_72, 255, 250, 0, 221
@@ -1745,8 +1837,8 @@ voicegroup209:
 
 @ route110_drumset
 	.align 2
-	.global voicegroup210
-	.set voicegroup210, . - 40 * 12
+	.global voicegroup211
+	.set voicegroup211, . - 40 * 12
 	voice_directsound_no_resample 60, 64, DirectSoundWaveData_sc88pro_orchestra_snare, 255, 0, 255, 242
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
@@ -1773,10 +1865,17 @@ voicegroup209:
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound_no_resample 72, 74, DirectSoundWaveData_sc88pro_open_low_conga, 255, 0, 255, 0
 
+@ tuba_keysplit
+	.align 2
+	.global voicegroup212
+voicegroup212:
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tuba_39, 255, 0, 255, 165
+	voice_directsound 60, 0, DirectSoundWaveData_sc88pro_tuba_51, 255, 0, 255, 165
+
 @ rs_drumset
 	.align 2
-	.global voicegroup211
-	.set voicegroup211, . - 36 * 12
+	.global voicegroup213
+	.set voicegroup213, . - 36 * 12
 	voice_directsound_no_resample 60, 64, DirectSoundWaveData_sc88pro_rnd_kick, 255, 0, 255, 242
 	voice_square_1 60, 0, 0, 2, 0, 0, 15, 0
 	voice_directsound_no_resample 60, 64, DirectSoundWaveData_sc88pro_rnd_snare, 255, 0, 255, 242
@@ -1830,6 +1929,11 @@ voicegroup209:
 	.fill 30, 1, 0 @ 36-65
 	.fill 18, 1, 1 @ 66-83
 	.fill 24, 1, 2 @ 84-107
+
+	.global KeySplitTable_Hoenn_tuba
+	.set KeySplitTable_Hoenn_tuba, . - 24
+	.fill 18, 1, 0 @ 24-41
+	.fill 66, 1, 1 @ 42-107
 	.align 2
 
 	.align 2

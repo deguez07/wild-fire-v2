@@ -1,0 +1,210 @@
+BattleFrontier_BattlePikeLobby_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeLobby_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeLobby_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeLobby_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePike_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_4, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+BattleFrontier_BattlePikeLobby_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattlePikeLobby_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_SAVING, BattleFrontier_BattlePikeLobby_EventScript_QuitWithoutSaving
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_WON, BattleFrontier_BattlePikeLobby_EventScript_WonChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_LOST, BattleFrontier_BattlePikeLobby_EventScript_LostChallenge
+	.2byte 0
+
+BattleFrontier_BattlePikeLobby_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+@ If the player had rested before, the party is the way it was then
+BattleFrontier_BattlePikeLobby_EventScript_QuitWithoutSaving::
+	lockall
+	special HealPlayerParty
+	pike_restorehelditems
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattlePikeLobby_Text_FailedToSaveBeforeQuitting
+	closemessage
+	frontier_set FRONTIER_DATA_WIN_STREAK, 0
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_WonChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	frontier_isbrain
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeLobby_EventScript_DefeatedQueen
+	msgbox BattleFrontier_BattlePikeLobby_Text_PossessLuckInAbundance
+	goto BattleFrontier_BattlePikeLobby_EventScript_GiveBattlePoints
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_DefeatedQueen::
+	msgbox BattleFrontier_BattlePikeLobby_Text_SnatchedVictoryFromQueen
+BattleFrontier_BattlePikeLobby_EventScript_GiveBattlePoints::
+	msgbox BattleFrontier_BattlePikeLobby_Text_AwardYouTheseBattlePoints
+	frontier_givepoints
+	call BattleFrontier_EventScript_ObtainedBattlePoints
+	message BattleFrontier_BattlePikeLobby_Text_ShallRecordResults
+	goto BattleFrontier_BattlePikeLobby_EventScript_RecordResult
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_LostChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	message BattleFrontier_BattlePikeLobby_Text_ChallengeEndedRecordResults
+BattleFrontier_BattlePikeLobby_EventScript_RecordResult::
+	waitmessage
+	special LoadPlayerParty
+	special HealPlayerParty
+	pike_restorehelditems
+	special SavePlayerParty
+	frontier_save FRONTIER_STATUS_NONE
+	playse SE_SAVE
+	waitse
+	msgbox BattleFrontier_BattlePikeLobby_Text_LookForwardToSeeingYou
+	closemessage
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_Attendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PIKE
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
+	msgbox BattleFrontier_BattlePikeLobby_Text_WelcomeToBattlePike
+BattleFrontier_BattlePikeLobby_EventScript_AskTakeChallenge::
+	message BattleFrontier_BattlePikeLobby_Text_TakeChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePikeLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattlePikeLobby_EventScript_ExplainChallenge
+	goto BattleFrontier_BattlePikeLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_ExplainChallenge::
+	msgbox BattleFrontier_BattlePikeLobby_Text_ExplainBattlePike
+	goto BattleFrontier_BattlePikeLobby_EventScript_AskTakeChallenge
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_TryEnterChallenge::
+	frontier_checkineligible
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePikeLobby_EventScript_NotEnoughValidMons
+	special SavePlayerParty
+	msgbox BattleFrontier_BattlePikeLobby_Text_PleaseChooseThreeMons
+	fadescreen FADE_TO_BLACK
+	special ChoosePartyForBattleFrontier
+	waitstate
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePikeLobby_EventScript_LoadPartyAndCancelChallenge
+	msgbox BattleFrontier_BattlePikeLobby_Text_SaveBeforeChallenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattlePikeLobby_EventScript_LoadPartyAndCancelChallenge
+	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+	frontier_startchallenge
+	special LoadPlayerParty
+	pike_startchallenge
+	closemessage
+	delay 2
+	call EventScript_AskSaveGame
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePikeLobby_EventScript_SaveFailed
+	goto BattleFrontier_BattlePikeLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_NotEnoughValidMons::
+	msgbox BattleFrontier_BattlePikeLobby_Text_NotEnoughValidMonsLvOpen
+	goto BattleFrontier_EventScript_BannedSpecies
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_SaveFailed::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	goto BattleFrontier_BattlePikeLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_LoadPartyAndCancelChallenge::
+	special LoadPlayerParty
+BattleFrontier_BattlePikeLobby_EventScript_CancelChallenge::
+	msgbox BattleFrontier_BattlePikeLobby_Text_LookForwardToSeeingYou
+	release
+	end
+
+@ From here on, the challenge is lost if the game is turned off without resting
+BattleFrontier_BattlePikeLobby_EventScript_EnterChallenge::
+	special SavePlayerParty
+	frontier_setpartyorder
+	special HealPlayerParty
+	msgbox BattleFrontier_BattlePikeLobby_Text_StepThisWay
+	closemessage
+	applymovement LOCALID_PIKE_LOBBY_ATTENDANT, BattleFrontier_BattlePikeLobby_Movement_AttendantWalkToCorridor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeLobby_Movement_PlayerWalkToCorridor
+	waitmovement 0
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_CORRIDOR, 6, 7
+	waitstate
+	end
+
+BattleFrontier_BattlePikeLobby_Movement_PlayerWalkToCorridor::
+	walk_up
+BattleFrontier_BattlePikeLobby_Movement_AttendantWalkToCorridor::
+	walk_up
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattlePikeLobby_EventScript_ShowResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_PIKE, FRONTIER_MODE_SINGLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_Hiker::
+	msgbox BattleFrontier_BattlePikeLobby_Text_OneRoomAwayFromGoal, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_Twin::
+	msgbox BattleFrontier_BattlePikeLobby_Text_NeverHadToBattleTrainer, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_Beauty::
+	msgbox BattleFrontier_BattlePikeLobby_Text_ThinkAbilitiesUsefulHere, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_RulesBoard::
+	lockall
+	msgbox BattleFrontier_BattlePikeLobby_Text_RulesAreListed
+BattleFrontier_BattlePikeLobby_EventScript_ReadRulesBoard::
+	message BattleFrontier_BattlePikeLobby_Text_ReadWhichHeading
+	waitmessage
+	multichoice 16, 4, MULTICHOICE_BATTLE_PIKE_RULES, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePikeLobby_EventScript_RulesBag
+	case 1, BattleFrontier_BattlePikeLobby_EventScript_RulesHeldItems
+	case 2, BattleFrontier_BattlePikeLobby_EventScript_RulesMonOrder
+	releaseall
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_RulesBag::
+	msgbox BattleFrontier_BattlePikeLobby_Text_ExplainBagRules
+	goto BattleFrontier_BattlePikeLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_RulesHeldItems::
+	msgbox BattleFrontier_BattlePikeLobby_Text_ExplainHeldItemRules
+	goto BattleFrontier_BattlePikeLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePikeLobby_EventScript_RulesMonOrder::
+	msgbox BattleFrontier_BattlePikeLobby_Text_ExplainMonOrderRules
+	goto BattleFrontier_BattlePikeLobby_EventScript_ReadRulesBoard
+	end

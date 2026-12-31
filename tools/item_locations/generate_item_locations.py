@@ -53,7 +53,7 @@ Where every item can be obtained in Wild Fire. The item list and categories foll
   - `(prize)`, `(reward)`: random prize from Trainer Tower or Resort Gorgeous.
   - `(link minigame)`: prize from a wireless minigame. These need at least two players.
   - `Mystery Gift event`: only available through a distribution event.
-- **Buying locations**: Poké Marts, plus the Celadon City Game Corner (coins), the Celadon City Dept. Store Roof vending machines, and the Cerulean City Berry Powder exchange.
+- **Buying locations**: Poké Marts, plus the Celadon City Game Corner (coins), the Celadon City Dept. Store Roof vending machines, the Cerulean City Berry Powder exchange, and the Battle Frontier's Exchange Service Corner (Battle Points).
 - `×N` means the item appears N times on that map.
 - `—` means no source in the game. Some items on the Serebii page, such as Shoal Salt or the Shards, cannot be obtained in FireRed/LeafGreen at all.
 - Not tracked: items held by wild Pokémon and items found by the Pickup ability.
@@ -90,7 +90,7 @@ SPECIAL = [
     ('SSAnne', 'S.S. Anne'), ('MtMoon', 'Mt. Moon'), ('MtEmber', 'Mt. Ember'),
     ('DiglettsCave', "Diglett's Cave"), ('SilphCo', 'Silph Co.'),
     ('ProfessorOaksLab', "Professor Oak's Lab"), ('PlayersHouse', "Player's House"),
-    ('RivalsHouse', "Rival's House"), ('Pokemon', 'Pokémon'), ('DepartmentStore', 'Dept. Store'),
+    ('RivalsHouse', "Rival's House"), ('ScottsHouse', "Scott's House"), ('Pokemon', 'Pokémon'), ('DepartmentStore', 'Dept. Store'),
     ('GameCorner', 'Game Corner'), ('PokemonCenter', 'Pokémon Center'),
 ]
 
@@ -169,6 +169,7 @@ SHOP_NAMES = {  # folder -> (shop label, var holding the sold item)
     'CeladonCity_GameCorner_PrizeRoom': ('Celadon City Game Corner Prize Room (coins)', 'VAR_TEMP_1'),
     'CeladonCity_DepartmentStore_Roof': ('Celadon City Dept. Store Roof (vending machine)', 'VAR_TEMP_0'),
     'CeruleanCity_House5': ('Cerulean City House 5 (Berry Powder exchange)', 'VAR_0x8008'),
+    'BattleFrontier_ExchangeServiceCorner': ('Battle Frontier Exchange Service Corner (Battle Points)', 'VAR_0x8009'),
 }
 # setvar-driven gifts that GIFT_RE cannot see: folder -> (var, label)
 VAR_GIFTS = {

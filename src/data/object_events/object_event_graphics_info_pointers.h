@@ -212,6 +212,7 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennAzumarill;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennKirlia;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennDusclops;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennWingull;
+const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennReporterM;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennBeauty;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennBlackBelt;
 const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_HoennBugCatcher;
@@ -449,4 +450,5 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_KIRLIA] = &gObjectEventGraphicsInfo_HoennKirlia,
     [OBJ_EVENT_GFX_DUSCLOPS] = &gObjectEventGraphicsInfo_HoennDusclops,
     [OBJ_EVENT_GFX_WINGULL] = &gObjectEventGraphicsInfo_HoennWingull,
+    [OBJ_EVENT_GFX_REPORTER_M] = &gObjectEventGraphicsInfo_HoennReporterM,
 };

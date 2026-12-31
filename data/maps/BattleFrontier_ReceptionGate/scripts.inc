@@ -238,11 +238,12 @@ BattleFrontier_ReceptionGate_EventScript_FrontierPassGuide::
 BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout::
 	message BattleFrontier_ReceptionGate_Text_LearnAboutWhich1
 	waitmessage
-	multichoice 16, 6, MULTICHOICE_FRONTIER_PASS_INFO, FALSE
+	multichoice 15, 5, MULTICHOICE_FRONTIER_PASS_INFO, FALSE
 	switch VAR_RESULT
 	case 0, BattleFrontier_ReceptionGate_EventScript_Symbols
 	case 1, BattleFrontier_ReceptionGate_EventScript_BattlePoints
-	case 2, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
+	case 2, BattleFrontier_ReceptionGate_EventScript_BattleRecords
+	case 3, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
 	case SCR_MENU_CANCEL, BattleFrontier_ReceptionGate_EventScript_ExitFrontierPassGuide
 	end
 
@@ -253,6 +254,11 @@ BattleFrontier_ReceptionGate_EventScript_Symbols::
 
 BattleFrontier_ReceptionGate_EventScript_BattlePoints::
 	msgbox BattleFrontier_ReceptionGate_Text_BattlePointsInfo, MSGBOX_DEFAULT
+	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
+	end
+
+BattleFrontier_ReceptionGate_EventScript_BattleRecords::
+	msgbox BattleFrontier_ReceptionGate_Text_BattleRecordsInfo, MSGBOX_DEFAULT
 	goto BattleFrontier_ReceptionGate_EventScript_ChooseFrontierPassInfoToLearnAbout
 	end
 

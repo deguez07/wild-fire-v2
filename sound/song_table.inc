@@ -399,6 +399,11 @@ gSongTable::
 	song mus_petalburg_woods, 0, 0
 	song mus_obtain_b_points, 2, 2
 	song mus_obtain_symbol, 2, 2
+	song se_arena_timeup1, 1, 1
+	song se_arena_timeup2, 1, 1
+	song se_pike_curtain_close, 1, 1
+	song se_pike_curtain_open, 1, 1
+	song mus_lilycove_museum, 0, 0
 
 dummy_song_header:
 	.byte 0, 0, 0, 0

@@ -11,7 +11,9 @@ enum {
 
 extern const struct CompressedSpriteSheet gSpriteSheet_BagMale;
 extern const struct CompressedSpriteSheet gSpriteSheet_BagFemale;
+extern const struct CompressedSpriteSheet gSpriteSheet_BattleBag;
 extern const struct CompressedSpritePalette gSpritePalette_Bag;
+extern const struct CompressedSpritePalette gSpritePalette_BattleBag;
 
 extern const struct CompressedSpriteSheet gBagSwapSpriteSheet;
 extern const struct CompressedSpritePalette gBagSwapSpritePalette;

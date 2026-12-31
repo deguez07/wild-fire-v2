@@ -215,9 +215,10 @@
 #define OBJ_EVENT_GFX_KIRLIA 208
 #define OBJ_EVENT_GFX_DUSCLOPS 209
 #define OBJ_EVENT_GFX_WINGULL 210
+#define OBJ_EVENT_GFX_REPORTER_M 211
 // End of Battle Frontier sprites
 
-#define NUM_OBJ_EVENT_GFX     211
+#define NUM_OBJ_EVENT_GFX     212
 
 // These are dynamic object gfx ids.
 // They correspond with the values of the VAR_OBJ_GFX_ID_X vars.

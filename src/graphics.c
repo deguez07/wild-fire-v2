@@ -1083,6 +1083,8 @@ const u32 gBagBgPalette_FemaleOverride[] = INCBIN_U32("graphics/item_menu/bg_fem
 
 const u32 gBagMale_Gfx[] = INCBIN_U32("graphics/interface/bag_male.4bpp.lz");
 const u32 gBagFemale_Gfx[] = INCBIN_U32("graphics/interface/bag_female.4bpp.lz");
+const u32 gBattleBag_Gfx[] = INCBIN_U32("graphics/interface/battle_bag.4bpp.lz");
+const u32 gBattleBag_Pal[] = INCBIN_U32("graphics/interface/battle_bag.gbapal.lz");
 const u32 gBag_Pal[] = INCBIN_U32("graphics/interface/bag.gbapal.lz");
 
 const u32 gSwapLine_Gfx[] = INCBIN_U32("graphics/interface/bag_swap.4bpp.lz");

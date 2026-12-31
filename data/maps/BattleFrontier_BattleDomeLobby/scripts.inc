@@ -1,0 +1,300 @@
+BattleFrontier_BattleDomeLobby_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleDomeLobby_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleDomeLobby_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleDomeLobby_OnWarp
+	.byte 0
+
+@ There are results to see even before the player's first tournament
+BattleFrontier_BattleDomeLobby_OnTransition::
+	dome_initresults
+	end
+
+BattleFrontier_BattleDomeLobby_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleDomeLobby_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattleDomeLobby_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+BattleFrontier_BattleDomeLobby_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattleDomeLobby_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_SAVING, BattleFrontier_BattleDomeLobby_EventScript_QuitWithoutSaving
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_PAUSED, BattleFrontier_BattleDomeLobby_EventScript_ResumeChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_WON, BattleFrontier_BattleDomeLobby_EventScript_WonChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_LOST, BattleFrontier_BattleDomeLobby_EventScript_LostChallenge
+	.2byte 0
+
+BattleFrontier_BattleDomeLobby_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_QuitWithoutSaving::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattleDomeLobby_Text_DidntSaveBeforeQuitting
+	closemessage
+	dome_disqualify
+	frontier_set FRONTIER_DATA_WIN_STREAK, 0
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_WonChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	frontier_isbrain
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleDomeLobby_EventScript_DefeatedAce
+	msgbox BattleFrontier_BattleDomeLobby_Text_CongratsForWinningTourney
+	goto BattleFrontier_BattleDomeLobby_EventScript_GiveBattlePoints
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_DefeatedAce::
+	msgbox BattleFrontier_BattleDomeLobby_Text_CongratsDefeatedTucker
+BattleFrontier_BattleDomeLobby_EventScript_GiveBattlePoints::
+	msgbox BattleFrontier_BattleDomeLobby_Text_AwardTheseBattlePoints
+	frontier_givepoints
+	call BattleFrontier_EventScript_ObtainedBattlePoints
+	goto BattleFrontier_BattleDomeLobby_EventScript_RecordResult
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_LostChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	msgbox BattleFrontier_BattleDomeLobby_Text_ThankYouForPlaying
+BattleFrontier_BattleDomeLobby_EventScript_RecordResult::
+	message BattleFrontier_BattleDomeLobby_Text_RecordWillBeSaved
+	waitmessage
+	special LoadPlayerParty
+	special HealPlayerParty
+	frontier_save FRONTIER_STATUS_NONE
+	playse SE_SAVE
+	waitse
+	msgbox BattleFrontier_BattleDomeLobby_Text_HopeToSeeYouAgain
+	closemessage
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_ResumeChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattleDomeLobby_Text_WeveBeenWaitingForYou
+	message BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge
+	waitmessage
+	frontier_save FRONTIER_STATUS_SAVING
+	playse SE_SAVE
+	waitse
+	special SavePlayerParty
+	frontier_setpartyorder
+	goto BattleFrontier_BattleDomeLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_SinglesAttendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_DOME
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
+	msgbox BattleFrontier_BattleDomeLobby_Text_WelcomeSingleBattle
+BattleFrontier_BattleDomeLobby_EventScript_AskTakeSinglesChallenge::
+	message BattleFrontier_BattleDomeLobby_Text_TakeSinglesChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleDomeLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattleDomeLobby_EventScript_ExplainSinglesChallenge
+	goto BattleFrontier_BattleDomeLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_ExplainSinglesChallenge::
+	msgbox BattleFrontier_BattleDomeLobby_Text_ExplainSinglesChallenge
+	goto BattleFrontier_BattleDomeLobby_EventScript_AskTakeSinglesChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_DoublesAttendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_DOME
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES
+	msgbox BattleFrontier_BattleDomeLobby_Text_WelcomeDoubleBattle
+BattleFrontier_BattleDomeLobby_EventScript_AskTakeDoublesChallenge::
+	message BattleFrontier_BattleDomeLobby_Text_TakeDoublesChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleDomeLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattleDomeLobby_EventScript_ExplainDoublesChallenge
+	goto BattleFrontier_BattleDomeLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_ExplainDoublesChallenge::
+	msgbox BattleFrontier_BattleDomeLobby_Text_ExplainDoublesChallenge
+	goto BattleFrontier_BattleDomeLobby_EventScript_AskTakeDoublesChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_TryEnterChallenge::
+	frontier_checkineligible
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleDomeLobby_EventScript_NotEnoughValidMons
+	special SavePlayerParty
+	msgbox BattleFrontier_BattleDomeLobby_Text_SelectThreeMons
+	fadescreen FADE_TO_BLACK
+	special ChoosePartyForBattleFrontier
+	waitstate
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleDomeLobby_EventScript_LoadPartyAndCancelChallenge
+	msgbox BattleFrontier_BattleDomeLobby_Text_OkayToSaveBeforeChallenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattleDomeLobby_EventScript_LoadPartyAndCancelChallenge
+	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+	frontier_startchallenge
+	special LoadPlayerParty
+	closemessage
+	delay 2
+	call EventScript_AskSaveGame
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleDomeLobby_EventScript_SaveFailed
+	@ The last tournament is in the save, so that turning the game off doesn't change its results
+	special SavePlayerParty
+	frontier_setpartyorder
+	dome_inittournament
+	goto BattleFrontier_BattleDomeLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_NotEnoughValidMons::
+	msgbox BattleFrontier_BattleDomeLobby_Text_NotEnoughValidMonsLvOpen
+	goto BattleFrontier_EventScript_BannedSpecies
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_SaveFailed::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	goto BattleFrontier_BattleDomeLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_LoadPartyAndCancelChallenge::
+	special LoadPlayerParty
+BattleFrontier_BattleDomeLobby_EventScript_CancelChallenge::
+	msgbox BattleFrontier_BattleDomeLobby_Text_HopeToSeeYouAgain
+	release
+	end
+
+@ From here on, the challenge is lost if the game is turned off without resting
+BattleFrontier_BattleDomeLobby_EventScript_EnterChallenge::
+	msgbox BattleFrontier_BattleDomeLobby_Text_ShowYouToBattleDome
+	closemessage
+	setvar VAR_LAST_TALKED, LOCALID_DOME_ATTENDANT_SINGLES
+	setvar VAR_TEMP_2, 5
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleDomeLobby_EventScript_SetDoublesAttendant
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattleDomeLobby_Movement_WalkToDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeLobby_Movement_WalkToDoor
+	waitmovement 0
+	opendoor VAR_TEMP_2, 4
+	waitdooranim
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattleDomeLobby_Movement_AttendantEnterDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleDomeLobby_Movement_PlayerEnterDoor
+	waitmovement 0
+	closedoor VAR_TEMP_2, 4
+	waitdooranim
+	warp MAP_BATTLE_FRONTIER_BATTLE_DOME_CORRIDOR, 23, 6
+	waitstate
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_SetDoublesAttendant::
+	setvar VAR_LAST_TALKED, LOCALID_DOME_ATTENDANT_DOUBLES
+	setvar VAR_TEMP_2, 17
+	return
+
+BattleFrontier_BattleDomeLobby_Movement_WalkToDoor::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleDomeLobby_Movement_PlayerEnterDoor::
+	walk_up
+BattleFrontier_BattleDomeLobby_Movement_AttendantEnterDoor::
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattleDomeLobby_EventScript_ShowSinglesResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_DOME, FRONTIER_MODE_SINGLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_ShowDoublesResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_DOME, FRONTIER_MODE_DOUBLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_ShowPrevTourneyTree::
+	lockall
+	frontier_get FRONTIER_DATA_DOME_RESULTS_MODE
+	call_if_eq VAR_RESULT, FRONTIER_MODE_SINGLES, BattleFrontier_BattleDomeLobby_EventScript_PrevTourneyWasSingles
+	call_if_eq VAR_RESULT, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleDomeLobby_EventScript_PrevTourneyWasDoubles
+	closemessage
+	fadescreen FADE_TO_BLACK
+	dome_showprevioustree
+	waitstate
+	releaseall
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_PrevTourneyWasSingles::
+	msgbox BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsSingles
+	return
+
+BattleFrontier_BattleDomeLobby_EventScript_PrevTourneyWasDoubles::
+	msgbox BattleFrontier_BattleDomeLobby_Text_PrevTourneyResultsDoubles
+	return
+
+BattleFrontier_BattleDomeLobby_EventScript_Maniac::
+	dome_getchampionname
+	msgbox BattleFrontier_BattleDomeLobby_Text_LastWinnerWasTough, MSGBOX_NPC
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_Lass::
+	msgbox BattleFrontier_BattleDomeLobby_Text_WinnersGainReputation, MSGBOX_NPC
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_FatMan::
+	msgbox BattleFrontier_BattleDomeLobby_Text_TrashedInFirstRound, MSGBOX_NPC
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_Man::
+	msgbox BattleFrontier_BattleDomeLobby_Text_NeedToCheckOpponentCarefully, MSGBOX_NPC
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_RulesBoard::
+	lockall
+	msgbox BattleFrontier_BattleDomeLobby_Text_RulesAreListed
+BattleFrontier_BattleDomeLobby_EventScript_ReadRulesBoard::
+	message BattleFrontier_BattleDomeLobby_Text_ReadWhichHeading
+	waitmessage
+	multichoice 15, 4, MULTICHOICE_BATTLE_DOME_RULES, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleDomeLobby_EventScript_RulesMatchup
+	case 1, BattleFrontier_BattleDomeLobby_EventScript_RulesTourneyTree
+	case 2, BattleFrontier_BattleDomeLobby_EventScript_RulesDoubleKO
+	releaseall
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_RulesMatchup::
+	msgbox BattleFrontier_BattleDomeLobby_Text_ExplainMatchupRules
+	goto BattleFrontier_BattleDomeLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_RulesTourneyTree::
+	msgbox BattleFrontier_BattleDomeLobby_Text_ExplainTourneyTree
+	goto BattleFrontier_BattleDomeLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattleDomeLobby_EventScript_RulesDoubleKO::
+	msgbox BattleFrontier_BattleDomeLobby_Text_ExplainDoubleKORules
+	goto BattleFrontier_BattleDomeLobby_EventScript_ReadRulesBoard
+	end

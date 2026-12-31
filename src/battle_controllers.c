@@ -75,7 +75,7 @@ void InitBattleControllers(void)
 
     SetBattlePartyIds();
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+    if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
     {
         for (i = 0; i < gBattlersCount; i++)
             BufferBattlePartyCurrentOrderBySide(i, 0);
@@ -105,7 +105,10 @@ static void InitSinglePlayerBtlControllers(void)
         gBattlerPositions[0] = B_POSITION_PLAYER_LEFT;
         gBattlerControllerFuncs[1] = SetControllerToOpponent;
         gBattlerPositions[1] = B_POSITION_OPPONENT_LEFT;
-        gBattlerControllerFuncs[2] = SetControllerToPlayer;
+        if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+            gBattlerControllerFuncs[2] = SetControllerToLinkPartner;
+        else
+            gBattlerControllerFuncs[2] = SetControllerToPlayer;
         gBattlerPositions[2] = B_POSITION_PLAYER_RIGHT;
         gBattlerControllerFuncs[3] = SetControllerToOpponent;
         gBattlerPositions[3] = B_POSITION_OPPONENT_RIGHT;
@@ -266,10 +269,21 @@ static void SetBattlePartyIds(void)
 {
     s32 i, j;
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        // Each trainer begins with the first Pokémon of their half of the party.
+        for (i = 0; i < gBattlersCount; i++)
+            gBattlerPartyIndexes[i] = GetBattlerMultiPartyStart(i);
+    }
+    else if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
     {
         for (i = 0; i < gBattlersCount; i++)
         {
+            if (IsBattlerPartyShared(i))
+            {
+                gBattlerPartyIndexes[i] = GetBattlerMultiPartyStart(i);
+                continue;
+            }
             for (j = 0; j < PARTY_SIZE; ++j)
             {
                 if (i < 2)

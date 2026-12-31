@@ -855,3 +855,179 @@ const struct Tileset gTileset_FrontierLounge =
     .metatileAttributes = gMetatileAttributes_FrontierLounge,
     .callback = NULL,
 };
+
+const struct Tileset gTileset_BattleFactoryPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattleFactoryPrimary,
+    .palettes = gTilesetPalettes_BattleFactoryPrimary,
+    .metatiles = gMetatiles_BattleFactoryPrimary,
+    .metatileAttributes = gMetatileAttributes_BattleFactoryPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattleFactory =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleFactory,
+    .palettes = gTilesetPalettes_BattleFactory,
+    .metatiles = gMetatiles_BattleFactory,
+    .metatileAttributes = gMetatileAttributes_BattleFactory,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattleArenaPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattleArenaPrimary,
+    .palettes = gTilesetPalettes_BattleArenaPrimary,
+    .metatiles = gMetatiles_BattleArenaPrimary,
+    .metatileAttributes = gMetatileAttributes_BattleArenaPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattleArena =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleArena,
+    .palettes = gTilesetPalettes_BattleArena,
+    .metatiles = gMetatiles_BattleArena,
+    .metatileAttributes = gMetatileAttributes_BattleArena,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattlePalaceLobbyPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattlePalaceLobbyPrimary,
+    .palettes = gTilesetPalettes_BattlePalaceLobbyPrimary,
+    .metatiles = gMetatiles_BattlePalaceLobbyPrimary,
+    .metatileAttributes = gMetatileAttributes_BattlePalaceLobbyPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattlePalaceLobby =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattlePalaceLobby,
+    .palettes = gTilesetPalettes_BattlePalaceLobby,
+    .metatiles = gMetatiles_BattlePalaceLobby,
+    .metatileAttributes = gMetatileAttributes_BattlePalaceLobby,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattlePalacePrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattlePalacePrimary,
+    .palettes = gTilesetPalettes_BattlePalacePrimary,
+    .metatiles = gMetatiles_BattlePalacePrimary,
+    .metatileAttributes = gMetatileAttributes_BattlePalacePrimary,
+    .callback = InitTilesetAnim_HoennGeneral,
+};
+
+const struct Tileset gTileset_BattlePalace =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattlePalace,
+    .palettes = gTilesetPalettes_BattlePalace,
+    .metatiles = gMetatiles_BattlePalace,
+    .metatileAttributes = gMetatileAttributes_BattlePalace,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattleDomePrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattleDomePrimary,
+    .palettes = gTilesetPalettes_BattleDomePrimary,
+    .metatiles = gMetatiles_BattleDomePrimary,
+    .metatileAttributes = gMetatileAttributes_BattleDomePrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattleDome =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattleDome,
+    .palettes = gTilesetPalettes_BattleDome,
+    .metatiles = gMetatiles_BattleDome,
+    .metatileAttributes = gMetatileAttributes_BattleDome,
+    .callback = InitTilesetAnim_BattleDome,
+};
+
+const struct Tileset gTileset_BattlePikePrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattlePikePrimary,
+    .palettes = gTilesetPalettes_BattlePikePrimary,
+    .metatiles = gMetatiles_BattlePikePrimary,
+    .metatileAttributes = gMetatileAttributes_BattlePikePrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattlePike =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattlePike,
+    .palettes = gTilesetPalettes_BattlePike,
+    .metatiles = gMetatiles_BattlePike,
+    .metatileAttributes = gMetatileAttributes_BattlePike,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattlePyramidPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_BattlePyramidPrimary,
+    .palettes = gTilesetPalettes_BattlePyramidPrimary,
+    .metatiles = gMetatiles_BattlePyramidPrimary,
+    .metatileAttributes = gMetatileAttributes_BattlePyramidPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_BattlePyramid =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_BattlePyramid,
+    .palettes = gTilesetPalettes_BattlePyramid,
+    .metatiles = gMetatiles_BattlePyramid,
+    .metatileAttributes = gMetatileAttributes_BattlePyramid,
+    .callback = InitTilesetAnim_BattlePyramid,
+};
+
+const struct Tileset gTileset_FrontierRankingHallPrimary =
+{
+    .isCompressed = TRUE,
+    .isSecondary = FALSE,
+    .tiles = gTilesetTiles_FrontierRankingHallPrimary,
+    .palettes = gTilesetPalettes_FrontierRankingHallPrimary,
+    .metatiles = gMetatiles_FrontierRankingHallPrimary,
+    .metatileAttributes = gMetatileAttributes_FrontierRankingHallPrimary,
+    .callback = NULL,
+};
+
+const struct Tileset gTileset_FrontierRankingHall =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_FrontierRankingHall,
+    .palettes = gTilesetPalettes_FrontierRankingHall,
+    .metatiles = gMetatiles_FrontierRankingHall,
+    .metatileAttributes = gMetatileAttributes_FrontierRankingHall,
+    .callback = NULL,
+};

@@ -1,0 +1,185 @@
+@ Above the seventh floor. VAR_TEMP_C is whether the Pyramid King is here (FRONTIER_BRAIN_*), and VAR_TEMP_D is 1
+@ when the attendant doesn't block the way to them anymore
+BattleFrontier_BattlePyramidTop_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattlePyramidTop_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePyramidTop_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePyramidTop_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePyramidTop_OnTransition::
+	frontier_getbrainstatus
+	copyvar VAR_TEMP_C, VAR_RESULT
+	goto_if_ne VAR_TEMP_C, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattlePyramidTop_EventScript_EndOnTransition
+	setobjectxyperm LOCALID_BRANDON, 0, 0
+BattleFrontier_BattlePyramidTop_EventScript_EndOnTransition::
+	end
+
+BattleFrontier_BattlePyramidTop_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePyramidTop_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattlePyramidTop_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_PAUSED, BattleFrontier_BattlePyramid_EventScript_ResumeChallenge
+	.2byte 0
+
+BattleFrontier_BattlePyramidTop_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_Attendant::
+	lock
+	faceplayer
+	goto_if_eq VAR_TEMP_D, 1, BattleFrontier_BattlePyramidTop_EventScript_StepForwardWhenReady
+	goto_if_ne VAR_TEMP_C, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattlePyramidTop_EventScript_BrandonHereMoveAside
+	msgbox BattleFrontier_BattlePyramidTop_Text_ReachedSummitUpYouGo
+	closemessage
+	applymovement LOCALID_PYRAMID_TOP_ATTENDANT, BattleFrontier_BattlePyramidTop_Movement_AttendantMoveAside
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePyramidTop_Movement_PlayerClimbToTop
+	waitmovement 0
+	applymovement LOCALID_PYRAMID_TOP_ATTENDANT, BattleFrontier_BattlePyramidTop_Movement_AttendantBlockPath
+	waitmovement 0
+	message BattleFrontier_BattlePyramidTop_Text_PlayerConqueredPyramid
+	waitmessage
+	playfanfare MUS_OBTAIN_B_POINTS
+	waitfanfare
+	closemessage
+BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_WON
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_LOBBY, 7, 13
+	waitstate
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_StepForwardWhenReady::
+	msgbox BattleFrontier_BattlePyramidTop_Text_StepForwardWhenReady
+	release
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_BrandonHereMoveAside::
+	msgbox BattleFrontier_BattlePyramidTop_Text_ChiefBeatYouHere
+	closemessage
+	applymovement LOCALID_PYRAMID_TOP_ATTENDANT, BattleFrontier_BattlePyramidTop_Movement_AttendantMoveAside
+	waitmovement 0
+	setvar VAR_TEMP_D, 1
+	release
+	end
+
+@ When the player gets to the end of the stairs
+BattleFrontier_BattlePyramidTop_EventScript_BattleBrandon::
+	lockall
+	setvar VAR_TEMP_2, 1
+	textcolor NPC_TEXT_COLOR_MALE
+	goto_if_eq VAR_TEMP_C, FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePyramidTop_EventScript_SkipSpeech
+	goto_if_eq VAR_TEMP_C, FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePyramidTop_EventScript_SkipSpeech
+	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramidTop_EventScript_SkipSpeech
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	special SpawnCameraObject
+	applymovement LOCALID_CAMERA, BattleFrontier_BattlePyramidTop_Movement_CameraPanUp
+	waitmovement 0
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_SILVER, BattleFrontier_BattlePyramidTop_EventScript_FirstSpeech
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePyramidTop_EventScript_SecondSpeech
+	applymovement LOCALID_CAMERA, BattleFrontier_BattlePyramidTop_Movement_CameraPanDown
+	waitmovement 0
+	special RemoveCameraObject
+	goto BattleFrontier_BattlePyramidTop_EventScript_BeforeBattle
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_SkipSpeech::
+	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
+	waitmovement 0
+BattleFrontier_BattlePyramidTop_EventScript_BeforeBattle::
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_SILVER, BattleFrontier_BattlePyramidTop_EventScript_SilverIntro
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_STREAK, BattleFrontier_BattlePyramidTop_EventScript_SilverIntro
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePyramidTop_EventScript_GoldIntro
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattlePyramidTop_EventScript_GoldIntro
+	closemessage
+	frontier_setbrainobj
+	setvar VAR_0x8004, SPECIAL_BATTLE_TOWER
+	special StartSpecialBattle
+	waitstate
+	frontier_resetsketch
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattlePyramid_EventScript_WarpToLobbyLost
+	textcolor NPC_TEXT_COLOR_MALE
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_SILVER, BattleFrontier_BattlePyramidTop_EventScript_GiveSilverSymbol
+	call_if_eq VAR_TEMP_C, FRONTIER_BRAIN_GOLD, BattleFrontier_BattlePyramidTop_EventScript_GiveGoldSymbol
+	goto BattleFrontier_BattlePyramidTop_EventScript_WarpToLobbyWon
+	end
+
+BattleFrontier_BattlePyramidTop_EventScript_FirstSpeech::
+	msgbox BattleFrontier_BattlePyramidTop_Text_ExplorationsAreGrandestAdventure
+	closemessage
+	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattlePyramidTop_Text_ImPyramidKingBrandon
+	closemessage
+	return
+
+BattleFrontier_BattlePyramidTop_EventScript_SecondSpeech::
+	msgbox BattleFrontier_BattlePyramidTop_Text_BrandonYouveReturned
+	closemessage
+	applymovement LOCALID_BRANDON, BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattlePyramidTop_Text_MyCourageIsOffMeter
+	closemessage
+	return
+
+BattleFrontier_BattlePyramidTop_EventScript_SilverIntro::
+	msgbox BattleFrontier_BattlePyramidTop_Text_BringCourageToOurBattle
+	return
+
+BattleFrontier_BattlePyramidTop_EventScript_GoldIntro::
+	msgbox BattleFrontier_BattlePyramidTop_Text_EverythingYouHave
+	return
+
+BattleFrontier_BattlePyramidTop_EventScript_GiveSilverSymbol::
+	msgbox BattleFrontier_BattlePyramidTop_Text_BrandonFrontierPassPlease
+	message BattleFrontier_BattlePyramidTop_Text_ReceivedBraveSymbol
+	call BattleFrontier_EventScript_GiveSymbol
+	msgbox BattleFrontier_BattlePyramidTop_Text_LookForwardToNextMeeting
+	closemessage
+	return
+
+BattleFrontier_BattlePyramidTop_EventScript_GiveGoldSymbol::
+	msgbox BattleFrontier_BattlePyramidTop_Text_BrandonRemarkableHaveThis
+	message BattleFrontier_BattlePyramidTop_Text_BraveSymbolTookGoldenShine
+	call BattleFrontier_EventScript_GiveSymbol
+	msgbox BattleFrontier_BattlePyramidTop_Text_FarewellForNow
+	closemessage
+	return
+
+BattleFrontier_BattlePyramidTop_Movement_AttendantMoveAside::
+	walk_right
+	walk_in_place_faster_left
+	step_end
+
+BattleFrontier_BattlePyramidTop_Movement_AttendantBlockPath::
+	walk_left
+	walk_in_place_faster_up
+	step_end
+
+BattleFrontier_BattlePyramidTop_Movement_PlayerClimbToTop::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_in_place_faster_down
+	step_end
+
+BattleFrontier_BattlePyramidTop_Movement_BrandonApproachPlayer::
+	walk_fast_down
+	step_end
+
+BattleFrontier_BattlePyramidTop_Movement_CameraPanUp::
+	walk_slow_up
+	walk_slow_up
+	delay_16
+	step_end
+
+BattleFrontier_BattlePyramidTop_Movement_CameraPanDown::
+	walk_slow_down
+	walk_slow_down
+	step_end

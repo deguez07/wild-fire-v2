@@ -23,6 +23,9 @@
 #define VAR_TEMP_F                 (TEMP_VARS_START + 0xF)
 #define TEMP_VARS_END              VAR_TEMP_F
 
+// FRONTIER_STATUS_*, in the lobbies of the Battle Frontier
+#define VAR_TEMP_CHALLENGE_STATUS  VAR_TEMP_0
+
 // Object event graphics IDs which can be changed by
 // script commands.
 #define VAR_OBJ_GFX_ID_0                    0x4010
@@ -256,7 +259,7 @@
 #define VAR_0x40CB                 0x40CB
 #define VAR_0x40CC                 0x40CC
 #define VAR_0x40CD                 0x40CD
-#define VAR_0x40CE                 0x40CE
+#define VAR_FRONTIER_BATTLE_MODE   0x40CE
 #define VAR_FRONTIER_FACILITY      0x40CF
 #define VAR_0x40D0                 0x40D0
 #define VAR_MAP_SCENE_FRONTIER_RECEPTION_GATE 0x40D1

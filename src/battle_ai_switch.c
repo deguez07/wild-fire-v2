@@ -96,7 +96,7 @@ static bool32 HasSwitchFlag(u8 flag)
 
 static u8 *GetAiMonToSwitchInto(u8 battler)
 {
-    return &gBattleStruct->AI_monToSwitchIntoId[GetBattlerPosition(battler) >> 1];
+    return &gBattleStruct->AI_monToSwitchIntoId[battler];
 }
 
 static bool32 SetSwitchinAndSwitch(u8 battler, u8 switchinId)
@@ -112,18 +112,24 @@ static bool32 SetSwitchinAndSwitch(u8 battler, u8 switchinId)
     return TRUE;
 }
 
-static bool32 IsValidForBattle(struct Pokemon *mon)
+// A party mon that the battler's trainer could send out.
+static bool32 IsValidForBattle(u8 battler, u8 monIndex)
 {
+    struct Pokemon *mon = &AI_GetBattlerParty(battler)[monIndex];
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+    s32 firstId, endId;
 
+    GetBattlerPartyRange(battler, &firstId, &endId);
+    if (monIndex < firstId || monIndex >= endId)
+        return FALSE; // another trainer's
     return species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(mon, MON_DATA_HP) != 0;
 }
 
 // A party mon that can come in and that the AI knows of (it has been on the
-// field, for the player's mons below level 9).
+// field, for the other side's mons below level 9).
 static bool32 IsValidSwitchin(u8 battler, u8 monIndex)
 {
-    return IsValidForBattle(&AI_GetBattlerParty(battler)[monIndex]) && AI_CanSeePartyMon(battler, monIndex);
+    return IsValidForBattle(battler, monIndex) && AI_CanSeePartyMon(battler, monIndex);
 }
 
 // The AI's mons on the field (both the same in single battles) and the
@@ -163,9 +169,9 @@ static bool32 IsPartyMonOnFieldOrChosenToSwitch(u8 partyIndex, u8 battlerIn1, u8
 {
     if (partyIndex == gBattlerPartyIndexes[battlerIn1] || partyIndex == gBattlerPartyIndexes[battlerIn2])
         return TRUE;
-    // A switch the AI's partner already chose. The player's choice this turn
-    // is never looked at.
-    if (GetBattlerSide(battlerIn1) == B_SIDE_PLAYER)
+    // A switch the AI's partner already chose. The other side's choice this
+    // turn is never looked at.
+    if (AI_IsFoe(battlerIn1))
         return FALSE;
     if (partyIndex == gBattleStruct->monToSwitchIntoId[battlerIn1] || partyIndex == gBattleStruct->monToSwitchIntoId[battlerIn2])
         return TRUE;
@@ -175,6 +181,7 @@ static bool32 IsPartyMonOnFieldOrChosenToSwitch(u8 partyIndex, u8 battlerIn1, u8
 bool32 IsAceMon(u8 battler, u8 monPartyId)
 {
     return HasSwitchFlag(AI_SWITCH_ACE_POKEMON) && GetBattlerSide(battler) == B_SIDE_OPPONENT
+        && !(gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS) // too few Pokémon each to keep one for last
         && monPartyId == CalculateEnemyPartyCount() - 1;
 }
 
@@ -240,6 +247,8 @@ static bool32 IsAbilityPreventingEscape(u8 battler)
 
 static bool32 CanBattlerConsiderSwitch(u8 battler)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        return FALSE;
     if (gBattleMons[battler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION))
         return FALSE;
     if (gStatuses3[battler] & STATUS3_ROOTED)
@@ -966,7 +975,7 @@ static bool32 ShouldSwitch(u8 battler)
     GetActiveBattlerIds(battler, &battlerIn1, &battlerIn2);
     for (monIndex = 0; monIndex < PARTY_SIZE; monIndex++)
     {
-        if (!IsValidForBattle(&AI_GetBattlerParty(battler)[monIndex]) // the party balls show how many are left
+        if (!IsValidForBattle(battler, monIndex) // the party balls show how many are left
          || IsPartyMonOnFieldOrChosenToSwitch(monIndex, battlerIn1, battlerIn2)
          || IsAceMon(battler, monIndex))
             continue;
@@ -1543,8 +1552,8 @@ static u8 AI_GetMostSuitableMonToSwitchInto(u8 battler, u8 switchType)
 {
     u8 battlerIn1, battlerIn2, opposingBattler;
 
-    // A mon the AI already chose (never the player's choice this turn).
-    if (GetBattlerSide(battler) == B_SIDE_OPPONENT && gBattleStruct->monToSwitchIntoId[battler] != PARTY_SIZE)
+    // A mon the AI already chose (never the other side's choice this turn).
+    if (!AI_IsFoe(battler) && gBattleStruct->monToSwitchIntoId[battler] != PARTY_SIZE)
         return gBattleStruct->monToSwitchIntoId[battler];
 
     opposingBattler = GetActiveBattlerIds(battler, &battlerIn1, &battlerIn2);
@@ -1626,7 +1635,7 @@ bool32 AI_TrySwitchWithLogic(u8 battler)
         {
 #if AI_DEBUG_CHECKS
             DebugPrintfLevel(MGBA_LOG_INFO, "AISWITCH out species=%d hp=%d in=%d species=%d",
-                gBattleMons[battler].species, gBattleMons[battler].hp, monId, GetMonData(&gEnemyParty[monId], MON_DATA_SPECIES));
+                gBattleMons[battler].species, gBattleMons[battler].hp, monId, GetMonData(&AI_GetBattlerParty(battler)[monId], MON_DATA_SPECIES));
 #endif
             *GetAiMonToSwitchInto(battler) = monId;
             gBattleStruct->monToSwitchIntoId[battler] = monId;
@@ -1662,7 +1671,7 @@ u8 AI_ChooseMonToSendIn(u8 battler)
         monId = GetFallbackSwitchin(battler);
 #if AI_DEBUG_CHECKS
     DebugPrintfLevel(MGBA_LOG_INFO, "AISENDIN type=%d in=%d species=%d vs=%d",
-        switchType, monId, monId < PARTY_SIZE ? GetMonData(&gEnemyParty[monId], MON_DATA_SPECIES) : 0,
+        switchType, monId, monId < PARTY_SIZE ? GetMonData(&AI_GetBattlerParty(battler)[monId], MON_DATA_SPECIES) : 0,
         gBattleMons[GetOppositeBattler(battler)].species);
 #endif
     return monId;

@@ -1,0 +1,25 @@
+@ VAR_TEMP_1 is 1 after losing to a wild Pokémon
+BattleFrontier_BattlePikeRoomWildMons_MapScripts::
+	map_script MAP_SCRIPT_ON_RESUME, BattleFrontier_BattlePikeRoomWildMons_OnResume
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeRoomWildMons_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeRoomWildMons_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeRoomWildMons_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePikeRoomWildMons_OnResume::
+	frontier_resetsketch
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+	goto_if_eq VAR_RESULT, B_OUTCOME_LOST, BattleFrontier_BattlePikeRoomWildMons_EventScript_Lost
+	goto_if_eq VAR_RESULT, B_OUTCOME_DREW, BattleFrontier_BattlePikeRoomWildMons_EventScript_Lost
+	end
+
+BattleFrontier_BattlePikeRoomWildMons_EventScript_Lost::
+	setvar VAR_TEMP_1, 1
+	end
+
+BattleFrontier_BattlePikeRoomWildMons_OnFrame::
+	map_script_2 VAR_TEMP_1, 1, BattleFrontier_BattlePike_EventScript_WarpToLobbyLost
+	.2byte 0

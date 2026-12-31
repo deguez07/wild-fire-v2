@@ -25,11 +25,22 @@
 #define TUTOR_MOVE_EXPLOSION       12
 #define TUTOR_MOVE_ROCK_SLIDE      13
 #define TUTOR_MOVE_SUBSTITUTE      14
-#define TUTOR_MOVE_COUNT           15 // regular tutor move count
+// Only in the Battle Frontier
+#define TUTOR_MOVE_DEFENSE_CURL    15
+#define TUTOR_MOVE_SNORE           16
+#define TUTOR_MOVE_MUD_SLAP        17
+#define TUTOR_MOVE_SWIFT           18
+#define TUTOR_MOVE_ICY_WIND        19
+#define TUTOR_MOVE_ENDURE          20
+#define TUTOR_MOVE_PSYCH_UP        21
+#define TUTOR_MOVE_ICE_PUNCH       22
+#define TUTOR_MOVE_THUNDER_PUNCH   23
+#define TUTOR_MOVE_FIRE_PUNCH      24
+#define TUTOR_MOVE_COUNT           25 // regular tutor move count
 
-#define TUTOR_MOVE_FRENZY_PLANT    15
-#define TUTOR_MOVE_BLAST_BURN      16
-#define TUTOR_MOVE_HYDRO_CANNON    17
+#define TUTOR_MOVE_FRENZY_PLANT    25
+#define TUTOR_MOVE_BLAST_BURN      26
+#define TUTOR_MOVE_HYDRO_CANNON    27
 
 #define FIELD_MOVE_FLASH        0
 #define FIELD_MOVE_CUT          1
@@ -104,7 +115,7 @@
 #define PARTY_MSG_TWO_MONS_ARE_NEEDED       18
 #define PARTY_MSG_MONS_CANT_BE_SAME         19
 #define PARTY_MSG_NO_SAME_HOLD_ITEMS        20
-#define PARTY_MSG_UNUSED                    21
+#define PARTY_MSG_FOUR_MONS_ARE_NEEDED      21
 #define PARTY_MSG_DO_WHAT_WITH_MON          22
 #define PARTY_MSG_RESTORE_WHICH_MOVE        23
 #define PARTY_MSG_BOOST_PP_WHICH_MOVE       24
@@ -118,11 +129,12 @@
 #define PARTYBOX_DESC_FIRST       2
 #define PARTYBOX_DESC_SECOND      3
 #define PARTYBOX_DESC_THIRD       4
-#define PARTYBOX_DESC_ABLE        5
-#define PARTYBOX_DESC_NOT_ABLE    6
-#define PARTYBOX_DESC_ABLE_2      7
-#define PARTYBOX_DESC_NOT_ABLE_2  8
-#define PARTYBOX_DESC_LEARNED     9
+#define PARTYBOX_DESC_FOURTH      5
+#define PARTYBOX_DESC_ABLE        6
+#define PARTYBOX_DESC_NOT_ABLE    7
+#define PARTYBOX_DESC_ABLE_2      8
+#define PARTYBOX_DESC_NOT_ABLE_2  9
+#define PARTYBOX_DESC_LEARNED     10
 
 #define SELECTWINDOW_ACTIONS  0
 #define SELECTWINDOW_ITEM     1
@@ -132,8 +144,9 @@
 enum
 {
     CHOOSE_MONS_FOR_CABLE_CLUB_BATTLE,
-    CHOOSE_MONS_FOR_BATTLE_TOWER,
+    CHOOSE_MONS_FOR_BATTLE_FRONTIER,
     CHOOSE_MONS_FOR_UNION_ROOM_BATTLE,
+    CHOOSE_MONS_FOR_BATTLE_DOME,
 };
 
 #endif // GUARD_CONSTANTS_PARTY_MENU_H

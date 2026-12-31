@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_pyramid.h"
 #include "decompress.h"
 #include "graphics.h"
 #include "item_menu_icons.h"
@@ -67,10 +68,19 @@ static const union AnimCmd sAnim_Bag_OpenKeyItemsPocket[] = {
     ANIMCMD_END
 };
 
+// Always open
+static const union AnimCmd sAnim_BattleBag[] = {
+    ANIMCMD_FRAME(0, 0),
+    ANIMCMD_END
+};
+
+#define ANIM_BATTLE_BAG 3
+
 static const union AnimCmd *const sAnims_Bag[] = {
     [POCKET_ITEMS - 1]      = sAnim_Bag_OpenItemsPocket,
     [POCKET_KEY_ITEMS - 1]  = sAnim_Bag_OpenKeyItemsPocket,
     [POCKET_POKE_BALLS - 1] = sAnim_Bag_OpenPokeBallsPocket,
+    [ANIM_BATTLE_BAG]       = sAnim_BattleBag,
 };
 
 static const union AffineAnimCmd sAffineAnim_BagIdle[] = {
@@ -103,8 +113,19 @@ const struct CompressedSpriteSheet gSpriteSheet_BagFemale = {
     .tag = TAG_BAG
 };
 
+const struct CompressedSpriteSheet gSpriteSheet_BattleBag = {
+    .data = gBattleBag_Gfx,
+    .size = 0x800,
+    .tag = TAG_BAG
+};
+
 const struct CompressedSpritePalette gSpritePalette_Bag = {
     .data = gBag_Pal,
+    .tag = TAG_BAG
+};
+
+const struct CompressedSpritePalette gSpritePalette_BattleBag = {
+    .data = gBattleBag_Pal,
     .tag = TAG_BAG
 };
 
@@ -216,7 +237,7 @@ void SetBagVisualPocketId(u8 animNum)
     struct Sprite *sprite = &gSprites[sItemMenuIconSpriteIds[SPR_BAG]];
     sprite->y2 = -5;
     sprite->callback = SpriteCB_BagVisualSwitchingPockets;
-    StartSpriteAnim(sprite, animNum);
+    StartSpriteAnim(sprite, IsUsingBattleBag() ? ANIM_BATTLE_BAG : animNum);
 }
 
 static void SpriteCB_BagVisualSwitchingPockets(struct Sprite *sprite)

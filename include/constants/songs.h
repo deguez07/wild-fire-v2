@@ -406,6 +406,11 @@
 #define MUS_PETALBURG_WOODS       397
 #define MUS_OBTAIN_B_POINTS       398
 #define MUS_OBTAIN_SYMBOL         399
+#define SE_ARENA_TIMEUP1          400
+#define SE_ARENA_TIMEUP2          401
+#define SE_PIKE_CURTAIN_CLOSE     402
+#define SE_PIKE_CURTAIN_OPEN      403
+#define MUS_LILYCOVE_MUSEUM       404
 
 #define MUS_NONE                    0xFFFF
 
