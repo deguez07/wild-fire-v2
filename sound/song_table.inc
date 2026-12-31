@@ -404,6 +404,8 @@ gSongTable::
 	song se_pike_curtain_close, 1, 1
 	song se_pike_curtain_open, 1, 1
 	song mus_lilycove_museum, 0, 0
+	song se_bike_gear_up, 1, 1
+	song se_bike_gear_down, 1, 1
 
 dummy_song_header:
 	.byte 0, 0, 0, 0

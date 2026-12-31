@@ -412,6 +412,10 @@
 #define SE_PIKE_CURTAIN_OPEN      403
 #define MUS_LILYCOVE_MUSEUM       404
 
+// Bicycle
+#define SE_BIKE_GEAR_UP           405
+#define SE_BIKE_GEAR_DOWN         406
+
 #define MUS_NONE                    0xFFFF
 
 #endif  // GUARD_CONSTANTS_SONGS_H

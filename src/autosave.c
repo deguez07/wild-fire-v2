@@ -81,7 +81,7 @@ enum
 #define START_STEP_SCANLINES  100
 #define START_STEP_MAX_WAIT   8
 
-// Keep "Saving..." on screen at least this long so it can be read
+// Keep the "..." on screen at least this long so it can be noticed
 #define INDICATOR_MIN_FRAMES 60
 
 // Skip an autosave if the game was saved less than this long ago. Measured in

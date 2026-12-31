@@ -160,7 +160,7 @@ enum {
     MOVE_SPEED_NORMAL, // walking
     MOVE_SPEED_FAST_1, // running / surfing / sliding (ice tile)
     MOVE_SPEED_FAST_2, // water current / bicycle
-    MOVE_SPEED_FASTER, // going down cycling road on bicycle
+    MOVE_SPEED_FASTER, // bicycle at its faster speed
     MOVE_SPEED_FASTEST,
 };
 

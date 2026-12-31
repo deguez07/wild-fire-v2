@@ -10,7 +10,7 @@ Route17_EventScript_TrainerTips1::
 	end
 
 Route17_EventScript_TrainerTips2::
-	msgbox Route17_Text_PressBToStayInPlace, MSGBOX_SIGN
+	msgbox Route17_Text_PressBToChangeBikeSpeed, MSGBOX_SIGN
 	end
 
 Route17_EventScript_RouteSign::

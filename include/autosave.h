@@ -13,7 +13,7 @@ void Autosave_OnNewGame(void);
 
 // Runs once per overworld frame. Starts a queued autosave and writes it a
 // little at a time, using the time left in each frame, while showing
-// "Saving..." in the top right corner.
+// "..." in the top right corner.
 void Autosave_Update(void);
 
 // Called when the field controls get locked (a script or menu starts). A
