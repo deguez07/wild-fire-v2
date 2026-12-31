@@ -6,6 +6,7 @@
 #include "fieldmap.h"
 #include "field_camera.h"
 #include "overworld.h"
+#include "sound.h"
 #include "constants/map_types.h"
 #include "constants/songs.h"
 
@@ -18,19 +19,19 @@ static bool8 MetatileBehaviorForbidsBiking(u8);
 static void BikeTransition_FaceDirection(u8);
 static void BikeTransition_TurnDirection(u8);
 static void BikeTransition_MoveDirection(u8);
-static void BikeTransition_Downhill(u8);
-static void BikeTransition_Uphill(u8);
 static u8 BikeInputHandler_Normal(u8 *, u16, u16);
 static u8 BikeInputHandler_Turning(u8 *, u16, u16);
 static u8 BikeInputHandler_Slope(u8 *, u16, u16);
+
+// Set while the player has the faster bike speed selected.
+// Kept outside gPlayerAvatar, which is cleared on every map load.
+static EWRAM_DATA bool8 sBikeFastSpeed = FALSE;
 
 static void (*const sBikeTransitions[])(u8) =
 {
     [BIKE_TRANS_FACE_DIRECTION] = BikeTransition_FaceDirection,
     [BIKE_TRANS_TURNING]        = BikeTransition_TurnDirection,
     [BIKE_TRANS_MOVE]           = BikeTransition_MoveDirection,
-    [BIKE_TRANS_DOWNHILL]       = BikeTransition_Downhill,
-    [BIKE_TRANS_UPHILL]         = BikeTransition_Uphill,
 };
 
 static u8 (*const sBikeInputHandlers[])(u8 *, u16, u16) =
@@ -39,6 +40,16 @@ static u8 (*const sBikeInputHandlers[])(u8 *, u16, u16) =
     [BIKE_STATE_TURNING] = BikeInputHandler_Turning,
     [BIKE_STATE_SLOPE]   = BikeInputHandler_Slope,
 };
+
+// Must be called every frame, not only between steps, so that no press is missed.
+void Bike_TryToggleSpeed(u16 newKeys)
+{
+    if ((newKeys & B_BUTTON) && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    {
+        sBikeFastSpeed ^= TRUE;
+        PlaySE(sBikeFastSpeed ? SE_BIKE_GEAR_UP : SE_BIKE_GEAR_DOWN);
+    }
+}
 
 void MovePlayerOnBike(u8 direction, u16 newKeys, u16 heldKeys)
 {
@@ -52,31 +63,9 @@ static u8 GetBikeTransitionId(u8 *direction, u16 newKeys, u16 heldKeys)
 
 static u8 BikeInputHandler_Normal(u8 *direction_p, u16 newKeys, u16 heldKeys)
 {
-    struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
     u8 direction = GetPlayerMovementDirection();
 
     gPlayerAvatar.bikeFrameCounter = 0;
-    if (MetatileBehavior_IsCyclingRoadPullDownTile(playerObjEvent->currentMetatileBehavior) == TRUE)
-    {
-        if (!JOY_HELD(B_BUTTON))
-        {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
-            gPlayerAvatar.runningState = MOVING;
-            if (*direction_p < DIR_NORTH)
-                return BIKE_TRANS_DOWNHILL;
-            else
-                return BIKE_TRANS_UPHILL;
-        }
-        else
-        {
-            if (*direction_p != DIR_NONE)
-            {
-                gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
-                gPlayerAvatar.runningState = MOVING;
-                return BIKE_TRANS_UPHILL;
-            }
-        }
-    }
     if (*direction_p == DIR_NONE)
     {
         *direction_p = direction;
@@ -112,26 +101,7 @@ static u8 BikeInputHandler_Turning(u8 *direction_p, u16 newKeys, u16 heldKeys)
 static u8 BikeInputHandler_Slope(u8 *direction_p, u16 newKeys, u16 heldKeys)
 {
     u8 direction = GetPlayerMovementDirection();
-    u8 playerObjEventId = gPlayerAvatar.objectEventId;
-    if (MetatileBehavior_IsCyclingRoadPullDownTile(playerObjEventId[gObjectEvents].currentMetatileBehavior) == TRUE)
-    {
-        if (*direction_p != direction)
-        {
-            gPlayerAvatar.acroBikeState = BIKE_STATE_TURNING;
-            gPlayerAvatar.newDirBackup = *direction_p;
-            gPlayerAvatar.runningState = NOT_MOVING;
-            return GetBikeTransitionId(direction_p, newKeys, heldKeys);
-        }
-        else
-        {
-            gPlayerAvatar.runningState = MOVING;
-            gPlayerAvatar.acroBikeState = BIKE_STATE_SLOPE;
-            if (*direction_p < DIR_NORTH)
-                return BIKE_TRANS_DOWNHILL;
-            else
-                return BIKE_TRANS_UPHILL;
-        }
-    }
+
     gPlayerAvatar.acroBikeState = BIKE_STATE_NORMAL;
     if (*direction_p == DIR_NONE)
     {
@@ -190,26 +160,12 @@ static void BikeTransition_MoveDirection(u8 direction)
                 PlayerWalkFast(direction);
             else if (PlayerIsMovingOnRockStairs(direction))
                 PlayerWalkFast(direction);
+            else if (sBikeFastSpeed)
+                PlayerWalkFaster(direction);
             else
                 PlayerRideWaterCurrent(direction);
         }
     }
-}
-
-static void BikeTransition_Downhill(u8 v)
-{
-    u8 collision = GetBikeCollision(DIR_SOUTH);
-
-    if (collision == COLLISION_NONE)
-        PlayerWalkFaster(DIR_SOUTH);
-    else if (collision == COLLISION_LEDGE_JUMP)
-        PlayerJumpLedge(DIR_SOUTH);
-}
-
-static void BikeTransition_Uphill(u8 direction)
-{
-    if (GetBikeCollision(direction) == COLLISION_NONE)
-        PlayerWalkNormal(direction);
 }
 
 static u8 GetBikeCollision(u8 direction)
@@ -323,11 +279,6 @@ void GetOnOffBike(u8 flags)
     else
     {
         SetPlayerAvatarTransitionFlags(flags);
-        if (Overworld_MusicCanOverrideMapMusic(MUS_CYCLING))
-        {
-            Overworld_SetSavedMusic(MUS_CYCLING);
-            Overworld_ChangeMusicTo(MUS_CYCLING);
-        }
     }
 }
 

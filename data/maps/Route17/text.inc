@@ -111,10 +111,10 @@ Route17_Text_SameSpeciesGrowDifferentRates::
     .string "Even POKéMON of the same species\n"
     .string "and level grow at different rates.$"
 
-Route17_Text_PressBToStayInPlace::
+Route17_Text_PressBToChangeBikeSpeed::
     .string "TRAINER TIPS\p"
-    .string "Press the B Button to stay in place\n"
-    .string "while on a slope.$"
+    .string "Press the B Button while riding\n"
+    .string "a BICYCLE to change its speed.$"
 
 Route17_Text_RouteSign::
     .string "ROUTE 17\n"

@@ -392,6 +392,8 @@
 #define SE_M_FIRE_PUNCH_FAST      382
 #define SE_M_STAT_DECREASE_FAST   383
 #define SE_M_TAKE_DOWN_FAST       384
+#define SE_BIKE_GEAR_UP           385
+#define SE_BIKE_GEAR_DOWN         386
 
 #define MUS_NONE                    0xFFFF
 

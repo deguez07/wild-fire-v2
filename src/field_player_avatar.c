@@ -140,6 +140,7 @@ void player_step(u8 direction, u16 newKeys, u16 heldKeys)
     struct ObjectEvent *playerObjEvent = &gObjectEvents[gPlayerAvatar.objectEventId];
 
     HandleWarpArrowSpriteHideShow(playerObjEvent);
+    Bike_TryToggleSpeed(newKeys);
     if (!gPlayerAvatar.preventStep && !TryUpdatePlayerSpinDirection())
     {
         if (!TryInterruptObjectEventSpecialAnim(playerObjEvent, direction))

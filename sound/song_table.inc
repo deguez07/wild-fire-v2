@@ -384,6 +384,8 @@ gSongTable::
 	song se_m_fire_punch_fast, 1, 1
 	song se_m_stat_decrease_fast, 1, 1
 	song se_m_take_down_fast, 2, 2
+	song se_bike_gear_up, 1, 1
+	song se_bike_gear_down, 1, 1
 
 dummy_song_header:
 	.byte 0, 0, 0, 0
