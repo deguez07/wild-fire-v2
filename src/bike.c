@@ -6,6 +6,7 @@
 #include "fieldmap.h"
 #include "field_camera.h"
 #include "overworld.h"
+#include "sound.h"
 #include "constants/map_types.h"
 #include "constants/songs.h"
 
@@ -44,7 +45,10 @@ static u8 (*const sBikeInputHandlers[])(u8 *, u16, u16) =
 void Bike_TryToggleSpeed(u16 newKeys)
 {
     if ((newKeys & B_BUTTON) && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_MACH_BIKE | PLAYER_AVATAR_FLAG_ACRO_BIKE))
+    {
         sBikeFastSpeed ^= TRUE;
+        PlaySE(sBikeFastSpeed ? SE_BIKE_GEAR_UP : SE_BIKE_GEAR_DOWN);
+    }
 }
 
 void MovePlayerOnBike(u8 direction, u16 newKeys, u16 heldKeys)
