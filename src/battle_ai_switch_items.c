@@ -4,6 +4,7 @@
 #include "battle_ai_switch.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
+#include "battle_util.h"
 #include "random.h"
 #include "util.h"
 #include "constants/abilities.h"
@@ -16,12 +17,17 @@ static bool8 HasSuperEffectiveMoveAgainstOpponents(bool8 noRng);
 static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent);
 static bool8 ShouldUseItem(void);
 
+static struct Pokemon *GetAiParty(void)
+{
+    return GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER ? gPlayerParty : gEnemyParty;
+}
+
 static bool8 ShouldSwitchIfPerishSong(void)
 {
     if (gStatuses3[gActiveBattler] & STATUS3_PERISH_SONG
      && gDisableStructs[gActiveBattler].perishSongTimer == 0)
     {
-        *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = PARTY_SIZE;
+        *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
         BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
         return TRUE;
     }
@@ -35,9 +41,12 @@ static bool8 ShouldSwitchIfWonderGuard(void)
 {
     u8 opposingBattler;
     u8 moveFlags;
+    struct Pokemon *party = GetAiParty();
+    s32 firstId, endId;
     s32 i, j;
     u16 move;
 
+    GetBattlerPartyRange(gActiveBattler, &firstId, &endId);
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
         return FALSE;
     if (gBattleMons[GetBattlerAtPosition(B_POSITION_PLAYER_LEFT)].ability == ABILITY_WONDER_GUARD)
@@ -53,25 +62,25 @@ static bool8 ShouldSwitchIfWonderGuard(void)
                 return FALSE;
         }
         // Find a Pokemon in the party that has a super effective move.
-        for (i = 0; i < PARTY_SIZE; ++i)
+        for (i = firstId; i < endId; ++i)
         {
-            if (GetMonData(&gEnemyParty[i], MON_DATA_HP) == 0
-             || GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE
-             || GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG
+            if (GetMonData(&party[i], MON_DATA_HP) == 0
+             || GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE
+             || GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG
              || i == gBattlerPartyIndexes[gActiveBattler])
                 continue;
-            GetMonData(&gEnemyParty[i], MON_DATA_SPECIES); // Unused return value.
-            GetMonData(&gEnemyParty[i], MON_DATA_ABILITY_NUM); // Unused return value.        
+            GetMonData(&party[i], MON_DATA_SPECIES); // Unused return value.
+            GetMonData(&party[i], MON_DATA_ABILITY_NUM); // Unused return value.        
             for (opposingBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT), j = 0; j < MAX_MON_MOVES; ++j)
             {
-                move = GetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j);
+                move = GetMonData(&party[i], MON_DATA_MOVE1 + j);
                 if (move == MOVE_NONE)
                     continue;
                 moveFlags = AI_TypeCalc(move, gBattleMons[opposingBattler].species, gBattleMons[opposingBattler].ability);
                 if (moveFlags & MOVE_RESULT_SUPER_EFFECTIVE && Random() % 3 < 2)
                 {
                     // We found a mon.
-                    *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = i;
+                    *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = i;
                     BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
                     return TRUE;
                 }
@@ -85,8 +94,11 @@ static bool8 FindMonThatAbsorbsOpponentsMove(void)
 {
     u8 battlerIn1, battlerIn2;
     u8 absorbingTypeAbility;
+    struct Pokemon *party = GetAiParty();
+    s32 firstId, endId;
     s32 i;
 
+    GetBattlerPartyRange(gActiveBattler, &firstId, &endId);
     if ((HasSuperEffectiveMoveAgainstOpponents(TRUE) && Random() % 3) 
     || (gLastLandedMoves[gActiveBattler] == MOVE_NONE))
         return FALSE;
@@ -116,28 +128,28 @@ static bool8 FindMonThatAbsorbsOpponentsMove(void)
         return FALSE;
     if (gBattleMons[gActiveBattler].ability == absorbingTypeAbility)
         return FALSE;
-    for (i = 0; i < PARTY_SIZE; ++i)
+    for (i = firstId; i < endId; ++i)
     {
         u16 species;
         u8 monAbility;
 
-        if ((GetMonData(&gEnemyParty[i], MON_DATA_HP) == 0)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
+        if ((GetMonData(&party[i], MON_DATA_HP) == 0)
+         || (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
+         || (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
          || (i == gBattlerPartyIndexes[battlerIn1])
          || (i == gBattlerPartyIndexes[battlerIn2])
          || (i == *(gBattleStruct->monToSwitchIntoId + battlerIn1))
          || (i == *(gBattleStruct->monToSwitchIntoId + battlerIn2)))
             continue;
-        species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES);
-        if (GetMonData(&gEnemyParty[i], MON_DATA_ABILITY_NUM) != ABILITY_NONE)
+        species = GetMonData(&party[i], MON_DATA_SPECIES);
+        if (GetMonData(&party[i], MON_DATA_ABILITY_NUM) != ABILITY_NONE)
             monAbility = gSpeciesInfo[species].abilities[1];
         else
             monAbility = gSpeciesInfo[species].abilities[0];
         if (absorbingTypeAbility == monAbility && Random() & 1)
         {
             // we found a mon
-            *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = i;
+            *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = i;
             BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
             return TRUE;
         }
@@ -153,13 +165,13 @@ static bool8 ShouldSwitchIfNaturalCure(void)
         return FALSE;
     if ((gLastLandedMoves[gActiveBattler] == MOVE_NONE || gLastLandedMoves[gActiveBattler] == 0xFFFF) && Random() & 1)
     {
-        *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = PARTY_SIZE;
+        *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
         BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
         return TRUE;
     }
     else if (gBattleMoves[gLastLandedMoves[gActiveBattler]].power == 0 && Random() & 1)
     {
-        *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = PARTY_SIZE;
+        *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
         BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
         return TRUE;
     }
@@ -168,7 +180,7 @@ static bool8 ShouldSwitchIfNaturalCure(void)
         return TRUE;
     if (Random() & 1)
     {
-        *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = PARTY_SIZE;
+        *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
         BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
         return TRUE;
     }
@@ -182,7 +194,7 @@ static bool8 HasSuperEffectiveMoveAgainstOpponents(bool8 noRng)
     u8 moveFlags;
     u16 move;
 
-    opposingBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
+    opposingBattler = GetBattlerAtPosition(BATTLE_OPPOSITE(GetBattlerSide(gActiveBattler)));
     if (!(gAbsentBattlerFlags & gBitTable[opposingBattler]))
     {
         for (i = 0; i < MAX_MON_MOVES; ++i)
@@ -201,7 +213,7 @@ static bool8 HasSuperEffectiveMoveAgainstOpponents(bool8 noRng)
     }
     if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
         return FALSE;
-    opposingBattler = GetBattlerAtPosition(BATTLE_PARTNER(B_POSITION_PLAYER_LEFT));
+    opposingBattler = GetBattlerAtPosition(BATTLE_PARTNER(BATTLE_OPPOSITE(GetBattlerSide(gActiveBattler))));
     if (!(gAbsentBattlerFlags & gBitTable[opposingBattler]))
     {
         for (i = 0; i < MAX_MON_MOVES; ++i)
@@ -238,10 +250,13 @@ static bool8 AreStatsRaised(void)
 static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent)
 {
     u8 battlerIn1, battlerIn2;
+    struct Pokemon *party = GetAiParty();
+    s32 firstId, endId;
     s32 i, j;
     u16 move;
     u8 moveFlags;
 
+    GetBattlerPartyRange(gActiveBattler, &firstId, &endId);
     if (gLastLandedMoves[gActiveBattler] == 0)
         return FALSE;
     if ((gLastLandedMoves[gActiveBattler] == 0xFFFF)
@@ -261,21 +276,21 @@ static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent)
         battlerIn1 = gActiveBattler;
         battlerIn2 = gActiveBattler;
     }
-    for (i = 0; i < PARTY_SIZE; ++i)
+    for (i = firstId; i < endId; ++i)
     {
         u16 species;
         u8 monAbility;
 
-        if ((GetMonData(&gEnemyParty[i], MON_DATA_HP) == 0)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
+        if ((GetMonData(&party[i], MON_DATA_HP) == 0)
+         || (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
+         || (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
          || (i == gBattlerPartyIndexes[battlerIn1])
          || (i == gBattlerPartyIndexes[battlerIn2])
          || (i == *(gBattleStruct->monToSwitchIntoId + battlerIn1))
          || (i == *(gBattleStruct->monToSwitchIntoId + battlerIn2)))
             continue;
-        species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES);
-        if (GetMonData(&gEnemyParty[i], MON_DATA_ABILITY_NUM) != ABILITY_NONE)
+        species = GetMonData(&party[i], MON_DATA_SPECIES);
+        if (GetMonData(&party[i], MON_DATA_ABILITY_NUM) != ABILITY_NONE)
             monAbility = gSpeciesInfo[species].abilities[1];
         else
             monAbility = gSpeciesInfo[species].abilities[0];
@@ -285,13 +300,13 @@ static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent)
             battlerIn1 = gLastHitBy[gActiveBattler];
             for (j = 0; j < MAX_MON_MOVES; ++j)
             {
-                move = GetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j);
+                move = GetMonData(&party[i], MON_DATA_MOVE1 + j);
                 if (move == MOVE_NONE)
                     continue;
                 moveFlags = AI_TypeCalc(move, gBattleMons[battlerIn1].species, gBattleMons[battlerIn1].ability);
                 if (moveFlags & MOVE_RESULT_SUPER_EFFECTIVE && Random() % moduloPercent == 0)
                 {
-                    *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = i;
+                    *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = i;
                     BtlController_EmitTwoReturnValues(1, B_ACTION_SWITCH, 0);
                     return TRUE;
                 }
@@ -304,9 +319,13 @@ static bool8 FindMonWithFlagsAndSuperEffective(u8 flags, u8 moduloPercent)
 static bool8 ShouldSwitch(void)
 {
     u8 battlerIn1, battlerIn2;
+    struct Pokemon *party = GetAiParty();
+    s32 firstId, endId;
     s32 i;
     s32 availableToSwitch;
 
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        return FALSE;
     if ((gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION))
      || (gStatuses3[gActiveBattler] & STATUS3_ROOTED)
      || AbilityBattleEffects(ABILITYEFFECT_CHECK_OTHER_SIDE, gActiveBattler, ABILITY_SHADOW_TAG, 0, 0)
@@ -315,6 +334,7 @@ static bool8 ShouldSwitch(void)
     if (AbilityBattleEffects(ABILITYEFFECT_FIELD_SPORT, 0, ABILITY_MAGNET_PULL, 0, 0))
         if ((gBattleMons[gActiveBattler].type1 == TYPE_STEEL) || (gBattleMons[gActiveBattler].type2 == TYPE_STEEL))
             return FALSE;
+    GetBattlerPartyRange(gActiveBattler, &firstId, &endId);
     availableToSwitch = 0;
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
     {
@@ -329,11 +349,11 @@ static bool8 ShouldSwitch(void)
         battlerIn2 = gActiveBattler;
         battlerIn1 = gActiveBattler;
     }
-    for (i = 0; i < PARTY_SIZE; ++i)
+    for (i = firstId; i < endId; ++i)
     {
-        if ((GetMonData(&gEnemyParty[i], MON_DATA_HP) == 0)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
+        if ((GetMonData(&party[i], MON_DATA_HP) == 0)
+         || (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_NONE)
+         || (GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) == SPECIES_EGG)
          || (i == gBattlerPartyIndexes[battlerIn1])
          || (i == gBattlerPartyIndexes[battlerIn2])
          || (i == *(gBattleStruct->monToSwitchIntoId + battlerIn1))
@@ -357,10 +377,57 @@ static bool8 ShouldSwitch(void)
     return FALSE;
 }
 
+// The first healthy Pokémon of the trainer that isn't on the field, or PARTY_SIZE.
+static u8 GetFirstMonToSwitchInto(bool8 skipChosen)
+{
+    struct Pokemon *party = GetAiParty();
+    u8 partner = GetBattlerAtPosition(BATTLE_PARTNER(GetBattlerPosition(gActiveBattler)));
+    s32 firstId, endId;
+    s32 i;
+
+    if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+        partner = gActiveBattler;
+    GetBattlerPartyRange(gActiveBattler, &firstId, &endId);
+    for (i = firstId; i < endId; ++i)
+    {
+        if (GetMonData(&party[i], MON_DATA_HP) != 0
+         && i != gBattlerPartyIndexes[gActiveBattler]
+         && i != gBattlerPartyIndexes[partner]
+         && !(skipChosen && (i == gBattleStruct->monToSwitchIntoId[gActiveBattler] || i == gBattleStruct->monToSwitchIntoId[partner])))
+            return i;
+    }
+    return PARTY_SIZE;
+}
+
+// The Pokémon that a trainer run by the computer sends out when they have to.
+u8 AI_ChooseNextMon(void)
+{
+    u8 chosenMonId = gBattleStruct->AI_monToSwitchIntoId[gActiveBattler];
+
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+    {
+        chosenMonId = gBattlerPartyIndexes[gActiveBattler] + 1; // in the order they were entered
+    }
+    else if (chosenMonId != PARTY_SIZE)
+    {
+        gBattleStruct->AI_monToSwitchIntoId[gActiveBattler] = PARTY_SIZE;
+    }
+    else
+    {
+        // Trainers at AI level 5+ choose with the AI ported from pokefirered-expansion.
+        if (BattleAI_GetSwitchFlags() != 0)
+            chosenMonId = AI_ChooseMonToSendIn(gActiveBattler);
+        else
+            chosenMonId = GetMostSuitableMonToSwitchInto();
+        if (chosenMonId == PARTY_SIZE)
+            chosenMonId = GetFirstMonToSwitchInto(FALSE);
+    }
+    gBattleStruct->monToSwitchIntoId[gActiveBattler] = chosenMonId;
+    return chosenMonId;
+}
+
 void AI_TrySwitchOrUseItem(void)
 {
-    u8 battlerIn1, battlerIn2;
-
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         // Trainers at AI level 5+ use the switching ported from pokefirered-expansion.
@@ -371,34 +438,14 @@ void AI_TrySwitchOrUseItem(void)
         }
         else if (ShouldSwitch())
         {
-            if (*(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) == 6)
+            if (*(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) == 6)
             {
                 s32 monToSwitchId = GetMostSuitableMonToSwitchInto();
-                if (monToSwitchId == 6)
-                {
-                    if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
-                    {
-                        battlerIn1 = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-                        battlerIn2 = battlerIn1;
-                    }
-                    else
-                    {
-                        battlerIn1 = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
-                        battlerIn2 = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
-                    }
-                    for (monToSwitchId = 0; monToSwitchId < PARTY_SIZE; ++monToSwitchId)
-                    {
-                        if ((!GetMonData(&gEnemyParty[monToSwitchId], MON_DATA_HP) == 0)
-                         && (monToSwitchId != gBattlerPartyIndexes[battlerIn1])
-                         && (monToSwitchId != gBattlerPartyIndexes[battlerIn2])
-                         && (monToSwitchId != *(gBattleStruct->monToSwitchIntoId + battlerIn1))
-                         && (monToSwitchId != *(gBattleStruct->monToSwitchIntoId + battlerIn2)))
-                            break;
-                    }
-                }
-                *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1)) = monToSwitchId;
+                if (monToSwitchId == PARTY_SIZE)
+                    monToSwitchId = GetFirstMonToSwitchInto(TRUE);
+                *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler) = monToSwitchId;
             }
-            *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = *(gBattleStruct->AI_monToSwitchIntoId + (GetBattlerPosition(gActiveBattler) >> 1));
+            *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = *(gBattleStruct->AI_monToSwitchIntoId + gActiveBattler);
             return;
         }
         else if (ShouldUseItem())
@@ -439,10 +486,13 @@ u8 GetMostSuitableMonToSwitchInto(void)
     u8 bestDmg; // Note : should be changed to u32 for obvious reasons.
     u8 bestMonId;
     u8 battlerIn1, battlerIn2;
+    struct Pokemon *party = GetAiParty();
+    s32 firstId, endId;
     s32 i, j;
     u8 invalidMons;
     u16 move;
 
+    GetBattlerPartyRange(gActiveBattler, &firstId, &endId);
     if (*(gBattleStruct->monToSwitchIntoId + gActiveBattler) != PARTY_SIZE)
         return *(gBattleStruct->monToSwitchIntoId + gActiveBattler);
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
@@ -452,8 +502,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
             battlerIn2 = gActiveBattler;
         else
             battlerIn2 = GetBattlerAtPosition(GetBattlerPosition(gActiveBattler) ^ BIT_FLANK);
-        // UB: It considers the opponent only player's side even though it can battle alongside player.
-        opposingBattler = Random() & BIT_FLANK;
+        opposingBattler = (Random() & BIT_FLANK) | BATTLE_OPPOSITE(GetBattlerSide(gActiveBattler));
         if (gAbsentBattlerFlags & gBitTable[opposingBattler])
             opposingBattler ^= BIT_FLANK;
     }
@@ -464,16 +513,21 @@ u8 GetMostSuitableMonToSwitchInto(void)
         battlerIn2 = gActiveBattler;
     }
     invalidMons = 0;
+    for (i = 0; i < PARTY_SIZE; ++i)
+    {
+        if (i < firstId || i >= endId)
+            invalidMons |= gBitTable[i];
+    }
     while (invalidMons != 0x3F) // All mons are invalid.
     {
         bestDmg = 0;
         bestMonId = 6;
         // Find the mon whose type is the most suitable offensively.
-        for (i = 0; i < PARTY_SIZE; ++i)
+        for (i = firstId; i < endId; ++i)
         {
-            u16 species = GetMonData(&gEnemyParty[i], MON_DATA_SPECIES);
+            u16 species = GetMonData(&party[i], MON_DATA_SPECIES);
             if (species != SPECIES_NONE
-                && GetMonData(&gEnemyParty[i], MON_DATA_HP) != 0
+                && GetMonData(&party[i], MON_DATA_HP) != 0
                 && !(gBitTable[i] & invalidMons)
                 && gBattlerPartyIndexes[battlerIn1] != i
                 && gBattlerPartyIndexes[battlerIn2] != i
@@ -501,7 +555,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
         {
             for (i = 0; i < MAX_MON_MOVES; ++i)
             {
-                move = GetMonData(&gEnemyParty[bestMonId], MON_DATA_MOVE1 + i);
+                move = GetMonData(&party[bestMonId], MON_DATA_MOVE1 + i);
                 if (move != MOVE_NONE && TypeCalc(move, gActiveBattler, opposingBattler) & MOVE_RESULT_SUPER_EFFECTIVE)
                     break;
             }
@@ -523,10 +577,10 @@ u8 GetMostSuitableMonToSwitchInto(void)
     bestDmg = 0;
     bestMonId = 6;
     // If we couldn't find the best mon in terms of typing, find the one that deals most damage.
-    for (i = 0; i < PARTY_SIZE; ++i)
+    for (i = firstId; i < endId; ++i)
     {
-        if (((u16)(GetMonData(&gEnemyParty[i], MON_DATA_SPECIES)) == SPECIES_NONE)
-         || (GetMonData(&gEnemyParty[i], MON_DATA_HP) == 0)
+        if (((u16)(GetMonData(&party[i], MON_DATA_SPECIES)) == SPECIES_NONE)
+         || (GetMonData(&party[i], MON_DATA_HP) == 0)
          || (gBattlerPartyIndexes[battlerIn1] == i)
          || (gBattlerPartyIndexes[battlerIn2] == i)
          || (i == *(gBattleStruct->monToSwitchIntoId + battlerIn1))
@@ -534,7 +588,7 @@ u8 GetMostSuitableMonToSwitchInto(void)
             continue;
         for (j = 0; j < MAX_MON_MOVES; ++j)
         {
-            move = GetMonData(&gEnemyParty[i], MON_DATA_MOVE1 + j);
+            move = GetMonData(&party[i], MON_DATA_MOVE1 + j);
             gBattleMoveDamage = 0;
             if (move != MOVE_NONE && gBattleMoves[move].power != 1)
             {
@@ -573,6 +627,8 @@ static bool8 ShouldUseItem(void)
     u8 validMons = 0;
     bool8 shouldUse = FALSE;
 
+    if (GetBattlerSide(gActiveBattler) == B_SIDE_PLAYER)
+        return FALSE; // The items are the opponent's.
     for (i = 0; i < PARTY_SIZE; ++i)
         if (GetMonData(&gEnemyParty[i], MON_DATA_HP) != 0
          && GetMonData(&gEnemyParty[i], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE

@@ -1,14 +1,14 @@
-Route2_EastBuilding_Text_GiveHM05IfSeen10Mons::
+Route2_EastBuilding_Text_GiveFlashlightIfCaughtEnough::
     .string "Hi! Remember me?\n"
     .string "I'm one of PROF. OAK's AIDES.\p"
-    .string "If your POKéDEX has complete data\n"
-    .string "on ten species, I'm supposed to\l"
-    .string "give you a reward.\p"
-    .string "PROF. OAK entrusted me with\n"
-    .string "HM05 for you.\p"
+    .string "If you've caught {STR_VAR_1} kinds of\n"
+    .string "POKéMON, I'm supposed to give you\l"
+    .string "a reward.\p"
+    .string "PROF. OAK entrusted me with a\n"
+    .string "FLASHLIGHT for you.\p"
     .string "So, {PLAYER}, let me ask you.\p"
-    .string "Have you gathered data on at least\n"
-    .string "ten kinds of POKéMON?$"
+    .string "Have you caught at least\n"
+    .string "{STR_VAR_1} kinds of POKéMON?$"
 
 Route2_EastBuilding_Text_GreatHereYouGo::
     .string "Great! You have caught or owned\n"
@@ -16,17 +16,20 @@ Route2_EastBuilding_Text_GreatHereYouGo::
     .string "Congratulations!\n"
     .string "Here you go!$"
 
-Route2_EastBuilding_Text_ReceivedHM05FromAide::
-    .string "{PLAYER} received HM05\n"
+Route2_EastBuilding_Text_ReceivedFlashlightFromAide::
+    .string "{PLAYER} received the FLASHLIGHT\n"
     .string "from the AIDE.$"
 
-Route2_EastBuilding_Text_ExplainHM05::
-    .string "HM05 contains the hidden move\n"
-    .string "FLASH.\p"
-    .string "FLASH lights up even the darkest\n"
-    .string "of caves and dungeons.$"
+Route2_EastBuilding_Text_ExplainFlashlight::
+    .string "The FLASHLIGHT lights up even the\n"
+    .string "darkest of caves and dungeons.\p"
+    .string "When a cave is pitch-black, use it\n"
+    .string "from the KEY ITEMS pocket of your\l"
+    .string "BAG, or register it to SELECT.\p"
+    .string "It only works once you have the\n"
+    .string "BOULDERBADGE from PEWTER GYM.$"
 
 Route2_EastBuilding_Text_CanGetThroughRockTunnel::
-    .string "Once a POKéMON learns FLASH, you\n"
-    .string "can get through ROCK TUNNEL.$"
+    .string "With a FLASHLIGHT, you can get\n"
+    .string "through ROCK TUNNEL.$"
 

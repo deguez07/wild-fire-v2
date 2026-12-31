@@ -100,3 +100,18 @@ VictoryRoad_3F_Text_TyraNotEnoughMons::
     .string "TYRA: You can't battle with us if\n"
     .string "you have only one POKéMON.$"
 
+VictoryRoad_3F_Text_GeorgeNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_3F_Text_ColbyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_3F_Text_CarolineNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_3F_Text_AlexaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

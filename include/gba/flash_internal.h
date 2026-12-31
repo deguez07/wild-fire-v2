@@ -76,6 +76,7 @@ u16 EraseFlashChip_MX(void);
 u16 EraseFlashSector_MX(u16 sectorNum);
 u16 ProgramFlashByte_MX(u16 sectorNum, u32 offset, u8 data);
 u16 ProgramFlashSector_MX(u16 sectorNum, void *src);
+u16 ProgramFlashBytes_MX(u16 sectorNum, u32 offset, const u8 *src, u32 count);
 
 // agb_flash_1m
 u16 IdentifyFlash(void);

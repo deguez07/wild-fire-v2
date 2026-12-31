@@ -312,7 +312,7 @@ bool32 AI_BattlerHasType(u8 battler, u8 type)
 }
 
 // ---------------------------------------------------------------------------
-// What the AI knows about the player's side
+// What the AI knows about the other side
 // ---------------------------------------------------------------------------
 
 // The attack a level 8 trainer expects of each type on a move it hasn't seen:
@@ -338,20 +338,26 @@ static const u16 sAssumedStabMoves[NUMBER_OF_MON_TYPES] =
     [TYPE_DARK]     = MOVE_BITE,
 };
 
+// The battler is on the side the AI plays against.
+bool32 AI_IsFoe(u8 battler)
+{
+    return GetBattlerSide(battler) == (AI_LOGIC_DATA != NULL ? AI_LOGIC_DATA->foeSide : B_SIDE_PLAYER);
+}
+
 // The AI knows everything about its own side. A level 9+ trainer also knows
-// the player's side; others only what the battle has shown.
+// the other side; others only what the battle has shown.
 bool32 AI_KnowsBattler(u8 battler)
 {
-    if (GetBattlerSide(battler) != B_SIDE_PLAYER)
+    if (!AI_IsFoe(battler))
         return TRUE;
     return AI_LOGIC_DATA != NULL && (AI_LOGIC_DATA->knowledgeFlags & AI_KNOW_OMNISCIENT);
 }
 
 static struct AiPartyKnowledge *GetPartyKnowledge(u8 battler, u8 partyIndex)
 {
-    if (AI_LOGIC_DATA == NULL || GetBattlerSide(battler) != B_SIDE_PLAYER || partyIndex >= PARTY_SIZE)
+    if (AI_LOGIC_DATA == NULL || partyIndex >= PARTY_SIZE)
         return NULL;
-    return &AI_LOGIC_DATA->playerParty[partyIndex];
+    return &AI_LOGIC_DATA->partyKnowledge[GetBattlerSide(battler)][partyIndex];
 }
 
 static struct AiPartyKnowledge *GetBattlerKnowledge(u8 battler)
@@ -375,7 +381,7 @@ void AI_RecordItem(u8 battler)
         mon->item = gBattleMons[battler].item;
 }
 
-// At every decision: the player's mons on the field have been seen, and so
+// At every decision: the mons on the field have been seen, and so
 // has the move each used last (gLastMoves only holds moves of earlier turns).
 static void RecordWhatTheAiSees(void)
 {
@@ -1128,9 +1134,9 @@ u32 AI_GetDamage(u8 battlerAtk, u8 battlerDef, u8 moveIndex, u8 calcContext)
     else
         dmg = AI_CalcDamage(AI_GetMovesArray(battlerAtk)[moveIndex], battlerAtk, battlerDef, NULL, FALSE);
 
-    if (risky && calcContext == AI_ATTACKING && GetBattlerSide(battlerAtk) == B_SIDE_OPPONENT)
+    if (risky && calcContext == AI_ATTACKING && !AI_IsFoe(battlerAtk))
         return dmg.maximum;
-    if (risky && calcContext == AI_DEFENDING && GetBattlerSide(battlerDef) == B_SIDE_OPPONENT)
+    if (risky && calcContext == AI_DEFENDING && !AI_IsFoe(battlerDef))
         return dmg.minimum;
     return dmg.median;
 }
@@ -1257,8 +1263,6 @@ u32 AI_GetBattlerSpeed(u8 battler)
           * (gStatStageRatios[gBattleMons[battler].statStages[STAT_SPEED]][0])
           / (gStatStageRatios[gBattleMons[battler].statStages[STAT_SPEED]][1]);
 
-    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && FlagGet(FLAG_BADGE03_GET) && GetBattlerSide(battler) == B_SIDE_PLAYER)
-        speed = (speed * 110) / 100;
     if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
         speed /= 2;
     if (gBattleMons[battler].status1 & STATUS1_PARALYSIS)
@@ -1397,6 +1401,7 @@ void AI_SetLogicDataForTurn(u8 battlerAi)
 
     AI_LOGIC_DATA->ready = FALSE;
     AI_LOGIC_DATA->knowledgeFlags = BattleAI_GetKnowledgeFlags();
+    AI_LOGIC_DATA->foeSide = BATTLE_OPPOSITE(GetBattlerSide(battlerAi));
     AI_LOGIC_DATA->predictingMove = FALSE;   // AI_SetupPredictions turns them on
     AI_LOGIC_DATA->predictingSwitch = FALSE;
     RecordWhatTheAiSees();
@@ -1422,11 +1427,7 @@ void AI_SetLogicDataForTurn(u8 battlerAi)
 // Puts back a saved AI view, keeping what the AI has learned since.
 static void RestoreLogicData(const struct AiLogicData *saved)
 {
-    struct AiPartyKnowledge playerParty[PARTY_SIZE];
-
-    memcpy(playerParty, AI_LOGIC_DATA->playerParty, sizeof(playerParty));
-    *AI_LOGIC_DATA = *saved;
-    memcpy(AI_LOGIC_DATA->playerParty, playerParty, sizeof(playerParty));
+    memcpy(AI_LOGIC_DATA, saved, offsetof(struct AiLogicData, partyKnowledge));
 }
 
 struct AiSwitchinBackup

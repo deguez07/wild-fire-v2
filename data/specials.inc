@@ -165,7 +165,6 @@ gSpecials::
 	def_special NullFieldSpecial  @ Wall Clock specials
 	def_special NullFieldSpecial
 	def_special NullFieldSpecial
-	def_special StartOldManTutorialBattle
 	def_special ChangePokemonNickname
 	def_special ChoosePartyMon
 	def_special NullFieldSpecial  @ Berry Blender/Roulette specials
@@ -239,21 +238,21 @@ gSpecials::
 	def_special NullFieldSpecial
 	def_special NullFieldSpecial
 	def_special GetLeadMonFriendship
-	def_special BattleTowerMapScript2
-	def_special ChooseNextBattleTowerTrainer
-	def_special CheckPartyBattleTowerBanlist
-	def_special PrintBattleTowerTrainerGreeting
+	def_special CallFrontierUtilFunc
+	def_special CloseFrontierResultsWindow
+	def_special GetFrontierBattlePoints
+	def_special TakeFrontierBattlePoints
 	def_special BufferEReaderTrainerGreeting
 	def_special StartSpecialBattle
-	def_special SetBattleTowerProperty
-	def_special BattleTowerUtil
-	def_special SetBattleTowerParty
-	def_special SaveBattleTowerProgress
-	def_special BattleTower_SoftReset
-	def_special DetermineBattleTowerPrize
-	def_special GiveBattleTowerPrize
-	def_special AwardBattleTowerRibbons
-	def_special ChooseBattleTowerPlayerParty
+	def_special GiveFrontierBattlePoints
+	def_special ShowBattlePointsWindow
+	def_special UpdateBattlePointsWindow
+	def_special CloseBattlePointsWindow
+	def_special BufferBattleTowerElevatorFloors
+	def_special NullFieldSpecial
+	def_special NullFieldSpecial
+	def_special NullFieldSpecial
+	def_special ChoosePartyForBattleFrontier
 	def_special ValidateEReaderTrainer
 	def_special NullFieldSpecial
 	def_special ReducePlayerPartyToThree
@@ -346,7 +345,7 @@ gSpecials::
 	def_special HasAllKantoMons
 	def_special IsMonOTNameNotPlayers
 	def_special NullFieldSpecial
-	def_special Dummy_TryEnableBravoTrainerBattleTower
+	def_special NullFieldSpecial
 	def_special DoesPartyHaveEnigmaBerry
 	def_special NullFieldSpecial
 	def_special SetPostgameFlags
@@ -379,8 +378,6 @@ gSpecials::
 	def_special SetWalkingIntoSignVars
 	def_special DisableMsgBoxWalkaway
 	def_special VsSeekerFreezeObjectsAfterChargeComplete
-	def_special SetFlavorTextFlagFromSpecialVars
-	def_special UpdatePickStateFromSpecialVar8005
 	def_special OverworldWhiteOutGetMoneyLoss
 	def_special PutMonInRoute5Daycare
 	def_special GetCostToWithdrawRoute5DaycareMon
@@ -452,4 +449,28 @@ gSpecials::
 	def_special UpdateLoreleiDollCollection
 	def_special LoopWingFlapSound
 	def_special CreateEnemyEventMon
+	def_special SetMonHiddenPowerIVs
+	def_special ChangeMonNature
+	def_special InfectMonWithPokerus
+	def_special ChooseMonForAbilityChange
+	def_special BufferMonAbilityChange
+	def_special ChangeMonAbility
+	def_special HasCaughtEverySpecies
+	def_special IsFastMapChange
+	def_special BufferVarsForIVRater
+	def_special ShowNatureGirlMessage
+	def_special OffsetCameraForBattle
+	def_special ChoosePartyForBattleDome
+	def_special StartDomeConfetti
+	def_special CloseBattlePikeCurtain
+	def_special ShowRankingHallBoard
+	def_special ShowRankingHallOverview
+	def_special CloseRankingHallBoard
+	def_special BufferFrontierManiacNews
+	def_special ShowFrontierManiacMessage
+	def_special BufferFrontierGamblerEvent
+	def_special GetFrontierBetStatus
+	def_special PlaceFrontierBet
+	def_special SettleFrontierBet
+	def_special BufferFrontierTutorMove
 gSpecialsEnd::

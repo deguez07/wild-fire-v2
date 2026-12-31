@@ -1,0 +1,248 @@
+BattleFrontier_BattleFactoryLobby_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleFactoryLobby_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleFactoryLobby_OnWarp
+	.byte 0
+
+BattleFrontier_BattleFactoryLobby_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleFactoryLobby_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattleFactoryLobby_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+BattleFrontier_BattleFactoryLobby_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattleFactoryLobby_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_SAVING, BattleFrontier_BattleFactoryLobby_EventScript_QuitWithoutSaving
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_PAUSED, BattleFrontier_BattleFactoryLobby_EventScript_ResumeChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_WON, BattleFrontier_BattleFactoryLobby_EventScript_WonChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_LOST, BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge
+	.2byte 0
+
+BattleFrontier_BattleFactoryLobby_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_QuitWithoutSaving::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox BattleFrontier_BattleFactoryLobby_Text_DidntSaveBeforeQuitting
+	closemessage
+	frontier_set FRONTIER_DATA_WIN_STREAK, 0
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_WonChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	frontier_isbrain
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleFactoryLobby_EventScript_DefeatedFactoryHead
+	msgbox BattleFrontier_BattleFactoryLobby_Text_CongratsSevenWins
+	goto BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_DefeatedFactoryHead::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_CongratsForDefeatingHead
+BattleFrontier_BattleFactoryLobby_EventScript_GiveBattlePoints::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_AwardBattlePoints
+	frontier_givepoints
+	call BattleFrontier_EventScript_ObtainedBattlePoints
+	message BattleFrontier_BattleFactoryLobby_Text_ExchangeMonsAndSave
+	goto BattleFrontier_BattleFactoryLobby_EventScript_RecordResult
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_LostChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	message BattleFrontier_BattleFactoryLobby_Text_ReturnMonsSaveResults
+BattleFrontier_BattleFactoryLobby_EventScript_RecordResult::
+	waitmessage
+	special LoadPlayerParty
+	frontier_save FRONTIER_STATUS_NONE
+	playse SE_SAVE
+	waitse
+	msgbox BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit
+	closemessage
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_ResumeChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	message BattleFrontier_BattleFactoryLobby_Text_WaitingForYouToResume
+	waitmessage
+	frontier_save FRONTIER_STATUS_SAVING
+	playse SE_SAVE
+	waitse
+	setvar VAR_TEMP_2, FACTORY_ENTER_RESUME
+	goto BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_SinglesAttendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_FACTORY
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
+	msgbox BattleFrontier_BattleFactoryLobby_Text_WelcomeForSingleBattle
+BattleFrontier_BattleFactoryLobby_EventScript_AskTakeSinglesChallenge::
+	message BattleFrontier_BattleFactoryLobby_Text_TakeSinglesChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattleFactoryLobby_EventScript_ExplainSinglesChallenge
+	goto BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_ExplainSinglesChallenge::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSinglesChallenge
+	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeSinglesChallenge
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_DoublesAttendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_FACTORY
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES
+	msgbox BattleFrontier_BattleFactoryLobby_Text_WelcomeForDoubleBattle
+BattleFrontier_BattleFactoryLobby_EventScript_AskTakeDoublesChallenge::
+	message BattleFrontier_BattleFactoryLobby_Text_TakeDoublesChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattleFactoryLobby_EventScript_ExplainDoublesChallenge
+	goto BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_ExplainDoublesChallenge::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainDoublesChallenge
+	goto BattleFrontier_BattleFactoryLobby_EventScript_AskTakeDoublesChallenge
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_TryEnterChallenge::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_OkayToSaveBeforeChallenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+	frontier_startchallenge
+	closemessage
+	delay 2
+	call EventScript_AskSaveGame
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleFactoryLobby_EventScript_SaveFailed
+	setvar VAR_TEMP_2, FACTORY_ENTER_NEW
+	goto BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_SaveFailed::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+BattleFrontier_BattleFactoryLobby_EventScript_CancelChallenge::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_LookForwardToNextVisit
+	release
+	end
+
+@ From here on, the challenge is lost if the game is turned off without resting.
+@ The player's own party stays in the save data.
+BattleFrontier_BattleFactoryLobby_EventScript_EnterChallenge::
+	special SavePlayerParty
+	msgbox BattleFrontier_BattleFactoryLobby_Text_StepThisWay
+	closemessage
+	setvar VAR_LAST_TALKED, LOCALID_FACTORY_ATTENDANT_SINGLES
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleFactoryLobby_EventScript_SetDoublesAttendant
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattleFactoryLobby_Movement_AttendantEnterDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryLobby_Movement_PlayerEnterDoor
+	waitmovement 0
+	copyvar VAR_0x8006, VAR_TEMP_2
+	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_PRE_BATTLE_ROOM, 8, 13
+	waitstate
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_SetDoublesAttendant::
+	setvar VAR_LAST_TALKED, LOCALID_FACTORY_ATTENDANT_DOUBLES
+	return
+
+BattleFrontier_BattleFactoryLobby_Movement_AttendantEnterDoor::
+	walk_up
+	walk_up
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattleFactoryLobby_Movement_PlayerEnterDoor::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleFactoryLobby_EventScript_ShowSinglesResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_FACTORY, FRONTIER_MODE_SINGLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_ShowDoublesResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_FACTORY, FRONTIER_MODE_DOUBLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_Woman::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_NeedKnowledgeOfMonsMoves, MSGBOX_NPC
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_Camper::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_SwappedForWeakMon, MSGBOX_NPC
+	end
+
+@ Keeps looking at the other one
+BattleFrontier_BattleFactoryLobby_EventScript_Picnicker::
+	lock
+	msgbox BattleFrontier_BattleFactoryLobby_Text_NeedToCheckOpponentsMons
+	release
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_FatMan::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_CantFigureOutStaffHints, MSGBOX_NPC
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_RulesBoard::
+	lockall
+	msgbox BattleFrontier_BattleFactoryLobby_Text_RulesAreListed
+BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard::
+	message BattleFrontier_BattleFactoryLobby_Text_ReadWhichHeading
+	waitmessage
+	multichoice 15, 2, MULTICHOICE_BATTLE_FACTORY_RULES, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleFactoryLobby_EventScript_RulesBasics
+	case 1, BattleFrontier_BattleFactoryLobby_EventScript_RulesSwapPartner
+	case 2, BattleFrontier_BattleFactoryLobby_EventScript_RulesSwapNumber
+	case 3, BattleFrontier_BattleFactoryLobby_EventScript_RulesSwapNotes
+	releaseall
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_RulesBasics::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainBasicRules
+	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_RulesSwapPartner::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSwapPartnerRules
+	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_RulesSwapNumber::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNumberRules
+	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattleFactoryLobby_EventScript_RulesSwapNotes::
+	msgbox BattleFrontier_BattleFactoryLobby_Text_ExplainSwapNotesRules
+	goto BattleFrontier_BattleFactoryLobby_EventScript_ReadRulesBoard
+	end

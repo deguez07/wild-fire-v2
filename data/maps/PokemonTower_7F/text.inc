@@ -48,3 +48,14 @@ PokemonTower_7F_Text_MrFujiThankYouFollowMe::
     .string "Follow me to my home, POKéMON\n"
     .string "HOUSE, at the foot of this tower.$"
 
+PokemonTower_7F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_7F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_7F_Text_Grunt3NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

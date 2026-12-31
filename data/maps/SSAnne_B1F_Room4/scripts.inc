@@ -2,11 +2,11 @@ SSAnne_B1F_Room4_MapScripts::
 	.byte 0
 
 SSAnne_B1F_Room4_EventScript_Leonard::
-	trainerbattle_single TRAINER_SAILOR_LEONARD, SSAnne_B1F_Room4_Text_LeonardIntro, SSAnne_B1F_Room4_Text_LeonardDefeat
+	trainerbattle_double TRAINER_SAILOR_LEONARD, SSAnne_B1F_Room4_Text_LeonardIntro, SSAnne_B1F_Room4_Text_LeonardDefeat, SSAnne_B1F_Room4_Text_LeonardNotEnoughMons
 	msgbox SSAnne_B1F_Room4_Text_LeonardPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 SSAnne_B1F_Room4_EventScript_Duncan::
-	trainerbattle_single TRAINER_SAILOR_DUNCAN, SSAnne_B1F_Room4_Text_DuncanIntro, SSAnne_B1F_Room4_Text_DuncanDefeat
+	trainerbattle_double TRAINER_SAILOR_DUNCAN, SSAnne_B1F_Room4_Text_DuncanIntro, SSAnne_B1F_Room4_Text_DuncanDefeat, SSAnne_B1F_Room4_Text_DuncanNotEnoughMons
 	msgbox SSAnne_B1F_Room4_Text_DuncanPostBattle, MSGBOX_AUTOCLOSE
 	end

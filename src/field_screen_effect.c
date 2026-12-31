@@ -197,7 +197,7 @@ void AnimateFlash(u8 newFlashLevel)
     bool32 fullBrightness = FALSE;
     if (newFlashLevel == 0)
         fullBrightness = TRUE;
-    StartUpdateFlashLevelEffect(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[curFlashLevel], sFlashLevelToRadius[newFlashLevel], fullBrightness, 2);
+    StartUpdateFlashLevelEffect(DISPLAY_WIDTH / 2, DISPLAY_HEIGHT / 2, sFlashLevelToRadius[curFlashLevel], sFlashLevelToRadius[newFlashLevel], fullBrightness, IsFastMapChange() ? 16 : 2);
     StartWaitForFlashUpdate();
     LockPlayerFieldControls();
 }
@@ -431,7 +431,7 @@ static void Task_RushInjuredPokemonToCenter(u8 taskId)
         CopyWindowToVram(windowId, COPYWIN_MAP);
         RemoveWindow(windowId);
         palette_bg_faded_fill_black();
-        FadeInFromBlack();
+        FadeInFromBlackAfterWarp();
         gTasks[taskId].tState++;
         break;
     case 3:

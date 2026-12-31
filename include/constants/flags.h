@@ -190,52 +190,53 @@
 #define FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS 0x0AE
 
 // Unused?
-#define FLAG_POSTGAME_UNLOCKED   0x0AF // Set by Prof. Oak after the Hall of Fame once 150 Pokemon are caught
+#define FLAG_POSTGAME_UNLOCKED   0x0AF // Set by Prof. Oak after the first Hall of Fame
 #define FLAG_GOT_EXP_SHARE_V2_FROM_OAKS_AIDE 0x0B0
-#define FLAG_0x0B1               0x0B1
-#define FLAG_0x0B2               0x0B2
-#define FLAG_0x0B3               0x0B3
-#define FLAG_0x0B4               0x0B4
-#define FLAG_0x0B5               0x0B5
-#define FLAG_0x0B6               0x0B6
-#define FLAG_0x0B7               0x0B7
-#define FLAG_0x0B8               0x0B8
-#define FLAG_0x0B9               0x0B9
-#define FLAG_0x0BA               0x0BA
-#define FLAG_0x0BB               0x0BB
-#define FLAG_0x0BC               0x0BC
-#define FLAG_0x0BD               0x0BD
-#define FLAG_0x0BE               0x0BE
-#define FLAG_0x0BF               0x0BF
-#define FLAG_0x0C0               0x0C0
-#define FLAG_0x0C1               0x0C1
-#define FLAG_0x0C2               0x0C2
-#define FLAG_0x0C3               0x0C3
-#define FLAG_0x0C4               0x0C4
-#define FLAG_0x0C5               0x0C5
-#define FLAG_0x0C6               0x0C6
-#define FLAG_0x0C7               0x0C7
-#define FLAG_0x0C8               0x0C8
-#define FLAG_0x0C9               0x0C9
-#define FLAG_0x0CA               0x0CA
-#define FLAG_0x0CB               0x0CB
-#define FLAG_0x0CC               0x0CC
-#define FLAG_0x0CD               0x0CD
-#define FLAG_0x0CE               0x0CE
-#define FLAG_0x0CF               0x0CF
-#define FLAG_0x0D0               0x0D0
-#define FLAG_0x0D1               0x0D1
-#define FLAG_0x0D2               0x0D2
-#define FLAG_0x0D3               0x0D3
-#define FLAG_0x0D4               0x0D4
-#define FLAG_0x0D5               0x0D5
-#define FLAG_0x0D6               0x0D6
-#define FLAG_0x0D7               0x0D7
-#define FLAG_0x0D8               0x0D8
-#define FLAG_0x0D9               0x0D9
-#define FLAG_0x0DA               0x0DA
-#define FLAG_0x0DB               0x0DB
-#define FLAG_0x0DC               0x0DC
+#define FLAG_GOT_ITEMFINDER_FROM_OAKS_AIDE 0x0B1
+#define FLAG_GOT_EXP_BOOSTER_FROM_OAKS_AIDE 0x0B2
+#define FLAG_HIDE_SUICUNE 0x0B3
+#define FLAG_HIDE_MEW 0x0B4
+#define FLAG_FOUGHT_SUICUNE 0x0B5
+#define FLAG_FOUGHT_MEW 0x0B6
+#define FLAG_HIDE_RAIKOU 0x0B7
+#define FLAG_FOUGHT_RAIKOU 0x0B8
+#define FLAG_HIDE_REGICE 0x0B9
+#define FLAG_FOUGHT_REGICE 0x0BA
+#define FLAG_HIDE_REGISTEEL 0x0BB
+#define FLAG_FOUGHT_REGISTEEL 0x0BC
+#define FLAG_HIDE_JIRACHI 0x0BD
+#define FLAG_FOUGHT_JIRACHI 0x0BE
+#define FLAG_HIDE_ENTEI 0x0BF
+#define FLAG_FOUGHT_ENTEI 0x0C0
+#define FLAG_HIDE_LATIOS 0x0C1
+#define FLAG_FOUGHT_LATIOS 0x0C2
+#define FLAG_HIDE_LATIAS 0x0C3
+#define FLAG_FOUGHT_LATIAS 0x0C4
+#define FLAG_HIDE_CELEBI 0x0C5
+#define FLAG_FOUGHT_CELEBI 0x0C6
+#define FLAG_HIDE_REGIROCK 0x0C7
+#define FLAG_FOUGHT_REGIROCK 0x0C8
+#define FLAG_HIDE_RAYQUAZA 0x0C9
+#define FLAG_FOUGHT_RAYQUAZA 0x0CA
+#define FLAG_HIDE_KYOGRE 0x0CB
+#define FLAG_FOUGHT_KYOGRE 0x0CC
+#define FLAG_HIDE_GROUDON 0x0CD
+#define FLAG_FOUGHT_GROUDON 0x0CE
+#define FLAG_OAK_FINISHED_TIME_MACHINE 0x0CF // Set by Prof. Oak once all 386 species are caught. Also unlocks Master Balls in Celadon
+// Battle Frontier
+#define FLAG_GOT_FRONTIER_PASS                              0x0D0
+#define FLAG_SHOWN_FRONTIER_PASS                            0x0D1
+#define FLAG_HIDE_FRONTIER_RECEPTION_GATE_SCOTT             0x0D2
+#define FLAG_HIDE_FRONTIER_SUDOWOODO                        0x0D3
+#define FLAG_FOUGHT_FRONTIER_SUDOWOODO                      0x0D4
+#define FLAG_MET_FRONTIER_BREEDER                           0x0D5
+#define FLAG_DID_SKITTY_TRADE                               0x0D6
+#define FLAG_HIDE_ARTISAN_CAVE_1F_CARBOS                    0x0D7
+#define FLAG_HIDE_ARTISAN_CAVE_B1F_HP_UP                    0x0D8
+#define FLAG_MET_FRONTIER_MANIAC                    0x0D9
+#define FLAG_MET_FRONTIER_GAMBLER                   0x0DA
+#define FLAG_MET_FRONTIER_LEFT_TUTOR                0x0DB
+#define FLAG_MET_FRONTIER_RIGHT_TUTOR               0x0DC
 #define FLAG_0x0DD               0x0DD
 #define FLAG_0x0DE               0x0DE
 #define FLAG_0x0DF               0x0DF
@@ -514,7 +515,7 @@
 #define FLAG_HIDE_MT_EMBER_EXTERIOR_FIRE_STONE                  0x1EE
 #define FLAG_HIDE_MT_EMBER_EXTERIOR_DIRE_HIT                    0x1EF
 #define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_ULTRA_BALL        0x1F0
-#define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_HM07              0x1F1
+#define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_1F_AQUA_ASCENDER              0x1F1
 #define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_FULL_RESTORE     0x1F2
 #define FLAG_HIDE_FOUR_ISLAND_ICEFALL_CAVE_B1F_NEVER_MELT_ICE   0x1F3
 #define FLAG_HIDE_FIVE_ISLAND_ROCKET_WAREHOUSE_BIG_PEARL        0x1F4
@@ -589,11 +590,11 @@
 #define FLAG_GOT_SS_TICKET                               0x234
 #define FLAG_GOT_SS_TICKET_DUP                           0x235
 #define FLAG_GOT_TM42_AT_MEMORIAL_PILLAR                 0x236
-#define FLAG_GOT_HM01                                    0x237
-#define FLAG_GOT_HM02                                    0x238
-#define FLAG_GOT_HM03                                    0x239
-#define FLAG_GOT_HM04                                    0x23A
-#define FLAG_GOT_HM05                                    0x23B
+#define FLAG_GOT_CHAINSAW                                    0x237
+#define FLAG_GOT_FLIGHT_PASS                                    0x238
+#define FLAG_GOT_KYOGRE_BOAT                                    0x239
+#define FLAG_GOT_EXOSKELETON                                    0x23A
+#define FLAG_GOT_FLASHLIGHT                                    0x23B
 #define FLAG_RESCUED_MR_FUJI                             0x23C
 #define FLAG_GOT_POKE_FLUTE                              0x23D
 #define FLAG_0x23E                                       0x23E
@@ -775,7 +776,7 @@
 #define FLAG_REVIVED_DOME                                0x2EC
 #define FLAG_REVIVED_HELIX                               0x2ED
 #define FLAG_REVIVED_AMBER                               0x2EE
-#define FLAG_GOT_HM06                                    0x2EF
+#define FLAG_GOT_IRON_GLOVES                                    0x2EF
 #define FLAG_SHOWN_MYSTIC_TICKET                         0x2F0
 #define FLAG_SHOWN_AURORA_TICKET                         0x2F1
 #define FLAG_FOUGHT_LUGIA                                0x2F2
@@ -1220,12 +1221,12 @@
 #define FLAG_HIDDEN_ITEM_SEVEN_ISLAND_SEVAULT_CANYON_ENTRANCE_RAWST_BERRY  (FLAG_HIDDEN_ITEMS_START + 188)
 #define FLAG_HIDDEN_ITEM_VIRIDIAN_CITY_GYM_MACHO_BRACE                     (FLAG_HIDDEN_ITEMS_START + 189)
 #define FLAG_HIDDEN_ITEM_SSANNE_EXTERIOR_LAVA_COOKIE                       (FLAG_HIDDEN_ITEMS_START + 190)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_ZINC                             (FLAG_HIDDEN_ITEMS_START + 191)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_CALCIUM                          (FLAG_HIDDEN_ITEMS_START + 192)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_PROTEIN                          (FLAG_HIDDEN_ITEMS_START + 193)
+#define FLAG_HIDDEN_ITEM_ARTISAN_CAVE_B1F_IRON                             (FLAG_HIDDEN_ITEMS_START + 194)
 
 // Unused hidden item flags
-#define FLAG_UNUSED_0x4A7               0x4A7 // Unused Flag
-#define FLAG_UNUSED_0x4A8               0x4A8 // Unused Flag
-#define FLAG_UNUSED_0x4A9               0x4A9 // Unused Flag
-#define FLAG_UNUSED_0x4AA               0x4AA // Unused Flag
 #define FLAG_UNUSED_0x4AB               0x4AB // Unused Flag
 #define FLAG_UNUSED_0x4AC               0x4AC // Unused Flag
 #define FLAG_UNUSED_0x4AD               0x4AD // Unused Flag
@@ -1474,23 +1475,23 @@
 #define FLAG_0x8CD                                                  (SYS_FLAGS + 0xCD)
 #define FLAG_0x8CE                                                  (SYS_FLAGS + 0xCE)
 #define FLAG_0x8CF                                                  (SYS_FLAGS + 0xCF)
-#define FLAG_0x8D0                                                  (SYS_FLAGS + 0xD0)
-#define FLAG_0x8D1                                                  (SYS_FLAGS + 0xD1)
-#define FLAG_0x8D2                                                  (SYS_FLAGS + 0xD2)
-#define FLAG_0x8D3                                                  (SYS_FLAGS + 0xD3)
-#define FLAG_0x8D4                                                  (SYS_FLAGS + 0xD4)
-#define FLAG_0x8D5                                                  (SYS_FLAGS + 0xD5)
-#define FLAG_0x8D6                                                  (SYS_FLAGS + 0xD6)
-#define FLAG_0x8D7                                                  (SYS_FLAGS + 0xD7)
-#define FLAG_0x8D8                                                  (SYS_FLAGS + 0xD8)
-#define FLAG_0x8D9                                                  (SYS_FLAGS + 0xD9)
-#define FLAG_0x8DA                                                  (SYS_FLAGS + 0xDA)
-#define FLAG_0x8DB                                                  (SYS_FLAGS + 0xDB)
-#define FLAG_0x8DC                                                  (SYS_FLAGS + 0xDC)
-#define FLAG_0x8DD                                                  (SYS_FLAGS + 0xDD)
-#define FLAG_0x8DE                                                  (SYS_FLAGS + 0xDE)
-#define FLAG_0x8DF                                                  (SYS_FLAGS + 0xDF)
-#define FLAG_0x8E0                                                  (SYS_FLAGS + 0xE0)
+#define FLAG_SYS_TOWER_SILVER                                       (SYS_FLAGS + 0xD0)
+#define FLAG_SYS_TOWER_GOLD                                         (SYS_FLAGS + 0xD1)
+#define FLAG_SYS_DOME_SILVER                                        (SYS_FLAGS + 0xD2)
+#define FLAG_SYS_DOME_GOLD                                          (SYS_FLAGS + 0xD3)
+#define FLAG_SYS_PALACE_SILVER                                      (SYS_FLAGS + 0xD4)
+#define FLAG_SYS_PALACE_GOLD                                        (SYS_FLAGS + 0xD5)
+#define FLAG_SYS_ARENA_SILVER                                       (SYS_FLAGS + 0xD6)
+#define FLAG_SYS_ARENA_GOLD                                         (SYS_FLAGS + 0xD7)
+#define FLAG_SYS_FACTORY_SILVER                                     (SYS_FLAGS + 0xD8)
+#define FLAG_SYS_FACTORY_GOLD                                       (SYS_FLAGS + 0xD9)
+#define FLAG_SYS_PIKE_SILVER                                        (SYS_FLAGS + 0xDA)
+#define FLAG_SYS_PIKE_GOLD                                          (SYS_FLAGS + 0xDB)
+#define FLAG_SYS_PYRAMID_SILVER                                     (SYS_FLAGS + 0xDC)
+#define FLAG_SYS_PYRAMID_GOLD                                       (SYS_FLAGS + 0xDD)
+#define FLAG_SCOTT_GAVE_BATTLE_POINTS                               (SYS_FLAGS + 0xDE)
+#define FLAG_SCOTT_GAVE_SILVER_PRIZE                                (SYS_FLAGS + 0xDF)
+#define FLAG_SCOTT_GAVE_GOLD_PRIZE                                  (SYS_FLAGS + 0xE0)
 #define FLAG_0x8E1                                                  (SYS_FLAGS + 0xE1)
 #define FLAG_0x8E2                                                  (SYS_FLAGS + 0xE2)
 #define FLAG_0x8E3                                                  (SYS_FLAGS + 0xE3)

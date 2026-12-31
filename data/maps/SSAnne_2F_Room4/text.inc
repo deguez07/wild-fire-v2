@@ -20,3 +20,10 @@ SSAnne_2F_Room4_Text_DawnPostBattle::
     .string "Oh, I adore your strong POKéMON!\n"
     .string "Oh, how I envy you for them!$"
 
+SSAnne_2F_Room4_Text_LamarNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SSAnne_2F_Room4_Text_DawnNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

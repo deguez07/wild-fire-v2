@@ -490,9 +490,9 @@
 	.byte \battler
 	.endm
 
-	.macro trainerslidein battler:req
+	.macro trainerslidein position:req
 	.byte 0x53
-	.byte \battler
+	.byte \position
 	.endm
 
 	.macro playse song:req
@@ -1249,6 +1249,11 @@
 	.byte 0xf7
 	.endm
 
+	.macro trainerslideout position:req
+	.byte 0xf8
+	.byte \position
+	.endm
+
 @ various command changed to more readable macros
 	.macro cancelmultiturnmoves battler:req
 	various \battler, VARIOUS_CANCEL_MULTI_TURN_MOVES
@@ -1300,6 +1305,58 @@
 
 	.macro waitfanfare battler:req
 	various \battler, VARIOUS_WAIT_FANFARE
+	.endm
+
+	.macro waitcry
+	various BS_ATTACKER, VARIOUS_WAIT_CRY
+	.endm
+
+	.macro volumedown
+	various BS_ATTACKER, VARIOUS_VOLUME_DOWN
+	.endm
+
+	.macro volumeup
+	various BS_ATTACKER, VARIOUS_VOLUME_UP
+	.endm
+
+	@ The move did nothing because its target already had the status
+	.macro setrepeatedstatus battler:req
+	various \battler, VARIOUS_SET_REPEATED_STATUS
+	.endm
+
+	@ The next step of the Battle Arena's judgment. ARENA_RESULT_* in gBattleCommunication + 1
+	.macro arenajudgmentwindow
+	various BS_ATTACKER, VARIOUS_ARENA_JUDGMENT_WINDOW
+	.endm
+
+	@ The Pokémon is out by the referee's decision
+	.macro arenamonlost battler:req
+	various \battler, VARIOUS_ARENA_MON_LOST
+	.endm
+
+	.macro arenadrawrefereebox
+	various BS_ATTACKER, VARIOUS_ARENA_DRAW_REFEREE_BOX
+	.endm
+
+	.macro arenaeraserefereebox
+	various BS_ATTACKER, VARIOUS_ARENA_ERASE_REFEREE_BOX
+	.endm
+
+	@ What the referee says (ARENA_REF_*), until it has been read
+	.macro arenarefereetext id:req
+	various \id, VARIOUS_ARENA_REFEREE_TEXT
+	various \id, VARIOUS_ARENA_WAIT_REFEREE_TEXT
+	.endm
+
+	@ From the battler in gBattleCommunication on, prints the message of the next one whose nature
+	@ starts to show in a pinch. gBattleCommunication is gBattlersCount if there's none
+	.macro palacepinchmessage
+	various BS_ATTACKER, VARIOUS_PALACE_PINCH_MESSAGE
+	.endm
+
+	@ A Pokémon that can't use its move may still wake up or thaw out. gBattleCommunication must be 0
+	.macro palacetryescapestatus battler:req
+	various \battler, VARIOUS_PALACE_TRY_ESCAPE_STATUS
 	.endm
 
 @ helpful macros

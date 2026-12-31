@@ -34,7 +34,6 @@
 #define MULTICHOICE_GAME_CORNER_COIN_PURCHASE_COUNTER          27
 #define MULTICHOICE_EXCELLENT_NOT_SO_BAD                       28
 #define MULTICHOICE_RIGHT_LEFT                                 29
-#define MULTICHOICE_GAME_CORNER_TMPRIZES                       30
 #define MULTICHOICE_DEPT_STORE_ELEVATOR                        31
 #define MULTICHOICE_THIRSTY_GIRL_FRESH_WATER                   32
 #define MULTICHOICE_THIRSTY_GIRL_SODA_POP                      33
@@ -45,7 +44,6 @@
 #define MULTICHOICE_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE 38
 #define MULTICHOICE_TRADE_CENTER_COLOSSEUM                     39
 #define MULTICHOICE_LINK_WIRELESS                              40
-#define MULTICHOICE_GAME_CORNER_BATTLE_ITEM_PRIZES             41
 #define MULTICHOICE_ROCKET_HIDEOUT_ELEVATOR                    42
 #define MULTICHOICE_LINKED_DIRECT_UNION                        43
 #define MULTICHOICE_ISLAND_23                                  44
@@ -69,6 +67,22 @@
 #define MULTICHOICE_62                                         62
 #define MULTICHOICE_JOIN_OR_LEAD                               63
 #define MULTICHOICE_TRAINER_TOWER_MODE                         64
+#define MULTICHOICE_SEVII_FRONTIER                             65
+#define MULTICHOICE_SEVII_NAVEL_FRONTIER                       66
+#define MULTICHOICE_SEVII_BIRTH_FRONTIER                       67
+#define MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER                 68
+#define MULTICHOICE_FRONTIER_RULES                             69
+#define MULTICHOICE_FRONTIER_PASS_INFO                         70
+#define MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE                 71
+#define MULTICHOICE_BATTLE_TOWER_RULES                         72
+#define MULTICHOICE_BATTLE_FACTORY_RULES                       73
+#define MULTICHOICE_BATTLE_ARENA_RULES                         74
+#define MULTICHOICE_BATTLE_PALACE_RULES                        75
+#define MULTICHOICE_BATTLE_DOME_RULES                          76
+#define MULTICHOICE_BATTLE_DOME_WAITING_ROOM                   77
+#define MULTICHOICE_BATTLE_PIKE_RULES                          78
+#define MULTICHOICE_BATTLE_PYRAMID_RULES                       79
+#define MULTICHOICE_FRONTIER_BET                               80
 
 #define MULTICHOICE_NONE                                      255
 
@@ -79,6 +93,32 @@
 #define LISTMENU_WIRELESS_LECTURE_HEADERS  4
 #define LISTMENU_BERRY_POWDER              5
 #define LISTMENU_TRAINER_TOWER_FLOORS      6
+#define LISTMENU_HIDDEN_POWER_TYPES        7
+
+// Hidden Power type list: 16 types (indexes 0-15), then CANCEL
+#define HIDDEN_POWER_MENU_CANCEL           16
+
+#define LISTMENU_NATURES                   8
+#define LISTMENU_GAME_CORNER_PRIZES_1      9
+#define LISTMENU_GAME_CORNER_PRIZES_2      10
+#define LISTMENU_FRONTIER_FACILITIES       11
+#define LISTMENU_FRONTIER_VITAMINS         12
+#define LISTMENU_FRONTIER_HOLD_ITEMS       13
+#define LISTMENU_FRONTIER_LEFT_TUTOR       14
+#define LISTMENU_FRONTIER_RIGHT_TUTOR      15
+
+// Nature list: 25 natures in alphabetical order (indexes 0-24), then CANCEL
+#define NATURE_MENU_CANCEL                 25
+
+// Results of the ChangeMonNature special
+#define NATURE_CHANGE_DONE                 0
+#define NATURE_CHANGE_ALREADY_HAS          1
+#define NATURE_CHANGE_FAILED               2
+
+// Results of the InfectMonWithPokerus special
+#define POKERUS_INFECT_DONE                0
+#define POKERUS_INFECT_ALREADY_HAD         1
+#define POKERUS_INFECT_FAILED              2
 
 // Std String Ids
 #define STDSTRING_COOL              0

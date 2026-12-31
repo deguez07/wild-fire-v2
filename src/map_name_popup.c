@@ -1,5 +1,7 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_pyramid.h"
+#include "new_menu_helpers.h"
 #include "task.h"
 #include "event_data.h"
 #include "text_window.h"
@@ -63,7 +65,7 @@ static void Task_MapNamePopup(u8 taskId)
             break;
         // fallthrough
     case 2:
-        task->tPos -= 2;
+        task->tPos -= IsFastMapChange() ? 6 : 2;
         if (task->tPos <= -24)
         {
             task->tState = 3;
@@ -72,14 +74,14 @@ static void Task_MapNamePopup(u8 taskId)
         break;
     case 3:
         task->tTimer++;
-        if (task->tTimer > 120)
+        if (task->tTimer > (IsFastMapChange() ? 60 : 120))
         {
             task->tTimer = 0;
             task->tState = 4;
         }
         break;
     case 4:
-        task->tPos += 2;
+        task->tPos += IsFastMapChange() ? 6 : 2;
         if (task->tPos >= 0)
         {
             if (task->tReshow)
@@ -192,7 +194,13 @@ static void MapNamePopupPrintMapNameOnWindow(u16 windowId)
     u32 maxWidth = 112;
     u32 xpos;
     u8 *ptr = GetMapName(mapName, gMapHeader.regionMapSectionId, 0);
-    if (gMapHeader.floorNum != 0)
+    if (InBattlePyramid())
+    {
+        ptr = StringCopy(mapName, InBattlePyramidFloor() ? gText_PyramidFloor : gText_Pyramid);
+        if (InBattlePyramidFloor())
+            ConvertIntToDecimalStringN(ptr, gSaveBlock2Ptr->frontier.curChallengeBattleNum + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    }
+    else if (gMapHeader.floorNum != 0)
     {
         ptr = MapNamePopupAppendFloorNum(ptr, gMapHeader.floorNum);
         maxWidth = gMapHeader.floorNum != FLOOR_ROOFTOP ? 152 : 176;

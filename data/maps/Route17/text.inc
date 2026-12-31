@@ -129,3 +129,43 @@ Route17_Text_CyclingRoadSign::
     .string "CYCLING ROAD\n"
     .string "Slope ends here!$"
 
+
+Route17_Text_VirgilNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_IsaiahNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_RaulNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_NikolasNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_BillyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_JamalNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_ZeekNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_CoreyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_JaxonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route17_Text_WilliamNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

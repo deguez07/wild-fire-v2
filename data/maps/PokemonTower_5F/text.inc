@@ -49,3 +49,18 @@ PokemonTower_5F_Text_PurifiedZoneMonsFullyHealed::
     .string "{PLAYER}'s POKéMON were fully\n"
     .string "healed.$"
 
+PokemonTower_5F_Text_RuthNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_5F_Text_TammyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_5F_Text_KarinaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_5F_Text_JanaeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

@@ -403,6 +403,31 @@ const u32 gItemIconPalette_MachoBrace[] = INCBIN_U32("graphics/items/icon_palett
 const u32 gItemIcon_ExpShare[] = INCBIN_U32("graphics/items/icons/exp_share.4bpp.lz");
 const u32 gItemIconPalette_ExpShare[] = INCBIN_U32("graphics/items/icon_palettes/exp_share.gbapal.lz");
 
+const u32 gItemIcon_Flashlight[] = INCBIN_U32("graphics/items/icons/flashlight.4bpp.lz");
+const u32 gItemIconPalette_Flashlight[] = INCBIN_U32("graphics/items/icon_palettes/flashlight.gbapal.lz");
+
+const u32 gItemIcon_Chainsaw[] = INCBIN_U32("graphics/items/icons/chainsaw.4bpp.lz");
+const u32 gItemIconPalette_Chainsaw[] = INCBIN_U32("graphics/items/icon_palettes/chainsaw.gbapal.lz");
+
+const u32 gItemIcon_FlightPass[] = INCBIN_U32("graphics/items/icons/flight_pass.4bpp.lz");
+const u32 gItemIconPalette_FlightPass[] = INCBIN_U32("graphics/items/icon_palettes/flight_pass.gbapal.lz");
+
+const u32 gItemIcon_Exoskeleton[] = INCBIN_U32("graphics/items/icons/exoskeleton.4bpp.lz");
+const u32 gItemIconPalette_Exoskeleton[] = INCBIN_U32("graphics/items/icon_palettes/exoskeleton.gbapal.lz");
+
+const u32 gItemIcon_KyogreBoat[] = INCBIN_U32("graphics/items/icons/kyogre_boat.4bpp.lz");
+const u32 gItemIconPalette_KyogreBoat[] = INCBIN_U32("graphics/items/icon_palettes/kyogre_boat.gbapal.lz");
+
+const u32 gItemIcon_IronGloves[] = INCBIN_U32("graphics/items/icons/iron_gloves.4bpp.lz");
+const u32 gItemIconPalette_IronGloves[] = INCBIN_U32("graphics/items/icon_palettes/iron_gloves.gbapal.lz");
+
+const u32 gItemIcon_AquaAscender[] = INCBIN_U32("graphics/items/icons/aqua_ascender.4bpp.lz");
+const u32 gItemIconPalette_AquaAscender[] = INCBIN_U32("graphics/items/icon_palettes/aqua_ascender.gbapal.lz");
+const u32 gItemIcon_ExpBooster[] = INCBIN_U32("graphics/items/icons/exp_booster.4bpp.lz");
+const u32 gItemIconPalette_ExpBooster[] = INCBIN_U32("graphics/items/icon_palettes/exp_booster.gbapal.lz");
+const u32 gItemIcon_FrontierPass[] = INCBIN_U32("graphics/items/icons/frontier_pass.4bpp.lz");
+const u32 gItemIconPalette_FrontierPass[] = INCBIN_U32("graphics/items/icon_palettes/frontier_pass.gbapal.lz");
+
 const u32 gItemIcon_QuickClaw[] = INCBIN_U32("graphics/items/icons/quick_claw.4bpp.lz");
 const u32 gItemIconPalette_QuickClaw[] = INCBIN_U32("graphics/items/icon_palettes/quick_claw.gbapal.lz");
 
@@ -544,9 +569,6 @@ const u32 gItemIconPalette_MachBike[] = INCBIN_U32("graphics/items/icon_palettes
 const u32 gItemIcon_CoinCase[] = INCBIN_U32("graphics/items/icons/coin_case.4bpp.lz");
 const u32 gItemIconPalette_CoinCase[] = INCBIN_U32("graphics/items/icon_palettes/coin_case.gbapal.lz");
 
-const u32 gItemIcon_Itemfinder[] = INCBIN_U32("graphics/items/icons/itemfinder.4bpp.lz");
-const u32 gItemIconPalette_Itemfinder[] = INCBIN_U32("graphics/items/icon_palettes/itemfinder.gbapal.lz");
-
 const u32 gItemIcon_OldRod[] = INCBIN_U32("graphics/items/icons/old_rod.4bpp.lz");
 const u32 gItemIconPalette_OldRod[] = INCBIN_U32("graphics/items/icon_palettes/old_rod.gbapal.lz");
 
@@ -678,17 +700,11 @@ const u32 gItemIconPalette_TownMap[] = INCBIN_U32("graphics/items/icon_palettes/
 const u32 gItemIcon_VSSeeker[] = INCBIN_U32("graphics/items/icons/vs_seeker.4bpp.lz");
 const u32 gItemIconPalette_VSSeeker[] = INCBIN_U32("graphics/items/icon_palettes/vs_seeker.gbapal.lz");
 
-const u32 gItemIcon_FameChecker[] = INCBIN_U32("graphics/items/icons/fame_checker.4bpp.lz");
-const u32 gItemIconPalette_FameChecker[] = INCBIN_U32("graphics/items/icon_palettes/fame_checker.gbapal.lz");
-
 const u32 gItemIcon_TMCase[] = INCBIN_U32("graphics/items/icons/tm_case.4bpp.lz");
 const u32 gItemIconPalette_TMCase[] = INCBIN_U32("graphics/items/icon_palettes/tm_case.gbapal.lz");
 
 const u32 gItemIcon_BerryPouch[] = INCBIN_U32("graphics/items/icons/berry_pouch.4bpp.lz");
 const u32 gItemIconPalette_BerryPouch[] = INCBIN_U32("graphics/items/icon_palettes/berry_pouch.gbapal.lz");
-
-const u32 gItemIcon_TeachyTV[] = INCBIN_U32("graphics/items/icons/teachy_tv.4bpp.lz");
-const u32 gItemIconPalette_TeachyTV[] = INCBIN_U32("graphics/items/icon_palettes/teachy_tv.gbapal.lz");
 
 const u32 gItemIcon_TriPass[] = INCBIN_U32("graphics/items/icons/tri_pass.4bpp.lz");
 const u32 gItemIconPalette_TriPass[] = INCBIN_U32("graphics/items/icon_palettes/tri_pass.gbapal.lz");

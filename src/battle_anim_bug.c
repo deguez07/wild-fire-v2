@@ -178,9 +178,21 @@ static const union AffineAnimCmd sAffineAnim_TailGlowOrb[] =
     AFFINEANIMCMD_END,
 };
 
+static const union AffineAnimCmd sAffineAnim_TailGlowOrbFast[] =
+{
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
+    AFFINEANIMCMD_FRAME(0xC, 0xC, 0, 12),
+    AFFINEANIMCMD_LOOP(0),
+    AFFINEANIMCMD_FRAME(-0x5, -0x5, 0, 7),
+    AFFINEANIMCMD_FRAME(0x5, 0x5, 0, 7),
+    AFFINEANIMCMD_LOOP(3),
+    AFFINEANIMCMD_END,
+};
+
 static const union AffineAnimCmd *const sAffineAnims_TailGlowOrb[] =
 {
     sAffineAnim_TailGlowOrb,
+    sAffineAnim_TailGlowOrbFast,
 };
 
 const struct SpriteTemplate gTailGlowOrbSpriteTemplate =
@@ -300,7 +312,7 @@ static void AnimStringWrap_Step(struct Sprite *sprite)
         sprite->data[0] = 0;
         sprite->invisible ^= 1;
     }
-    if (++sprite->data[1] == 51)
+    if (++sprite->data[1] == (IsFastBattleAnim() ? 30 : 51))
     {
         DestroyAnimSprite(sprite);
     }
@@ -320,7 +332,7 @@ static void AnimSpiderWeb_Step(struct Sprite *sprite)
     {
         ++sprite->data[2];
     }
-    else if (sprite->data[1]++ & 1)
+    else if ((sprite->data[1]++ & 1) || IsFastBattleAnim())
     {
         --sprite->data[0];
         SetGpuReg(REG_OFFSET_BLDALPHA, BLDALPHA_BLEND(sprite->data[0], 16 - sprite->data[0]));
@@ -457,6 +469,8 @@ static void AnimTailGlowOrb(struct Sprite *sprite)
         sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
         sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET) + 18;
     }
+    if (IsFastBattleAnim())
+        StartSpriteAffineAnim(sprite, 1);
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
     sprite->callback = RunStoredCallbackWhenAffineAnimEnds;
 }

@@ -1,5 +1,8 @@
 #include "global.h"
+#include "battle_pyramid.h"
+#include "item.h"
 #include "gflib.h"
+#include "battle_frontier.h"
 #include "bg_regs.h"
 #include "cable_club.h"
 #include "credits.h"
@@ -50,6 +53,7 @@
 #include "constants/cable_club.h"
 #include "constants/event_objects.h"
 #include "constants/maps.h"
+#include "autosave.h"
 #include "constants/region_map_sections.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -405,6 +409,12 @@ void ApplyNewEncryptionKeyToGameStats(u32 newKey)
 static void LoadObjEventTemplatesFromHeader(void)
 {
     u8 i, j;
+
+    if (InBattlePyramidFloor())
+    {
+        LoadPyramidFloorObjects();
+        return;
+    }
     for (i = 0, j = 0; i < gMapHeader.events->objectEventCount; i++)
     {
         if (gMapHeader.events->objectEvents[i].kind == OBJ_KIND_CLONE)
@@ -439,6 +449,11 @@ static void LoadSaveblockObjEventScripts(void)
     const struct ObjectEventTemplate * src = gMapHeader.events->objectEvents;
     struct ObjectEventTemplate * savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
 
+    if (InBattlePyramidFloor())
+    {
+        LoadPyramidFloorObjectScripts();
+        return;
+    }
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
     {
         savObjTemplates[i].script = src[i].script;
@@ -582,6 +597,7 @@ static void SetPlayerCoordsFromWarp(void)
 
 void WarpIntoMap(void)
 {
+    Autosave_OnMapChangeStart();
     ApplyCurrentWarp();
     LoadCurrentMapData();
     SetPlayerCoordsFromWarp();
@@ -752,7 +768,9 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
     int paletteIndex;
+    const struct Tileset *oldPrimaryTileset = gMapHeader.mapLayout->primaryTileset;
 
+    Autosave_OnMapChangeStart();
     SetWarpDestination(mapGroup, mapNum, -1, -1, -1);
     Overworld_TryMapConnectionMusicTransition();
     ApplyCurrentWarp();
@@ -770,9 +788,17 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RunOnTransitionMapScript();
     TryRegenerateRenewableHiddenItems();
     InitMap();
+    paletteIndex = NUM_PALS_IN_PRIMARY;
+    // Connected maps share a primary tileset, except the two halves of the Battle Frontier
+    if (gMapHeader.mapLayout->primaryTileset != oldPrimaryTileset)
+    {
+        CopyPrimaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
+        LoadPrimaryTilesetPalette(gMapHeader.mapLayout);
+        paletteIndex = 0;
+    }
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout);
-    for (paletteIndex = 7; paletteIndex < 13; paletteIndex++)
+    for (; paletteIndex < NUM_PALS_TOTAL; paletteIndex++)
         ApplyWeatherGammaShiftToPal(paletteIndex);
     InitSecondaryTilesetAnimation();
     UpdateLocationHistoryForRoamer();
@@ -783,6 +809,7 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RunOnResumeMapScript();
     if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId)
         ShowMapNamePopup(TRUE);
+    Autosave_Request();
 }
 
 static void LoadMapFromWarp(bool32 unused)
@@ -1103,6 +1130,8 @@ void Overworld_ChangeMusicTo(u16 newMusic)
 static u8 GetMapMusicFadeoutSpeed(void)
 {
     const struct MapHeader *mapHeader = GetDestinationWarpMapHeader();
+    if (IsFastMapChange())
+        return 1;
     if (IsMapTypeIndoors(mapHeader->mapType) == TRUE)
         return 2;
     else
@@ -1123,9 +1152,16 @@ bool8 BGMusicStopped(void)
     return IsNotWaitingForBGMStop();
 }
 
+// Warps wait in the dark for the old map's music to fade out. At FAST it goes on fading while
+// the new map loads: the new music takes over from it.
+bool8 IsOldMapMusicDone(void)
+{
+    return IsFastMapChange() || BGMusicStopped();
+}
+
 void Overworld_FadeOutMapMusic(void)
 {
-    FadeOutMapMusic(4);
+    FadeOutMapMusic(IsFastMapChange() ? 1 : 4);
 }
 
 static void PlayAmbientCry(void)
@@ -1239,6 +1275,10 @@ bool8 IsMapTypeOutdoors(u8 mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType)
 {
+    // The S.S. Tidal is the only way out of the Battle Frontier
+    if (IsInBattleFrontierArea())
+        return FALSE;
+
     if (mapType == MAP_TYPE_ROUTE
         || mapType == MAP_TYPE_TOWN
         || mapType == MAP_TYPE_OCEAN_ROUTE
@@ -1485,6 +1525,7 @@ static void CB2_Overworld(void)
     OverworldBasic();
     if (fading)
         SetFieldVBlankCallback();
+    Autosave_Update();
 }
 
 void SetMainCallback1(MainCallback cb)
@@ -1546,7 +1587,7 @@ void CB2_WhiteOut(void)
 {
     u8 val;
 
-    if (++gMain.state >= 120)
+    if (++gMain.state >= (IsFastMapChange() ? 8 : 120))
     {
         FieldClearVBlankHBlankCallbacks();
         StopMapMusic();
@@ -1693,6 +1734,7 @@ void CB2_ContinueSavedGame(void)
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     ResetSafariZoneFlag_();
+    SetBagPocketsPointers();
     LoadSaveblockMapHeader();
     LoadSaveblockObjEventScripts();
     UnfreezeObjectEvents();
@@ -1756,9 +1798,12 @@ static void VBlankCB_Field(void)
 static void InitCurrentFlashLevelScanlineEffect(void)
 {
     u8 flashLevel = Overworld_GetFlashLevel();
-    if (flashLevel != 0)
+    if (flashLevel != 0 || InBattlePyramidFloor())
     {
-        WriteFlashScanlineEffectBuffer(flashLevel);
+        if (InBattlePyramidFloor())
+            WritePyramidLightScanlineEffectBuffer();
+        else
+            WriteFlashScanlineEffectBuffer(flashLevel);
         ScanlineEffect_SetParams((struct ScanlineEffectParams){
             .dmaDest = &REG_WIN0H,
             .dmaControl = (2 >> 1) | ((DMA_16BIT | DMA_DEST_RELOAD | DMA_SRC_INC | DMA_REPEAT | DMA_START_HBLANK | DMA_ENABLE) << 16),
@@ -1853,6 +1898,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 inLink)
         InitOverworldBgs();
         FieldClearVBlankHBlankCallbacks();
         LoadMapFromWarp(inLink);
+        Autosave_Request();
         (*state)++;
         break;
     case 1:
@@ -1912,7 +1958,7 @@ static bool32 LoadMapInStepsLocal(u8 *state, bool32 inLink)
         (*state)++;
         break;
     case 12:
-        if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId && MapHasPreviewScreen_HandleQLState2(gMapHeader.regionMapSectionId, MPS_TYPE_FOREST) == TRUE)
+        if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId && MapHasPreviewScreen_HandleQLState2(gMapHeader.regionMapSectionId, MPS_TYPE_FOREST) == TRUE && !MapPreview_IsSkipped(gMapHeader.regionMapSectionId))
         {
             MapPreview_LoadGfx(gMapHeader.regionMapSectionId);
             MapPreview_StartForestTransition(gMapHeader.regionMapSectionId);
@@ -2047,6 +2093,8 @@ static void DoMapLoadLoop(u8 *state)
 
 static void MoveSaveBlocks_ResetHeap_(void)
 {
+    // The save blocks move, so an unfinished autosave can't continue
+    Autosave_OnOverworldReset();
     MoveSaveBlocks_ResetHeap();
 }
 

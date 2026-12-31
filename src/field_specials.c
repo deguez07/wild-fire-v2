@@ -1,5 +1,7 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_frontier.h"
+#include "frontier_util.h"
 #include "quest_log.h"
 #include "list_menu.h"
 #include "diploma.h"
@@ -10,6 +12,7 @@
 #include "event_data.h"
 #include "strings.h"
 #include "battle.h"
+#include "battle_main.h"
 #include "fieldmap.h"
 #include "field_specials.h"
 #include "region_map.h"
@@ -27,12 +30,14 @@
 #include "data.h"
 #include "pokedex.h"
 #include "text_window.h"
+#include "tilesets.h"
 #include "menu.h"
 #include "mystery_gift.h"
 #include "naming_screen.h"
 #include "party_menu.h"
 #include "dynamic_placeholder_text_util.h"
 #include "new_menu_helpers.h"
+#include "pokemon_summary_screen.h"
 #include "constants/songs.h"
 #include "constants/items.h"
 #include "constants/maps.h"
@@ -64,7 +69,7 @@ static void AnimateElevatorWindowView(u16 nfloors, bool8 direction);
 static void Task_AnimateElevatorWindowView(u8 taskId);
 static void Task_CreateScriptListMenu(u8 taskId);
 static void CreateScriptListMenu(void);
-static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used);
+static void ScriptListMenuMoveCursorFunction(s32 itemIndex, bool8 is, struct ListMenu * used);
 static void Task_ListMenuHandleInput(u8 taskId);
 static void Task_DestroyListMenu(u8 taskId);
 static void Task_SuspendListMenu(u8 taskId);
@@ -225,7 +230,7 @@ void AnimatePcTurnOn(void)
 static void Task_AnimatePcTurnOn(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
-    if (tTimer == 6)
+    if (tTimer == (IsGameSpeedFast() ? 2 : 6))
     {
         PcTurnOnUpdateMetatileId(tState & 1);
         DrawWholeMapView();
@@ -239,6 +244,14 @@ static void Task_AnimatePcTurnOn(u8 taskId)
 
 #undef tState
 #undef tTimer
+
+// The Battle Frontier's buildings have Emerald's tilesets, with the PC in another place
+static u16 GetPcMetatileId(bool8 isOn)
+{
+    if (gMapHeader.mapLayout->primaryTileset != &gTileset_Building)
+        return isOn ? METATILE_FrontierBuilding_PCOn : METATILE_FrontierBuilding_PCOff;
+    return isOn ? METATILE_Building_PCOn : METATILE_Building_PCOff;
+}
 
 static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
 {
@@ -265,7 +278,7 @@ static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
     if (flickerOff)
     {
         if (gSpecialVar_0x8004 == 0)
-            metatileId = METATILE_Building_PCOff;
+            metatileId = GetPcMetatileId(FALSE);
         else if (gSpecialVar_0x8004 == 1)
             metatileId = METATILE_GenericBuilding1_PlayersPCOff;
         else if (gSpecialVar_0x8004 == 2)
@@ -274,7 +287,7 @@ static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
     else
     {
         if (gSpecialVar_0x8004 == 0)
-            metatileId = METATILE_Building_PCOn;
+            metatileId = GetPcMetatileId(TRUE);
         else if (gSpecialVar_0x8004 == 1)
             metatileId = METATILE_GenericBuilding1_PlayersPCOn;
         else if (gSpecialVar_0x8004 == 2)
@@ -306,7 +319,7 @@ void AnimatePcTurnOff()
         break;
     }
     if (gSpecialVar_0x8004 == 0)
-        metatileId = METATILE_Building_PCOff;
+        metatileId = GetPcMetatileId(FALSE);
     else if (gSpecialVar_0x8004 == 1)
         metatileId = METATILE_GenericBuilding1_PlayersPCOff;
     else if (gSpecialVar_0x8004 == 2)
@@ -809,6 +822,25 @@ static const u16 sElevatorWindowMetatilesGoingDown[][3] = {
     }
 };
 
+// The Battle Tower's elevator only goes up
+static const u16 sBattleTowerElevatorWindowMetatiles[][3] = {
+    {
+        METATILE_BattleFrontier_Elevator_Top0,
+        METATILE_BattleFrontier_Elevator_Top1,
+        METATILE_BattleFrontier_Elevator_Top2
+    },
+    {
+        METATILE_BattleFrontier_Elevator_Mid0,
+        METATILE_BattleFrontier_Elevator_Mid1,
+        METATILE_BattleFrontier_Elevator_Mid2
+    },
+    {
+        METATILE_BattleFrontier_Elevator_Bottom0,
+        METATILE_BattleFrontier_Elevator_Bottom1,
+        METATILE_BattleFrontier_Elevator_Bottom2
+    }
+};
+
 static const u8 sElevatorAnimationDuration[] = {
     8,
     16,
@@ -1066,9 +1098,31 @@ void AnimateElevator(void)
     if (nfloors > 8)
         nfloors = 8;
     data[5] = sElevatorAnimationDuration[nfloors];
+    if (IsFastMapChange())
+    {
+        // A quarter of the ride.
+        data[5] /= 4;
+        if (data[5] < 4)
+            data[5] = 4;
+    }
     SetCameraPanningCallback(NULL);
     AnimateElevatorWindowView(nfloors, data[6]);
     PlaySE(SE_ELEVATOR);
+}
+
+// Longer streaks battle on higher floors
+void BufferBattleTowerElevatorFloors(void)
+{
+    static const u8 sStreakThresholds[] = {7, 14, 21, 28, 35, 49, 63, 77, 91};
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sStreakThresholds) - 1; i++)
+    {
+        if (GetFrontierWinStreak() < sStreakThresholds[i])
+            break;
+    }
+    gSpecialVar_0x8005 = 4;
+    gSpecialVar_0x8006 = i + 5;
 }
 
 static void Task_ElevatorShake(u8 taskId)
@@ -1126,6 +1180,8 @@ static void AnimateElevatorWindowView(u16 nfloors, u8 direction)
         gTasks[taskId].data[1] = 0;
         gTasks[taskId].data[2] = direction;
         gTasks[taskId].data[3] = sElevatorWindowAnimDuration[nfloors];
+        if (IsFastMapChange()) // it has to stay a multiple of 3 pictures
+            gTasks[taskId].data[3] = (gTasks[taskId].data[3] + 9) / 12 * 3;
     }
 }
 
@@ -1134,7 +1190,11 @@ static void Task_AnimateElevatorWindowView(u8 taskId)
     u8 i;
     u8 j;
     s16 *data = gTasks[taskId].data;
-    if (data[1] == 6)
+    const u16 (*metatiles)[3] = sElevatorWindowMetatilesGoingUp;
+
+    if (IsInBattleFrontierArea())
+        metatiles = sBattleTowerElevatorWindowMetatiles;
+    if (data[1] == (IsFastMapChange() ? 3 : 6))
     {
         data[0]++;
         if (data[2] == 0)
@@ -1142,7 +1202,7 @@ static void Task_AnimateElevatorWindowView(u8 taskId)
             for (i = 0; i < 3; i++)
             {
                 for (j = 0; j < 3; j++)
-                    MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, sElevatorWindowMetatilesGoingUp[i][data[0] % 3] | MAPGRID_COLLISION_MASK);
+                    MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, metatiles[i][data[0] % 3] | MAPGRID_COLLISION_MASK);
             }
         }
         else
@@ -1245,6 +1305,64 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_HIDDEN_POWER_TYPES:
+        task->data[0] = 7;
+        task->data[1] = 17;
+        task->data[2] = 29; // Clamped to the right edge so the money box stays visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_NATURES:
+        task->data[0] = 7;
+        task->data[1] = NATURE_MENU_CANCEL + 1;
+        task->data[2] = 29; // Clamped to the right edge so the money box stays visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_GAME_CORNER_PRIZES_1:
+    case LISTMENU_GAME_CORNER_PRIZES_2:
+        task->data[0] = 7;
+        task->data[1] = (gSpecialVar_0x8004 == LISTMENU_GAME_CORNER_PRIZES_1 ? 21 : 20) + 1;
+        task->data[2] = 29; // Clamped to the right edge so the coins box stays visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_FRONTIER_FACILITIES:
+        task->data[0] = 6;
+        task->data[1] = 10;
+        task->data[2] = 29; // Clamped to the right edge
+        task->data[3] = 1;
+        task->data[4] = 12;
+        task->data[5] = 11;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_FRONTIER_VITAMINS:
+    case LISTMENU_FRONTIER_HOLD_ITEMS:
+    case LISTMENU_FRONTIER_LEFT_TUTOR:
+    case LISTMENU_FRONTIER_RIGHT_TUTOR:
+        task->data[0] = 6;
+        task->data[1] = FRONTIER_TUTOR_MOVES_COUNT + 1;
+        if (gSpecialVar_0x8004 == LISTMENU_FRONTIER_VITAMINS)
+            task->data[1] = 6 + 1;
+        else if (gSpecialVar_0x8004 == LISTMENU_FRONTIER_HOLD_ITEMS)
+            task->data[1] = 9 + 1;
+        task->data[2] = 29; // Clamped to the right edge so the Battle Points stay visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1254,7 +1372,90 @@ void ListMenu(void)
     }
 }
 
-static const u8 *const sListMenuLabels[][12] = {
+// Game Corner prize lists (price on the right, sorted by name)
+static const u8 sPrizeLabelA_0[] = _("AMULET COIN{CLEAR_TO 0x58}{FONT_SMALL}5,000");
+static const u8 sPrizeLabelA_1[] = _("BLACK BELT{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_2[] = _("BLACKGLASSES{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_3[] = _("BRIGHTPOWDER{CLEAR_TO 0x58}{FONT_SMALL}5,000");
+static const u8 sPrizeLabelA_4[] = _("CHARCOAL{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+static const u8 sPrizeLabelA_5[] = _("CHOICE BAND{CLEAR_TO 0x58}{FONT_SMALL}5,000");
+static const u8 sPrizeLabelA_6[] = _("CLEANSE TAG{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+static const u8 sPrizeLabelA_7[] = _("EVERSTONE{CLEAR_TO 0x58}{FONT_SMALL}800");
+static const u8 sPrizeLabelA_8[] = _("FOCUS BAND{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelA_9[] = _("HARD STONE{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_10[] = _("LAX INCENSE{CLEAR_TO 0x58}{FONT_SMALL}2,000");
+static const u8 sPrizeLabelA_11[] = _("LEFTOVERS{CLEAR_TO 0x58}{FONT_SMALL}4,000");
+static const u8 sPrizeLabelA_12[] = _("LIGHT BALL{CLEAR_TO 0x58}{FONT_SMALL}7,000");
+static const u8 sPrizeLabelA_13[] = _("LUCKY EGG{CLEAR_TO 0x58}{FONT_SMALL}6,000");
+static const u8 sPrizeLabelA_14[] = _("LUCKY PUNCH{CLEAR_TO 0x58}{FONT_SMALL}2,000");
+static const u8 sPrizeLabelA_15[] = _("MACHO BRACE{CLEAR_TO 0x58}{FONT_SMALL}7,500");
+static const u8 sPrizeLabelA_16[] = _("MAGNET{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelA_17[] = _("MENTAL HERB{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelA_18[] = _("METAL POWDER{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelA_19[] = _("MIRACLE SEED{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+static const u8 sPrizeLabelA_20[] = _("MYSTIC WATER{CLEAR_TO 0x58}{FONT_SMALL}1,000");
+
+static const u8 sPrizeLabelB_0[] = _("NEVERMELTICE{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_1[] = _("POISON BARB{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_2[] = _("PP MAX{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_3[] = _("QUICK CLAW{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelB_4[] = _("SCOPE LENS{CLEAR_TO 0x58}{FONT_SMALL}2,500");
+static const u8 sPrizeLabelB_5[] = _("SEA INCENSE{CLEAR_TO 0x58}{FONT_SMALL}2,000");
+static const u8 sPrizeLabelB_6[] = _("SHARP BEAK{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_7[] = _("SHELL BELL{CLEAR_TO 0x58}{FONT_SMALL}4,000");
+static const u8 sPrizeLabelB_8[] = _("SILK SCARF{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_9[] = _("SILVERPOWDER{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_10[] = _("SMOKE BALL{CLEAR_TO 0x58}{FONT_SMALL}800");
+static const u8 sPrizeLabelB_11[] = _("SOFT SAND{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_12[] = _("SOOTHE BELL{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_13[] = _("SOUL DEW{CLEAR_TO 0x58}{FONT_SMALL}8,000");
+static const u8 sPrizeLabelB_14[] = _("SPELL TAG{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_15[] = _("STICK{CLEAR_TO 0x58}{FONT_SMALL}3,500");
+static const u8 sPrizeLabelB_16[] = _("THICK CLUB{CLEAR_TO 0x58}{FONT_SMALL}3,500");
+static const u8 sPrizeLabelB_17[] = _("TWISTEDSPOON{CLEAR_TO 0x58}{FONT_SMALL}1,500");
+static const u8 sPrizeLabelB_18[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}100");
+static const u8 sPrizeLabelB_19[] = _("YELLOW FLUTE{CLEAR_TO 0x58}{FONT_SMALL}1,600");
+
+// Battle Frontier prize lists, in the order of the clerks' scripts
+static const u8 sPrizeLabelVitamin_0[] = _("PROTEIN{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_1[] = _("CALCIUM{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_2[] = _("IRON{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_3[] = _("ZINC{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_4[] = _("CARBOS{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_5[] = _("HP UP{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelHoldItem_0[] = _("LEFTOVERS{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_1[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_2[] = _("QUICK CLAW{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_3[] = _("MENTAL HERB{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_4[] = _("BRIGHTPOWDER{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_5[] = _("CHOICE BAND{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_6[] = _("KING'S ROCK{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_7[] = _("FOCUS BAND{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_8[] = _("SCOPE LENS{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+
+// The moves of the old women in Lounge 7, in the order of sFrontierTutorMoves in src/battle_frontier.c
+static const u8 sPrizeLabelLeftTutor_0[] = _("SOFTBOILED{CLEAR_TO 0x58}{FONT_SMALL}16BP");
+static const u8 sPrizeLabelLeftTutor_1[] = _("SEISMIC TOSS{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelLeftTutor_2[] = _("DREAM EATER{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelLeftTutor_3[] = _("MEGA PUNCH{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelLeftTutor_4[] = _("MEGA KICK{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_5[] = _("BODY SLAM{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_6[] = _("ROCK SLIDE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_7[] = _("COUNTER{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_8[] = _("THUNDER WAVE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_9[] = _("SWORDS DANCE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_0[] = _("DEFENSE CURL{CLEAR_TO 0x58}{FONT_SMALL}16BP");
+static const u8 sPrizeLabelRightTutor_1[] = _("SNORE{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_2[] = _("MUD-SLAP{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_3[] = _("SWIFT{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_4[] = _("ICY WIND{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_5[] = _("ENDURE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_6[] = _("PSYCH UP{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_7[] = _("ICE PUNCH{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_8[] = _("THUNDERPUNCH{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_9[] = _("FIRE PUNCH{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+
+static const u8 *const sListMenuLabels[][22] = {
     [LISTMENU_BADGES] = 
     {
         gText_BoulderBadge,
@@ -1325,8 +1526,183 @@ static const u8 *const sListMenuLabels[][12] = {
         gText_Rooftop,
         gText_B1F,
         gOtherText_Exit,
-    }
+    },
+    [LISTMENU_GAME_CORNER_PRIZES_1] =
+    {
+        sPrizeLabelA_0,
+        sPrizeLabelA_1,
+        sPrizeLabelA_2,
+        sPrizeLabelA_3,
+        sPrizeLabelA_4,
+        sPrizeLabelA_5,
+        sPrizeLabelA_6,
+        sPrizeLabelA_7,
+        sPrizeLabelA_8,
+        sPrizeLabelA_9,
+        sPrizeLabelA_10,
+        sPrizeLabelA_11,
+        sPrizeLabelA_12,
+        sPrizeLabelA_13,
+        sPrizeLabelA_14,
+        sPrizeLabelA_15,
+        sPrizeLabelA_16,
+        sPrizeLabelA_17,
+        sPrizeLabelA_18,
+        sPrizeLabelA_19,
+        sPrizeLabelA_20,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_GAME_CORNER_PRIZES_2] =
+    {
+        sPrizeLabelB_0,
+        sPrizeLabelB_1,
+        sPrizeLabelB_2,
+        sPrizeLabelB_3,
+        sPrizeLabelB_4,
+        sPrizeLabelB_5,
+        sPrizeLabelB_6,
+        sPrizeLabelB_7,
+        sPrizeLabelB_8,
+        sPrizeLabelB_9,
+        sPrizeLabelB_10,
+        sPrizeLabelB_11,
+        sPrizeLabelB_12,
+        sPrizeLabelB_13,
+        sPrizeLabelB_14,
+        sPrizeLabelB_15,
+        sPrizeLabelB_16,
+        sPrizeLabelB_17,
+        sPrizeLabelB_18,
+        sPrizeLabelB_19,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_FACILITIES] =
+    {
+        gText_BattleTower2,
+        gText_BattleDome,
+        gText_BattlePalace,
+        gText_BattleArena,
+        gText_BattleFactory,
+        gText_BattlePike,
+        gText_BattlePyramid,
+        gText_RankingHall,
+        gText_ExchangeCorner,
+        gOtherText_Exit,
+    },
+    [LISTMENU_FRONTIER_VITAMINS] =
+    {
+        sPrizeLabelVitamin_0,
+        sPrizeLabelVitamin_1,
+        sPrizeLabelVitamin_2,
+        sPrizeLabelVitamin_3,
+        sPrizeLabelVitamin_4,
+        sPrizeLabelVitamin_5,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_HOLD_ITEMS] =
+    {
+        sPrizeLabelHoldItem_0,
+        sPrizeLabelHoldItem_1,
+        sPrizeLabelHoldItem_2,
+        sPrizeLabelHoldItem_3,
+        sPrizeLabelHoldItem_4,
+        sPrizeLabelHoldItem_5,
+        sPrizeLabelHoldItem_6,
+        sPrizeLabelHoldItem_7,
+        sPrizeLabelHoldItem_8,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_LEFT_TUTOR] =
+    {
+        sPrizeLabelLeftTutor_0,
+        sPrizeLabelLeftTutor_1,
+        sPrizeLabelLeftTutor_2,
+        sPrizeLabelLeftTutor_3,
+        sPrizeLabelLeftTutor_4,
+        sPrizeLabelLeftTutor_5,
+        sPrizeLabelLeftTutor_6,
+        sPrizeLabelLeftTutor_7,
+        sPrizeLabelLeftTutor_8,
+        sPrizeLabelLeftTutor_9,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_RIGHT_TUTOR] =
+    {
+        sPrizeLabelRightTutor_0,
+        sPrizeLabelRightTutor_1,
+        sPrizeLabelRightTutor_2,
+        sPrizeLabelRightTutor_3,
+        sPrizeLabelRightTutor_4,
+        sPrizeLabelRightTutor_5,
+        sPrizeLabelRightTutor_6,
+        sPrizeLabelRightTutor_7,
+        sPrizeLabelRightTutor_8,
+        sPrizeLabelRightTutor_9,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerMenuTypes
+    {
+        gTypeNames[TYPE_FIGHTING],
+        gTypeNames[TYPE_FLYING],
+        gTypeNames[TYPE_POISON],
+        gTypeNames[TYPE_GROUND],
+        gTypeNames[TYPE_ROCK],
+        gTypeNames[TYPE_BUG],
+        gTypeNames[TYPE_GHOST],
+        gTypeNames[TYPE_STEEL],
+        gTypeNames[TYPE_FIRE],
+        gTypeNames[TYPE_WATER],
+        gTypeNames[TYPE_GRASS],
+        gTypeNames[TYPE_ELECTRIC],
+        gTypeNames[TYPE_PSYCHIC],
+        gTypeNames[TYPE_ICE],
+        gTypeNames[TYPE_DRAGON],
+        gTypeNames[TYPE_DARK],
+        gText_Cancel,
+    },
 };
+
+// LISTMENU_NATURES order. Indexes into this table are what ChangeMonNature gets.
+static const u8 sNatureMenuOrder[NUM_NATURES] = {
+    NATURE_ADAMANT,
+    NATURE_BASHFUL,
+    NATURE_BOLD,
+    NATURE_BRAVE,
+    NATURE_CALM,
+    NATURE_CAREFUL,
+    NATURE_DOCILE,
+    NATURE_GENTLE,
+    NATURE_HARDY,
+    NATURE_HASTY,
+    NATURE_IMPISH,
+    NATURE_JOLLY,
+    NATURE_LAX,
+    NATURE_LONELY,
+    NATURE_MILD,
+    NATURE_MODEST,
+    NATURE_NAIVE,
+    NATURE_NAUGHTY,
+    NATURE_QUIET,
+    NATURE_QUIRKY,
+    NATURE_RASH,
+    NATURE_RELAXED,
+    NATURE_SASSY,
+    NATURE_SERIOUS,
+    NATURE_TIMID,
+};
+
+// Nature names live in a pointer table, which can't go in sListMenuLabels'
+// static initializer, so the nature list is built here.
+static const u8 *GetScriptListMenuLabel(u16 menu, u8 index)
+{
+    if (menu == LISTMENU_NATURES)
+    {
+        if (index < NUM_NATURES)
+            return gNatureNamePointers[sNatureMenuOrder[index]];
+        return gText_Cancel;
+    }
+    return sListMenuLabels[menu][index];
+}
 
 static void Task_CreateScriptListMenu(u8 taskId)
 {
@@ -1346,7 +1722,7 @@ static void Task_CreateScriptListMenu(u8 taskId)
     mwidth = 0;
     for (i = 0; i < task->data[1]; i++)
     {
-        sListMenuItems[i].label = sListMenuLabels[gSpecialVar_0x8004][i];
+        sListMenuItems[i].label = GetScriptListMenuLabel(gSpecialVar_0x8004, i);
         sListMenuItems[i].index = i;
         width = GetStringWidth(FONT_NORMAL, sListMenuItems[i].label, 0);
         if (width > mwidth)
@@ -1390,11 +1766,13 @@ static void CreateScriptListMenu(void)
     sFieldSpecialsListMenuTemplate.cursorKind = 0;
 }
 
-static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used)
+static void ScriptListMenuMoveCursorFunction(s32 itemIndex, bool8 is, struct ListMenu * used)
 {
     u8 taskId;
     struct Task *task;
     PlaySE(SE_SELECT);
+    if (gSpecialVar_0x8004 == LISTMENU_FRONTIER_LEFT_TUTOR || gSpecialVar_0x8004 == LISTMENU_FRONTIER_RIGHT_TUTOR)
+        ShowFrontierTutorMoveDescription(gSpecialVar_0x8004 - LISTMENU_FRONTIER_LEFT_TUTOR, itemIndex);
     taskId = FindTaskIdByFunc(Task_ListMenuHandleInput);
     if (taskId != 0xFF)
     {
@@ -2056,7 +2434,7 @@ bool8 UsedPokemonCenterWarp(void)
 bool8 BufferTMHMMoveName(void)
 {
     // 8004 = item ID
-    if (gSpecialVar_0x8004 >= ITEM_TM01 && gSpecialVar_0x8004 <= ITEM_HM08)
+    if (gSpecialVar_0x8004 >= ITEM_TM01 && gSpecialVar_0x8004 <= ITEM_TM58)
     {
         StringCopy(gStringVar1, gMoveNames[ItemIdToBattleMoveId(gSpecialVar_0x8004)]);
         return TRUE;
@@ -2546,4 +2924,156 @@ static void Task_WingFlapSound(u8 taskId)
     }
     if (data[0] == gSpecialVar_0x8004 - 1)
         DestroyTask(taskId);
+}
+
+// Hidden Power types in LISTMENU_HIDDEN_POWER_TYPES order.
+static const u8 sHiddenPowerMenuTypes[] = {
+    TYPE_FIGHTING,
+    TYPE_FLYING,
+    TYPE_POISON,
+    TYPE_GROUND,
+    TYPE_ROCK,
+    TYPE_BUG,
+    TYPE_GHOST,
+    TYPE_STEEL,
+    TYPE_FIRE,
+    TYPE_WATER,
+    TYPE_GRASS,
+    TYPE_ELECTRIC,
+    TYPE_PSYCHIC,
+    TYPE_ICE,
+    TYPE_DRAGON,
+    TYPE_DARK,
+};
+
+// Rewrites the IVs of party mon VAR_0x8004 so its Hidden Power has the type at
+// index VAR_0x8005 of LISTMENU_HIDDEN_POWER_TYPES, then recalculates its stats.
+// Buffers the type name in STR_VAR_2.
+void SetMonHiddenPowerIVs(void)
+{
+    u8 type;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= ARRAY_COUNT(sHiddenPowerMenuTypes))
+        return;
+
+    type = sHiddenPowerMenuTypes[gSpecialVar_0x8005];
+    SetMonHiddenPowerType(&gPlayerParty[gSpecialVar_0x8004], type);
+    StringCopy(gStringVar2, gTypeNames[type]);
+}
+
+// Gives party mon VAR_0x8004 the nature at index VAR_0x8005 of LISTMENU_NATURES.
+// Buffers the nature name in STR_VAR_2 and sets VAR_RESULT to
+// NATURE_CHANGE_DONE, NATURE_CHANGE_ALREADY_HAS or NATURE_CHANGE_FAILED.
+void ChangeMonNature(void)
+{
+    struct Pokemon *mon;
+    u8 nature;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE || gSpecialVar_0x8005 >= NUM_NATURES)
+    {
+        gSpecialVar_Result = NATURE_CHANGE_FAILED;
+        return;
+    }
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    nature = sNatureMenuOrder[gSpecialVar_0x8005];
+    StringCopy(gStringVar2, gNatureNamePointers[nature]);
+
+    if (GetNature(mon) == nature)
+        gSpecialVar_Result = NATURE_CHANGE_ALREADY_HAS;
+    else if (SetMonNature(mon, nature))
+        gSpecialVar_Result = NATURE_CHANGE_DONE;
+    else
+        gSpecialVar_Result = NATURE_CHANGE_FAILED;
+}
+
+// Infects party mon VAR_0x8004 with a random POKéRUS strain.
+// Sets VAR_RESULT to POKERUS_INFECT_DONE, POKERUS_INFECT_ALREADY_HAD (the mon
+// is infected or already cured, so it can't catch it again) or POKERUS_INFECT_FAILED.
+void InfectMonWithPokerus(void)
+{
+    struct Pokemon *mon;
+    u8 strain;
+    u8 daysRemaining;
+    u8 pokerusValue;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+    {
+        gSpecialVar_Result = POKERUS_INFECT_FAILED;
+        return;
+    }
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+
+    if (GetMonData(mon, MON_DATA_POKERUS, NULL) != 0)
+    {
+        gSpecialVar_Result = POKERUS_INFECT_ALREADY_HAD;
+        return;
+    }
+
+    // Upper nibble is the strain (never 0), lower nibble is the days left
+    strain = (Random() % 15) + 1;
+    daysRemaining = (strain % 4) + 1;
+    pokerusValue = (strain << 4) | daysRemaining;
+    SetMonData(mon, MON_DATA_POKERUS, &pokerusValue);
+
+    if (GetMonData(mon, MON_DATA_POKERUS, NULL) == pokerusValue)
+        gSpecialVar_Result = POKERUS_INFECT_DONE;
+    else
+        gSpecialVar_Result = POKERUS_INFECT_FAILED;
+}
+
+// TRUE if the species has a second, different ability the mon could switch to
+bool8 CanMonChangeAbility(struct Pokemon *mon)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG);
+
+    if (species == SPECIES_NONE || species == SPECIES_EGG)
+        return FALSE;
+
+    return gSpeciesInfo[species].abilities[1] != ABILITY_NONE
+        && gSpeciesInfo[species].abilities[1] != gSpeciesInfo[species].abilities[0];
+}
+
+// Buffers party mon VAR_0x8004's nickname in STR_VAR_1, its current ability in
+// STR_VAR_2 and the ability it would change to in STR_VAR_3.
+void BufferMonAbilityChange(void)
+{
+    struct Pokemon *mon;
+    u16 species;
+    u8 abilityNum;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    species = GetMonData(mon, MON_DATA_SPECIES);
+    abilityNum = GetMonData(mon, MON_DATA_ABILITY_NUM);
+    GetMonNickname(mon, gStringVar1);
+    StringCopy(gStringVar2, gAbilityNames[GetAbilityBySpecies(species, abilityNum)]);
+    StringCopy(gStringVar3, gAbilityNames[GetAbilityBySpecies(species, !abilityNum)]);
+}
+
+// Switches party mon VAR_0x8004 to its species' other ability
+void ChangeMonAbility(void)
+{
+    struct Pokemon *mon;
+    u8 abilityNum;
+
+    if (gSpecialVar_0x8004 >= PARTY_SIZE)
+        return;
+
+    mon = &gPlayerParty[gSpecialVar_0x8004];
+    if (!CanMonChangeAbility(mon))
+        return;
+
+    abilityNum = !GetMonData(mon, MON_DATA_ABILITY_NUM);
+    SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+}
+
+// The rooms of the Battle Tower's Multi Battles and the Battle Arena are an even number of tiles wide
+void OffsetCameraForBattle(void)
+{
+    SetCameraPanningCallback(NULL);
+    SetCameraPanning(8, 0);
 }

@@ -11,6 +11,8 @@
 #define MOVE_LIMITATION_IMPRISON                (1 << 5)
 #define MOVE_LIMITATIONS_ALL                    0xFF
 
+#define ALL_MOVES_MASK ((1 << MAX_MON_MOVES) - 1)
+
 #define ABILITYEFFECT_ON_SWITCHIN                0
 #define ABILITYEFFECT_ENDTURN                    1
 #define ABILITYEFFECT_MOVES_BLOCK                2
@@ -83,6 +85,9 @@ bool8 HandleWishPerishSongOnTurnEnd(void);
 bool8 HandleFaintedMonActions(void);
 void TryClearRageStatuses(void);
 u8 AtkCanceller_UnableToUseMove(void);
+bool8 IsBattlerPartyShared(u8 battler);
+u8 GetBattlerMultiPartyStart(u8 battler);
+void GetBattlerPartyRange(u8 battler, s32 *first, s32 *end);
 bool8 HasNoMonsToSwitch(u8 battler, u8 partyIdBattlerOn1, u8 partyIdBattlerOn2);
 u8 CastformDataTypeChange(u8 battler);
 u8 AbilityBattleEffects(u8 caseID, u8 battler, u8 ability, u8 special, u16 moveArg);

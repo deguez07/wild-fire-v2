@@ -431,7 +431,7 @@ void DoNamingScreen(u8 templateNum, u8 *destBuffer, u16 monSpecies, u16 monGende
     }
 }
 
-static void CB2_LoadNamingScreen(void)
+static void LoadNamingScreenStep(void)
 {
     switch (gMain.state)
     {
@@ -476,6 +476,14 @@ static void CB2_LoadNamingScreen(void)
         CreateNamingScreenTask();
         break;
     }
+}
+
+static void CB2_LoadNamingScreen(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == CB2_LoadNamingScreen)
+        LoadNamingScreenStep();
 }
 
 static void NamingScreen_Init(void)
@@ -647,7 +655,7 @@ static bool8 MainState_FadeIn(void)
     CopyBgTilemapBufferToVram(2);
     CopyBgTilemapBufferToVram(3);
     BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
     sNamingScreen->state++;
     return FALSE;
 }
@@ -709,7 +717,7 @@ static bool8 MainState_PressedOKButton(void)
 
 static bool8 MainState_FadeOut(void)
 {
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
     sNamingScreen->state++;
     return FALSE;
 }
@@ -862,7 +870,7 @@ static bool8 PageSwapAnimState_1(struct Task *task)
         &sNamingScreen->bg1vOffset
     };
 
-    task->tFrameCount += 4;
+    task->tFrameCount += IsGameSpeedFast() ? 16 : 4;
     *vOffsets[sNamingScreen->bgToReveal] = Sin(task->tFrameCount, 40);
     *vOffsets[sNamingScreen->bgToHide] = Sin((task->tFrameCount + 128) & 0xFF, 40);
     if (task->tFrameCount >= 64)
@@ -882,7 +890,7 @@ static bool8 PageSwapAnimState_2(struct Task *task)
         &sNamingScreen->bg1vOffset
     };
 
-    task->tFrameCount += 4;
+    task->tFrameCount += IsGameSpeedFast() ? 16 : 4;
     *vOffsets[sNamingScreen->bgToReveal] = Sin(task->tFrameCount, 40);
     *vOffsets[sNamingScreen->bgToHide] = Sin((task->tFrameCount + 128) & 0xFF, 40);
     if (task->tFrameCount >= 128)
@@ -1295,7 +1303,8 @@ static bool8 PageSwapSprite_SlideOff(struct Sprite *sprite)
     struct Sprite *text = &gSprites[sprite->sTextSpriteId];
     struct Sprite *button = &gSprites[sprite->sButtonSpriteId];
 
-    if (++text->y2 > 7)
+    text->y2 += IsGameSpeedFast() ? 4 : 1;
+    if (text->y2 > 7)
     {
         sprite->sState++;
         text->y2 = -4;
@@ -1310,7 +1319,8 @@ static bool8 PageSwapSprite_SlideOn(struct Sprite *sprite)
     struct Sprite *text = &gSprites[sprite->sTextSpriteId];
 
     text->invisible = FALSE;
-    if (++text->y2 >= 0)
+    text->y2 += IsGameSpeedFast() ? 4 : 1;
+    if (text->y2 >= 0)
     {
         text->y2 = 0;
         sprite->sState = 1; // go to PageSwapSprite_Idle

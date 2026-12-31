@@ -16,6 +16,8 @@
 #include "battle_controllers.h"
 #include "evolution_scene.h"
 #include "battle_message.h"
+#include "battle_tower.h"
+#include "frontier_util.h"
 #include "battle_util.h"
 #include "link.h"
 #include "m4a.h"
@@ -68,7 +70,6 @@ static union PokemonSubstruct *GetSubstruct(struct BoxPokemon *boxMon, u32 perso
 static u16 GetDeoxysStat(struct Pokemon *mon, s32 statId);
 static bool8 IsShinyOtIdPersonality(u32 otId, u32 personality);
 static u16 ModifyStatByNature(u8 nature, u16 n, u8 statIndex);
-static u8 GetNatureFromPersonality(u32 personality);
 static bool8 PartyMonHasStatus(struct Pokemon *mon, u32 unused, u32 healMask, u8 battleId);
 static bool8 HealStatusConditions(struct Pokemon *mon, u32 unused, u32 healMask, u8 battleId);
 static bool8 IsPokemonStorageFull(void);
@@ -1358,7 +1359,7 @@ static const struct SpindaSpot sSpindaSpotGraphics[] =
 
 #include "data/pokemon/item_effects.h"
 
-static const s8 sNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
+const s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
 {                      // Attack  Defense  Speed  Sp.Atk  Sp.Def
     [NATURE_HARDY]   = {    0,      0,      0,      0,      0   },
     [NATURE_LONELY]  = {   +1,     -1,      0,      0,      0   },
@@ -1558,24 +1559,6 @@ static const struct SpriteTemplate sTrainerBackSpriteTemplates[] =
         .affineAnims = gAffineAnims_BattleSpritePlayerSide,
         .callback = SpriteCB_AllyMon,
     },
-    [TRAINER_BACK_PIC_POKEDUDE] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattlerPlayer,
-        .anims = NULL, 
-        .images = gTrainerBackPicTable_Pokedude,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_AllyMon,
-    },
-    [TRAINER_BACK_PIC_OLD_MAN] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattlerPlayer,
-        .anims = NULL, 
-        .images = gTrainerBackPicTable_OldMan,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_AllyMon,
-    },
 };
 
 // Classes dummied out
@@ -1628,14 +1611,6 @@ static const s8 sFriendshipEventDeltas[][3] =
     [FRIENDSHIP_EVENT_FAINT_SMALL]          = {-1, -1, -1 },
     [FRIENDSHIP_EVENT_FAINT_OUTSIDE_BATTLE] = {-5, -5, -10 },
     [FRIENDSHIP_EVENT_FAINT_LARGE]          = {-5, -5, -10 },
-};
-
-#define HM_MOVES_END 0xFFFF
-
-static const u16 sHMMoves[] = 
-{
-    MOVE_CUT, MOVE_FLY, MOVE_SURF, MOVE_STRENGTH, MOVE_FLASH,
-    MOVE_ROCK_SMASH, MOVE_WATERFALL, MOVE_DIVE, HM_MOVES_END
 };
 
 #if defined(FIRERED)
@@ -1906,20 +1881,6 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
 }
 
 // Used to create the Old Man's Weedle?
-void CreateMaleMon(struct Pokemon *mon, u16 species, u8 level)
-{
-    u32 personality;
-    u32 otId;
-
-    do
-    {
-        otId = Random32();
-        personality = Random32();
-    }
-    while (GetGenderFromSpeciesAndPersonality(species, personality) != MON_MALE);
-    CreateMon(mon, species, level, USE_RANDOM_IVS, TRUE, personality, OT_ID_PRESET, otId);
-}
-
 void CreateMonWithIVsPersonality(struct Pokemon *mon, u16 species, u8 level, u32 ivs, u32 personality)
 {
     CreateMon(mon, species, level, 0, TRUE, personality, OT_ID_PLAYER_ID, 0);
@@ -1939,33 +1900,26 @@ static void CreateMonWithIVsOTID(struct Pokemon *mon, u16 species, u8 level, u8 
     CalculateMonStats(mon);
 }
 
-void CreateMonWithEVSpread(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 evSpread)
+// The EVs are split evenly among the stats in evSpread (F_EV_SPREAD_*)
+void CreateMonWithEVSpread(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 evSpread, u32 personality, u32 otId)
 {
     s32 i;
     s32 statCount = 0;
     u16 evAmount;
-    u8 evsBits;
 
-    CreateMon(mon, species, level, fixedIV, FALSE, 0, OT_ID_PLAYER_ID, 0);
-
-    evsBits = evSpread;
+    CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PRESET, otId);
 
     for (i = 0; i < NUM_STATS; i++)
     {
-        if (evsBits & 1)
+        if ((evSpread >> i) & 1)
             statCount++;
-        evsBits >>= 1;
     }
 
     evAmount = MAX_TOTAL_EVS / statCount;
-
-    evsBits = 1;
-
     for (i = 0; i < NUM_STATS; i++)
     {
-        if (evSpread & evsBits)
+        if ((evSpread >> i) & 1)
             SetMonData(mon, MON_DATA_HP_EV + i, &evAmount);
-        evsBits <<= 1;
     }
 
     CalculateMonStats(mon);
@@ -2067,26 +2021,24 @@ void ConvertPokemonToBattleTowerPokemon(struct Pokemon *mon, struct BattleTowerP
     GetMonData(mon, MON_DATA_NICKNAME, dest->nickname);
 }
 
+// The sum of all half words of the four substructs. Their order doesn't matter.
 static u16 CalculateBoxMonChecksum(struct BoxPokemon *boxMon)
 {
-    u16 checksum = 0;
-    union PokemonSubstruct *substruct0 = GetSubstruct(boxMon, boxMon->personality, 0);
-    union PokemonSubstruct *substruct1 = GetSubstruct(boxMon, boxMon->personality, 1);
-    union PokemonSubstruct *substruct2 = GetSubstruct(boxMon, boxMon->personality, 2);
-    union PokemonSubstruct *substruct3 = GetSubstruct(boxMon, boxMon->personality, 3);
-    s32 i;
+    const u32 *data = boxMon->secure.raw;
+    const u32 *end = data + ARRAY_COUNT(boxMon->secure.raw);
+    u32 checksum = 0;
 
-    for (i = 0; i < (s32)ARRAY_COUNT(substruct0->raw); i++)
-        checksum += substruct0->raw[i];
-
-    for (i = 0; i < (s32)ARRAY_COUNT(substruct1->raw); i++)
-        checksum += substruct1->raw[i];
-
-    for (i = 0; i < (s32)ARRAY_COUNT(substruct2->raw); i++)
-        checksum += substruct2->raw[i];
-
-    for (i = 0; i < (s32)ARRAY_COUNT(substruct3->raw); i++)
-        checksum += substruct3->raw[i];
+    do
+    {
+        u32 word = *data++;
+        checksum += word + (word >> 16);
+        word = *data++;
+        checksum += word + (word >> 16);
+        word = *data++;
+        checksum += word + (word >> 16);
+        word = *data++;
+        checksum += word + (word >> 16);
+    } while (data != end);
 
     return checksum;
 }
@@ -2168,6 +2120,141 @@ void CalculateMonStats(struct Pokemon *mon)
     }
 
     SetMonData(mon, MON_DATA_HP, &currentHP);
+}
+
+// Hidden Power's type and power from the six IVs, by the same formula as
+// Cmd_hiddenpowercalc.
+u8 GetHiddenPowerTypeFromIVs(u8 hp, u8 atk, u8 def, u8 speed, u8 spAtk, u8 spDef)
+{
+    s32 typeBits, type;
+
+    typeBits = ((hp & 1) << 0)
+             | ((atk & 1) << 1)
+             | ((def & 1) << 2)
+             | ((speed & 1) << 3)
+             | ((spAtk & 1) << 4)
+             | ((spDef & 1) << 5);
+
+    // Skips Normal (+ 1) and ??? (the increment below).
+    type = ((NUMBER_OF_MON_TYPES - 3) * typeBits) / 63 + 1;
+    if (type >= TYPE_MYSTERY)
+        type++;
+    return type;
+}
+
+u8 GetHiddenPowerPowerFromIVs(u8 hp, u8 atk, u8 def, u8 speed, u8 spAtk, u8 spDef)
+{
+    s32 powerBits;
+
+    powerBits = ((hp & 2) >> 1)
+              | ((atk & 2) << 0)
+              | ((def & 2) << 1)
+              | ((speed & 2) << 2)
+              | ((spAtk & 2) << 3)
+              | ((spDef & 2) << 4);
+
+    return (40 * powerBits) / 63 + 30;
+}
+
+u8 GetMonHiddenPowerType(struct Pokemon *mon)
+{
+    return GetHiddenPowerTypeFromIVs(GetMonData(mon, MON_DATA_HP_IV),
+                                     GetMonData(mon, MON_DATA_ATK_IV),
+                                     GetMonData(mon, MON_DATA_DEF_IV),
+                                     GetMonData(mon, MON_DATA_SPEED_IV),
+                                     GetMonData(mon, MON_DATA_SPATK_IV),
+                                     GetMonData(mon, MON_DATA_SPDEF_IV));
+}
+
+u8 GetMonHiddenPowerPower(struct Pokemon *mon)
+{
+    return GetHiddenPowerPowerFromIVs(GetMonData(mon, MON_DATA_HP_IV),
+                                      GetMonData(mon, MON_DATA_ATK_IV),
+                                      GetMonData(mon, MON_DATA_DEF_IV),
+                                      GetMonData(mon, MON_DATA_SPEED_IV),
+                                      GetMonData(mon, MON_DATA_SPATK_IV),
+                                      GetMonData(mon, MON_DATA_SPDEF_IV));
+}
+
+// The type and power a menu shows for a move of this mon: Hidden Power's
+// depend on the mon's IVs, every other move's on gBattleMoves.
+u8 GetMonMoveDisplayType(struct Pokemon *mon, u16 move)
+{
+    if (gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+        return GetMonHiddenPowerType(mon);
+    return gBattleMoves[move].type;
+}
+
+u8 GetMonMoveDisplayPower(struct Pokemon *mon, u16 move)
+{
+    if (gBattleMoves[move].effect == EFFECT_HIDDEN_POWER)
+        return GetMonHiddenPowerPower(mon);
+    return gBattleMoves[move].power;
+}
+
+// IV spreads for each Hidden Power type. Every IV is 30 or 31, so Hidden Power
+// always has 70 base power. Each spread has as many 31s as the type allows;
+// when two spreads tie, Attack gets the 30.
+struct HiddenPowerIVSet
+{
+    u8 type;
+    u8 hp, atk, def, spAtk, spDef, speed;
+};
+
+static const struct HiddenPowerIVSet sHiddenPowerIVSets[] = {
+    //  type            HP  Atk Def SpA SpD Spe
+    { TYPE_FIGHTING,    31, 31, 30, 30, 30, 30 },
+    { TYPE_FLYING,      31, 31, 31, 30, 30, 30 },
+    { TYPE_POISON,      31, 31, 30, 30, 30, 31 },
+    { TYPE_GROUND,      31, 31, 31, 30, 30, 31 },
+    { TYPE_ROCK,        31, 31, 30, 31, 30, 30 },
+    { TYPE_BUG,         31, 31, 31, 31, 30, 30 },
+    { TYPE_GHOST,       31, 30, 31, 31, 30, 31 },
+    { TYPE_STEEL,       31, 31, 31, 31, 30, 31 },
+    { TYPE_FIRE,        31, 30, 31, 30, 31, 30 },
+    { TYPE_WATER,       31, 31, 31, 30, 31, 30 },
+    { TYPE_GRASS,       31, 30, 31, 30, 31, 31 },
+    { TYPE_ELECTRIC,    31, 31, 31, 30, 31, 31 },
+    { TYPE_PSYCHIC,     31, 30, 31, 31, 31, 30 },
+    { TYPE_ICE,         31, 31, 31, 31, 31, 30 },
+    { TYPE_DRAGON,      31, 30, 31, 31, 31, 31 },
+    { TYPE_DARK,        31, 31, 31, 31, 31, 31 },
+};
+
+// Rewrites the mon's IVs so its Hidden Power has the given type, then
+// recalculates its stats. Returns FALSE, changing nothing, for a type Hidden
+// Power can't have (Normal or ???).
+bool8 SetMonHiddenPowerType(struct Pokemon *mon, u8 type)
+{
+    const struct HiddenPowerIVSet *set = NULL;
+    u8 iv;
+    s32 i;
+
+    for (i = 0; i < (s32)ARRAY_COUNT(sHiddenPowerIVSets); i++)
+    {
+        if (sHiddenPowerIVSets[i].type == type)
+        {
+            set = &sHiddenPowerIVSets[i];
+            break;
+        }
+    }
+    if (set == NULL)
+        return FALSE;
+
+    iv = set->hp;
+    SetMonData(mon, MON_DATA_HP_IV, &iv);
+    iv = set->atk;
+    SetMonData(mon, MON_DATA_ATK_IV, &iv);
+    iv = set->def;
+    SetMonData(mon, MON_DATA_DEF_IV, &iv);
+    iv = set->speed;
+    SetMonData(mon, MON_DATA_SPEED_IV, &iv);
+    iv = set->spAtk;
+    SetMonData(mon, MON_DATA_SPATK_IV, &iv);
+    iv = set->spDef;
+    SetMonData(mon, MON_DATA_SPDEF_IV, &iv);
+    CalculateMonStats(mon);
+    return TRUE;
 }
 
 void BoxMonToMon(struct BoxPokemon *src, struct Pokemon *dest)
@@ -2263,27 +2350,56 @@ static void GiveMonInitialMoveset(struct Pokemon *mon)
     GiveBoxMonInitialMoveset(&mon->box);
 }
 
+// Teaches all the moves up to its level, each one pushing out the first when there are four.
+// Works on a copy of the moves and stores them once at the end, as storing is slow.
 static void GiveBoxMonInitialMoveset(struct BoxPokemon *boxMon)
 {
+    u16 moves[MAX_MON_MOVES];
+    u8 pp[MAX_MON_MOVES];
+    u8 ppBonuses = GetBoxMonData(boxMon, MON_DATA_PP_BONUSES, NULL);
     u16 species = GetBoxMonData(boxMon, MON_DATA_SPECIES, NULL);
     s32 level = GetLevelFromBoxMonExp(boxMon);
-    s32 i;
+    const u16 *learnset = gLevelUpLearnsets[species];
+    s32 i, j;
 
-    for (i = 0; gLevelUpLearnsets[species][i] != LEVEL_UP_END; i++)
+    for (j = 0; j < MAX_MON_MOVES; j++)
     {
-        u16 moveLevel;
-        u16 move;
+        moves[j] = GetBoxMonData(boxMon, MON_DATA_MOVE1 + j, NULL);
+        pp[j] = GetBoxMonData(boxMon, MON_DATA_PP1 + j, NULL);
+    }
 
-        moveLevel = (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_LV);
+    for (i = 0; learnset[i] != LEVEL_UP_END; i++)
+    {
+        u16 move = learnset[i] & LEVEL_UP_MOVE_ID;
 
-        if (moveLevel > (level << 9))
+        if ((learnset[i] & LEVEL_UP_MOVE_LV) > (level << 9))
             break;
 
-        move = (gLevelUpLearnsets[species][i] & LEVEL_UP_MOVE_ID);
-
-        if (GiveMoveToBoxMon(boxMon, move) == MON_HAS_MAX_MOVES)
-            DeleteFirstMoveAndGiveMoveToBoxMon(boxMon, move);
+        for (j = 0; j < MAX_MON_MOVES && moves[j] != MOVE_NONE && moves[j] != move; j++)
+            ;
+        if (j == MAX_MON_MOVES)
+        {
+            for (j = 0; j < MAX_MON_MOVES - 1; j++)
+            {
+                moves[j] = moves[j + 1];
+                pp[j] = pp[j + 1];
+            }
+            ppBonuses >>= 2;
+        }
+        else if (moves[j] == move)
+        {
+            continue; // knows it already
+        }
+        moves[j] = move;
+        pp[j] = gBattleMoves[move].pp;
     }
+
+    for (j = 0; j < MAX_MON_MOVES; j++)
+    {
+        SetBoxMonData(boxMon, MON_DATA_MOVE1 + j, &moves[j]);
+        SetBoxMonData(boxMon, MON_DATA_PP1 + j, &pp[j]);
+    }
+    SetBoxMonData(boxMon, MON_DATA_PP_BONUSES, &ppBonuses);
 }
 
 u16 MonTryLearningNewMove(struct Pokemon *mon, bool8 firstMove)
@@ -2378,10 +2494,6 @@ static void DeleteFirstMoveAndGiveMoveToBoxMon(struct BoxPokemon *boxMon, u16 mo
     (var) /= (gStatStageRatios)[(mon)->statStages[(statIndex)]][1];                 \
 }
 
-// Own function in pokeemerald
-#define ShouldGetStatBadgeBoost(flag, battler)\
-    (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_EREADER_TRAINER)) && FlagGet(flag) && GetBattlerSide(battler) == B_SIDE_PLAYER)
-
 
 s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *defender, u32 move, u16 sideStatus, u16 powerOverride, u8 typeOverride, u8 battlerIdAtk, u8 battlerIdDef)
 {
@@ -2437,15 +2549,6 @@ s32 CalculateBaseDamage(struct BattlePokemon *attacker, struct BattlePokemon *de
 
     if (attacker->ability == ABILITY_HUGE_POWER || attacker->ability == ABILITY_PURE_POWER)
         attack *= 2;
-
-    if (ShouldGetStatBadgeBoost(FLAG_BADGE01_GET, battlerIdAtk))
-        attack = (110 * attack) / 100;
-    if (ShouldGetStatBadgeBoost(FLAG_BADGE05_GET, battlerIdDef))
-        defense = (110 * defense) / 100;
-    if (ShouldGetStatBadgeBoost(FLAG_BADGE07_GET, battlerIdAtk))
-        spAttack = (110 * spAttack) / 100;
-    if (ShouldGetStatBadgeBoost(FLAG_BADGE07_GET, battlerIdDef))
-        spDefense = (110 * spDefense) / 100;
 
     // Apply type-bonus hold item
     for (i = 0; i < ARRAY_COUNT(sHoldEffectToType); i++)
@@ -2795,105 +2898,60 @@ void SetMultiuseSpriteTemplateToTrainerBack(u16 trainerSpriteId, u8 battlerPosit
     }
 }
 
+// Encrypting and decrypting are the same operation. This runs for every single value that is
+// read or changed, so it's written to be quick.
 static void EncryptBoxMon(struct BoxPokemon *boxMon)
 {
-    u32 i;
-    for (i = 0; i < ARRAY_COUNT(boxMon->secure.raw); i++)
+    u32 key = boxMon->personality ^ boxMon->otId;
+    u32 *data = boxMon->secure.raw;
+    u32 *end = data + ARRAY_COUNT(boxMon->secure.raw);
+
+    do
     {
-        boxMon->secure.raw[i] ^= boxMon->personality;
-        boxMon->secure.raw[i] ^= boxMon->otId;
-    }
+        *data++ ^= key;
+        *data++ ^= key;
+        *data++ ^= key;
+        *data++ ^= key;
+    } while (data != end);
 }
 
 static void DecryptBoxMon(struct BoxPokemon *boxMon)
 {
-    u32 i;
-    for (i = 0; i < ARRAY_COUNT(boxMon->secure.raw); i++)
-    {
-        boxMon->secure.raw[i] ^= boxMon->otId;
-        boxMon->secure.raw[i] ^= boxMon->personality;
-    }
+    EncryptBoxMon(boxMon);
 }
 
-#define SUBSTRUCT_CASE(n, v1, v2, v3, v4)                               \
-case n:                                                                 \
-    {                                                                   \
-    union PokemonSubstruct *substructs0 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs1 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs2 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs3 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs4 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs5 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs6 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs7 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs8 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs9 = boxMon->secure.substructs;    \
-    union PokemonSubstruct *substructs10 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs11 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs12 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs13 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs14 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs15 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs16 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs17 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs18 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs19 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs20 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs21 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs22 = boxMon->secure.substructs;   \
-    union PokemonSubstruct *substructs23 = boxMon->secure.substructs;   \
-                                                                        \
-        switch (substructType)                                          \
-        {                                                               \
-        case 0:                                                         \
-            substruct = &substructs ## n [v1];                          \
-            break;                                                      \
-        case 1:                                                         \
-            substruct = &substructs ## n [v2];                          \
-            break;                                                      \
-        case 2:                                                         \
-            substruct = &substructs ## n [v3];                          \
-            break;                                                      \
-        case 3:                                                         \
-            substruct = &substructs ## n [v4];                          \
-            break;                                                      \
-        }                                                               \
-        break;                                                          \
-    }                                                                   \
+// Where substructs 0-3 are, for each value of personality % 24
+static const u8 sSubstructOrders[24][4] =
+{
+    {0, 1, 2, 3},
+    {0, 1, 3, 2},
+    {0, 2, 1, 3},
+    {0, 3, 1, 2},
+    {0, 2, 3, 1},
+    {0, 3, 2, 1},
+    {1, 0, 2, 3},
+    {1, 0, 3, 2},
+    {2, 0, 1, 3},
+    {3, 0, 1, 2},
+    {2, 0, 3, 1},
+    {3, 0, 2, 1},
+    {1, 2, 0, 3},
+    {1, 3, 0, 2},
+    {2, 1, 0, 3},
+    {3, 1, 0, 2},
+    {2, 3, 0, 1},
+    {3, 2, 0, 1},
+    {1, 2, 3, 0},
+    {1, 3, 2, 0},
+    {2, 1, 3, 0},
+    {3, 1, 2, 0},
+    {2, 3, 1, 0},
+    {3, 2, 1, 0},
+};
 
 static union PokemonSubstruct *GetSubstruct(struct BoxPokemon *boxMon, u32 personality, u8 substructType)
 {
-    union PokemonSubstruct *substruct = NULL;
-
-    switch (personality % 24)
-    {
-        SUBSTRUCT_CASE( 0,0,1,2,3)
-        SUBSTRUCT_CASE( 1,0,1,3,2)
-        SUBSTRUCT_CASE( 2,0,2,1,3)
-        SUBSTRUCT_CASE( 3,0,3,1,2)
-        SUBSTRUCT_CASE( 4,0,2,3,1)
-        SUBSTRUCT_CASE( 5,0,3,2,1)
-        SUBSTRUCT_CASE( 6,1,0,2,3)
-        SUBSTRUCT_CASE( 7,1,0,3,2)
-        SUBSTRUCT_CASE( 8,2,0,1,3)
-        SUBSTRUCT_CASE( 9,3,0,1,2)
-        SUBSTRUCT_CASE(10,2,0,3,1)
-        SUBSTRUCT_CASE(11,3,0,2,1)
-        SUBSTRUCT_CASE(12,1,2,0,3)
-        SUBSTRUCT_CASE(13,1,3,0,2)
-        SUBSTRUCT_CASE(14,2,1,0,3)
-        SUBSTRUCT_CASE(15,3,1,0,2)
-        SUBSTRUCT_CASE(16,2,3,0,1)
-        SUBSTRUCT_CASE(17,3,2,0,1)
-        SUBSTRUCT_CASE(18,1,2,3,0)
-        SUBSTRUCT_CASE(19,1,3,2,0)
-        SUBSTRUCT_CASE(20,2,1,3,0)
-        SUBSTRUCT_CASE(21,3,1,2,0)
-        SUBSTRUCT_CASE(22,2,3,1,0)
-        SUBSTRUCT_CASE(23,3,2,1,0)
-    }
-
-    return substruct;
+    return &boxMon->secure.substructs[sSubstructOrders[personality % 24][substructType]];
 }
 
 /* GameFreak called GetMonData with either 2 or 3 arguments, for type
@@ -2985,10 +3043,12 @@ u32 GetBoxMonData3(struct BoxPokemon *boxMon, s32 field, u8 *data)
 
     if (field > MON_DATA_ENCRYPT_SEPARATOR)
     {
-        substruct0 = &(GetSubstruct(boxMon, boxMon->personality, 0)->type0);
-        substruct1 = &(GetSubstruct(boxMon, boxMon->personality, 1)->type1);
-        substruct2 = &(GetSubstruct(boxMon, boxMon->personality, 2)->type2);
-        substruct3 = &(GetSubstruct(boxMon, boxMon->personality, 3)->type3);
+        const u8 *order = sSubstructOrders[boxMon->personality % 24];
+
+        substruct0 = &boxMon->secure.substructs[order[0]].type0;
+        substruct1 = &boxMon->secure.substructs[order[1]].type1;
+        substruct2 = &boxMon->secure.substructs[order[2]].type2;
+        substruct3 = &boxMon->secure.substructs[order[3]].type3;
 
         DecryptBoxMon(boxMon);
 
@@ -3415,10 +3475,12 @@ void SetBoxMonData(struct BoxPokemon *boxMon, s32 field, const void *dataArg)
 
     if (field > MON_DATA_ENCRYPT_SEPARATOR)
     {
-        substruct0 = &(GetSubstruct(boxMon, boxMon->personality, 0)->type0);
-        substruct1 = &(GetSubstruct(boxMon, boxMon->personality, 1)->type1);
-        substruct2 = &(GetSubstruct(boxMon, boxMon->personality, 2)->type2);
-        substruct3 = &(GetSubstruct(boxMon, boxMon->personality, 3)->type3);
+        const u8 *order = sSubstructOrders[boxMon->personality % 24];
+
+        substruct0 = &boxMon->secure.substructs[order[0]].type0;
+        substruct1 = &boxMon->secure.substructs[order[1]].type1;
+        substruct2 = &boxMon->secure.substructs[order[2]].type2;
+        substruct3 = &boxMon->secure.substructs[order[3]].type3;
 
         DecryptBoxMon(boxMon);
 
@@ -5080,7 +5142,7 @@ u8 GetNature(struct Pokemon *mon)
     return GetMonData(mon, MON_DATA_PERSONALITY, NULL) % NUM_NATURES;
 }
 
-static u8 GetNatureFromPersonality(u32 personality)
+u8 GetNatureFromPersonality(u32 personality)
 {
     return personality % NUM_NATURES;
 }
@@ -5482,7 +5544,7 @@ static u16 ModifyStatByNature(u8 nature, u16 stat, u8 statIndex)
     if (statIndex <= STAT_HP || statIndex > NUM_NATURE_STATS)
         return stat;
 
-    switch (sNatureStatTable[nature][statIndex - 1])
+    switch (gNatureStatTable[nature][statIndex - 1])
     {
     case 1:
         retVal = stat * 110;
@@ -5505,6 +5567,9 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
     u16 heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
     u8 holdEffect;
+
+    if (IsFrontierChallengeInProgress())
+        return;
 
     if (heldItem == ITEM_ENIGMA_BERRY)
     {
@@ -5541,7 +5606,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
         if (event == FRIENDSHIP_EVENT_LEAGUE_BATTLE)
         {
             // Only if it's a trainer battle with league progression significance
-            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
                 return;
             if (!(gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_LEADER
                 || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_ELITE_FOUR
@@ -5639,7 +5704,7 @@ void MonGainEVs(struct Pokemon *mon, u16 defeatedSpecies)
         }
 
         if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
-            evIncrease *= 2;
+            evIncrease *= 3;
 
         if (totalEVs + (s16)evIncrease > MAX_TOTAL_EVS)
             evIncrease = ((s16)evIncrease + MAX_TOTAL_EVS) - (totalEVs + evIncrease);
@@ -5918,6 +5983,8 @@ static u16 GetBattleBGM(void)
         return MUS_RS_VS_TRAINER;
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         return MUS_RS_VS_TRAINER;
+    if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        return gTrainerBattleOpponent_A == TRAINER_FRONTIER_BRAIN ? MUS_VS_FRONTIER_BRAIN : MUS_RS_VS_TRAINER;
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         switch (gTrainers[gTrainerBattleOpponent_A].trainerClass)
@@ -5995,17 +6062,6 @@ const struct CompressedSpritePalette *GetMonSpritePalStructFromOtIdPersonality(u
         return &gMonShinyPaletteTable[species];
     else
         return &gMonPaletteTable[species];
-}
-
-bool32 IsHMMove2(u16 move)
-{
-    int i = 0;
-    while (sHMMoves[i] != HM_MOVES_END)
-    {
-        if (sHMMoves[i++] == move)
-            return TRUE;
-    }
-    return FALSE;
 }
 
 bool8 IsMonSpriteNotFlipped(u16 species)
@@ -6094,7 +6150,7 @@ void SetMonPreventsSwitchingString(void)
 
 void SetWildMonHeldItem(void)
 {
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_POKEDUDE | BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_TRAINER)))
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_TRAINER)))
     {
         u16 rnd = Random() % 100;
         u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
@@ -6131,9 +6187,78 @@ static bool8 IsShinyOtIdPersonality(u32 otId, u32 personality)
     return retVal;
 }
 
+// Changes a box mon's personality value. The substructs are decrypted, moved
+// into the order the new value selects and encrypted again with the new key.
+// The checksum is a sum over all substructs, so their order does not change it.
+static void SetBoxMonPersonality(struct BoxPokemon *boxMon, u32 personality)
+{
+    union PokemonSubstruct substructs[4];
+    u8 i;
+
+    DecryptBoxMon(boxMon);
+    for (i = 0; i < ARRAY_COUNT(substructs); i++)
+        substructs[i] = *GetSubstruct(boxMon, boxMon->personality, i);
+    boxMon->personality = personality;
+    for (i = 0; i < ARRAY_COUNT(substructs); i++)
+        *GetSubstruct(boxMon, personality, i) = substructs[i];
+    EncryptBoxMon(boxMon);
+}
+
+#define NATURE_CHANGE_MAX_TRIES 0x4000
+
+// Gives a mon a new personality value with the given nature, then recalculates
+// its stats. The new value keeps the low byte (gender), whether the mon is
+// shiny, its Unown letter and its Wurmple evolution. Ability is stored apart
+// from the personality value, so it does not change. Returns FALSE if no such
+// value was found, in which case the mon is left as it was.
+bool8 SetMonNature(struct Pokemon *mon, u8 nature)
+{
+    u32 personality = GetMonData(mon, MON_DATA_PERSONALITY, NULL);
+    u32 otId = GetMonData(mon, MON_DATA_OT_ID, NULL);
+    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    bool8 shiny = IsShinyOtIdPersonality(otId, personality);
+    u32 keepMask = 0xFF;
+    u32 newPersonality;
+    u16 hiHalf;
+    u32 i;
+
+    if (species == SPECIES_UNOWN)
+        keepMask |= 0x03030303; // Bits that make up the letter
+
+    for (i = 0; i < NATURE_CHANGE_MAX_TRIES; i++)
+    {
+        newPersonality = (Random32() & ~keepMask) | (personality & keepMask);
+        if (shiny)
+        {
+            // Pick the upper half so the shiny value stays below SHINY_ODDS
+            hiHalf = HIHALF(otId) ^ LOHALF(otId) ^ LOHALF(newPersonality) ^ (Random() % SHINY_ODDS);
+            newPersonality = ((u32)hiHalf << 16) | LOHALF(newPersonality);
+        }
+        if (GetNatureFromPersonality(newPersonality) != nature)
+            continue;
+        if (IsShinyOtIdPersonality(otId, newPersonality) != shiny)
+            continue;
+        if (species == SPECIES_UNOWN && GET_UNOWN_LETTER(newPersonality) != GET_UNOWN_LETTER(personality))
+            continue;
+        if (species == SPECIES_WURMPLE && (HIHALF(newPersonality) % 10 <= 4) != (HIHALF(personality) % 10 <= 4))
+            continue;
+
+        SetBoxMonPersonality(&mon->box, newPersonality);
+        CalculateMonStats(mon);
+        return TRUE;
+    }
+    return FALSE;
+}
+
 u8 *GetTrainerPartnerName(void)
 {
     u8 id = GetMultiplayerId();
+
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        GetFrontierTrainerName(gStringVar1, gPartnerTrainerId);
+        return gStringVar1;
+    }
     return gLinkPlayers[GetBattlerMultiplayerId(gLinkPlayers[id].id ^ 2)].name;
 }
 
@@ -6169,7 +6294,7 @@ bool8 ShouldIgnoreDeoxysForm(u8 caseId, u8 battlerId)
     default:
         return FALSE;
     case DEOXYS_CHECK_BATTLE_SPRITE:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             return FALSE;
         if (!gMain.inBattle)
             return FALSE;
@@ -6179,7 +6304,7 @@ bool8 ShouldIgnoreDeoxysForm(u8 caseId, u8 battlerId)
     case 2:
         break;
     case DEOXYS_CHECK_TRADE_MAIN:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             return FALSE;
         if (!gMain.inBattle)
             return FALSE;

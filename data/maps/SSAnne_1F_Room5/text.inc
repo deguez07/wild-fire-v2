@@ -10,3 +10,6 @@ SSAnne_1F_Room5_Text_ArthurPostBattle::
     .string "I wish to be left alone!\n"
     .string "Get out!$"
 
+SSAnne_1F_Room5_Text_ArthurNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

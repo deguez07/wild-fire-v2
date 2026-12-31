@@ -76,3 +76,10 @@ SilphCo_6F_Text_FloorSign::
     .string "SILPH CO. HEAD OFFICE\n"
     .string "6F$"
 
+SilphCo_6F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SilphCo_6F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

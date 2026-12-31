@@ -365,8 +365,99 @@ PalletTown_ProfessorOaksLab_Text_OakLegendariesInSeviiIslands::
     .string "Be sure to record everything you\n"
     .string "find in your POKéDEX!$"
 
-PalletTown_ProfessorOaksLab_Text_OakCatch150ThenComeBack::
-    .string "Once you've caught 150 kinds of\n"
-    .string "POKéMON, come and see me.\p"
-    .string "There's an important favor I'd\n"
-    .string "like to ask of you then.$"
+PalletTown_ProfessorOaksLab_Text_OakTicketsForYou::
+    .string "OAK: Now then, as a reward for\n"
+    .string "becoming CHAMPION, I have two\l"
+    .string "special gifts for you.\p"
+    .string "Please, take these.$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedMysticTicket::
+    .string "{PLAYER} received the MYSTIC TICKET!$"
+
+PalletTown_ProfessorOaksLab_Text_ReceivedAuroraTicket::
+    .string "{PLAYER} received the AURORA TICKET!$"
+
+PalletTown_ProfessorOaksLab_Text_OakNeedRainbowPass::
+    .string "OAK: These tickets will take you\n"
+    .string "to NAVEL ROCK and BIRTH ISLAND.\p"
+    .string "But first you must obtain the\n"
+    .string "RAINBOW PASS, or the ferry from\l"
+    .string "VERMILION won't carry you there.\p"
+    .string "Look for it in the SEVII ISLANDS,\n"
+    .string "starting on ONE ISLAND.$"
+
+PalletTown_ProfessorOaksLab_Text_OakCeruleanCaveOpen::
+    .string "OAK: And one more thing.\p"
+    .string "I've had word from the POKéMON\n"
+    .string "LEAGUE that CERULEAN CAVE is now\l"
+    .string "open to you.\p"
+    .string "Powerful POKéMON are said to\n"
+    .string "dwell deep within it.\p"
+    .string "Do be careful, {PLAYER}.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTimeMachineCompleteDex::
+    .string "OAK: Finally, {PLAYER}.\p"
+    .string "I am building a TIME MACHINE, but\n"
+    .string "I can't finish it by myself.\p"
+    .string "Once you have completed your\n"
+    .string "POKéDEX, come and look for me.\p"
+    .string "Your data will help me complete\n"
+    .string "my TIME MACHINE!$"
+
+PalletTown_ProfessorOaksLab_Text_OakMasterBallOnSale::
+    .string "OAK: All 386 POKéMON…\n"
+    .string "This calls for a celebration!\p"
+    .string "I've told SILPH CO. about your\n"
+    .string "achievement, {PLAYER}.\p"
+    .string "In your honor, they have agreed to\n"
+    .string "sell you the MASTER BALL!\p"
+    .string "You can buy it on the 2nd floor of\n"
+    .string "the CELADON DEPT. STORE.\p"
+    .string "They're ¥50,000 each.$"
+
+PalletTown_ProfessorOaksLab_Text_OakFinishedTimeMachine::
+    .string "OAK: And that's not all!\p"
+    .string "With your data on all 386 POKéMON,\n"
+    .string "I can finally finish my\l"
+    .string "TIME MACHINE!\p"
+    .string "… … …\n"
+    .string "… … …\p"
+    .string "There! It's done!\p"
+    .string "It can turn back time for the\n"
+    .string "LEGENDARY POKéMON.\p"
+    .string "Every one of them will return to\n"
+    .string "the place where you first met it.\p"
+    .string "But the machine needs an enormous\n"
+    .string "amount of energy.\p"
+    .string "Each trip costs ¥100,000.$"
+
+PalletTown_ProfessorOaksLab_Text_OakTimeMachineIsReady::
+    .string "OAK: Ah, {PLAYER}!\n"
+    .string "The TIME MACHINE is ready.\p"
+    .string "It can bring all the LEGENDARY\n"
+    .string "POKéMON back once more.$"
+
+PalletTown_ProfessorOaksLab_Text_OakUseTimeMachine::
+    .string "Would you like to pay ¥100,000\n"
+    .string "to use the TIME MACHINE?$"
+
+PalletTown_ProfessorOaksLab_Text_OakStartingTimeMachine::
+    .string "OAK: Excellent!\n"
+    .string "Stand back, {PLAYER}!$"
+
+PalletTown_ProfessorOaksLab_Text_OakLegendariesReturned::
+    .string "OAK: It worked!\p"
+    .string "The LEGENDARY POKéMON are back\n"
+    .string "where you first found them.\p"
+    .string "Come see me whenever you want to\n"
+    .string "use the TIME MACHINE again.$"
+
+PalletTown_ProfessorOaksLab_Text_OakComeBackForTimeMachine::
+    .string "OAK: I see.\p"
+    .string "Come see me whenever you want to\n"
+    .string "use the TIME MACHINE.$"
+
+PalletTown_ProfessorOaksLab_Text_OakNotEnoughMoneyForTimeMachine::
+    .string "OAK: Hmm… You don't have enough\n"
+    .string "money to power it.\p"
+    .string "Come back when you have ¥100,000.$"

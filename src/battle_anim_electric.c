@@ -321,11 +321,35 @@ static const union AffineAnimCmd sAffineAnim_GrowingElectricOrb_2[] =
     AFFINEANIMCMD_END,
 };
 
+// Charge in GAME SPEED: FAST. Grows twice as fast and pulses 3 times instead of 11.
+static const union AffineAnimCmd sAffineAnim_GrowingElectricOrb_Fast[] =
+{
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
+    AFFINEANIMCMD_FRAME(0x8, 0x8, 0, 30),
+    AFFINEANIMCMD_FRAME(0x100, 0x100, 0, 0),
+    AFFINEANIMCMD_LOOP(0),
+    AFFINEANIMCMD_FRAME(-0x4, -0x4, 0, 5),
+    AFFINEANIMCMD_FRAME(0x4, 0x4, 0, 5),
+    AFFINEANIMCMD_LOOP(2),
+    AFFINEANIMCMD_END,
+};
+
+// Shock Wave in GAME SPEED: FAST. Grows and shrinks twice as fast.
+static const union AffineAnimCmd sAffineAnim_ShockWaveOrb_Fast[] =
+{
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 0),
+    AFFINEANIMCMD_FRAME(0x10, 0x10, 0, 15),
+    AFFINEANIMCMD_FRAME(-0x10, -0x10, 0, 15),
+    AFFINEANIMCMD_END,
+};
+
 static const union AffineAnimCmd *const sAffineAnims_GrowingElectricOrb[] =
 {
     sAffineAnim_GrowingElectricOrb_0,
     sAffineAnim_GrowingElectricOrb_1,
     sAffineAnim_GrowingElectricOrb_2,
+    sAffineAnim_GrowingElectricOrb_Fast,
+    sAffineAnim_ShockWaveOrb_Fast,
 };
 
 const struct SpriteTemplate gGrowingChargeOrbSpriteTemplate =
@@ -770,7 +794,7 @@ static void AnimThunderWave_Step(struct Sprite *sprite)
         sprite->data[0] = 0;
         sprite->invisible ^= 1;
     }
-    if (++sprite->data[1] == 51)
+    if (++sprite->data[1] == (IsFastBattleAnim() ? 33 : 51))
         DestroyAnimSprite(sprite);
 }
 
@@ -873,6 +897,8 @@ static void AnimGrowingChargeOrb(struct Sprite *sprite)
         sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X_2);
         sprite->y = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_Y_PIC_OFFSET);
     }
+    if (IsFastBattleAnim())
+        StartSpriteAffineAnim(sprite, 3);
     StoreSpriteCallbackInData6(sprite, DestroySpriteAndMatrix);
     sprite->callback = RunStoredCallbackWhenAffineAnimEnds;
 }
@@ -914,7 +940,7 @@ static void AnimVoltTackleOrbSlide_Step(struct Sprite *sprite)
     switch (sprite->data[0])
     {
     case 0:
-        if (++sprite->data[1] > 40)
+        if (++sprite->data[1] > (IsFastBattleAnim() ? 24 : 40))
             ++sprite->data[0];
         break;
     case 1:
@@ -945,6 +971,8 @@ void AnimTask_VoltTackleAttackerReappear(u8 taskId)
             task->data[14] = 32;
             task->data[13] = -2;
         }
+        if (IsFastBattleAnim())
+            task->data[13] *= 2; // still divides the 32 pixels
         gSprites[task->data[15]].x2 = task->data[14];
         ++task->data[0];
         break;
@@ -970,7 +998,7 @@ void AnimTask_VoltTackleAttackerReappear(u8 taskId)
         {
             task->data[1] = 0;
             gSprites[task->data[15]].invisible ^= 1;
-            if (++task->data[2] == 8)
+            if (++task->data[2] == (IsFastBattleAnim() ? 4 : 8))
                 ++task->data[0];
         }
         break;
@@ -1094,7 +1122,7 @@ static void AnimGrowingShockWaveOrb(struct Sprite *sprite)
     case 0:
         sprite->x = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_X_2);
         sprite->y = GetBattlerSpriteCoord(gBattleAnimAttacker, BATTLER_COORD_Y_PIC_OFFSET);
-        StartSpriteAffineAnim(sprite, 2);
+        StartSpriteAffineAnim(sprite, IsFastBattleAnim() ? 4 : 2);
         ++sprite->data[0];
         break;
     case 1:
@@ -1118,7 +1146,7 @@ void AnimTask_ShockWaveProgressingBolt(u8 taskId)
         task->data[9] = (task->data[10] - task->data[6]) / 5;
         task->data[4] = 7;
         task->data[5] = -1;
-        task->data[11] = 12;
+        task->data[11] = IsFastBattleAnim() ? 4 : 12;
         task->data[12] = BattleAnimAdjustPanning(SOUND_PAN_ATTACKER);
         task->data[13] = BattleAnimAdjustPanning(SOUND_PAN_TARGET);
         task->data[14] = task->data[12];
@@ -1129,7 +1157,7 @@ void AnimTask_ShockWaveProgressingBolt(u8 taskId)
         if (++task->data[1] > 0)
         {
             task->data[1] = 0;
-            if (CreateShockWaveBoltSprite(task, taskId))
+            if (CreateShockWaveBoltSprite(task, taskId) || (IsFastBattleAnim() && CreateShockWaveBoltSprite(task, taskId)))
             {
                 if (task->data[2] == 5)
                     task->data[0] = 3;
@@ -1143,7 +1171,7 @@ void AnimTask_ShockWaveProgressingBolt(u8 taskId)
     case 2:
         if (task->data[11])
             --task->data[11];
-        if (++task->data[1] > 4)
+        if (++task->data[1] > (IsFastBattleAnim() ? 1 : 4))
         {
             task->data[1] = 0;
             if (task->data[2] & 1)

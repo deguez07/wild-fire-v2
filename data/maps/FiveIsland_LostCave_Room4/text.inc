@@ -10,3 +10,6 @@ FiveIsland_LostCave_Room4_Text_LauraPostBattle::
     .string "Earlier, a lady went into the caves\n"
     .string "ahead.$"
 
+FiveIsland_LostCave_Room4_Text_LauraNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

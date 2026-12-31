@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "event_data.h"
 #include "event_scripts.h"
 #include "fldeff.h"
@@ -177,7 +178,7 @@ bool8 SetUpFieldMove_Flash(void)
 static void FieldCallback_Flash(void)
 {
     u8 taskId = CreateFieldEffectShowMon();
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = FIELD_MOVE_USER_KEY_ITEM; // FLASHLIGHT
     gTasks[taskId].data[8] = ((uintptr_t)FldEff_UseFlash) >> 16;
     gTasks[taskId].data[9] = ((uintptr_t)FldEff_UseFlash);
 }
@@ -239,7 +240,7 @@ static bool8 TryDoMapTransition(void)
     u8 fromType = GetLastUsedWarpMapType();
     u8 toType = GetCurrentMapType();
     u8 i = 0;
-    if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId && MapHasPreviewScreen_HandleQLState2(gMapHeader.regionMapSectionId, MPS_TYPE_CAVE) == TRUE)
+    if (GetLastUsedWarpMapSectionId() != gMapHeader.regionMapSectionId && MapHasPreviewScreen_HandleQLState2(gMapHeader.regionMapSectionId, MPS_TYPE_CAVE) == TRUE && !MapPreview_IsSkipped(gMapHeader.regionMapSectionId))
     {
         RunMapPreviewScreen(gMapHeader.regionMapSectionId);
         return TRUE;
@@ -318,7 +319,9 @@ static void Task_FlashTransition_Exit_2(u8 taskId)
     SetGpuReg(REG_OFFSET_BLDALPHA, (16 << 8) + r4);
     if (r4 <= 16)
     {
-        gTasks[taskId].data[1]++;
+        gTasks[taskId].data[1] += IsFastMapChange() ? 4 : 1;
+        if (gTasks[taskId].data[1] > 17)
+            gTasks[taskId].data[1] = 17;
     }
     else
     {
@@ -334,14 +337,14 @@ static void Task_FlashTransition_Exit_3(u8 taskId)
     count = gTasks[taskId].data[2];
     if (count < 8)
     {
-        gTasks[taskId].data[2]++;
+        gTasks[taskId].data[2] += IsFastMapChange() ? 4 : 1;
         LoadPalette(&sCaveTransitionPalette[count + 8], BG_PLTT_ID(14), PLTT_SIZEOF(8) - PLTT_SIZEOF(count));
     }
     else
     {
         LoadPalette(sCaveTransitionPalette_White, BG_PLTT_ID(0), sizeof(sCaveTransitionPalette_White));
         gTasks[taskId].func = Task_FlashTransition_Exit_4;
-        gTasks[taskId].data[2] = 8;
+        gTasks[taskId].data[2] = IsFastMapChange() ? 0 : 8;
     }
 }
 
@@ -388,6 +391,8 @@ static void Task_FlashTransition_Enter_2(u8 taskId)
     {
         gTasks[taskId].data[2]++;
         gTasks[taskId].data[2]++;
+        if (IsFastMapChange())
+            gTasks[taskId].data[2] += 2;
         LoadPalette(&sCaveTransitionPalette[15 - count], BG_PLTT_ID(14), PLTT_SIZEOF(count + 1));
     }
     else
@@ -404,7 +409,7 @@ static void Task_FlashTransition_Enter_3(u8 taskId)
     SetGpuReg(REG_OFFSET_BLDALPHA, (16 << 8) + r4);
     if (r4 != 0)
     {
-        gTasks[taskId].data[1]++;
+        gTasks[taskId].data[1] += IsFastMapChange() ? 4 : 1;
     }
     else
     {
@@ -443,7 +448,7 @@ static void Task_MapPreviewScreen_0(u8 taskId)
     case 2:
         if (!IsDma3ManagerBusyWithBgCopy())
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -1, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, IsFastMapChange() ? -6 : -1, 16, 0, RGB_BLACK);
             SetVBlankCallback((IntrCallback)GetWordTaskArg(taskId, 5));
             data[0]++;
         }
@@ -459,7 +464,7 @@ static void Task_MapPreviewScreen_0(u8 taskId)
         data[1]++;
         if (data[1] > data[2] || JOY_HELD(B_BUTTON))
         {
-            BeginNormalPaletteFade(PALETTES_ALL, -2, 0, 16, RGB_WHITE);
+            BeginNormalPaletteFade(PALETTES_ALL, IsFastMapChange() ? -6 : -2, 0, 16, RGB_WHITE);
             data[0]++;
         }
         break;

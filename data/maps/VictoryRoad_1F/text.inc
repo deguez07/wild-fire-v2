@@ -20,3 +20,10 @@ VictoryRoad_1F_Text_RolandoPostBattle::
     .string "Tch!\n"
     .string "I concede, you are better than I!$"
 
+VictoryRoad_1F_Text_NaomiNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_1F_Text_RolandoNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

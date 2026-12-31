@@ -10,6 +10,7 @@
 #include "field_effect_helpers.h"
 #include "field_player_avatar.h"
 #include "help_system.h"
+#include "item.h"
 #include "metatile_behavior.h"
 #include "new_menu_helpers.h"
 #include "overworld.h"
@@ -22,6 +23,7 @@
 #include "wild_encounter.h"
 #include "constants/event_object_movement.h"
 #include "constants/event_objects.h"
+#include "constants/items.h"
 #include "constants/songs.h"
 #include "constants/metatile_behaviors.h"
 #include "constants/moves.h"
@@ -1181,21 +1183,12 @@ u8 GetPlayerAvatarGenderByGraphicsId(u8 gfxId)
     }
 }
 
-bool8 PartyHasMonWithSurf(void)
+// TRUE if the player is on land and owns the KYOGRE BOAT (badge not checked).
+bool8 PlayerHasSurfItem(void)
 {
-    u8 i;
-
-    if (!TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
-    {
-        for (i = 0; i < PARTY_SIZE; i++)
-        {
-            if (GetMonData(&gPlayerParty[i], MON_DATA_SPECIES) == SPECIES_NONE)
-                break;
-            if (MonKnowsMove(&gPlayerParty[i], MOVE_SURF))
-                return TRUE;
-        }
-    }
-    return FALSE;
+    if (TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING))
+        return FALSE;
+    return CheckBagHasItem(ITEM_KYOGRE_BOAT, 1);
 }
 
 bool8 IsPlayerSurfingNorth(void)
@@ -2055,7 +2048,7 @@ static void Task_TeleportWarpOutPlayerAnim(u8 taskId)
     case 1:
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tYdeflection -= tDeltaY;
-        tDeltaY += 3;
+        tDeltaY += IsFastMapChange() ? 20 : 3;
         sprite->y = tYdeflection >> 4;
         if (sprite->y + (s16)gTotalCameraPixelOffsetY < -32)
         {
@@ -2091,7 +2084,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
         tFinalFacingDirection = GetTeleportSavedFacingDirection();
         ObjectEventForceSetHeldMovement(object, GetFaceDirectionMovementAction(sTeleportFacingDirectionSequence[tFinalFacingDirection]));
         tRotationTimer = 0;
-        tDeltaY = 116;
+        tDeltaY = IsFastMapChange() ? 232 : 116;
         tYpos = sprite->y;
         tPriority = sprite->oam.priority;
         tSubpriority = sprite->subpriority;
@@ -2106,7 +2099,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
     case 1:
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tYdeflection += tDeltaY;
-        tDeltaY -= 3;
+        tDeltaY -= IsFastMapChange() ? 12 : 3;
         if (tDeltaY < 4)
         {
             tDeltaY = 4;
@@ -2122,7 +2115,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
     case 2:
         TeleportAnim_RotatePlayer(object, &tRotationTimer);
         tLandingDelay++;
-        if (tLandingDelay > 8)
+        if (tLandingDelay > 8 || IsFastMapChange())
         {
             tState++;
         }
@@ -2142,7 +2135,7 @@ static void Task_TeleportWarpInPlayerAnim(u8 taskId)
 
 static u8 TeleportAnim_RotatePlayer(struct ObjectEvent *object, s16 *a1)
 {
-    if (*a1 < 8 && ++(*a1) < 8)
+    if (*a1 < 8 && ++(*a1) < (IsFastMapChange() ? 2 : 8))
     {
         return object->facingDirection;
     }

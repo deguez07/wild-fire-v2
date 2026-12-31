@@ -3,46 +3,42 @@
 #include "berry.h"
 #include "daycare.h"
 #include "event_data.h"
+#include "frontier_util.h"
 #include "load_save.h"
 #include "overworld.h"
 #include "party_menu.h"
 #include "pokedex.h"
 #include "script_pokemon_util.h"
+#include "constants/battle.h"
 #include "constants/items.h"
 #include "constants/pokemon.h"
 
 static void CB2_ReturnFromChooseHalfParty(void);
-static void CB2_ReturnFromChooseBattleTowerParty(void);
+static void CB2_ReturnFromChooseFrontierParty(void);
+static void CB2_ReturnFromChooseDomeParty(void);
+
+void HealPokemon(struct Pokemon *mon)
+{
+    u8 i;
+    u8 ppBonuses = GetMonData(mon, MON_DATA_PP_BONUSES);
+    u16 maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+    u32 status = STATUS1_NONE;
+
+    SetMonData(mon, MON_DATA_HP, &maxHP);
+    for (i = 0; i < MAX_MON_MOVES; i++)
+    {
+        u8 pp = CalculatePPWithBonus(GetMonData(mon, MON_DATA_MOVE1 + i), ppBonuses, i);
+        SetMonData(mon, MON_DATA_PP1 + i, &pp);
+    }
+    SetMonData(mon, MON_DATA_STATUS, &status);
+}
 
 void HealPlayerParty(void)
 {
-    u8 i, j;
-    u8 ppBonuses;
-    u8 arg[4];
+    u8 i;
 
-    // restore HP.
-    for(i = 0; i < gPlayerPartyCount; i++)
-    {
-        u16 maxHP = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
-        arg[0] = maxHP;
-        arg[1] = maxHP >> 8;
-        SetMonData(&gPlayerParty[i], MON_DATA_HP, arg);
-        ppBonuses = GetMonData(&gPlayerParty[i], MON_DATA_PP_BONUSES);
-
-        // restore PP.
-        for(j = 0; j < MAX_MON_MOVES; j++)
-        {
-            arg[0] = CalculatePPWithBonus(GetMonData(&gPlayerParty[i], MON_DATA_MOVE1 + j), ppBonuses, j);
-            SetMonData(&gPlayerParty[i], MON_DATA_PP1 + j, arg);
-        }
-
-        // since status is u32, the four 0 assignments here are probably for safety to prevent undefined data from reaching SetMonData.
-        arg[0] = 0;
-        arg[1] = 0;
-        arg[2] = 0;
-        arg[3] = 0;
-        SetMonData(&gPlayerParty[i], MON_DATA_STATUS, arg);
-    }
+    for (i = 0; i < gPlayerPartyCount; i++)
+        HealPokemon(&gPlayerParty[i]);
 }
 
 u8 ScriptGiveMon(u16 species, u8 level, u16 item, u32 unused1, u32 unused2, u8 unused3)
@@ -171,13 +167,28 @@ static void CB2_ReturnFromChooseHalfParty(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-void ChooseBattleTowerPlayerParty(void)
+void ChoosePartyForBattleFrontier(void)
 {
-    gMain.savedCallback = CB2_ReturnFromChooseBattleTowerParty;
-    InitChooseMonsForBattle(CHOOSE_MONS_FOR_BATTLE_TOWER);
+    gMain.savedCallback = CB2_ReturnFromChooseFrontierParty;
+    InitChooseMonsForBattle(CHOOSE_MONS_FOR_BATTLE_FRONTIER);
 }
 
-static void CB2_ReturnFromChooseBattleTowerParty(void)
+// Two of the three Pokémon entered in the tournament
+void ChoosePartyForBattleDome(void)
+{
+    gMain.savedCallback = CB2_ReturnFromChooseDomeParty;
+    InitChooseMonsForBattle(CHOOSE_MONS_FOR_BATTLE_DOME);
+}
+
+static void CB2_ReturnFromChooseDomeParty(void)
+{
+    gSpecialVar_Result = gSelectedOrderFromParty[0] != 0;
+    if (gSpecialVar_Result)
+        ReducePlayerPartyToSelectedMons(DOME_BATTLE_PARTY_SIZE);
+    SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
+}
+
+static void CB2_ReturnFromChooseFrontierParty(void)
 {
     switch (gSelectedOrderFromParty[0])
     {
@@ -186,7 +197,7 @@ static void CB2_ReturnFromChooseBattleTowerParty(void)
         gSpecialVar_Result = FALSE;
         break;
     default:
-        ReducePlayerPartyToThree();
+        ReducePlayerPartyToSelectedMons(GetFrontierPartySize());
         gSpecialVar_Result = TRUE;
         break;
     }
@@ -194,22 +205,27 @@ static void CB2_ReturnFromChooseBattleTowerParty(void)
     SetMainCallback2(CB2_ReturnToFieldContinueScriptPlayMapMusic);
 }
 
-void ReducePlayerPartyToThree(void)
+// Leaves the Pokémon in gSelectedOrderFromParty, in that order
+void ReducePlayerPartyToSelectedMons(u8 maxMons)
 {
-    struct Pokemon * party = AllocZeroed(3 * sizeof(struct Pokemon));
-    int i;
+    struct Pokemon *party = AllocZeroed(maxMons * sizeof(struct Pokemon));
+    s32 i;
 
-    // copy the selected pokemon according to the order.
-    for (i = 0; i < 3; i++)
-        if (gSelectedOrderFromParty[i]) // as long as the order keeps going (did the player select 1 mon? 2? 3?), do not stop
-            party[i] = gPlayerParty[gSelectedOrderFromParty[i] - 1]; // index is 0 based, not literal
+    for (i = 0; i < maxMons; i++)
+    {
+        if (gSelectedOrderFromParty[i] != 0)
+            party[i] = gPlayerParty[gSelectedOrderFromParty[i] - 1];
+    }
 
     CpuFill32(0, gPlayerParty, sizeof gPlayerParty);
-
-    // overwrite the first 3 with the order copied to.
-    for (i = 0; i < 3; i++)
+    for (i = 0; i < maxMons; i++)
         gPlayerParty[i] = party[i];
 
     CalculatePlayerPartyCount();
     Free(party);
+}
+
+void ReducePlayerPartyToThree(void)
+{
+    ReducePlayerPartyToSelectedMons(3);
 }

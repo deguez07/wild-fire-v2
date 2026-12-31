@@ -1,0 +1,340 @@
+BattleFrontier_BattleTowerBattleRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerBattleRoom_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerBattleRoom_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerBattleRoom_OnWarp
+	.byte 0
+
+@ The opponents come in one by one
+BattleFrontier_BattleTowerBattleRoom_OnTransition::
+	setflag FLAG_TEMP_11
+	end
+
+BattleFrontier_BattleTowerBattleRoom_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerBattleRoom_EventScript_SetUpObjects
+	.2byte 0
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_SetUpObjects::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerBattleRoom_Movement_SetInvisible
+	end
+
+BattleFrontier_BattleTowerBattleRoom_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTowerBattleRoom_EventScript_EnterRoom
+	.2byte 0
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_EnterRoom::
+	lockall
+	setvar VAR_TEMP_0, 1
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerBattleRoom_Movement_PlayerEnter
+	waitmovement 0
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerBattleRoom_EventScript_OpponentEnter
+	@ Coming back from a rest
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerBattleRoom_Movement_AttendantApproachPlayer
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerBattleRoom_Movement_PlayerFaceAttendant
+	waitmovement 0
+	setvar VAR_TEMP_2, 1
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForOpponent
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_OpponentEnter::
+	frontier_setopponent
+	addobject LOCALID_TOWER_BATTLE_OPPONENT
+	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleFrontier_BattleTowerBattleRoom_Movement_OpponentEnter
+	waitmovement 0
+	frontier_getopponentintro
+	msgbox gStringVar4
+	call BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost
+	frontier_battlewon
+	goto_if_eq VAR_RESULT, FRONTIER_STAGES_PER_CHALLENGE, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon
+	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleFrontier_BattleTowerBattleRoom_Movement_OpponentExit
+	waitmovement 0
+	removeobject LOCALID_TOWER_BATTLE_OPPONENT
+	frontier_getbrainstatus
+	call_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleTowerBattleRoom_EventScript_SecondAttendantEnter
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerBattleRoom_Movement_AttendantApproachPlayer
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerBattleRoom_Movement_PlayerFaceAttendant
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_RestoreMonsToFullHealth
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForOpponent::
+	textcolor NPC_TEXT_COLOR_FEMALE
+	frontier_getbrainstatus
+	copyvar VAR_TEMP_F, VAR_RESULT
+	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleTowerBattleRoom_EventScript_MaidenUpNext
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	message BattleFrontier_BattleTowerBattleRoom_Text_ReadyForOpponent
+	waitmessage
+	multichoice 19, 5, MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE, TRUE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerBattleRoom_EventScript_ContinueChallenge
+	case 1, BattleFrontier_BattleTowerBattleRoom_EventScript_AskPauseChallenge
+	case 2, BattleFrontier_BattleTowerBattleRoom_EventScript_AskRetireChallenge
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForOpponent
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_AskPauseChallenge::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_SaveAndQuitGame, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForOpponent
+BattleFrontier_BattleTowerBattleRoom_EventScript_PauseChallenge::
+	message BattleFrontier_BattleTowerBattleRoom_Text_SavingPleaseWait
+	waitmessage
+	frontier_save FRONTIER_STATUS_PAUSED
+	playse SE_SAVE
+	waitse
+	fadescreen FADE_TO_BLACK
+	frontier_reset
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_AskRetireChallenge::
+	message BattleFrontier_BattleTowerBattleRoom_Text_CancelYourChallenge
+	waitmessage
+	multichoicedefault 20, 8, MULTICHOICE_YES_NO, 1, FALSE
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForOpponent
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_ContinueChallenge::
+	call BattleFrontier_BattleTowerBattleRoom_EventScript_FaceBattle
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_OpponentEnter
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_FaceBattle::
+	closemessage
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerBattleRoom_Movement_PlayerFaceBattle
+	waitmovement 0
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerBattleRoom_Movement_AttendantReturnToPos
+	waitmovement 0
+	return
+
+@ Tells the first attendant that the Salon Maiden is coming
+BattleFrontier_BattleTowerBattleRoom_EventScript_SecondAttendantEnter::
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerBattleRoom_Movement_SecondAttendantEnter
+	waitmovement 0
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_2, Common_Movement_WalkInPlaceFasterLeft
+	waitmovement 0
+	playse SE_PIN
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, Common_Movement_ExclamationMark
+	waitmovement 0
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, Common_Movement_Delay48
+	waitmovement 0
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerBattleRoom_Movement_SecondAttendantDelay
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerBattleRoom_Movement_AttendantFaceSecondAttendant
+	waitmovement 0
+	applymovement LOCALID_TOWER_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerBattleRoom_Movement_SecondAttendantExit
+	waitmovement 0
+	return
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_MaidenUpNext::
+	goto_if_eq VAR_TEMP_2, 1, BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForMaiden
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_SalonMaidenOnHerWay
+	setvar VAR_TEMP_2, 1
+BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForMaiden::
+	message BattleFrontier_BattleTowerBattleRoom_Text_ReadyForSalonMaiden
+	waitmessage
+	multichoice 19, 5, MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE, TRUE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelEnter
+	case 1, BattleFrontier_BattleTowerBattleRoom_EventScript_AskPauseChallenge
+	case 2, BattleFrontier_BattleTowerBattleRoom_EventScript_AskRetireChallenge
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_AskReadyForMaiden
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelEnter::
+	call BattleFrontier_BattleTowerBattleRoom_EventScript_FaceBattle
+	frontier_setbrainobj
+	addobject LOCALID_TOWER_BATTLE_OPPONENT
+	applymovement LOCALID_TOWER_BATTLE_OPPONENT, BattleFrontier_BattleTowerBattleRoom_Movement_AnabelEnter
+	waitmovement 0
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_STREAK, BattleFrontier_BattleTowerBattleRoom_EventScript_LetMeSeeYourTalent
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_STREAK_LONG, BattleFrontier_BattleTowerBattleRoom_EventScript_LetsBegin
+	frontier_get FRONTIER_DATA_HEARD_BRAIN_SPEECH
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerBattleRoom_EventScript_SkipAnabelSpeech
+	call_if_eq VAR_TEMP_F, FRONTIER_BRAIN_SILVER, BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelFirstSpeech
+	call_if_eq VAR_TEMP_F, FRONTIER_BRAIN_GOLD, BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelSecondSpeech
+	frontier_set FRONTIER_DATA_HEARD_BRAIN_SPEECH
+BattleFrontier_BattleTowerBattleRoom_EventScript_SkipAnabelSpeech::
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_GOLD, BattleFrontier_BattleTowerBattleRoom_EventScript_LetsBegin
+BattleFrontier_BattleTowerBattleRoom_EventScript_LetMeSeeYourTalent::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_LetMeSeeYourTalent
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_BattleAnabel
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_LetsBegin::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_LetsBeginShallWe
+BattleFrontier_BattleTowerBattleRoom_EventScript_BattleAnabel::
+	call BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost
+	frontier_battlewon
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_SILVER, BattleFrontier_BattleTowerBattleRoom_EventScript_GiveSilverSymbol
+	goto_if_eq VAR_TEMP_F, FRONTIER_BRAIN_GOLD, BattleFrontier_BattleTowerBattleRoom_EventScript_GiveGoldSymbol
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelFirstSpeech::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_GreetingsImAnabel
+	return
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_AnabelSecondSpeech::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_AnabelYouCameBack
+	return
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_GiveSilverSymbol::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_AnabelTalentShallBeRecognized
+	message BattleFrontier_BattleTowerBattleRoom_Text_ReceivedAbilitySymbol
+	call BattleFrontier_EventScript_GiveSymbol
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_UntilNextTime
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_GiveGoldSymbol::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_AnabelCongratsYourPassPlease
+	message BattleFrontier_BattleTowerBattleRoom_Text_AbilitySymbolTookGoldenShine
+	call BattleFrontier_EventScript_GiveSymbol
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_WishICouldBattleYouAgain
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon
+	end
+
+BattleFrontier_EventScript_GiveSymbol::
+	waitmessage
+	playfanfare MUS_OBTAIN_SYMBOL
+	waitfanfare
+	frontier_givesymbol
+	return
+
+@ Returns a B_OUTCOME_*
+BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle::
+	closemessage
+	setvar VAR_TEMP_2, 0
+	special HealPlayerParty
+	setvar VAR_0x8004, SPECIAL_BATTLE_TOWER
+	special StartSpecialBattle
+	waitstate
+	frontier_restorehelditems
+	special HealPlayerParty
+	frontier_resetsketch
+	frontier_get FRONTIER_DATA_BATTLE_OUTCOME
+	return
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_WON
+	goto BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobby
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_LOST
+BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobby::
+	closemessage
+	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyDoubles
+	goto_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_MULTIS, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyMultis
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 6, 6
+	waitstate
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyDoubles::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 10, 6
+	waitstate
+	end
+
+BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyMultis::
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_LOBBY, 14, 6
+	waitstate
+	end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_PlayerEnter::
+	walk_up
+	walk_up
+	walk_up
+	face_right
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_PlayerFaceAttendant::
+	face_down
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_PlayerFaceBattle::
+	face_right
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_OpponentEnter::
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_OpponentExit::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_AttendantApproachPlayer::
+	walk_right
+	walk_right
+	walk_right
+	walk_up
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_AttendantReturnToPos::
+	walk_down
+	walk_left
+	walk_left
+	walk_left
+	face_right
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_SetInvisible::
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_SecondAttendantEnter::
+	set_visible
+	delay_16
+	walk_up
+	walk_left
+	walk_left
+	delay_8
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_SecondAttendantExit::
+	walk_right
+	walk_right
+	walk_down
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_SecondAttendantDelay::
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_AttendantFaceSecondAttendant::
+	face_right
+	delay_16
+	delay_16
+	delay_16
+	delay_16
+	walk_in_place_right
+	step_end
+
+BattleFrontier_BattleTowerBattleRoom_Movement_AnabelEnter::
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	walk_slow_down
+	face_left
+	step_end

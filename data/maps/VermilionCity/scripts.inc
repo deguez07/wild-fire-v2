@@ -54,22 +54,26 @@ VermilionCity_EventScript_FerrySailor::
 	release
 	end
 
+@ The ticket in the bag is the source of truth; the ship flags are re-synced
+@ from it so saves that hold a ticket without the flag still work.
 VermilionCity_EventScript_CheckHasMysticTicket::
-	goto_if_unset FLAG_ENABLE_SHIP_NAVEL_ROCK, EventScript_SetResultFalse
 	checkitem ITEM_MYSTIC_TICKET
 	goto_if_eq VAR_RESULT, FALSE, EventScript_SetResultFalse
+	setflag FLAG_ENABLE_SHIP_NAVEL_ROCK
 	goto EventScript_SetResultTrue
 	end
 
 VermilionCity_EventScript_CheckHasAuroraTicket::
-	goto_if_unset FLAG_ENABLE_SHIP_BIRTH_ISLAND, EventScript_SetResultFalse
 	checkitem ITEM_AURORA_TICKET
 	goto_if_eq VAR_RESULT, FALSE, EventScript_SetResultFalse
+	setflag FLAG_ENABLE_SHIP_BIRTH_ISLAND
 	goto EventScript_SetResultTrue
 	end
 
 VermilionCity_EventScript_CheckSeagallopPresent::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	checkitem ITEM_FRONTIER_PASS
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_HasFrontierPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
 	msgbox VermilionCity_Text_TheShipSetSail
@@ -153,9 +157,100 @@ EventScript_SailToBirthIsland::
 	goto EventScript_SetSail
 	end
 
+@ The S.S. TIDAL also sails for players who only have a TRI-PASS
+VermilionCity_EventScript_HasFrontierPass::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
+	setvar VAR_0x8008, FALSE
+	setvar VAR_0x8009, FALSE
+	call_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_CheckEventTickets
+	call_if_eq VAR_0x8008, TRUE, VermilionCity_EventScript_TryShowMysticTicket
+	call_if_eq VAR_0x8009, TRUE, VermilionCity_EventScript_TryShowAuroraTicket
+	call_if_unset FLAG_SHOWN_FRONTIER_PASS, VermilionCity_EventScript_ShowFrontierPass
+	message VermilionCity_Text_WhereWouldYouLikeToSail
+	waitmessage
+	goto_if_eq VAR_0x8008, TRUE, VermilionCity_EventScript_ChooseFrontierOrNavel
+	goto_if_eq VAR_0x8009, TRUE, VermilionCity_EventScript_ChooseFrontierOrBirth
+	multichoice 13, 6, MULTICHOICE_SEVII_FRONTIER, FALSE
+	switch VAR_RESULT
+	case 0, VermilionCity_EventScript_ChooseSeviiDest
+	case 1, EventScript_SailToBattleFrontier
+	case 2, EventScript_CancelSail
+	case SCR_MENU_CANCEL, EventScript_CancelSail
+	end
+
+VermilionCity_EventScript_CheckEventTickets::
+	call VermilionCity_EventScript_CheckHasMysticTicket
+	copyvar VAR_0x8008, VAR_RESULT
+	call VermilionCity_EventScript_CheckHasAuroraTicket
+	copyvar VAR_0x8009, VAR_RESULT
+	return
+
+VermilionCity_EventScript_TryShowMysticTicket::
+	call_if_unset FLAG_SHOWN_MYSTIC_TICKET, VermilionCity_EventScript_ShowMysticTicket
+	return
+
+VermilionCity_EventScript_TryShowAuroraTicket::
+	call_if_unset FLAG_SHOWN_AURORA_TICKET, VermilionCity_EventScript_ShowAuroraTicket
+	return
+
+VermilionCity_EventScript_ShowFrontierPass::
+	setflag FLAG_SHOWN_FRONTIER_PASS
+	msgbox VermilionCity_Text_OhFrontierPassTakeYouToBattleFrontier
+	return
+
+VermilionCity_EventScript_ChooseFrontierOrNavel::
+	goto_if_eq VAR_0x8009, TRUE, VermilionCity_EventScript_ChooseFrontierNavelOrBirth
+	multichoice 13, 5, MULTICHOICE_SEVII_NAVEL_FRONTIER, FALSE
+	switch VAR_RESULT
+	case 0, VermilionCity_EventScript_ChooseSeviiDest
+	case 1, EventScript_SailToNavelRock
+	case 2, EventScript_SailToBattleFrontier
+	case 3, EventScript_CancelSail
+	case SCR_MENU_CANCEL, EventScript_CancelSail
+	end
+
+VermilionCity_EventScript_ChooseFrontierOrBirth::
+	multichoice 13, 5, MULTICHOICE_SEVII_BIRTH_FRONTIER, FALSE
+	switch VAR_RESULT
+	case 0, VermilionCity_EventScript_ChooseSeviiDest
+	case 1, EventScript_SailToBirthIsland
+	case 2, EventScript_SailToBattleFrontier
+	case 3, EventScript_CancelSail
+	case SCR_MENU_CANCEL, EventScript_CancelSail
+	end
+
+VermilionCity_EventScript_ChooseFrontierNavelOrBirth::
+	multichoice 13, 3, MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER, FALSE
+	switch VAR_RESULT
+	case 0, VermilionCity_EventScript_ChooseSeviiDest
+	case 1, EventScript_SailToNavelRock
+	case 2, EventScript_SailToBirthIsland
+	case 3, EventScript_SailToBattleFrontier
+	case 4, EventScript_CancelSail
+	case SCR_MENU_CANCEL, EventScript_CancelSail
+	end
+
+VermilionCity_EventScript_ChooseSeviiDest::
+	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, EventScript_SeviiDestinationsPage1
+	goto VermilionCity_EventScript_ChooseSeagallopDest123
+	end
+
+EventScript_SailToBattleFrontier::
+	msgbox VermilionCity_Text_SSTidalDeparting
+	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	setvar VAR_0x8006, SEAGALLOP_BATTLE_FRONTIER
+	goto EventScript_SetSail
+	end
+
 VermilionCity_EventScript_ChooseSeagallopDestTriPass::
 	message VermilionCity_Text_BoardSeagallopTriPass
 	waitmessage
+	goto VermilionCity_EventScript_ChooseSeagallopDest123
+	end
+
+VermilionCity_EventScript_ChooseSeagallopDest123::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
 	multichoice 19, 5, MULTICHOICE_SEAGALLOP_123, FALSE
 	switch VAR_RESULT
@@ -208,6 +303,8 @@ VermilionCity_EventScript_DontHaveSSTicket::
 
 VermilionCity_EventScript_CheckSeagallopPresentTrigger::
 	setvar VAR_0x8004, SEAGALLOP_VERMILION_CITY
+	checkitem ITEM_FRONTIER_PASS
+	goto_if_eq VAR_RESULT, TRUE, VermilionCity_EventScript_HasFrontierPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 5, VermilionCity_EventScript_ChooseSeagallopDestRainbowPass
 	goto_if_ge VAR_MAP_SCENE_ONE_ISLAND_POKEMON_CENTER_1F, 1, VermilionCity_EventScript_ChooseSeagallopDestTriPass
 	msgbox VermilionCity_Text_TheShipSetSail
@@ -256,7 +353,6 @@ VermilionCity_EventScript_PokemonFanClubSign::
 
 VermilionCity_EventScript_GymSign::
 	lockall
-	famechecker FAMECHECKER_LTSURGE, 0
 	msgbox VermilionCity_Text_GymSign
 	releaseall
 	end

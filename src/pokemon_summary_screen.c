@@ -16,6 +16,7 @@
 #include "item.h"
 #include "constants/party_menu.h"
 #include "trade.h"
+#include "battle_factory.h"
 #include "battle_main.h"
 #include "scanline_effect.h"
 #include "constants/moves.h"
@@ -89,6 +90,8 @@ static void PokeSum_Setup_SetVBlankCallback(void);
 static void PokeSum_FinishSetup(void);
 static void BufferMonInfo(void);
 static void BufferMonSkills(void);
+static void BufferMonSkillsStatStrings(void);
+static void PokeSum_SetSkillsStatsDisplayMode(u8 mode);
 static void BufferMonMoves(void);
 static u8 StatusToAilment(u32 status);
 static void BufferMonMoveI(u8);
@@ -173,7 +176,7 @@ struct PokemonSummaryScreenData
         u8 ALIGNED(4) genderSymbolStrBuf[3];
         u8 ALIGNED(4) levelStrBuf[7];
         u8 ALIGNED(4) curHpStrBuf[9];
-        u8 ALIGNED(4) statValueStrBufs[5][5];
+        u8 ALIGNED(4) statValueStrBufs[5][6]; // fits "29/31"
 
         u8 ALIGNED(4) moveCurPpStrBufs[5][11];
         u8 ALIGNED(4) moveMaxPpStrBufs[5][11];
@@ -242,6 +245,14 @@ struct PokemonSummaryScreenData
 
     u8 ALIGNED(4) lastPageFlipDirection; /* 0x3300 */
     u8 ALIGNED(4) unk3304; /* 0x3304 */
+    u8 ALIGNED(4) statsDisplayMode;
+};
+
+enum
+{
+    PSS_STATS_DISPLAY_STATS,
+    PSS_STATS_DISPLAY_IVS,
+    PSS_STATS_DISPLAY_EVS,
 };
 
 struct Struct203B144
@@ -1102,7 +1113,7 @@ static void Task_InputHandler_Info(u8 taskId)
 {
     switch (sMonSummaryScreen->state3270) {
     case PSS_STATE3270_FADEIN:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, 0);
         sMonSummaryScreen->state3270 = PSS_STATE3270_PLAYCRY;
         break;
     case PSS_STATE3270_PLAYCRY:
@@ -1190,6 +1201,20 @@ static void Task_InputHandler_Info(u8 taskId)
                     sMonSummaryScreen->curPageIndex++;
                     sMonSummaryScreen->state3270 = PSS_STATE3270_FLIPPAGES;
                 }
+                else if (sMonSummaryScreen->curPageIndex == PSS_PAGE_SKILLS)
+                {
+                    PokeSum_SetSkillsStatsDisplayMode(PSS_STATS_DISPLAY_STATS);
+                }
+                return;
+            }
+            else if (JOY_NEW(SELECT_BUTTON) && sMonSummaryScreen->curPageIndex == PSS_PAGE_SKILLS)
+            {
+                PokeSum_SetSkillsStatsDisplayMode(PSS_STATS_DISPLAY_IVS);
+                return;
+            }
+            else if (JOY_NEW(START_BUTTON) && sMonSummaryScreen->curPageIndex == PSS_PAGE_SKILLS)
+            {
+                PokeSum_SetSkillsStatsDisplayMode(PSS_STATS_DISPLAY_EVS);
                 return;
             }
             else if (JOY_NEW(B_BUTTON))
@@ -1211,7 +1236,7 @@ static void Task_InputHandler_Info(u8 taskId)
         }
         break;
     case PSS_STATE3270_ATEXIT_FADEOUT:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, 0);
         sMonSummaryScreen->state3270 = PSS_STATE3270_ATEXIT_WAITLINKDELAY;
         break;
     case PSS_STATE3270_ATEXIT_WAITLINKDELAY:
@@ -1230,7 +1255,7 @@ static void Task_InputHandler_Info(u8 taskId)
     }
 }
 
-static void Task_PokeSum_FlipPages(u8 taskId)
+static void FlipPagesStep(u8 taskId)
 {
     s16 * data = gTasks[taskId].data;
 
@@ -1329,7 +1354,15 @@ static void Task_PokeSum_FlipPages(u8 taskId)
     data[0]++;
 }
 
-static void Task_FlipPages_FromInfo(u8 taskId)
+static void Task_PokeSum_FlipPages(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_PokeSum_FlipPages)
+        FlipPagesStep(taskId);
+}
+
+static void FlipPagesFromInfoStep(u8 taskId)
 {
     switch (sMonSummaryScreen->state3284)
     {
@@ -1440,7 +1473,15 @@ static void Task_FlipPages_FromInfo(u8 taskId)
     return;
 }
 
-static void Task_BackOutOfSelectMove(u8 taskId)
+static void Task_FlipPages_FromInfo(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_FlipPages_FromInfo)
+        FlipPagesFromInfoStep(taskId);
+}
+
+static void BackOutOfSelectMoveStep(u8 taskId)
 {
     switch (sMonSummaryScreen->state3284)
     {
@@ -1524,6 +1565,14 @@ static void Task_BackOutOfSelectMove(u8 taskId)
 
     sMonSummaryScreen->state3284++;
     return;
+}
+
+static void Task_BackOutOfSelectMove(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_BackOutOfSelectMove)
+        BackOutOfSelectMoveStep(taskId);
 }
 
 static void PokeSum_SetHpExpBarCoordsFullRight(void)
@@ -1888,7 +1937,7 @@ static void PokeSum_CopyNewBgTilemapBeforePageFlip(void)
     }
 }
 
-static void CB2_SetUpPSS(void)
+static void SetUpPSSStep(void)
 {
     switch (sMonSummaryScreen->summarySetupStep)
     {
@@ -1958,7 +2007,7 @@ static void CB2_SetUpPSS(void)
         CommitStaticWindowTilemaps();
         break;
     case 13:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, 0);
         CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_PAGE_NAME], 2);
         CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_CONTROLS], 2);
         CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_LVL_NICK], 2);
@@ -1999,6 +2048,14 @@ static void CB2_SetUpPSS(void)
     }
 
     sMonSummaryScreen->summarySetupStep++;
+}
+
+static void CB2_SetUpPSS(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == CB2_SetUpPSS)
+        SetUpPSSStep();
 }
 
 static u8 PokeSum_HandleLoadBgGfx(void)
@@ -2133,6 +2190,12 @@ static void BufferMonInfo(void)
     otId = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_OT_ID) & 0xffff;
     ConvertIntToDecimalStringN(sMonSummaryScreen->summary.unk306C, otId, STR_CONV_MODE_LEADING_ZEROS, 5);
 
+    if (IsFactoryChallengeInProgress())
+    {
+        StringCopy(sMonSummaryScreen->summary.otNameStrBuf, gText_PokeSum_RentalOT);
+        StringCopy(sMonSummaryScreen->summary.unk306C, gText_PokeSum_RentalId);
+    }
+
     ConvertIntToDecimalStringN(tempStr, GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
     StringCopy(sMonSummaryScreen->summary.levelStrBuf, gText_Lv);
     StringAppendN(sMonSummaryScreen->summary.levelStrBuf, tempStr, 4);
@@ -2148,16 +2211,62 @@ static void BufferMonInfo(void)
 #define GetNumberRightAlign63(x) (63 - StringLength((x)) * 6)
 #define GetNumberRightAlign27(x) (27 - StringLength((x)) * 6)
 
-static void BufferMonSkills(void)
+static const u8 sSkillsIvDataIds[] =
+{
+    MON_DATA_HP_IV, MON_DATA_ATK_IV, MON_DATA_DEF_IV, MON_DATA_SPATK_IV, MON_DATA_SPDEF_IV, MON_DATA_SPEED_IV
+};
+
+static const u8 sSkillsEvDataIds[] =
+{
+    MON_DATA_HP_EV, MON_DATA_ATK_EV, MON_DATA_DEF_EV, MON_DATA_SPATK_EV, MON_DATA_SPDEF_EV, MON_DATA_SPEED_EV
+};
+
+// Formats an IV as "29/31" or an EV as a plain number.
+static void BufferSkillsIvOrEvString(u8 *dest, u8 dataId)
+{
+    u8 tempStr[4];
+    u16 value = GetMonData(&sMonSummaryScreen->currentMon, dataId);
+
+    if (sMonSummaryScreen->statsDisplayMode == PSS_STATS_DISPLAY_IVS)
+    {
+        ConvertIntToDecimalStringN(dest, value, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(dest, gText_Slash);
+        ConvertIntToDecimalStringN(tempStr, MAX_PER_STAT_IVS, STR_CONV_MODE_LEFT_ALIGN, 2);
+        StringAppend(dest, tempStr);
+    }
+    else
+    {
+        ConvertIntToDecimalStringN(dest, value, STR_CONV_MODE_LEFT_ALIGN, 3);
+    }
+}
+
+// Fills the HP/stat strings on the skills page according to statsDisplayMode
+// (A: stats, SELECT: IVs, START: EVs).
+static void BufferMonSkillsStatStrings(void)
 {
     u8 tempStr[20];
-    u8 level;
-    u16 type;
-    u16 species;
     u16 hp;
     u16 statValue;
-    u32 exp;
-    u32 expToNextLevel;
+
+    if (sMonSummaryScreen->statsDisplayMode != PSS_STATS_DISPLAY_STATS)
+    {
+        const u8 *dataIds = (sMonSummaryScreen->statsDisplayMode == PSS_STATS_DISPLAY_IVS) ? sSkillsIvDataIds : sSkillsEvDataIds;
+
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.curHpStrBuf, dataIds[0]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_ATK], dataIds[1]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_DEF], dataIds[2]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPA], dataIds[3]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPD], dataIds[4]);
+        BufferSkillsIvOrEvString(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE], dataIds[5]);
+
+        sMonSkillsPrinterXpos->curHpStr = GetNumberRightAlign63(sMonSummaryScreen->summary.curHpStrBuf);
+        sMonSkillsPrinterXpos->atkStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_ATK]);
+        sMonSkillsPrinterXpos->defStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_DEF]);
+        sMonSkillsPrinterXpos->spAStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPA]);
+        sMonSkillsPrinterXpos->spDStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPD]);
+        sMonSkillsPrinterXpos->speStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE]);
+        return;
+    }
 
     hp = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_HP);
     ConvertIntToDecimalStringN(sMonSummaryScreen->summary.curHpStrBuf, hp, STR_CONV_MODE_LEFT_ALIGN, 3);
@@ -2213,6 +2322,30 @@ static void BufferMonSkills(void)
         ConvertIntToDecimalStringN(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE], statValue, STR_CONV_MODE_LEFT_ALIGN, 3);
         sMonSkillsPrinterXpos->speStr = GetNumberRightAlign27(sMonSummaryScreen->summary.statValueStrBufs[PSS_STAT_SPE]);
     }
+}
+
+// Redraws the skills page HP/stat column as stats, IVs or EVs.
+static void PokeSum_SetSkillsStatsDisplayMode(u8 mode)
+{
+    if (sMonSummaryScreen->statsDisplayMode == mode || sMonSummaryScreen->isEgg)
+        return;
+
+    PlaySE(SE_SELECT);
+    sMonSummaryScreen->statsDisplayMode = mode;
+    BufferMonSkillsStatStrings();
+    PokeSum_PrintRightPaneText();
+    CopyWindowToVram(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], 2);
+}
+
+static void BufferMonSkills(void)
+{
+    u8 level;
+    u16 type;
+    u16 species;
+    u32 exp;
+    u32 expToNextLevel;
+
+    BufferMonSkillsStatStrings();
 
     exp = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_EXP);
     ConvertIntToDecimalStringN(sMonSummaryScreen->summary.expPointsStrBuf, exp, STR_CONV_MODE_LEFT_ALIGN, 7);
@@ -2254,6 +2387,8 @@ static void BufferMonMoves(void)
 
 static void BufferMonMoveI(u8 i)
 {
+    u8 power;
+
     if (i < 4)
         sMonSummaryScreen->moveIds[i] = GetMonMoveBySlotId(&sMonSummaryScreen->currentMon, i);
 
@@ -2269,7 +2404,7 @@ static void BufferMonMoveI(u8 i)
     }
 
     sMonSummaryScreen->numMoves++;
-    sMonSummaryScreen->moveTypes[i] = gBattleMoves[sMonSummaryScreen->moveIds[i]].type;
+    sMonSummaryScreen->moveTypes[i] = GetMonMoveDisplayType(&sMonSummaryScreen->currentMon, sMonSummaryScreen->moveIds[i]);
     StringCopy(sMonSummaryScreen->summary.moveNameStrBufs[i], gMoveNames[sMonSummaryScreen->moveIds[i]]);
 
     if (i >= 4 && sMonSummaryScreen->mode == PSS_MODE_SELECT_MOVE)
@@ -2291,10 +2426,11 @@ static void BufferMonMoveI(u8 i)
     sMonSkillsPrinterXpos->curPp[i] = GetRightAlignXpos_NDigits(2, sMonSummaryScreen->summary.moveCurPpStrBufs[i]);
     sMonSkillsPrinterXpos->maxPp[i] = GetRightAlignXpos_NDigits(2, sMonSummaryScreen->summary.moveMaxPpStrBufs[i]);
 
-    if (gBattleMoves[sMonSummaryScreen->moveIds[i]].power <= 1)
+    power = GetMonMoveDisplayPower(&sMonSummaryScreen->currentMon, sMonSummaryScreen->moveIds[i]);
+    if (power <= 1)
         StringCopy(sMonSummaryScreen->summary.movePowerStrBufs[i], gText_ThreeHyphens);
     else
-        ConvertIntToDecimalStringN(sMonSummaryScreen->summary.movePowerStrBufs[i], gBattleMoves[sMonSummaryScreen->moveIds[i]].power, STR_CONV_MODE_RIGHT_ALIGN, 3);
+        ConvertIntToDecimalStringN(sMonSummaryScreen->summary.movePowerStrBufs[i], power, STR_CONV_MODE_RIGHT_ALIGN, 3);
 
     if (gBattleMoves[sMonSummaryScreen->moveIds[i]].accuracy == 0)
         StringCopy(sMonSummaryScreen->summary.moveAccuracyStrBufs[i], gText_ThreeHyphens);
@@ -2525,7 +2661,7 @@ static void PrintMovesPage(void)
         else
             AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], FONT_NORMAL,
                                          3, GetMoveNamePrinterYpos(4),
-                                         sPrintMoveTextColors[0], TEXT_SKIP_DRAW, gFameCheckerText_Cancel);
+                                         sPrintMoveTextColors[0], TEXT_SKIP_DRAW, gText_Cancel);
     }
 }
 
@@ -2619,6 +2755,14 @@ static void PokeSum_PrintTrainerMemo_Mon_HeldByOT(void)
     DynamicPlaceholderTextUtil_Reset();
     nature = GetNature(&sMonSummaryScreen->currentMon);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gNatureNamePointers[nature]);
+
+    if (IsFactoryChallengeInProgress())
+    {
+        DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_RentalMemo);
+        AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL, 0, 3, 0, 0, sLevelNickTextColors[0], TEXT_SKIP_DRAW, natureMetOrHatchedAtLevelStr);
+        return;
+    }
+
     level = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_MET_LEVEL);
 
     if (level == 0)
@@ -3119,6 +3263,8 @@ static void PokeSum_FlipPages_HandleHpExpBarSprites(void)
 
 static void VBlankCB_PokemonSummaryScreen(void)
 {
+    u8 steps;
+
     LoadOam();
     ProcessSpriteCopyRequests();
     TransferPlttBuffer();
@@ -3126,8 +3272,12 @@ static void VBlankCB_PokemonSummaryScreen(void)
     if (sMonSummaryScreen->flippingPages == FALSE)
         return;
 
-    PokeSum_FlipPages_HandleBgHofs();
-    PokeSum_FlipPages_HandleHpExpBarSprites();
+    // The slide takes 4 steps. At FAST, all of them at once, so the page is just there.
+    for (steps = IsGameSpeedFast() ? 4 : 1; steps != 0; steps--)
+    {
+        PokeSum_FlipPages_HandleBgHofs();
+        PokeSum_FlipPages_HandleHpExpBarSprites();
+    }
 }
 
 static void PokeSum_Setup_ResetCallbacks(void)
@@ -3399,11 +3549,20 @@ void SetPokemonSummaryScreenMode(u8 mode)
     sMonSummaryScreen->mode = mode;
 }
 
+// A battle with a partner, who owns half of the party on the screen.
+static bool32 IsPartySharedWithPartner(void)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+        return IsMultiBattle();
+
+    return !IsUpdateLinkStateCBActive()
+        && IsMultiBattle() == TRUE
+        && gReceivedRemoteLinkPlayers == 1;
+}
+
 static bool32 IsMultiBattlePartner(void)
 {
-    if (!IsUpdateLinkStateCBActive()
-        && IsMultiBattle() == TRUE
-        && gReceivedRemoteLinkPlayers == 1
+    if (IsPartySharedWithPartner()
         && (sLastViewedMonIndex >= 4 || sLastViewedMonIndex == 1))
         return TRUE;
 
@@ -3765,13 +3924,7 @@ static void UpdateCurrentMonBufferFromPartyOrBox(struct Pokemon * mon)
 
 static u8 PokeSum_CanForgetSelectedMove(void)
 {
-    u16 move;
-
-    move = GetMonMoveBySlotId(&sMonSummaryScreen->currentMon, sMoveSelectionCursorPos);
-
-    if (IsMoveHm(move) == TRUE && sMonSummaryScreen->mode != PSS_MODE_FORGET_MOVE)
-        return FALSE;
-
+    // There are no HMs, so every move can be forgotten.
     return TRUE;
 }
 
@@ -3782,7 +3935,7 @@ static void Task_InputHandler_SelectOrForgetMove(u8 taskId)
     switch (sMonSummaryScreen->selectMoveInputHandlerState)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, 0);
         sMonSummaryScreen->selectMoveInputHandlerState++;
         break;
     case 1:
@@ -3903,7 +4056,7 @@ static void Task_InputHandler_SelectOrForgetMove(u8 taskId)
         sMonSummaryScreen->selectMoveInputHandlerState = 2;
         break;
     case 6:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, 0);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, 0);
         sMonSummaryScreen->selectMoveInputHandlerState++;
         break;
     default:
@@ -4941,9 +5094,7 @@ static void PokeSum_SeekToNextMon(u8 taskId, s8 direction)
     }
     else
     {
-        if (IsUpdateLinkStateCBActive() == FALSE
-            && gReceivedRemoteLinkPlayers == 1
-            && IsMultiBattle() == TRUE)
+        if (IsPartySharedWithPartner())
             scrollResult = SeekToNextMonInMultiParty(direction);
         else
             scrollResult = SeekToNextMonInSingleParty(direction);
@@ -5046,7 +5197,7 @@ static s8 SeekToNextMonInMultiParty(s8 direction)
         return SeekToMonInMultiParty_SeekBack(foundPartyIdx);
 }
 
-static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
+static void SwitchDisplayedPokemonStep(u8 taskId)
 {
     switch (sMonSummaryScreen->switchMonTaskState)
     {
@@ -5159,6 +5310,17 @@ static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
         DestroyTask(taskId);
         break;
     }
+}
+
+static void Task_PokeSum_SwitchDisplayedPokemon(u8 taskId)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    // Its 13 steps are spread over 5 frames at FAST.
+    if (steps > 3)
+        steps = 3;
+    while (steps-- != 0 && gTasks[taskId].isActive && gTasks[taskId].func == Task_PokeSum_SwitchDisplayedPokemon)
+        SwitchDisplayedPokemonStep(taskId);
 }
 
 static void PokeSum_UpdateWin1ActiveFlag(u8 curPageIndex)

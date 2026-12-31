@@ -1,4 +1,5 @@
-.equ REQUIRED_CAUGHT_MONS, 30
+.equ HIDDEN_POWER_REQUIRED_CAUGHT_MONS, 100
+.equ HIDDEN_POWER_PRICE, 25000
 
 Route11_EastEntrance_2F_MapScripts::
 	.byte 0
@@ -53,33 +54,81 @@ Route11_EastEntrance_2F_EventScript_AlreadyTraded::
 	release
 	end
 
-Route11_EastEntrance_2F_EventScript_Aide::
+@ Rewrites a party mon's IVs so its Hidden Power has the chosen type
+Route11_EastEntrance_2F_EventScript_HiddenPowerAide::
+	goto_if_questlog EventScript_ReleaseEnd
+	special QuestLog_CutRecording
 	lock
 	faceplayer
-	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_set FLAG_GOT_ITEMFINDER, Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder
-	msgbox Route11_EastEntrance_2F_Text_GiveItemfinderIfCaught30, MSGBOX_YESNO
-	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
+	buffernumberstring STR_VAR_1, HIDDEN_POWER_REQUIRED_CAUGHT_MONS
 	setvar VAR_0x8004, 1
 	specialvar VAR_RESULT, GetPokedexCount
 	buffernumberstring STR_VAR_3, VAR_0x8006
-	call Route11_EastEntrance_2F_EventScript_GetAideRequestInfo
-	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
-	msgbox Route11_EastEntrance_2F_Text_GreatHereYouGo
-	checkitemspace ITEM_ITEMFINDER
-	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
-	giveitem_msg Route11_EastEntrance_2F_Text_ReceivedItemfinderFromAide, ITEM_ITEMFINDER
-	setflag FLAG_GOT_ITEMFINDER
-	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
+	goto_if_lt VAR_0x8006, HIDDEN_POWER_REQUIRED_CAUGHT_MONS, Route11_EastEntrance_2F_EventScript_HiddenPowerHaventCaughtEnough
+	showmoneybox 0, 0
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerOffer, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Route11_EastEntrance_2F_EventScript_HiddenPowerDecline
+	checkmoney HIDDEN_POWER_PRICE
+	goto_if_eq VAR_RESULT, FALSE, Route11_EastEntrance_2F_EventScript_HiddenPowerNotEnoughMoney
+	hidemoneybox
+	goto Route11_EastEntrance_2F_EventScript_HiddenPowerChooseMon
+	end
+
+Route11_EastEntrance_2F_EventScript_HiddenPowerChooseMon::
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerWhichMon
+	special ChoosePartyMon
+	waitstate
+	goto_if_ge VAR_0x8004, PARTY_SIZE, Route11_EastEntrance_2F_EventScript_HiddenPowerCancel
+	special IsSelectedMonEgg
+	goto_if_eq VAR_RESULT, TRUE, Route11_EastEntrance_2F_EventScript_HiddenPowerCantChangeEgg
+	copyvar VAR_0x8007, VAR_0x8004
+	showmoneybox 0, 0
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	message Route11_EastEntrance_2F_Text_HiddenPowerWhichType
+	waitmessage
+	setvar VAR_0x8004, LISTMENU_HIDDEN_POWER_TYPES
+	special ListMenu
+	waitstate
+	goto_if_ge VAR_RESULT, HIDDEN_POWER_MENU_CANCEL, Route11_EastEntrance_2F_EventScript_HiddenPowerDecline
+	copyvar VAR_0x8004, VAR_0x8007
+	copyvar VAR_0x8005, VAR_RESULT
+	special SetMonHiddenPowerIVs
+	removemoney HIDDEN_POWER_PRICE
+	playse SE_SHOP
+	updatemoneybox
+	waitse
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerPaidMoney
+	call EventScript_RestorePrevTextColor
+	bufferpartymonnick STR_VAR_1, VAR_0x8007
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerChanged
+	hidemoneybox
 	release
 	end
 
-Route11_EastEntrance_2F_EventScript_AlreadyGotItemfinder::
-	msgbox Route11_EastEntrance_2F_Text_ExplainItemfinder
+Route11_EastEntrance_2F_EventScript_HiddenPowerCantChangeEgg::
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerCantChangeEgg
+	goto Route11_EastEntrance_2F_EventScript_HiddenPowerChooseMon
+	end
+
+Route11_EastEntrance_2F_EventScript_HiddenPowerHaventCaughtEnough::
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerHaventCaughtEnough
 	release
 	end
 
-Route11_EastEntrance_2F_EventScript_GetAideRequestInfo::
-	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
-	bufferitemname STR_VAR_2, ITEM_ITEMFINDER
-	return
+Route11_EastEntrance_2F_EventScript_HiddenPowerNotEnoughMoney::
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerNotEnoughMoney
+	hidemoneybox
+	release
+	end
+
+Route11_EastEntrance_2F_EventScript_HiddenPowerCancel::
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerComeBack
+	release
+	end
+
+Route11_EastEntrance_2F_EventScript_HiddenPowerDecline::
+	msgbox Route11_EastEntrance_2F_Text_HiddenPowerComeBack
+	hidemoneybox
+	release
+	end

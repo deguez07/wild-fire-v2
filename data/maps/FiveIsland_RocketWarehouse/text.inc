@@ -135,3 +135,26 @@ FiveIsland_RocketWarehouse_Text_GiovannisKidHasRedHair::
     .string "You don't have any reasons for\n"
     .string "bugging me. Leave me alone!$"
 
+FiveIsland_RocketWarehouse_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_RocketWarehouse_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_RocketWarehouse_Text_Grunt3NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_RocketWarehouse_Text_Admin1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_RocketWarehouse_Text_Admin2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_RocketWarehouse_Text_GideonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

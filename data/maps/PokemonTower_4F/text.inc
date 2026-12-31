@@ -31,3 +31,14 @@ PokemonTower_4F_Text_JodyPostBattle::
     .string "May the departed POKéMON rest in\n"
     .string "peace…$"
 
+PokemonTower_4F_Text_LaurelNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_4F_Text_JodyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_4F_Text_PaulaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

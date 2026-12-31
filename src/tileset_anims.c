@@ -1,4 +1,6 @@
 #include "global.h"
+#include "palette.h"
+#include "blend_palette.h"
 
 static EWRAM_DATA struct {
     const u16 *src;
@@ -329,4 +331,222 @@ void InitTilesetAnim_CeladonGym(void)
     sSecondaryTilesetAnimCounter = 0;
     sSecondaryTilesetAnimCounterMax = 256;
     sSecondaryTilesetAnimCallback = TilesetAnim_CeladonGym;
+}
+
+// Battle Frontier, from Emerald. The tile numbers are the same as there.
+static const u16 sTilesetAnims_HoennGeneral_Flower_Frame0[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/flower/0.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Flower_Frame1[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/flower/1.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Flower_Frame2[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/flower/2.4bpp");
+
+static const u16 *const sTilesetAnims_HoennGeneral_Flower[] = {
+    sTilesetAnims_HoennGeneral_Flower_Frame0,
+    sTilesetAnims_HoennGeneral_Flower_Frame1,
+    sTilesetAnims_HoennGeneral_Flower_Frame0,
+    sTilesetAnims_HoennGeneral_Flower_Frame2
+};
+
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame0[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/0.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame1[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/1.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame2[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/2.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame3[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/3.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame4[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/4.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame5[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/5.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame6[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/6.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Water_Frame7[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/water/7.4bpp");
+
+static const u16 *const sTilesetAnims_HoennGeneral_Water[] = {
+    sTilesetAnims_HoennGeneral_Water_Frame0,
+    sTilesetAnims_HoennGeneral_Water_Frame1,
+    sTilesetAnims_HoennGeneral_Water_Frame2,
+    sTilesetAnims_HoennGeneral_Water_Frame3,
+    sTilesetAnims_HoennGeneral_Water_Frame4,
+    sTilesetAnims_HoennGeneral_Water_Frame5,
+    sTilesetAnims_HoennGeneral_Water_Frame6,
+    sTilesetAnims_HoennGeneral_Water_Frame7
+};
+
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/0.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/1.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/2.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/3.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame4[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/4.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame5[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/5.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_SandWaterEdge_Frame6[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/sand_water_edge/6.4bpp");
+
+static const u16 *const sTilesetAnims_HoennGeneral_SandWaterEdge[] = {
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame0,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame1,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame2,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame3,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame4,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame5,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame6,
+    sTilesetAnims_HoennGeneral_SandWaterEdge_Frame0
+};
+
+static const u16 sTilesetAnims_HoennGeneral_Waterfall_Frame0[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/waterfall/0.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Waterfall_Frame1[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/waterfall/1.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Waterfall_Frame2[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/waterfall/2.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_Waterfall_Frame3[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/waterfall/3.4bpp");
+
+static const u16 *const sTilesetAnims_HoennGeneral_Waterfall[] = {
+    sTilesetAnims_HoennGeneral_Waterfall_Frame0,
+    sTilesetAnims_HoennGeneral_Waterfall_Frame1,
+    sTilesetAnims_HoennGeneral_Waterfall_Frame2,
+    sTilesetAnims_HoennGeneral_Waterfall_Frame3
+};
+
+static const u16 sTilesetAnims_HoennGeneral_LandWaterEdge_Frame0[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/land_water_edge/0.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_LandWaterEdge_Frame1[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/land_water_edge/1.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_LandWaterEdge_Frame2[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/land_water_edge/2.4bpp");
+static const u16 sTilesetAnims_HoennGeneral_LandWaterEdge_Frame3[] = INCBIN_U16("data/tilesets/primary/battle_frontier_outside_west/anim/land_water_edge/3.4bpp");
+
+static const u16 *const sTilesetAnims_HoennGeneral_LandWaterEdge[] = {
+    sTilesetAnims_HoennGeneral_LandWaterEdge_Frame0,
+    sTilesetAnims_HoennGeneral_LandWaterEdge_Frame1,
+    sTilesetAnims_HoennGeneral_LandWaterEdge_Frame2,
+    sTilesetAnims_HoennGeneral_LandWaterEdge_Frame3
+};
+
+static const u16 sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame0[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/0.4bpp");
+static const u16 sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame1[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/1.4bpp");
+static const u16 sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame2[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/2.4bpp");
+static const u16 sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame3[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_west/anim/flag/3.4bpp");
+
+static const u16 *const sTilesetAnims_BattleFrontierOutsideWest_Flag[] = {
+    sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame0,
+    sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame1,
+    sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame2,
+    sTilesetAnims_BattleFrontierOutsideWest_Flag_Frame3
+};
+
+static const u16 sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame0[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/0.4bpp");
+static const u16 sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame1[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/1.4bpp");
+static const u16 sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame2[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/2.4bpp");
+static const u16 sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame3[] = INCBIN_U16("data/tilesets/secondary/battle_frontier_outside_east/anim/flag/3.4bpp");
+
+static const u16 *const sTilesetAnims_BattleFrontierOutsideEast_Flag[] = {
+    sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame0,
+    sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame1,
+    sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame2,
+    sTilesetAnims_BattleFrontierOutsideEast_Flag_Frame3
+};
+
+#define QUEUE_ANIM_TILES(anim, timer, tile, count) \
+    AppendTilesetAnimToBuffer(anim[(timer) % ARRAY_COUNT(anim)], (u16 *)(BG_VRAM + TILE_OFFSET_4BPP(tile)), (count) * TILE_SIZE_4BPP)
+
+static void TilesetAnim_HoennGeneral(u16 timer)
+{
+    switch (timer % 16)
+    {
+    case 0:
+        QUEUE_ANIM_TILES(sTilesetAnims_HoennGeneral_Flower, timer / 16, 508, 4);
+        break;
+    case 1:
+        QUEUE_ANIM_TILES(sTilesetAnims_HoennGeneral_Water, timer / 16, 432, 30);
+        break;
+    case 2:
+        QUEUE_ANIM_TILES(sTilesetAnims_HoennGeneral_SandWaterEdge, timer / 16, 464, 10);
+        break;
+    case 3:
+        QUEUE_ANIM_TILES(sTilesetAnims_HoennGeneral_Waterfall, timer / 16, 496, 6);
+        break;
+    case 4:
+        QUEUE_ANIM_TILES(sTilesetAnims_HoennGeneral_LandWaterEdge, timer / 16, 480, 10);
+        break;
+    }
+}
+
+void InitTilesetAnim_HoennGeneral(void)
+{
+    sPrimaryTilesetAnimCounter = 0;
+    sPrimaryTilesetAnimCounterMax = 256;
+    sPrimaryTilesetAnimCallback = TilesetAnim_HoennGeneral;
+}
+
+static void TilesetAnim_BattleFrontierOutsideWest(u16 timer)
+{
+    if (timer % 8 == 0)
+        QUEUE_ANIM_TILES(sTilesetAnims_BattleFrontierOutsideWest_Flag, timer / 8, 730, 6);
+}
+
+void InitTilesetAnim_BattleFrontierOutsideWest(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattleFrontierOutsideWest;
+}
+
+static void TilesetAnim_BattleFrontierOutsideEast(u16 timer)
+{
+    if (timer % 8 == 0)
+        QUEUE_ANIM_TILES(sTilesetAnims_BattleFrontierOutsideEast_Flag, timer / 8, 730, 6);
+}
+
+void InitTilesetAnim_BattleFrontierOutsideEast(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattleFrontierOutsideEast;
+}
+
+// The Battle Dome's floor lights only change color, with the palette they're in
+static const u16 sTilesetAnims_BattlePyramid_Torch_Frame0[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/torch/0.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_Torch_Frame1[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/torch/1.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_Torch_Frame2[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/torch/2.4bpp");
+
+static const u16 *const sTilesetAnims_BattlePyramid_Torch[] = {
+    sTilesetAnims_BattlePyramid_Torch_Frame0,
+    sTilesetAnims_BattlePyramid_Torch_Frame1,
+    sTilesetAnims_BattlePyramid_Torch_Frame2
+};
+
+static const u16 sTilesetAnims_BattlePyramid_StatueShadow_Frame0[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/0.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_StatueShadow_Frame1[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/1.4bpp");
+static const u16 sTilesetAnims_BattlePyramid_StatueShadow_Frame2[] = INCBIN_U16("data/tilesets/secondary/battle_pyramid/anim/statue_shadow/2.4bpp");
+
+static const u16 *const sTilesetAnims_BattlePyramid_StatueShadow[] = {
+    sTilesetAnims_BattlePyramid_StatueShadow_Frame0,
+    sTilesetAnims_BattlePyramid_StatueShadow_Frame1,
+    sTilesetAnims_BattlePyramid_StatueShadow_Frame2
+};
+
+static void TilesetAnim_BattlePyramid(u16 timer)
+{
+    if (timer % 8 == 0)
+    {
+        QUEUE_ANIM_TILES(sTilesetAnims_BattlePyramid_Torch, timer / 8, 663, 8);
+        QUEUE_ANIM_TILES(sTilesetAnims_BattlePyramid_StatueShadow, timer / 8, 647, 8);
+    }
+}
+
+void InitTilesetAnim_BattlePyramid(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 240;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattlePyramid;
+}
+
+static const u16 sTilesetAnims_BattleDome_FloorLights[][16] = {
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/0.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/1.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/2.gbapal"),
+    INCBIN_U16("data/tilesets/secondary/battle_dome/anim/floor_lights/3.gbapal")
+};
+
+static void TilesetAnim_BattleDome(u16 timer)
+{
+    if (timer % 4 == 0)
+    {
+        CpuCopy16(sTilesetAnims_BattleDome_FloorLights[timer / 4 % ARRAY_COUNT(sTilesetAnims_BattleDome_FloorLights)],
+                  &gPlttBufferUnfaded[BG_PLTT_ID(8)], PLTT_SIZE_4BPP);
+        BlendPalette(BG_PLTT_ID(8), 16, gPaletteFade.y, gPaletteFade.blendColor);
+    }
+}
+
+void InitTilesetAnim_BattleDome(void)
+{
+    sSecondaryTilesetAnimCounter = 0;
+    sSecondaryTilesetAnimCounterMax = 256;
+    sSecondaryTilesetAnimCallback = TilesetAnim_BattleDome;
 }

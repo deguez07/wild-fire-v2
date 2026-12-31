@@ -27,5 +27,11 @@ void ResetFieldTasksArgs(void);
 bool8 UsedPokemonCenterWarp(void);
 void QuestLog_CheckDepartingIndoorsMap(void);
 void QuestLog_TryRecordDepartedLocation(void);
+void SetMonHiddenPowerIVs(void);
+void ChangeMonNature(void);
+void InfectMonWithPokerus(void);
+bool8 CanMonChangeAbility(struct Pokemon *mon);
+void BufferMonAbilityChange(void);
+void ChangeMonAbility(void);
 
 #endif // GUARD_FIELD_SPECIALS_H

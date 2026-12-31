@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_pyramid.h"
 #include "berry.h"
 #include "event_data.h"
 #include "item.h"
@@ -49,6 +50,18 @@ void ApplyNewEncryptionKeyToBagItems(u32 key)
             ApplyNewEncryptionKeyToHword(&gBagPockets[i].itemSlots[j].quantity, key);
         }
     }
+
+    // The bag that the player doesn't have now
+    if (IsUsingBattleBag())
+    {
+        for (j = 0; j < BAG_ITEMS_COUNT; j++)
+            ApplyNewEncryptionKeyToHword(&gSaveBlock1Ptr->bagPocket_Items[j].quantity, key);
+    }
+    else
+    {
+        for (j = 0; j < BATTLE_BAG_ITEMS_COUNT; j++)
+            ApplyNewEncryptionKeyToHword(&gSaveBlock2Ptr->frontier.battleBag[j].quantity, key);
+    }
 }
 
 void ApplyNewEncryptionKeyToBagItems_(u32 key)
@@ -56,10 +69,20 @@ void ApplyNewEncryptionKeyToBagItems_(u32 key)
     ApplyNewEncryptionKeyToBagItems(key);
 }
 
+// In the Battle Pyramid, the BATTLE BAG takes the place of the ITEMS pocket, and the other pockets
+// can't be opened
 void SetBagPocketsPointers(void)
 {
-    gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
-    gBagPockets[POCKET_ITEMS - 1].capacity = BAG_ITEMS_COUNT;
+    if (IsUsingBattleBag())
+    {
+        gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock2Ptr->frontier.battleBag;
+        gBagPockets[POCKET_ITEMS - 1].capacity = BATTLE_BAG_ITEMS_COUNT;
+    }
+    else
+    {
+        gBagPockets[POCKET_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Items;
+        gBagPockets[POCKET_ITEMS - 1].capacity = BAG_ITEMS_COUNT;
+    }
     gBagPockets[POCKET_KEY_ITEMS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_KeyItems;
     gBagPockets[POCKET_KEY_ITEMS - 1].capacity = BAG_KEYITEMS_COUNT;
     gBagPockets[POCKET_POKE_BALLS - 1].itemSlots = gSaveBlock1Ptr->bagPocket_PokeBalls;
@@ -68,6 +91,42 @@ void SetBagPocketsPointers(void)
     gBagPockets[POCKET_TM_CASE - 1].capacity = BAG_TMHM_COUNT;
     gBagPockets[POCKET_BERRY_POUCH - 1].itemSlots = gSaveBlock1Ptr->bagPocket_Berries;
     gBagPockets[POCKET_BERRY_POUCH - 1].capacity = BAG_BERRIES_COUNT;
+}
+
+// For saves made when the fossils were still KEY ITEMS and the ITEMFINDER,
+// FAME CHECKER and TEACHY TV could be obtained
+void UpdateKeyItemsFromOldSave(void)
+{
+    s32 i;
+
+    for (i = 0; i < BAG_KEYITEMS_COUNT; i++)
+    {
+        struct ItemSlot *slot = &gSaveBlock1Ptr->bagPocket_KeyItems[i];
+        u16 itemId = slot->itemId;
+
+        switch (itemId)
+        {
+        case ITEM_ROOT_FOSSIL:
+        case ITEM_CLAW_FOSSIL:
+        case ITEM_OLD_AMBER:
+        case ITEM_HELIX_FOSSIL:
+        case ITEM_DOME_FOSSIL:
+        {
+            u16 quantity = GetBagItemQuantity(&slot->quantity);
+            // If there's no room anywhere, this is tried again on the next load
+            if (!AddBagItem(itemId, quantity) && !AddPCItem(itemId, quantity))
+                break;
+        }
+            // fallthrough
+        case ITEM_ITEMFINDER:
+        case ITEM_FAME_CHECKER:
+        case ITEM_TEACHY_TV:
+            ClearItemSlots(slot, 1);
+            if (gSaveBlock1Ptr->registeredItem == itemId)
+                gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+            break;
+        }
+    }
 }
 
 void CopyItemName(u16 itemId, u8 * dest)
@@ -492,41 +551,6 @@ void BagPocketCompaction(struct ItemSlot * slots, u8 capacity)
     }
 }
 
-void SortPocketAndPlaceHMsFirst(struct BagPocket * pocket)
-{
-    u16 i;
-    u16 j = 0;
-    u16 k;
-    struct ItemSlot * buff;
-
-    SortAndCompactBagPocket(pocket);
-
-    for (i = 0; i < pocket->capacity; i++)
-    {
-        if (pocket->itemSlots[i].itemId == ITEM_NONE && GetBagItemQuantity(&pocket->itemSlots[i].quantity) == 0)
-            return;
-        if (pocket->itemSlots[i].itemId >= ITEM_HM01 && GetBagItemQuantity(&pocket->itemSlots[i].quantity) != 0)
-        {
-            for (j = i + 1; j < pocket->capacity; j++)
-            {
-                if (pocket->itemSlots[j].itemId == ITEM_NONE && GetBagItemQuantity(&pocket->itemSlots[j].quantity) == 0)
-                    break;
-            }
-            break;
-        }
-    }
-
-    for (k = 0; k < pocket->capacity; k++)
-        pocket->itemSlots[k].quantity = GetBagItemQuantity(&pocket->itemSlots[k].quantity);
-    buff = AllocZeroed(pocket->capacity * sizeof(struct ItemSlot));
-    CpuCopy16(pocket->itemSlots + i, buff, (j - i) * sizeof(struct ItemSlot));
-    CpuCopy16(pocket->itemSlots, buff + (j - i), i * sizeof(struct ItemSlot));
-    CpuCopy16(buff, pocket->itemSlots, pocket->capacity * sizeof(struct ItemSlot));
-    for (k = 0; k < pocket->capacity; k++)
-        SetBagItemQuantity(&pocket->itemSlots[k].quantity, pocket->itemSlots[k].quantity);
-    Free(buff);
-}
-
 void SortAndCompactBagPocket(struct BagPocket * pocket)
 {
     u16 i, j;
@@ -582,7 +606,6 @@ void TrySetObtainedItemQuestLogEvent(u16 itemId)
      || itemId == ITEM_BICYCLE
      || itemId == ITEM_TOWN_MAP
      || itemId == ITEM_VS_SEEKER
-     || itemId == ITEM_TEACHY_TV
      || itemId == ITEM_RAINBOW_PASS
      || itemId == ITEM_TEA
      || itemId == ITEM_POWDER_JAR
@@ -651,6 +674,9 @@ u8 ItemId_GetRegistrability(u16 itemId)
 
 u8 ItemId_GetPocket(u16 itemId)
 {
+    // Everything goes together in the BATTLE BAG
+    if (IsUsingBattleBag())
+        return POCKET_ITEMS;
     return gItems[SanitizeItemId(itemId)].pocket;
 }
 

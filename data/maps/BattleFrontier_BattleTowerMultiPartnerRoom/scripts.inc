@@ -1,0 +1,160 @@
+@ The Battle Salon. Once a partner is chosen, the room is entered again with the player next to the elevator.
+
+BattleFrontier_BattleTowerMultiPartnerRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerMultiPartnerRoom_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerMultiPartnerRoom_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerMultiPartnerRoom_OnFrame
+	.byte 0
+
+BattleFrontier_BattleTowerMultiPartnerRoom_OnTransition::
+	frontier_loadpartners
+	frontier_get FRONTIER_DATA_HAS_PARTNER
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_SetUpForLeaving
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_SetUpForLeaving::
+	setvar VAR_TEMP_1, 1
+	setvar VAR_TEMP_3, 1
+	setobjectxyperm LOCALID_TOWER_PARTNER_ROOM_ATTENDANT, 10, 2
+	return
+
+BattleFrontier_BattleTowerMultiPartnerRoom_OnWarp::
+	map_script_2 VAR_TEMP_3, 1, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_TurnPlayerNorth::
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_OnFrame::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterRoom
+	map_script_2 VAR_TEMP_3, 1, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterElevator
+	.2byte 0
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterRoom::
+	lockall
+	setvar VAR_TEMP_1, 1
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterRoom
+	waitmovement 0
+	applymovement LOCALID_TOWER_PARTNER_ROOM_ATTENDANT, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantBlockExit
+	waitmovement 0
+	copyobjectxytoperm LOCALID_TOWER_PARTNER_ROOM_ATTENDANT
+	applymovement LOCALID_PLAYER, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner
+	closemessage
+	releaseall
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Attendant::
+	lock
+	faceplayer
+	message BattleFrontier_BattleTowerMultiPartnerRoom_Text_QuitLookingForPartner
+	waitmessage
+	multichoicedefault 20, 8, MULTICHOICE_YES_NO, 1, FALSE
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost
+	msgbox BattleFrontier_BattleTowerMultiPartnerRoom_Text_PleaseFindPartner2
+	release
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_Candidate::
+	lock
+	faceplayer
+	frontier_partnermsg PARTNER_MSG_INTRO
+	waitmessage
+	waitbuttonpress
+	frontier_partnermsg PARTNER_MSG_MON1
+	waitmessage
+	waitbuttonpress
+	frontier_partnermsg PARTNER_MSG_MON2_ASK
+	waitmessage
+	multichoicedefault 20, 8, MULTICHOICE_YES_NO, 1, FALSE
+	goto_if_ne VAR_RESULT, 0, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner
+	frontier_partnermsg PARTNER_MSG_ACCEPT
+	waitmessage
+	waitbuttonpress
+	closemessage
+	call_if_ne VAR_FACING, DIR_SOUTH, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExit
+	call_if_eq VAR_FACING, DIR_SOUTH, BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExitSouth
+	removeobject VAR_LAST_TALKED
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_PARTNER_ROOM, 10, 3
+	waitstate
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_RejectPartner::
+	frontier_partnermsg PARTNER_MSG_REJECT
+	waitmessage
+	waitbuttonpress
+	release
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExit::
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExit
+	waitmovement 0
+	return
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_PartnerExitSouth::
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExitSouth
+	waitmovement 0
+	return
+
+BattleFrontier_BattleTowerMultiPartnerRoom_EventScript_EnterElevator::
+	lockall
+	setvar VAR_TEMP_3, 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattleTowerMultiPartnerRoom_Text_ThankYouForChoosingPartner
+	closemessage
+	applymovement LOCALID_TOWER_PARTNER_ROOM_ATTENDANT, Common_Movement_WalkInPlaceFasterUp
+	waitmovement 0
+	opendoor 10, 1
+	waitdooranim
+	applymovement LOCALID_TOWER_PARTNER_ROOM_ATTENDANT, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantEnterElevator
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevator
+	waitmovement 0
+	closedoor 10, 1
+	waitdooranim
+	warp MAP_BATTLE_FRONTIER_BATTLE_TOWER_ELEVATOR, 1, 6
+	waitstate
+	end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterRoom::
+	walk_down
+	step_end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantBlockExit::
+	walk_left
+	walk_in_place_faster_down
+	step_end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExit::
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PartnerExitSouth::
+	walk_fast_left
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	walk_fast_up
+	step_end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_AttendantEnterElevator::
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTowerMultiPartnerRoom_Movement_PlayerEnterElevator::
+	walk_up
+	walk_up
+	set_invisible
+	step_end

@@ -41,7 +41,7 @@ static void SoundTask_FireBlast_Step1(u8 taskId)
     s16 pan = gTasks[taskId].data[2];
     s8 panIncrement = gTasks[taskId].data[4];
 
-    if (++gTasks[taskId].data[11] == 111)
+    if (++gTasks[taskId].data[11] == (IsFastBattleAnim() ? 64 : 111))
     {
         gTasks[taskId].data[10] = 5;
         gTasks[taskId].data[11] = 0;

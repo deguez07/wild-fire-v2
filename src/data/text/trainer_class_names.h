@@ -106,4 +106,11 @@ const u8 gTrainerClassNames[][13] = {
     [TRAINER_CLASS_RUIN_MANIAC]         = _("RUIN MANIAC"),
     [TRAINER_CLASS_LADY]                = _("LADY"),
     [TRAINER_CLASS_PAINTER]             = _("PAINTER"),
+    [TRAINER_CLASS_SALON_MAIDEN]        = _("SALON MAIDEN"),
+    [TRAINER_CLASS_DOME_ACE]            = _("DOME ACE"),
+    [TRAINER_CLASS_PALACE_MAVEN]        = _("PALACE MAVEN"),
+    [TRAINER_CLASS_ARENA_TYCOON]        = _("ARENA TYCOON"),
+    [TRAINER_CLASS_FACTORY_HEAD]        = _("FACTORY HEAD"),
+    [TRAINER_CLASS_PIKE_QUEEN]          = _("PIKE QUEEN"),
+    [TRAINER_CLASS_PYRAMID_KING]        = _("PYRAMID KING"),
 };

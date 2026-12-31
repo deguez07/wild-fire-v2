@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "battle_anim.h"
 #include "battle_interface.h"
 #include "battle_message.h"
@@ -1086,6 +1087,7 @@ u8 CreatePartyStatusSummarySprites(u8 battlerId, struct HpAndStatus *partyInfo, 
     u8 summaryBarSpriteId;
     u8 ballIconSpritesIds[PARTY_SIZE];
     u8 taskId;
+    bool8 fast = isBattleStart && IsFastBattleStart();
 
     if (!isSwitchingMons || GetBattlerPosition(battlerId) != B_POSITION_OPPONENT_RIGHT)
     {
@@ -1123,6 +1125,9 @@ u8 CreatePartyStatusSummarySprites(u8 battlerId, struct HpAndStatus *partyInfo, 
             nValidMons++;
     }
 
+    if (fast)
+        speed *= 2;
+
     LoadCompressedSpriteSheetUsingHeap(&sPartySummaryBarSpriteSheets[isOpponent]);
     LoadSpriteSheet(&sPartySummaryBallSpriteSheets[isOpponent]);
     LoadSpritePalette(&sPartySummaryBarSpritePals[isOpponent]);
@@ -1159,13 +1164,13 @@ u8 CreatePartyStatusSummarySprites(u8 battlerId, struct HpAndStatus *partyInfo, 
         if (!isOpponent)
         {
             gSprites[ballIconSpritesIds[i]].x += 10 * i + 24;
-            gSprites[ballIconSpritesIds[i]].sTimer = i * 7 + 10;
+            gSprites[ballIconSpritesIds[i]].sTimer = fast ? i * 4 + 3 : i * 7 + 10;
             gSprites[ballIconSpritesIds[i]].x2 = 120;
         }
         else
         {
             gSprites[ballIconSpritesIds[i]].x -= 10 * (5 - i) + 24;
-            gSprites[ballIconSpritesIds[i]].sTimer = (6 - i) * 7 + 10;
+            gSprites[ballIconSpritesIds[i]].sTimer = fast ? (6 - i) * 4 + 3 : (6 - i) * 7 + 10;
             gSprites[ballIconSpritesIds[i]].x2 = -120;
         }
 
@@ -1207,7 +1212,7 @@ u8 CreatePartyStatusSummarySprites(u8 battlerId, struct HpAndStatus *partyInfo, 
         s = 5;
         for (i = 0; i < PARTY_SIZE; i++)
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+            if (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS))
             {
                 if (partyInfo[i].hp == HP_EMPTY_SLOT)
                 {
@@ -1275,18 +1280,20 @@ void Task_HidePartyStatusSummary(u8 taskId)
 
     if (isBattleStart)
     {
+        s32 wait = IsFastBattleStart() ? 2 : 7; // between one ball and the next
+
         for (i = 0; i < PARTY_SIZE; i++)
         {
             if (GetBattlerSide(battlerId) != B_SIDE_PLAYER)
             {
-                gSprites[ballIconSpriteIds[5 - i]].sTimer = 7 * i;
+                gSprites[ballIconSpriteIds[5 - i]].sTimer = wait * i;
                 gSprites[ballIconSpriteIds[5 - i]].sSpeed = 0;
                 gSprites[ballIconSpriteIds[5 - i]].data[4] = 0;
                 gSprites[ballIconSpriteIds[5 - i]].callback = SpriteCB_PartySummaryBall_Exit;
             }
             else
             {
-                gSprites[ballIconSpriteIds[i]].sTimer = 7 * i;
+                gSprites[ballIconSpriteIds[i]].sTimer = wait * i;
                 gSprites[ballIconSpriteIds[i]].sSpeed = 0;
                 gSprites[ballIconSpriteIds[i]].data[4] = 0;
                 gSprites[ballIconSpriteIds[i]].callback = SpriteCB_PartySummaryBall_Exit;
@@ -1305,7 +1312,7 @@ void Task_HidePartyStatusSummary(u8 taskId)
 
 static void Task_HidePartyStatusSummary_BattleStart_1(u8 taskId)
 {
-    if ((gTasks[taskId].tTimer++ % 2) == 0)
+    if ((gTasks[taskId].tTimer++ % 2) == 0 || IsFastBattleStart())
     {
         if (--gTasks[taskId].tBlendWeight < 0)
             return;
@@ -1337,6 +1344,7 @@ static void Task_HidePartyStatusSummary_BattleStart_2(u8 taskId)
     }
     else if (gTasks[taskId].tBlendWeight == -3)
     {
+        gBattleSpritesDataPtr->healthBoxesData[battlerId].partyStatusSummaryShown = FALSE;
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         DestroyTask(taskId);
@@ -1366,6 +1374,7 @@ static void Task_HidePartyStatusSummary_DuringBattle(u8 taskId)
     }
     else if (gTasks[taskId].tBlendWeight == -3)
     {
+        gBattleSpritesDataPtr->healthBoxesData[battlerId].partyStatusSummaryShown = FALSE;
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         DestroyTask(taskId);
@@ -1552,7 +1561,7 @@ void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
 {
     u8 battlerId, healthBarSpriteId;
 
-    if (gBattleTypeFlags & (BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_OLD_MAN_TUTORIAL | BATTLE_TYPE_POKEDUDE))
+    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
         return;
 
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
@@ -1852,12 +1861,19 @@ s32 MoveBattleBar(u8 battlerId, u8 healthboxSpriteId, u8 whichBar, u8 unused)
 
     if (whichBar == HEALTH_BAR)
     {
+        u16 increment = 1;
+
+        // At FAST, a full bar takes a second at most to empty, however much HP it stands
+        // for. Below 64 HP it does so at any speed.
+        if (IsGameSpeedFast())
+            increment += gBattleSpritesDataPtr->battleBars[battlerId].maxValue / 64;
+
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battlerId].maxValue,
                                           gBattleSpritesDataPtr->battleBars[battlerId].oldValue,
                                           gBattleSpritesDataPtr->battleBars[battlerId].receivedValue,
                                           &gBattleSpritesDataPtr->battleBars[battlerId].currValue,
                                           B_HEALTHBAR_NUM_TILES,
-                                          1);
+                                          increment);
     }
     else // exp bar
     {
@@ -1869,6 +1885,9 @@ s32 MoveBattleBar(u8 battlerId, u8 healthboxSpriteId, u8 whichBar, u8 unused)
         if (increment == 0)
             increment = 1;
         increment = abs(gBattleSpritesDataPtr->battleBars[battlerId].receivedValue / increment);
+        // At FAST, a whole bar fills in 16 frames.
+        if (IsGameSpeedFast())
+            increment *= 4;
 
         currentBarValue = CalcNewBarValue(gBattleSpritesDataPtr->battleBars[battlerId].maxValue,
                                           gBattleSpritesDataPtr->battleBars[battlerId].oldValue,

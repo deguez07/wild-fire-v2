@@ -166,24 +166,6 @@ static const struct MenuAction sMultichoiceList_CeladonVendingMachine[] = {
     { gOtherText_Exit }
 };
 
-static const struct MenuAction sMultichoiceList_GameCornerTMPrizes[] = {
-    { gText_Tm13_4000Coins },
-    { gText_Tm23_3500Coins },
-    { gText_Tm24_4000Coins },
-    { gText_Tm30_4500Coins },
-    { gText_Tm35_4000Coins },
-    { gText_NoThanks_2 }
-};
-
-static const struct MenuAction sMultichoiceList_GameCornerBattleItemPrizes[] = {
-    { gText_SmokeBall_800Coins },
-    { gText_MiracleSeed_1000Coins },
-    { gText_Charcoal_1000Coins },
-    { gText_MysticWater_1000Coins },
-    { gText_YellowFlute_1600Coins },
-    { gText_NoThanks_2 }
-};
-
 static const struct MenuAction sMultichoiceList_GameCornerCoinPurchaseCounter[] = {
     { gText_50Coins_1000 },
     { gText_500Coins_10000 },
@@ -315,19 +297,11 @@ static const struct MenuAction sMultichoiceList_BikeShop[] = {
 };
 
 static const struct MenuAction sMultichoiceList_GameCornerPokemonPrizes[] = {
-#if defined(FIRERED)
-    { gText_Abra_180Coins },
-    { gText_Clefairy_500Coins },
-    { gText_Dratini_2800Coins },
-    { gText_Scyther_5500Coins },
-    { gText_Porygon_9999Coins },
-#elif defined(LEAFGREEN)
-    { gText_Abra_120Coins },
-    { gText_Clefairy_750Coins },
-    { gText_Pinsir_2500Coins },
-    { gText_Dratini_4600Coins },
-    { gText_Porygon_6500Coins },
-#endif
+    { gText_HelixFossilPrize_1000Coins },
+    { gText_DomeFossilPrize_1000Coins },
+    { gText_OldAmberPrize_1000Coins },
+    { gText_RootFossilPrize_1000Coins },
+    { gText_ClawFossilPrize_1000Coins },
     { gText_NoThanks_2 }
 };
 
@@ -445,6 +419,123 @@ static const struct MenuAction sMultichoiceList_SeviiNavelBirth[] = {
     { gOtherText_Exit }
 };
 
+static const struct MenuAction sMultichoiceList_SeviiFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_SeviiNavelFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_NavelRock },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_SeviiBirthFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_BirthIsland },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_SeviiNavelBirthFrontier[] = {
+    { gText_SeviiIslands },
+    { gText_NavelRock },
+    { gText_BirthIsland },
+    { gText_BattleFrontier },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierRules[] = {
+    { gText_FrontierLevels },
+    { gText_FrontierPokemonEntry },
+    { gText_FrontierHoldItems },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierBet[] = {
+    { gText_Bet5BP },
+    { gText_Bet10BP },
+    { gText_Bet15BP },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierPassInfo[] = {
+    { gText_FrontierSymbols },
+    { gText_FrontierBattlePoints },
+    { gText_FrontierPassRecords },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_FrontierGoOnRestRetire[] = {
+    { gText_FrontierGoOn },
+    { gText_FrontierRest },
+    { gText_FrontierRetire }
+};
+
+static const struct MenuAction sMultichoiceList_BattleTowerRules[] = {
+    { gText_BattleTower2 },
+    { gText_FrontierPokemonEntry },
+    { gText_FrontierBattleSalon },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleFactoryRules[] = {
+    { gText_FrontierBasics },
+    { gText_FrontierSwapPartner },
+    { gText_FrontierSwapNumber },
+    { gText_FrontierSwapNotes },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleArenaRules[] = {
+    { gText_ArenaBattleRules },
+    { gText_ArenaJudgeMind },
+    { gText_ArenaJudgeSkill },
+    { gText_ArenaJudgeBody },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattlePikeRules[] = {
+    { gText_PikeBag },
+    { gText_PikeHeldItems },
+    { gText_PikePokemonOrder },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattlePyramidRules[] = {
+    { gText_PyramidPokemon },
+    { gText_PyramidTrainers },
+    { gText_PyramidMaze },
+    { gText_BattleBag },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattlePalaceRules[] = {
+    { gText_PalaceBattleBasics },
+    { gText_PalacePokemonNature },
+    { gText_PalacePokemonMoves },
+    { gText_PalaceUnderpowered },
+    { gText_PalaceWhenInDanger },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleDomeRules[] = {
+    { gText_DomeMatchup },
+    { gText_DomeTourneyTree },
+    { gText_DomeDoubleKO },
+    { gOtherText_Exit }
+};
+
+static const struct MenuAction sMultichoiceList_BattleDomeWaitingRoom[] = {
+    { gText_DomeOpponentInfo },
+    { gText_DomeTourneyTree },
+    { gText_FrontierGoOn },
+    { gText_FrontierRest },
+    { gText_FrontierRetire }
+};
+
 static const struct MenuAction sMultichoiceList_Seagallop123[] = {
     { gText_OneIsland },
     { gText_TwoIsland },
@@ -533,7 +624,6 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_GAME_CORNER_COIN_PURCHASE_COUNTER]          = MULTICHOICE(sMultichoiceList_GameCornerCoinPurchaseCounter),
     [MULTICHOICE_EXCELLENT_NOT_SO_BAD]                       = MULTICHOICE(sMultichoiceList_Excellent_NotSoBad),
     [MULTICHOICE_RIGHT_LEFT]                                 = MULTICHOICE(sMultichoiceList_RightLeft),
-    [MULTICHOICE_GAME_CORNER_TMPRIZES]                       = MULTICHOICE(sMultichoiceList_GameCornerTMPrizes),
     [MULTICHOICE_DEPT_STORE_ELEVATOR]                        = MULTICHOICE(sMultichoiceList_DeptStoreElevator),
     [MULTICHOICE_THIRSTY_GIRL_FRESH_WATER]                   = MULTICHOICE(sMultichoiceList_ThirstyGirlFreshWater),
     [MULTICHOICE_THIRSTY_GIRL_SODA_POP]                      = MULTICHOICE(sMultichoiceList_ThirstyGirlSodaPop),
@@ -544,7 +634,6 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_THIRSTY_GIRL_FRESH_WATER_SODA_POP_LEMONADE] = MULTICHOICE(sMultichoiceList_ThirstyGirlFreshWaterSodaPopLemonade),
     [MULTICHOICE_TRADE_CENTER_COLOSSEUM]                     = MULTICHOICE(sMultichoiceList_TradeCenter_Colosseum),
     [MULTICHOICE_LINK_WIRELESS]                              = MULTICHOICE(sMultichoiceList_Link_Wireless),
-    [MULTICHOICE_GAME_CORNER_BATTLE_ITEM_PRIZES]             = MULTICHOICE(sMultichoiceList_GameCornerBattleItemPrizes),
     [MULTICHOICE_ROCKET_HIDEOUT_ELEVATOR]                    = MULTICHOICE(sMultichoiceList_RocketHideoutElevator),
     [MULTICHOICE_LINKED_DIRECT_UNION]                        = MULTICHOICE(sMultichoiceList_LinkedDirectUnion),
     [MULTICHOICE_ISLAND_23]                                  = MULTICHOICE(sMultichoiceList_Island23),
@@ -568,6 +657,22 @@ static const struct MultichoiceListStruct sMultichoiceLists[] = {
     [MULTICHOICE_62]                                         = MULTICHOICE(sMultichoiceList_62),
     [MULTICHOICE_JOIN_OR_LEAD]                               = MULTICHOICE(sMultichoiceList_JoinOrLead),
     [MULTICHOICE_TRAINER_TOWER_MODE]                         = MULTICHOICE(sMultichoiceList_TrainerTowerMode),
+    [MULTICHOICE_SEVII_FRONTIER]                             = MULTICHOICE(sMultichoiceList_SeviiFrontier),
+    [MULTICHOICE_SEVII_NAVEL_FRONTIER]                       = MULTICHOICE(sMultichoiceList_SeviiNavelFrontier),
+    [MULTICHOICE_SEVII_BIRTH_FRONTIER]                       = MULTICHOICE(sMultichoiceList_SeviiBirthFrontier),
+    [MULTICHOICE_SEVII_NAVEL_BIRTH_FRONTIER]                 = MULTICHOICE(sMultichoiceList_SeviiNavelBirthFrontier),
+    [MULTICHOICE_FRONTIER_RULES]                             = MULTICHOICE(sMultichoiceList_FrontierRules),
+    [MULTICHOICE_FRONTIER_PASS_INFO]                         = MULTICHOICE(sMultichoiceList_FrontierPassInfo),
+    [MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE]                 = MULTICHOICE(sMultichoiceList_FrontierGoOnRestRetire),
+    [MULTICHOICE_BATTLE_TOWER_RULES]                         = MULTICHOICE(sMultichoiceList_BattleTowerRules),
+    [MULTICHOICE_BATTLE_FACTORY_RULES]                       = MULTICHOICE(sMultichoiceList_BattleFactoryRules),
+    [MULTICHOICE_BATTLE_ARENA_RULES]                         = MULTICHOICE(sMultichoiceList_BattleArenaRules),
+    [MULTICHOICE_BATTLE_PALACE_RULES]                        = MULTICHOICE(sMultichoiceList_BattlePalaceRules),
+    [MULTICHOICE_BATTLE_DOME_RULES]                          = MULTICHOICE(sMultichoiceList_BattleDomeRules),
+    [MULTICHOICE_BATTLE_DOME_WAITING_ROOM]                   = MULTICHOICE(sMultichoiceList_BattleDomeWaitingRoom),
+    [MULTICHOICE_BATTLE_PIKE_RULES]                          = MULTICHOICE(sMultichoiceList_BattlePikeRules),
+    [MULTICHOICE_BATTLE_PYRAMID_RULES]                       = MULTICHOICE(sMultichoiceList_BattlePyramidRules),
+    [MULTICHOICE_FRONTIER_BET]                               = MULTICHOICE(sMultichoiceList_FrontierBet),
 };
 
 // From Cool to Berries goes unused
@@ -739,9 +844,7 @@ static void DrawVerticalMultichoiceMenu(u8 left, u8 top, u8 mcId, u8 ignoreBpres
         height = GetMCWindowHeight(count);
         windowId = CreateWindowFromRect(left, top, width, height);
         SetStdWindowBorderStyle(windowId, FALSE);
-        if (mcId == MULTICHOICE_GAME_CORNER_TMPRIZES
-         || mcId == MULTICHOICE_BIKE_SHOP
-         || mcId == MULTICHOICE_GAME_CORNER_BATTLE_ITEM_PRIZES)
+        if (mcId == MULTICHOICE_BIKE_SHOP)
             MultichoiceList_PrintItems(windowId, FONT_NORMAL, 8, 2, 14, count, list, 0, 2);
         else
             MultichoiceList_PrintItems(windowId, FONT_NORMAL, 8, 2, 14, count, list, 0, 2);
@@ -789,7 +892,8 @@ static void CreateMCMenuInputHandlerTask(u8 ignoreBpress, u8 count, u8 windowId,
     u8 taskId;
     if (mcId == MULTICHOICE_TRADE_CENTER_COLOSSEUM
      || mcId == MULTICHOICE_TRADE_COLOSSEUM_CRUSH
-     || mcId == MULTICHOICE_TRADE_COLOSSEUM_2)
+     || mcId == MULTICHOICE_TRADE_COLOSSEUM_2
+     || mcId == MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE) // Easy to choose by accident, after a battle
         sDelay = 12;
     else
         sDelay = 0;

@@ -100,3 +100,23 @@ SaffronCity_Dojo_Text_GoesAroundComesAround::
 SaffronCity_Dojo_Text_FightingDojo::
     .string "FIGHTING DOJO$"
 
+
+SaffronCity_Dojo_Text_HitoshiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SaffronCity_Dojo_Text_HidekiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SaffronCity_Dojo_Text_AaronNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SaffronCity_Dojo_Text_MikeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SaffronCity_Dojo_Text_MasterKoichiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

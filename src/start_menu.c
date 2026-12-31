@@ -1,5 +1,7 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "scanline_effect.h"
 #include "overworld.h"
 #include "link.h"
@@ -10,6 +12,7 @@
 #include "link_rfu.h"
 #include "help_message.h"
 #include "event_data.h"
+#include "frontier_pass.h"
 #include "fieldmap.h"
 #include "safari_zone.h"
 #include "start_menu.h"
@@ -49,6 +52,8 @@ enum StartMenuOption
     STARTMENU_EXIT,
     STARTMENU_RETIRE,
     STARTMENU_PLAYER2,
+    STARTMENU_PYRAMID_REST,
+    STARTMENU_PYRAMID_RETIRE,
     MAX_STARTMENU_ITEMS
 };
 
@@ -65,7 +70,7 @@ static EWRAM_DATA u8 sStartMenuCursorPos = 0;
 static EWRAM_DATA u8 sNumStartMenuItems = 0;
 static EWRAM_DATA u8 sStartMenuOrder[MAX_STARTMENU_ITEMS] = {};
 static EWRAM_DATA s8 sDrawStartMenuState[2] = {};
-static EWRAM_DATA u8 sSafariZoneStatsWindowId = 0;
+static EWRAM_DATA u8 sStatsWindowId = 0;
 static ALIGNED(4) EWRAM_DATA u8 sSaveStatsWindowId = 0;
 
 static u8 (*sSaveDialogCB)(void);
@@ -74,6 +79,8 @@ static bool8 sSaveDialogIsPrinting;
 
 static void SetUpStartMenu_Link(void);
 static void SetUpStartMenu_UnionRoom(void);
+static void SetUpStartMenu_BattlePike(void);
+static void SetUpStartMenu_BattlePyramid(void);
 static void SetUpStartMenu_SafariZone(void);
 static void SetUpStartMenu_NormalField(void);
 static bool8 StartCB_HandleInput(void);
@@ -88,6 +95,8 @@ static bool8 StartMenuOptionCallback(void);
 static bool8 StartMenuExitCallback(void);
 static bool8 StartMenuSafariZoneRetireCallback(void);
 static bool8 StartMenuLinkPlayerCallback(void);
+static bool8 StartMenuPyramidRestCallback(void);
+static bool8 StartMenuPyramidRetireCallback(void);
 static bool8 StartCB_Save1(void);
 static bool8 StartCB_Save2(void);
 static void StartMenu_PrepareForSave(void);
@@ -122,7 +131,9 @@ static const struct MenuAction sStartMenuActionTable[] = {
     [STARTMENU_OPTION]  = { gText_MenuOption,  {.u8_void = StartMenuOptionCallback} },
     [STARTMENU_EXIT]    = { gText_MenuExit,    {.u8_void = StartMenuExitCallback} },
     [STARTMENU_RETIRE]  = { gText_MenuRetire,  {.u8_void = StartMenuSafariZoneRetireCallback} },
-    [STARTMENU_PLAYER2] = { gText_MenuPlayer,  {.u8_void = StartMenuLinkPlayerCallback} }
+    [STARTMENU_PLAYER2] = { gText_MenuPlayer,  {.u8_void = StartMenuLinkPlayerCallback} },
+    [STARTMENU_PYRAMID_REST]   = { gText_MenuRest,   {.u8_void = StartMenuPyramidRestCallback} },
+    [STARTMENU_PYRAMID_RETIRE] = { gText_MenuRetire, {.u8_void = StartMenuPyramidRetireCallback} },
 };
 
 static const struct WindowTemplate sSafariZoneStatsWindowTemplate = {
@@ -131,6 +142,16 @@ static const struct WindowTemplate sSafariZoneStatsWindowTemplate = {
     .tilemapTop = 1,
     .width = 10,
     .height = 4,
+    .paletteNum = 15,
+    .baseBlock = 0x008
+};
+
+static const struct WindowTemplate sPyramidFloorWindowTemplate = {
+    .bg = 0,
+    .tilemapLeft = 1,
+    .tilemapTop = 1,
+    .width = 7,
+    .height = 2,
     .paletteNum = 15,
     .baseBlock = 0x008
 };
@@ -144,7 +165,9 @@ static const u8 *const sStartMenuDescPointers[] = {
     gStartMenuDesc_Option,
     gStartMenuDesc_Exit,
     gStartMenuDesc_Retire,
-    gStartMenuDesc_Player
+    gStartMenuDesc_Player,
+    gStartMenuDesc_PyramidRest,
+    gStartMenuDesc_PyramidRetire
 };
 
 static const struct BgTemplate sBGTemplates_AfterLinkSaveMessage[] = {
@@ -201,6 +224,10 @@ static void SetUpStartMenu(void)
         SetUpStartMenu_UnionRoom();
     else if (GetSafariZoneFlag() == TRUE)
         SetUpStartMenu_SafariZone();
+    else if (InBattlePike())
+        SetUpStartMenu_BattlePike();
+    else if (InBattlePyramid())
+        SetUpStartMenu_BattlePyramid();
     else
         SetUpStartMenu_NormalField();
 }
@@ -219,6 +246,27 @@ static void SetUpStartMenu_NormalField(void)
     AppendToStartMenuItems(STARTMENU_BAG);
     AppendToStartMenuItems(STARTMENU_PLAYER);
     AppendToStartMenuItems(STARTMENU_SAVE);
+    AppendToStartMenuItems(STARTMENU_OPTION);
+    AppendToStartMenuItems(STARTMENU_EXIT);
+}
+
+// No items, and the game is only saved by resting
+static void SetUpStartMenu_BattlePike(void)
+{
+    AppendToStartMenuItems(STARTMENU_POKEDEX);
+    AppendToStartMenuItems(STARTMENU_POKEMON);
+    AppendToStartMenuItems(STARTMENU_PLAYER);
+    AppendToStartMenuItems(STARTMENU_OPTION);
+    AppendToStartMenuItems(STARTMENU_EXIT);
+}
+
+static void SetUpStartMenu_BattlePyramid(void)
+{
+    AppendToStartMenuItems(STARTMENU_POKEMON);
+    AppendToStartMenuItems(STARTMENU_BAG);
+    AppendToStartMenuItems(STARTMENU_PLAYER);
+    AppendToStartMenuItems(STARTMENU_PYRAMID_REST);
+    AppendToStartMenuItems(STARTMENU_PYRAMID_RETIRE);
     AppendToStartMenuItems(STARTMENU_OPTION);
     AppendToStartMenuItems(STARTMENU_EXIT);
 }
@@ -254,24 +302,35 @@ static void SetUpStartMenu_UnionRoom(void)
 
 static void DrawSafariZoneStatsWindow(void)
 {
-    sSafariZoneStatsWindowId = AddWindow(&sSafariZoneStatsWindowTemplate);
-    PutWindowTilemap(sSafariZoneStatsWindowId);
-    DrawStdWindowFrame(sSafariZoneStatsWindowId, FALSE);
+    sStatsWindowId = AddWindow(&sSafariZoneStatsWindowTemplate);
+    PutWindowTilemap(sStatsWindowId);
+    DrawStdWindowFrame(sStatsWindowId, FALSE);
     ConvertIntToDecimalStringN(gStringVar1, gSafariZoneStepCounter, STR_CONV_MODE_RIGHT_ALIGN, 3);
     ConvertIntToDecimalStringN(gStringVar2, 600, STR_CONV_MODE_RIGHT_ALIGN, 3);
     ConvertIntToDecimalStringN(gStringVar3, gNumSafariBalls, STR_CONV_MODE_RIGHT_ALIGN, 2);
     StringExpandPlaceholders(gStringVar4, gText_MenuSafariStats);
-    AddTextPrinterParameterized(sSafariZoneStatsWindowId, FONT_NORMAL, gStringVar4, 4, 3, 0xFF, NULL);
-    CopyWindowToVram(sSafariZoneStatsWindowId, COPYWIN_GFX);
+    AddTextPrinterParameterized(sStatsWindowId, FONT_NORMAL, gStringVar4, 4, 3, 0xFF, NULL);
+    CopyWindowToVram(sStatsWindowId, COPYWIN_GFX);
 }
 
-static void DestroySafariZoneStatsWindow(void)
+static void DrawPyramidFloorWindow(void)
 {
-    if (GetSafariZoneFlag())
+    sStatsWindowId = AddWindow(&sPyramidFloorWindowTemplate);
+    PutWindowTilemap(sStatsWindowId);
+    DrawStdWindowFrame(sStatsWindowId, FALSE);
+    ConvertIntToDecimalStringN(gStringVar1, gSaveBlock2Ptr->frontier.curChallengeBattleNum + 1, STR_CONV_MODE_LEFT_ALIGN, 1);
+    StringExpandPlaceholders(gStringVar4, InBattlePyramidFloor() ? gText_MenuPyramidFloor : gText_MenuPyramidPeak);
+    AddTextPrinterParameterized(sStatsWindowId, FONT_NORMAL, gStringVar4, 4, 2, 0xFF, NULL);
+    CopyWindowToVram(sStatsWindowId, COPYWIN_GFX);
+}
+
+static void DestroyStatsWindow(void)
+{
+    if (GetSafariZoneFlag() || InBattlePyramid())
     {
-        ClearStdWindowAndFrameToTransparent(sSafariZoneStatsWindowId, FALSE);
-        CopyWindowToVram(sSafariZoneStatsWindowId, COPYWIN_GFX);
-        RemoveWindow(sSafariZoneStatsWindowId);
+        ClearStdWindowAndFrameToTransparent(sStatsWindowId, FALSE);
+        CopyWindowToVram(sStatsWindowId, COPYWIN_GFX);
+        RemoveWindow(sStatsWindowId);
     }
 }
 
@@ -319,6 +378,8 @@ static s8 DoDrawStartMenu(void)
     case 3:
         if (GetSafariZoneFlag())
             DrawSafariZoneStatsWindow();
+        else if (InBattlePyramid())
+            DrawPyramidFloorWindow();
         sDrawStartMenuState[0]++;
         break;
     case 4:
@@ -345,9 +406,21 @@ static void DrawStartMenuInOneGo(void)
         ;
 }
 
+static bool8 DrawStartMenuSteps(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0)
+    {
+        if (DoDrawStartMenu() == TRUE)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 static void task50_startmenu(u8 taskId)
 {
-    if (DoDrawStartMenu() == TRUE)
+    if (DrawStartMenuSteps() == TRUE)
         SwitchTaskToFollowupFunc(taskId);
 }
 
@@ -362,7 +435,7 @@ static void OpenStartMenuWithFollowupFunc(TaskFunc func)
 
 static bool8 FieldCB2_DrawStartMenu(void)
 {
-    if (!DoDrawStartMenu())
+    if (!DrawStartMenuSteps())
         return FALSE;
     FadeTransition_FadeInOnReturnToStartMenu();
     return TRUE;
@@ -436,7 +509,7 @@ static bool8 StartCB_HandleInput(void)
     }
     if (JOY_NEW(B_BUTTON | START_BUTTON))
     {
-        DestroySafariZoneStatsWindow();
+        DestroyStatsWindow();
         DestroyHelpMessageWindow_();
         CloseStartMenu();
         return TRUE;
@@ -448,10 +521,12 @@ static void StartMenu_FadeScreenIfLeavingOverworld(void)
 {
     if (sStartMenuCallback != StartMenuSaveCallback
      && sStartMenuCallback != StartMenuExitCallback
-     && sStartMenuCallback != StartMenuSafariZoneRetireCallback)
+     && sStartMenuCallback != StartMenuSafariZoneRetireCallback
+     && sStartMenuCallback != StartMenuPyramidRestCallback
+     && sStartMenuCallback != StartMenuPyramidRetireCallback)
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
     }
 }
 
@@ -468,7 +543,7 @@ static bool8 StartMenuPokedexCallback(void)
     {
         IncrementGameStat(GAME_STAT_CHECKED_POKEDEX);
         PlayRainStoppingSoundEffect();
-        DestroySafariZoneStatsWindow();
+        DestroyStatsWindow();
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_OpenPokedexFromStartMenu);
         return TRUE;
@@ -481,7 +556,7 @@ static bool8 StartMenuPokemonCallback(void)
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        DestroySafariZoneStatsWindow();
+        DestroyStatsWindow();
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_PartyMenuFromStartMenu);
         return TRUE;
@@ -494,7 +569,7 @@ static bool8 StartMenuBagCallback(void)
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        DestroySafariZoneStatsWindow();
+        DestroyStatsWindow();
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_BagMenuFromStartMenu);
         return TRUE;
@@ -507,9 +582,13 @@ static bool8 StartMenuPlayerCallback(void)
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        DestroySafariZoneStatsWindow();
+        DestroyStatsWindow();
         CleanupOverworldWindowsAndTilemaps();
-        ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu);
+        // The TRAINER CARD is placed in the pass on the first visit to the BATTLE FRONTIER
+        if (VarGet(VAR_MAP_SCENE_FRONTIER_RECEPTION_GATE) != 0 && !InUnionRoom())
+            ShowFrontierPass(CB2_ReturnToFieldWithOpenMenu);
+        else
+            ShowPlayerTrainerCard(CB2_ReturnToFieldWithOpenMenu);
         return TRUE;
     }
     return FALSE;
@@ -526,7 +605,7 @@ static bool8 StartMenuOptionCallback(void)
     if (!gPaletteFade.active)
     {
         PlayRainStoppingSoundEffect();
-        DestroySafariZoneStatsWindow();
+        DestroyStatsWindow();
         CleanupOverworldWindowsAndTilemaps();
         SetMainCallback2(CB2_OptionsMenuFromStartMenu);
         gMain.savedCallback = CB2_ReturnToFieldWithOpenMenu;
@@ -537,7 +616,7 @@ static bool8 StartMenuOptionCallback(void)
 
 static bool8 StartMenuExitCallback(void)
 {
-    DestroySafariZoneStatsWindow();
+    DestroyStatsWindow();
     DestroyHelpMessageWindow_();
     CloseStartMenu();
     return TRUE;
@@ -545,10 +624,28 @@ static bool8 StartMenuExitCallback(void)
 
 static bool8 StartMenuSafariZoneRetireCallback(void)
 {
-    DestroySafariZoneStatsWindow();
+    DestroyStatsWindow();
     DestroyHelpMessageWindow_();
     CloseStartMenu();
     SafariZoneRetirePrompt();
+    return TRUE;
+}
+
+static bool8 StartMenuPyramidRestCallback(void)
+{
+    DestroyStatsWindow();
+    DestroyHelpMessageWindow_();
+    CloseStartMenu();
+    ScriptContext_SetupScript(BattlePyramid_EventScript_Rest);
+    return TRUE;
+}
+
+static bool8 StartMenuPyramidRetireCallback(void)
+{
+    DestroyStatsWindow();
+    DestroyHelpMessageWindow_();
+    CloseStartMenu();
+    ScriptContext_SetupScript(BattlePyramid_EventScript_Retire);
     return TRUE;
 }
 
@@ -665,7 +762,7 @@ static void CloseSaveStatsWindow_(void)
 
 static void SetSaveDialogDelayTo60Frames(void)
 {
-    sSaveDialogDelay = 60;
+    sSaveDialogDelay = IsGameSpeedFast() ? 20 : 60;
 }
 
 static bool8 SaveDialog_Wait60FramesOrAButtonHeld(void)

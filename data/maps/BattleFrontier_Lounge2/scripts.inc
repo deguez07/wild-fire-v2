@@ -1,0 +1,53 @@
+BattleFrontier_Lounge2_MapScripts::
+	.byte 0
+
+@ His news changes after each challenge. For most events, he tells who the Frontier Brain is, and
+@ then which Pokémon they have
+BattleFrontier_Lounge2_EventScript_FrontierManiac::
+	lock
+	faceplayer
+	goto_if_set FLAG_MET_FRONTIER_MANIAC, BattleFrontier_Lounge2_EventScript_AlreadyMetManiac
+	setflag FLAG_MET_FRONTIER_MANIAC
+	msgbox BattleFrontier_Lounge2_Text_FrontierManiacIntro
+	goto BattleFrontier_Lounge2_EventScript_GiveAdvice
+	end
+
+BattleFrontier_Lounge2_EventScript_AlreadyMetManiac::
+	msgbox BattleFrontier_Lounge2_Text_SwingByForTheLatestWord
+BattleFrontier_Lounge2_EventScript_GiveAdvice::
+	specialvar VAR_RESULT, BufferFrontierManiacNews
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_Lounge2_EventScript_BattleTowerNews
+	msgbox BattleFrontier_Lounge2_Text_FacilityIsHottest
+	goto BattleFrontier_Lounge2_EventScript_ShowMessage
+	end
+
+BattleFrontier_Lounge2_EventScript_BattleTowerNews::
+	msgbox BattleFrontier_Lounge2_Text_BattleTowerIsHottest
+BattleFrontier_Lounge2_EventScript_ShowMessage::
+	special ShowFrontierManiacMessage
+	waitmessage
+	waitbuttonpress
+	release
+	end
+
+BattleFrontier_Lounge2_EventScript_Maniac1::
+	lock
+	msgbox BattleFrontier_Lounge2_Text_NewsGatheringPower
+	release
+	end
+
+BattleFrontier_Lounge2_EventScript_Maniac2::
+	lock
+	msgbox BattleFrontier_Lounge2_Text_AmazingPowersOfObservation
+	release
+	end
+
+BattleFrontier_Lounge2_EventScript_Maniac3::
+	lock
+	msgbox BattleFrontier_Lounge2_Text_AmazingPowerOfPersuasion
+	release
+	end
+
+BattleFrontier_Lounge2_EventScript_TriathleteF::
+	msgbox BattleFrontier_Lounge2_Text_ThisPlaceIsScaringMe, MSGBOX_NPC
+	end

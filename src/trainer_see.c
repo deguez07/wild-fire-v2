@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "battle_setup.h"
 #include "event_object_movement.h"
 #include "field_effect.h"
@@ -106,7 +107,7 @@ static bool8 CheckTrainer(u8 trainerObjId)
 {
     const u8 *script = GetObjectEventScriptPointerByObjectEventId(trainerObjId);
     u8 approachDistance;
-    if (GetTrainerFlagFromScriptPointer(script))
+    if (InBattlePyramid() ? WasPyramidTrainerBattled(trainerObjId) : GetTrainerFlagFromScriptPointer(script))
         return FALSE;
     approachDistance = GetTrainerApproachDistance(&gObjectEvents[trainerObjId]);
     if (approachDistance != 0)

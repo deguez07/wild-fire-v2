@@ -111,3 +111,27 @@ Route16_Text_LeaNotEnoughMons::
     .string "POKéMON with you?\p"
     .string "Doesn't it feel lonely for you or\n"
     .string "your POKéMON?$"
+
+Route16_Text_LaoNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route16_Text_HideoNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route16_Text_RubenNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route16_Text_KojiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route16_Text_LukeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route16_Text_CamronNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

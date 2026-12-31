@@ -22,13 +22,20 @@ VermilionCity_Mart_EventScript_Clerk::
 
 	.align 2
 VermilionCity_Mart_Items::
-	.2byte ITEM_POKE_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_NET_BALL
+	.2byte ITEM_TIMER_BALL
 	.2byte ITEM_SUPER_POTION
-	.2byte ITEM_ANTIDOTE
-	.2byte ITEM_PARALYZE_HEAL
-	.2byte ITEM_AWAKENING
-	.2byte ITEM_ICE_HEAL
-	.2byte ITEM_REPEL
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_TM22
+	.2byte ITEM_TM14
+	.2byte ITEM_TM25
+	.2byte ITEM_TM38
 	.2byte ITEM_NONE
 	release
 	end

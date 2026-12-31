@@ -54,3 +54,15 @@ RocketHideout_B4F_Text_Grunt1PostBattle::
     .string "Oh, no!\n"
     .string "I dropped the LIFT KEY!$"
 
+
+RocketHideout_B4F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B4F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B4F_Text_Grunt3NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

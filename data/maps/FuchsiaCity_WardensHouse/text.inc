@@ -38,15 +38,18 @@ FuchsiaCity_WardensHouse_Text_ThanksLassieGiveYouSomething::
     .string "Let me give you something for your\n"
     .string "trouble.$"
 
-FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden::
-    .string "{PLAYER} received HM04\n"
+FuchsiaCity_WardensHouse_Text_ReceivedExoskeletonFromWarden::
+    .string "{PLAYER} received the EXOSKELETON\n"
     .string "from the WARDEN.$"
 
-FuchsiaCity_WardensHouse_Text_ExplainStrength::
-    .string "WARDEN: Inside HM04 you'll find\n"
-    .string "STRENGTH.\p"
-    .string "It lets POKéMON move boulders when\n"
-    .string "you're outside of battle.\p"
+FuchsiaCity_WardensHouse_Text_ExplainExoskeleton::
+    .string "WARDEN: That EXOSKELETON is what\n"
+    .string "I used to haul boulders around the\l"
+    .string "SAFARI ZONE back in my day.\p"
+    .string "Strap it on and you'll be strong\n"
+    .string "enough to push big boulders aside.\p"
+    .string "You'll need the RAINBOWBADGE from\n"
+    .string "CELADON GYM before it'll work.\p"
     .string "Oh yes, did you find the SECRET\n"
     .string "HOUSE in the SAFARI ZONE?$"
 

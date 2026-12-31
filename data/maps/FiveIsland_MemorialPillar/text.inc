@@ -97,3 +97,14 @@ FiveIsland_MemorialPillar_Text_HereLiesTectonix::
     .string "“Here lies TECTONIX” is engraved\n"
     .string "on a boulder.$"
 
+FiveIsland_MemorialPillar_Text_MiloNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_MemorialPillar_Text_ChazNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+FiveIsland_MemorialPillar_Text_HaroldNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

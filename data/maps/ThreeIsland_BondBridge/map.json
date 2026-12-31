@@ -191,7 +191,7 @@
       "elevation": 3,
       "item": "ITEM_PEARL",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_PEARL",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {
@@ -201,7 +201,7 @@
       "elevation": 3,
       "item": "ITEM_STARDUST",
       "flag": "FLAG_HIDDEN_ITEM_THREE_ISLAND_BOND_BRIDGE_STARDUST",
-      "quantity": 1,
+      "quantity": 5,
       "underfoot": false
     },
     {

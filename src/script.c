@@ -1,5 +1,6 @@
 #include "global.h"
 #include "script.h"
+#include "autosave.h"
 #include "event_data.h"
 #include "quest_log.h"
 #include "mystery_gift.h"
@@ -196,6 +197,9 @@ u32 ScriptReadWord(struct ScriptContext *ctx)
 
 void LockPlayerFieldControls(void)
 {
+    // Before the script or menu can change anything
+    if (!sLockFieldControls)
+        Autosave_OnFieldControlsLocked();
     sLockFieldControls = TRUE;
 }
 

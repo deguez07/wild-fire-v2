@@ -85,3 +85,23 @@ Route21_North_Text_IanPostBattle::
 Route21_North_Text_IanNotEnoughMons::
 	.string "IAN: We want a two-on-two battle.\n"
 	.string "So can you bring two POKéMON?$"
+
+Route21_South_Text_ClaudeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route21_South_Text_NolanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route21_South_Text_JackNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route21_South_Text_JeromeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route21_South_Text_RolandNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

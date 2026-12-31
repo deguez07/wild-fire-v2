@@ -399,6 +399,8 @@ static bool8 FadeInScreen_RainShowShade(void)
     if (gWeatherPtr->fadeScreenCounter == 16)
         return FALSE;
 
+    if (gWeatherPtr->fadeInFast)
+        gWeatherPtr->fadeScreenCounter++;
     if (++gWeatherPtr->fadeScreenCounter >= 16)
     {
         ApplyGammaShift(0, 32, 3);
@@ -415,6 +417,8 @@ static bool8 FadeInScreen_Drought(void)
     if (gWeatherPtr->fadeScreenCounter == 16)
         return FALSE;
 
+    if (gWeatherPtr->fadeInFast)
+        gWeatherPtr->fadeScreenCounter++;
     if (++gWeatherPtr->fadeScreenCounter >= 16)
     {
         ApplyGammaShift(0, 32, -6);
@@ -431,7 +435,7 @@ static bool8 FadeInScreen_FogHorizontal(void)
     if (gWeatherPtr->fadeScreenCounter == 16)
         return FALSE;
 
-    gWeatherPtr->fadeScreenCounter++;
+    gWeatherPtr->fadeScreenCounter += gWeatherPtr->fadeInFast ? 2 : 1;
     ApplyFogBlend(16 - gWeatherPtr->fadeScreenCounter, gWeatherPtr->fadeDestColor);
     return TRUE;
 }
@@ -744,9 +748,14 @@ void FadeScreen(u8 mode, s8 delay)
     {
         gWeatherPtr->fadeDestColor = fadeColor;
         if (useWeatherPal)
+        {
             gWeatherPtr->fadeScreenCounter = 0;
+            gWeatherPtr->fadeInFast = (delay < 0);
+        }
         else
+        {
             BeginNormalPaletteFade(PALETTES_ALL, delay, 16, 0, fadeColor);
+        }
 
         gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_IN;
         gWeatherPtr->fadeInActive = 1;
@@ -812,9 +821,14 @@ void FadeSelectedPals(u8 mode, s8 delay, u32 selectedPalettes)
     {
         gWeatherPtr->fadeDestColor = fadeColor;
         if (useWeatherPal)
+        {
             gWeatherPtr->fadeScreenCounter = 0;
+            gWeatherPtr->fadeInFast = (delay < 0);
+        }
         else
+        {
             BeginNormalPaletteFade(selectedPalettes, delay, 16, 0, fadeColor);
+        }
 
         gWeatherPtr->palProcessingState = WEATHER_PAL_STATE_SCREEN_FADING_IN;
         gWeatherPtr->fadeInActive = 1;

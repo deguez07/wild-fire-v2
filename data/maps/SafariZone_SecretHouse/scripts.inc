@@ -4,17 +4,17 @@ SafariZone_SecretHouse_MapScripts::
 SafariZone_SecretHouse_EventScript_Attendant::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_HM03, SafariZone_SecretHouse_EventScript_ExplainSurf
+	goto_if_set FLAG_GOT_KYOGRE_BOAT, SafariZone_SecretHouse_EventScript_ExplainKyogreBoat
 	msgbox SafariZone_SecretHouse_Text_FirstToReachSecretHouse
 	call SafariZone_SecretHouse_EventScript_CountBadges
 	buffernumberstring STR_VAR_1, VAR_0x8004
 	goto_if_lt VAR_0x8004, 3, SafariZone_SecretHouse_EventScript_NotEnoughBadges
 	msgbox SafariZone_SecretHouse_Text_CongratsYouveWon
-	checkitemspace ITEM_HM03
-	goto_if_eq VAR_RESULT, FALSE, SafariZone_SecretHouse_EventScript_NoRoomForHM03
-	giveitem_msg SafariZone_SecretHouse_Text_ReceivedHM03FromAttendant, ITEM_HM03
-	msgbox SafariZone_SecretHouse_Text_ExplainSurf
-	setflag FLAG_GOT_HM03
+	checkitemspace ITEM_KYOGRE_BOAT
+	goto_if_eq VAR_RESULT, FALSE, SafariZone_SecretHouse_EventScript_NoRoomForKyogreBoat
+	giveitem_msg SafariZone_SecretHouse_Text_ReceivedKyogreBoatFromAttendant, ITEM_KYOGRE_BOAT, 1, MUS_OBTAIN_KEY_ITEM
+	msgbox SafariZone_SecretHouse_Text_ExplainKyogreBoat
+	setflag FLAG_GOT_KYOGRE_BOAT
 	release
 	end
 
@@ -39,12 +39,12 @@ SafariZone_SecretHouse_EventScript_AddBadge::
 	addvar VAR_0x8004, 1
 	return
 
-SafariZone_SecretHouse_EventScript_NoRoomForHM03::
+SafariZone_SecretHouse_EventScript_NoRoomForKyogreBoat::
 	msgbox SafariZone_SecretHouse_Text_DontHaveRoomForPrize
 	release
 	end
 
-SafariZone_SecretHouse_EventScript_ExplainSurf::
-	msgbox SafariZone_SecretHouse_Text_ExplainSurf
+SafariZone_SecretHouse_EventScript_ExplainKyogreBoat::
+	msgbox SafariZone_SecretHouse_Text_ExplainKyogreBoat
 	release
 	end

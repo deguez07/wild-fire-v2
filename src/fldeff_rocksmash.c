@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "field_player_avatar.h"
 #include "field_effect.h"
 #include "party_menu.h"
@@ -52,9 +53,15 @@ static void Task_FieldEffectShowMon_Init(u8 taskId)
     if (!ObjectEventIsMovementOverridden(&gObjectEvents[mapObjId])
      || ObjectEventClearHeldMovementIfFinished(&gObjectEvents[mapObjId]))
     {
-        if (gMapHeader.mapType == MAP_TYPE_UNDERWATER)
+        if ((u8)gFieldEffectArguments[0] == FIELD_MOVE_USER_KEY_ITEM)
         {
-            // Leftover from RS, inhibits the player anim while underwater.
+            // Key item field move: skip the Poké Ball pose and the Pokémon cut-in.
+            FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
+            gTasks[taskId].func = Task_FieldEffectShowMon_WaitFldeff;
+        }
+        else if (gMapHeader.mapType == MAP_TYPE_UNDERWATER || IsFastMapChange())
+        {
+            // Leftover from RS, inhibits the player anim while underwater. Also at FAST.
             FieldEffectStart(FLDEFF_FIELD_MOVE_SHOW_MON_INIT);
             gTasks[taskId].func = Task_FieldEffectShowMon_WaitFldeff;
         }
@@ -116,7 +123,7 @@ bool8 SetUpFieldMove_RockSmash(void)
 
 static void FieldCallback_UseRockSmash(void)
 {
-    gFieldEffectArguments[0] = GetCursorSelectionMonId();
+    gFieldEffectArguments[0] = FIELD_MOVE_USER_KEY_ITEM; // IRON GLOVES
     ScriptContext_SetupScript(EventScript_FldEffRockSmash);
 }
 

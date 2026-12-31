@@ -21,16 +21,18 @@ SafariZone_SecretHouse_Text_NeedThreeBadges::
     .string "Please come back once you've\n"
     .string "earned three or more!$"
 
-SafariZone_SecretHouse_Text_ReceivedHM03FromAttendant::
-    .string "{PLAYER} received HM03\n"
+SafariZone_SecretHouse_Text_ReceivedKyogreBoatFromAttendant::
+    .string "{PLAYER} received the KYOGRE BOAT\n"
     .string "from the attendant!$"
 
-SafariZone_SecretHouse_Text_ExplainSurf::
-    .string "HM03 is SURF.\p"
-    .string "POKéMON will be able to ferry you\n"
-    .string "across water using it.\p"
-    .string "And, this HM isn't disposable, so\n"
-    .string "you can use it over and over.\p"
+SafariZone_SecretHouse_Text_ExplainKyogreBoat::
+    .string "The KYOGRE BOAT is a sturdy little\n"
+    .string "boat modeled after the legendary\l"
+    .string "POKéMON of the sea.\p"
+    .string "Face the water and press the\n"
+    .string "A Button to set sail across it.\p"
+    .string "It needs the SOULBADGE from\n"
+    .string "FUCHSIA GYM before you can use it.\p"
     .string "You're super lucky for winning this\n"
     .string "fabulous prize!$"
 

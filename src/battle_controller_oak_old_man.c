@@ -275,38 +275,6 @@ static void HandleInputChooseAction(void)
     }
 }
 
-static void SimulateInputChooseAction(void)
-{
-    // Old Man
-    switch (gBattleStruct->simulatedInputState[0])
-    {
-    case 0:
-        gBattleStruct->simulatedInputState[2] = 64;
-        ++gBattleStruct->simulatedInputState[0];
-        // fall through
-    case 1:
-        if (--gBattleStruct->simulatedInputState[2] == 0)
-        {
-            // Move cursor to BAG
-            PlaySE(SE_SELECT);
-            ActionSelectionDestroyCursorAt(0);
-            ActionSelectionCreateCursorAt(1, 0);
-            gBattleStruct->simulatedInputState[2] = 64;
-            ++gBattleStruct->simulatedInputState[0];
-        }
-        break;
-    case 2:
-        if (--gBattleStruct->simulatedInputState[2] == 0)
-        {
-            // Open bag
-            PlaySE(SE_SELECT);
-            BtlController_EmitTwoReturnValues(1, B_ACTION_USE_ITEM, 0);
-            OakOldManBufferExecCompleted();
-        }
-        break;
-    }
-}
-
 static void CompleteOnBattlerSpriteCallbackDummy(void)
 {
     if (gSprites[gBattlerSpriteIds[gActiveBattler]].callback == SpriteCallbackDummy)
@@ -375,10 +343,7 @@ static void OpenBagAndChooseItem(void)
         gBattlerControllerFuncs[gActiveBattler] = CompleteWhenChoseItem;
         ReshowBattleScreenDummy();
         FreeAllWindowBuffers();
-        if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-            CB2_BagMenuFromBattle();
-        else
-            InitOldManBag();
+        CB2_BagMenuFromBattle();
     }
 }
 
@@ -387,8 +352,7 @@ static void CompleteWhenChoseItem(void)
     if (gMain.callback2 == BattleMainCB2 && !gPaletteFade.active)
     {
         if (!BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_HP_RESTORE)
-         && gSpecialVar_ItemId == ITEM_POTION
-         && gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+         && gSpecialVar_ItemId == ITEM_POTION)
         {
             BtlCtrl_OakOldMan_SetState2Flag(FIRST_BATTLE_MSG_FLAG_HP_RESTORE);
             gBattlerControllerFuncs[gActiveBattler] = PrintOakText_KeepAnEyeOnHP;
@@ -1572,54 +1536,30 @@ static void OakOldManHandleReturnMonToBall(void)
 
 static void OakOldManHandleDrawTrainerPic(void)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-    {
-        DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
-        SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
-        gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
-                                                         80,
-                                                         (8 - gTrainerBackPicCoords[gSaveBlock2Ptr->playerGender].size) * 4 + 80,
-                                                         30);
-    }
-    else
-    {
-        DecompressTrainerBackPalette(TRAINER_BACK_PIC_OLD_MAN, gActiveBattler);
-        SetMultiuseSpriteTemplateToTrainerBack(TRAINER_BACK_PIC_OLD_MAN, GetBattlerPosition(gActiveBattler));
-        gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
-                                                         80,
-                                                         (8 - gTrainerBackPicCoords[TRAINER_BACK_PIC_OLD_MAN].size) * 4 + 80,
-                                                         30);
-    }
+    DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
+    SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
+    gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
+                                                     80,
+                                                     (8 - gTrainerBackPicCoords[gSaveBlock2Ptr->playerGender].size) * 4 + 80,
+                                                     30);
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = gActiveBattler;
     gSprites[gBattlerSpriteIds[gActiveBattler]].x2 = DISPLAY_WIDTH;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = -2;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = -2 * GetBattleSlideSteps();
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnBattlerSpriteCallbackDummy;
 }
 
 static void OakOldManHandleTrainerSlide(void)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-    {
-        DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
-        SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
-        gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
-                                                         80,
-                                                         (8 - gTrainerBackPicCoords[gSaveBlock2Ptr->playerGender].size) * 4 + 80,
-                                                         30);
-    }
-    else
-    {
-        DecompressTrainerBackPalette(TRAINER_BACK_PIC_OLD_MAN, gActiveBattler);
-        SetMultiuseSpriteTemplateToTrainerBack(TRAINER_BACK_PIC_OLD_MAN, GetBattlerPosition(gActiveBattler));
-        gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
-                                                         80,
-                                                         (8 - gTrainerBackPicCoords[TRAINER_BACK_PIC_OLD_MAN].size) * 4 + 80,
-                                                         30);
-    }
+    DecompressTrainerBackPalette(gSaveBlock2Ptr->playerGender, gActiveBattler);
+    SetMultiuseSpriteTemplateToTrainerBack(gSaveBlock2Ptr->playerGender, GetBattlerPosition(gActiveBattler));
+    gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate,
+                                                     80,
+                                                     (8 - gTrainerBackPicCoords[gSaveBlock2Ptr->playerGender].size) * 4 + 80,
+                                                     30);
     gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = gActiveBattler;
     gSprites[gBattlerSpriteIds[gActiveBattler]].x2 = -96;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 2;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 2 * GetBattleSlideSteps();
     gSprites[gBattlerSpriteIds[gActiveBattler]].callback = SpriteCB_TrainerSlideIn;
     gBattlerControllerFuncs[gActiveBattler] = CompleteOnBattlerSpriteCallbackDummy2;
 }
@@ -1750,42 +1690,32 @@ static void OakOldManHandlePrintString(void)
     gBattle_BG0_X = 0;
     gBattle_BG0_Y = 0;
     stringId = (u16 *)(&gBattleBufferA[gActiveBattler][2]);
-    if (gBattleTypeFlags & BATTLE_TYPE_OLD_MAN_TUTORIAL && *stringId == 1)
-    {
-        OakOldManBufferExecCompleted();
-    }
+    BufferStringBattle(*stringId);
+    if (BattleStringShouldBeColored(*stringId))
+        BattlePutTextOnWindow(gDisplayedStringBattle, (B_WIN_MSG | B_TEXT_FLAG_NPC_CONTEXT_FONT));
     else
+        BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
+    switch (*stringId)
     {
-        BufferStringBattle(*stringId);
-        if (BattleStringShouldBeColored(*stringId))
-            BattlePutTextOnWindow(gDisplayedStringBattle, (B_WIN_MSG | B_TEXT_FLAG_NPC_CONTEXT_FONT));
-        else
-            BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_MSG);
-        if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
+    case STRINGID_DEFENDERSSTATFELL:
+        if (!BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG))
         {
-            switch (*stringId)
-            {
-            case STRINGID_DEFENDERSSTATFELL:
-                if (!BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG))
-                {
-                    BtlCtrl_OakOldMan_SetState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG);
-                    gBattlerControllerFuncs[gActiveBattler] = PrintOakText_LoweringStats;
-                    return;
-                }
-                break;
-            case STRINGID_PLAYERGOTMONEY:
-                gBattlerControllerFuncs[gActiveBattler] = PrintOakText_WinEarnsPrizeMoney;
-                return;
-            case STRINGID_TRAINER1WINTEXT:
-                gBattlerControllerFuncs[gActiveBattler] = PrintOakText_HowDisappointing;
-                return;
-            case STRINGID_DONTLEAVEBIRCH:
-                gBattlerControllerFuncs[gActiveBattler] = PrintOakText_OakNoRunningFromATrainer;
-                return;
-            }
+            BtlCtrl_OakOldMan_SetState2Flag(FIRST_BATTLE_MSG_FLAG_STAT_CHG);
+            gBattlerControllerFuncs[gActiveBattler] = PrintOakText_LoweringStats;
+            return;
         }
-        gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
+        break;
+    case STRINGID_PLAYERGOTMONEY:
+        gBattlerControllerFuncs[gActiveBattler] = PrintOakText_WinEarnsPrizeMoney;
+        return;
+    case STRINGID_TRAINER1WINTEXT:
+        gBattlerControllerFuncs[gActiveBattler] = PrintOakText_HowDisappointing;
+        return;
+    case STRINGID_DONTLEAVEBIRCH:
+        gBattlerControllerFuncs[gActiveBattler] = PrintOakText_OakNoRunningFromATrainer;
+        return;
     }
+    gBattlerControllerFuncs[gActiveBattler] = CompleteOnInactiveTextPrinter;
 }
 
 static void OakOldManHandlePrintSelectionString(void)
@@ -1802,10 +1732,7 @@ static void HandleChooseActionAfterDma3(void)
     {
         gBattle_BG0_X = 0;
         gBattle_BG0_Y = 160;
-        if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-            gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseAction;
-        else
-            gBattlerControllerFuncs[gActiveBattler] = SimulateInputChooseAction;
+        gBattlerControllerFuncs[gActiveBattler] = HandleInputChooseAction;
     }
 }
 
@@ -1819,10 +1746,7 @@ static void OakOldManHandleChooseAction(void)
     for (i = 0; i < MAX_MON_MOVES; ++i)
         ActionSelectionDestroyCursorAt((u8)i);
     ActionSelectionCreateCursorAt(gActionSelectionCursor[gActiveBattler], 0);
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-        BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
-    else
-        BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillOldManDo);
+    BattleStringExpandPlaceholdersToDisplayedString(gText_WhatWillPkmnDo);
     BattlePutTextOnWindow(gDisplayedStringBattle, B_WIN_ACTION_PROMPT);
 }
 
@@ -1843,30 +1767,8 @@ static void OakHandleChooseMove_WaitDma3(void)
 
 static void OakOldManHandleChooseMove(void)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-    {
-        InitMoveSelectionsVarsAndStrings();
-        gBattlerControllerFuncs[gActiveBattler] = OakHandleChooseMove_WaitDma3;
-    }
-    else
-    {
-        switch (gBattleStruct->simulatedInputState[1])
-        {
-        case 0:
-            InitMoveSelectionsVarsAndStrings();
-            ++gBattleStruct->simulatedInputState[1];
-            gBattleStruct->simulatedInputState[3] = 80;
-            // fall through
-        case 1:
-            if (--gBattleStruct->simulatedInputState[3] == 0)
-            {
-                PlaySE(SE_SELECT);
-                BtlController_EmitTwoReturnValues(1, 10, 0x100);
-                OakOldManBufferExecCompleted();
-            }
-            break;
-        }
-    }
+    InitMoveSelectionsVarsAndStrings();
+    gBattlerControllerFuncs[gActiveBattler] = OakHandleChooseMove_WaitDma3;
 }
 
 static void OakOldManHandleChooseItem(void)
@@ -2075,32 +1977,23 @@ static void OakOldManHandleIntroTrainerBallThrow(void)
     u8 paletteNum;
     u8 taskId;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
-    {
-        SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
-        gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 50;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].data[2] = -40;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].callback = StartAnimLinearTranslation;
-        gSprites[gBattlerSpriteIds[gActiveBattler]].data[5] = gActiveBattler;
-        StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
-        StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
-        paletteNum = AllocSpritePalette(0xD6F8);
-        LoadCompressedPalette(gTrainerBackPicPaletteTable[gSaveBlock2Ptr->playerGender].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
-        gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;
-        taskId = CreateTask(Task_StartSendOutAnim, 5);
-        gTasks[taskId].data[0] = gActiveBattler;
-        if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusSummaryShown)
-            gTasks[gBattlerStatusSummaryTaskId[gActiveBattler]].func = Task_HidePartyStatusSummary;
-        gBattleSpritesDataPtr->animationData->introAnimActive = TRUE;
-        gBattlerControllerFuncs[gActiveBattler] = BattleControllerDummy;
-    }
-    else
-    {
-        if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusSummaryShown)
-            gTasks[gBattlerStatusSummaryTaskId[gActiveBattler]].func = Task_HidePartyStatusSummary;
-        OakOldManBufferExecCompleted();
-    }
+    SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = IsFastBattleStart() ? 26 : 50;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[2] = -40;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].callback = IsFastBattleStart() ? PlayerThrowBall_StartAnimLinearTranslation : StartAnimLinearTranslation;
+    gSprites[gBattlerSpriteIds[gActiveBattler]].data[5] = gActiveBattler;
+    StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
+    StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
+    paletteNum = AllocSpritePalette(0xD6F8);
+    LoadCompressedPalette(gTrainerBackPicPaletteTable[gSaveBlock2Ptr->playerGender].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+    gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;
+    taskId = CreateTask(Task_StartSendOutAnim, 5);
+    gTasks[taskId].data[0] = gActiveBattler;
+    if (gBattleSpritesDataPtr->healthBoxesData[gActiveBattler].partyStatusSummaryShown)
+        gTasks[gBattlerStatusSummaryTaskId[gActiveBattler]].func = Task_HidePartyStatusSummary;
+    gBattleSpritesDataPtr->animationData->introAnimActive = TRUE;
+    gBattlerControllerFuncs[gActiveBattler] = BattleControllerDummy;
 }
 
 static void StartSendOutAnim(u8 battlerId)
@@ -2128,7 +2021,7 @@ static void StartSendOutAnim(u8 battlerId)
 
 static void Task_StartSendOutAnim(u8 taskId)
 {
-    if (gTasks[taskId].data[1] < 31)
+    if (gTasks[taskId].data[1] < (IsFastBattleStart() ? 17 : 31))
     {
         ++gTasks[taskId].data[1];
     }

@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "gflib.h"
 #include "battle.h"
 #include "data.h"
@@ -550,6 +551,10 @@ void SetQuestLogEvent(u16 eventId, const u16 * data)
 
 static bool8 InQuestLogDisabledLocation(void)
 {
+    // The floors are different every time
+    if (InBattlePyramid())
+        return TRUE;
+
     // In Trainer Tower
     if (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_TRAINER_TOWER_1F)
         && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_TRAINER_TOWER_1F)
@@ -1104,17 +1109,11 @@ static const u16 *LoadEvent_UsedItem(const u16 *eventData)
         if (rItemParam != 0xFFFF)
         {
             StringCopy(gStringVar3, gMoveNames[rItemParam]);
-            if (rItemId >= ITEM_HM01)
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonReplacedMoveWithHM);
-            else
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonReplacedMoveWithTM);
+            StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonReplacedMoveWithTM);
         }
         else
         {
-            if (rItemId >= ITEM_HM01)
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonLearnedMoveFromHM);
-            else
-                StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonLearnedMoveFromTM);
+            StringExpandPlaceholders(gStringVar4, gText_QuestLog_MonLearnedMoveFromTM);
         }
         break;
     }

@@ -11,7 +11,7 @@ RockTunnel_1F_EventScript_RouteSign::
 	end
 
 RockTunnel_1F_EventScript_Lenny::
-	trainerbattle_single TRAINER_HIKER_LENNY, RockTunnel_1F_Text_LennyIntro, RockTunnel_1F_Text_LennyDefeat
+	trainerbattle_double TRAINER_HIKER_LENNY, RockTunnel_1F_Text_LennyIntro, RockTunnel_1F_Text_LennyDefeat, RockTunnel_1F_Text_LennyNotEnoughMons
 	msgbox RockTunnel_1F_Text_LennyPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -21,17 +21,17 @@ RockTunnel_1F_EventScript_Oliver::
 	end
 
 RockTunnel_1F_EventScript_Lucas::
-	trainerbattle_single TRAINER_HIKER_LUCAS, RockTunnel_1F_Text_LucasIntro, RockTunnel_1F_Text_LucasDefeat
+	trainerbattle_double TRAINER_HIKER_LUCAS, RockTunnel_1F_Text_LucasIntro, RockTunnel_1F_Text_LucasDefeat, RockTunnel_1F_Text_LucasNotEnoughMons
 	msgbox RockTunnel_1F_Text_LucasPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 RockTunnel_1F_EventScript_Ashton::
-	trainerbattle_single TRAINER_POKEMANIAC_ASHTON, RockTunnel_1F_Text_AshtonIntro, RockTunnel_1F_Text_AshtonDefeat
+	trainerbattle_double TRAINER_POKEMANIAC_ASHTON, RockTunnel_1F_Text_AshtonIntro, RockTunnel_1F_Text_AshtonDefeat, RockTunnel_1F_Text_AshtonNotEnoughMons
 	msgbox RockTunnel_1F_Text_AshtonPostBattle, MSGBOX_AUTOCLOSE
 	end
 
 RockTunnel_1F_EventScript_Leah::
-	trainerbattle_single TRAINER_PICNICKER_LEAH, RockTunnel_1F_Text_LeahIntro, RockTunnel_1F_Text_LeahDefeat
+	trainerbattle_double TRAINER_PICNICKER_LEAH, RockTunnel_1F_Text_LeahIntro, RockTunnel_1F_Text_LeahDefeat, RockTunnel_1F_Text_LeahNotEnoughMons
 	msgbox RockTunnel_1F_Text_LeahPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -41,6 +41,6 @@ RockTunnel_1F_EventScript_Ariana::
 	end
 
 RockTunnel_1F_EventScript_Dana::
-	trainerbattle_single TRAINER_PICNICKER_DANA, RockTunnel_1F_Text_DanaIntro, RockTunnel_1F_Text_DanaDefeat
+	trainerbattle_double TRAINER_PICNICKER_DANA, RockTunnel_1F_Text_DanaIntro, RockTunnel_1F_Text_DanaDefeat, RockTunnel_1F_Text_DanaNotEnoughMons
 	msgbox RockTunnel_1F_Text_DanaPostBattle, MSGBOX_AUTOCLOSE
 	end

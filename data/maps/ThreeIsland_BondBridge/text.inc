@@ -99,3 +99,22 @@ ThreeIsland_BondBridge_Text_BondBridgeSign::
     .string "Please be quiet when crossing.\p"
     .string "BERRY FOREST AHEAD$"
 
+ThreeIsland_BondBridge_Text_NikkiNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ThreeIsland_BondBridge_Text_VioletNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ThreeIsland_BondBridge_Text_AmiraNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ThreeIsland_BondBridge_Text_AlexisNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+ThreeIsland_BondBridge_Text_TishaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

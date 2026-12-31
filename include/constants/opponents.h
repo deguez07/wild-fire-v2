@@ -489,7 +489,7 @@
 #define TRAINER_GENTLEMAN_LAMAR                  483
 #define TRAINER_TWINS_ELI_ANNE                   484
 #define TRAINER_COOL_COUPLE_RAY_TYRA             485
-#define TRAINER_YOUNG_COUPLE_GIA_JES             486
+#define TRAINER_BEAUTY_GIA             486
 #define TRAINER_TWINS_KIRI_JAN                   487
 #define TRAINER_CRUSH_KIN_RON_MYA                488
 #define TRAINER_YOUNG_COUPLE_LEA_JED             489
@@ -592,7 +592,7 @@
 #define TRAINER_PSYCHIC_DARIO                    586
 #define TRAINER_PSYCHIC_RODETTE                  587
 #define TRAINER_AROMA_LADY_MIAH                  588
-#define TRAINER_YOUNG_COUPLE_EVE_JON             589
+#define TRAINER_BEAUTY_EVE                       589
 #define TRAINER_JUGGLER_MASON                    590
 #define TRAINER_CRUSH_GIRL_CYNDY                 591
 #define TRAINER_CRUSH_GIRL_JOCELYN               592
@@ -604,7 +604,7 @@
 #define TRAINER_PKMN_RANGER_KATELYN              598
 #define TRAINER_COOLTRAINER_LEROY                599
 #define TRAINER_COOLTRAINER_MICHELLE             600
-#define TRAINER_COOL_COUPLE_LEX_NYA              601
+#define TRAINER_COOLTRAINER_LEX                  601
 #define TRAINER_RUIN_MANIAC_BRANDON              602
 #define TRAINER_RUIN_MANIAC_BENJAMIN             603
 #define TRAINER_PAINTER_EDNA                     604
@@ -709,8 +709,8 @@
 #define TRAINER_PAINTER_RAYNA_2                  703
 #define TRAINER_YOUNGSTER_DESTIN_2               704
 #define TRAINER_PKMN_BREEDER_ALIZE_2             705
-#define TRAINER_YOUNG_COUPLE_GIA_JES_2           706
-#define TRAINER_YOUNG_COUPLE_GIA_JES_3           707
+#define TRAINER_BEAUTY_GIA_2           706
+#define TRAINER_BEAUTY_GIA_3           707
 #define TRAINER_BIRD_KEEPER_MILO_2               708
 #define TRAINER_BIRD_KEEPER_CHAZ_2               709
 #define TRAINER_BIRD_KEEPER_HAROLD_2             710
@@ -731,7 +731,7 @@
 #define TRAINER_PKMN_RANGER_KATELYN_2            725
 #define TRAINER_COOLTRAINER_LEROY_2              726
 #define TRAINER_COOLTRAINER_MICHELLE_2           727
-#define TRAINER_COOL_COUPLE_LEX_NYA_2            728
+#define TRAINER_COOLTRAINER_LEX_2                728
 #define TRAINER_BUG_CATCHER_COLTON_2             729
 #define TRAINER_BUG_CATCHER_COLTON_3             730
 #define TRAINER_BUG_CATCHER_COLTON_4             731
@@ -746,12 +746,15 @@
 #define TRAINER_CHAMPION_REMATCH_BULBASAUR       740
 #define TRAINER_CHAMPION_REMATCH_CHARMANDER      741
 #define TRAINER_CUE_BALL_PAXTON                  742
+#define TRAINER_GENTLEMAN_JON                    743
+#define TRAINER_COOLTRAINER_NYA                  744
+#define TRAINER_CHAMPION_REMATCH_SUN             745
 
 // NOTE: Because each Trainer uses a flag to determine when they are defeated, there is 
-//       only space for 25 additional trainers before trainer flag space overflows.
+//       only space for 22 additional trainers before trainer flag space overflows.
 //       MAX_TRAINERS_COUNT can be increased but will take up additional saveblock space
 
-#define NUM_TRAINERS                             743
+#define NUM_TRAINERS                             746
 #define MAX_TRAINERS_COUNT                       768
 
 #endif  // GUARD_CONSTANTS_OPPONENTS_H

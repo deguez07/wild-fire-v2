@@ -1,0 +1,272 @@
+BattleFrontier_BattlePalaceLobby_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePalaceLobby_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePalaceLobby_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePalaceLobby_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattlePalaceLobby_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePalaceLobby_EventScript_TurnPlayerNorth::
+	setvar VAR_TEMP_1, 1
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	end
+
+BattleFrontier_BattlePalaceLobby_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattlePalaceLobby_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_SAVING, BattleFrontier_BattlePalaceLobby_EventScript_QuitWithoutSaving
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_PAUSED, BattleFrontier_BattlePalaceLobby_EventScript_ResumeChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_WON, BattleFrontier_BattlePalaceLobby_EventScript_WonChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_LOST, BattleFrontier_BattlePalaceLobby_EventScript_LostChallenge
+	.2byte 0
+
+BattleFrontier_BattlePalaceLobby_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_QuitWithoutSaving::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox BattleFrontier_BattlePalaceLobby_Text_FailedToSaveBeforeEndingChallenge
+	closemessage
+	frontier_set FRONTIER_DATA_WIN_STREAK, 0
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_WonChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	frontier_isbrain
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePalaceLobby_EventScript_DefeatedMaven
+	msgbox BattleFrontier_BattlePalaceLobby_Text_FirmTrueBondsFor7WinStreak
+	goto BattleFrontier_BattlePalaceLobby_EventScript_GiveBattlePoints
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_DefeatedMaven::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ToDefeatMavenAnd7Trainers
+BattleFrontier_BattlePalaceLobby_EventScript_GiveBattlePoints::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_PresentYouWithBattlePoints
+	frontier_givepoints
+	call BattleFrontier_EventScript_ObtainedBattlePoints
+	message BattleFrontier_BattlePalaceLobby_Text_FeatWillBeRecorded
+	goto BattleFrontier_BattlePalaceLobby_EventScript_RecordResult
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_LostChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	message BattleFrontier_BattlePalaceLobby_Text_ResultsWillBeRecorded
+BattleFrontier_BattlePalaceLobby_EventScript_RecordResult::
+	waitmessage
+	special LoadPlayerParty
+	special HealPlayerParty
+	frontier_save FRONTIER_STATUS_NONE
+	playse SE_SAVE
+	waitse
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ReturnWhenFortified
+	closemessage
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_ResumeChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox BattleFrontier_BattlePalaceLobby_Text_WeHaveBeenWaiting
+	message BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge
+	waitmessage
+	frontier_save FRONTIER_STATUS_SAVING
+	playse SE_SAVE
+	waitse
+	goto BattleFrontier_BattlePalaceLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_SinglesAttendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PALACE
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
+	msgbox BattleFrontier_BattlePalaceLobby_Text_WelcomeForSingleBattle
+BattleFrontier_BattlePalaceLobby_EventScript_AskTakeSinglesChallenge::
+	message BattleFrontier_BattlePalaceLobby_Text_TakeSingleBattleChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePalaceLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattlePalaceLobby_EventScript_ExplainSinglesChallenge
+	goto BattleFrontier_BattlePalaceLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_ExplainSinglesChallenge::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainSingleBattleChallenge
+	goto BattleFrontier_BattlePalaceLobby_EventScript_AskTakeSinglesChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_DoublesAttendant::
+	lock
+	faceplayer
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PALACE
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES
+	msgbox BattleFrontier_BattlePalaceLobby_Text_WelcomeForDoubleBattle
+BattleFrontier_BattlePalaceLobby_EventScript_AskTakeDoublesChallenge::
+	message BattleFrontier_BattlePalaceLobby_Text_TakeDoubleBattleChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePalaceLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattlePalaceLobby_EventScript_ExplainDoublesChallenge
+	goto BattleFrontier_BattlePalaceLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_ExplainDoublesChallenge::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainDoubleBattleChallenge
+	goto BattleFrontier_BattlePalaceLobby_EventScript_AskTakeDoublesChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_TryEnterChallenge::
+	frontier_checkineligible
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMons
+	special SavePlayerParty
+	msgbox BattleFrontier_BattlePalaceLobby_Text_NowSelectThreeMons
+	fadescreen FADE_TO_BLACK
+	special ChoosePartyForBattleFrontier
+	waitstate
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePalaceLobby_EventScript_LoadPartyAndCancelChallenge
+	msgbox BattleFrontier_BattlePalaceLobby_Text_MustSaveBeforeChallenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattlePalaceLobby_EventScript_LoadPartyAndCancelChallenge
+	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+	frontier_startchallenge
+	special LoadPlayerParty
+	closemessage
+	delay 2
+	call EventScript_AskSaveGame
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePalaceLobby_EventScript_SaveFailed
+	goto BattleFrontier_BattlePalaceLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_NotEnoughValidMons::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_NotEnoughValidMonsLvOpen
+	goto BattleFrontier_EventScript_BannedSpecies
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_SaveFailed::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	goto BattleFrontier_BattlePalaceLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_LoadPartyAndCancelChallenge::
+	special LoadPlayerParty
+BattleFrontier_BattlePalaceLobby_EventScript_CancelChallenge::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ReturnWhenFortified
+	release
+	end
+
+@ From here on, the challenge is lost if the game is turned off without resting
+BattleFrontier_BattlePalaceLobby_EventScript_EnterChallenge::
+	special SavePlayerParty
+	frontier_setpartyorder
+	msgbox BattleFrontier_BattlePalaceLobby_Text_FollowMe
+	closemessage
+	setvar VAR_LAST_TALKED, LOCALID_PALACE_ATTENDANT_SINGLES
+	setvar VAR_TEMP_2, 5
+	call_if_eq VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_DOUBLES, BattleFrontier_BattlePalaceLobby_EventScript_SetDoublesAttendant
+	applymovement VAR_LAST_TALKED, Common_Movement_WalkUp
+	applymovement LOCALID_PLAYER, Common_Movement_WalkUp
+	waitmovement 0
+	opendoor VAR_TEMP_2, 4
+	waitdooranim
+	applymovement VAR_LAST_TALKED, BattleFrontier_BattlePalaceLobby_Movement_AttendantEnterDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceLobby_Movement_PlayerEnterDoor
+	waitmovement 0
+	closedoor VAR_TEMP_2, 4
+	waitdooranim
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_CORRIDOR, 8, 13
+	waitstate
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_SetDoublesAttendant::
+	setvar VAR_LAST_TALKED, LOCALID_PALACE_ATTENDANT_DOUBLES
+	setvar VAR_TEMP_2, 19
+	return
+
+BattleFrontier_BattlePalaceLobby_Movement_PlayerEnterDoor::
+	walk_up
+BattleFrontier_BattlePalaceLobby_Movement_AttendantEnterDoor::
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattlePalaceLobby_EventScript_ShowSinglesResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_PALACE, FRONTIER_MODE_SINGLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_ShowDoublesResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_PALACE, FRONTIER_MODE_DOUBLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_BlackBelt::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_LadyCanTellWhatMonsThink, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_Man::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_NatureAndMovesKeyHere, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_Beauty::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_MonDocileButTransforms, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_Maniac::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_WhatNatureFavorsChippingAway, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_RulesBoard::
+	lockall
+	msgbox BattleFrontier_BattlePalaceLobby_Text_RulesAreListed
+BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard::
+	message BattleFrontier_BattlePalaceLobby_Text_ReadWhichHeading
+	waitmessage
+	multichoice 14, 0, MULTICHOICE_BATTLE_PALACE_RULES, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePalaceLobby_EventScript_RulesBasics
+	case 1, BattleFrontier_BattlePalaceLobby_EventScript_RulesNature
+	case 2, BattleFrontier_BattlePalaceLobby_EventScript_RulesMoves
+	case 3, BattleFrontier_BattlePalaceLobby_EventScript_RulesUnderpowered
+	case 4, BattleFrontier_BattlePalaceLobby_EventScript_RulesWhenInDanger
+	releaseall
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_RulesBasics::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesBasics
+	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_RulesNature::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesNature
+	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_RulesMoves::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesMoves
+	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_RulesUnderpowered::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesUnderpowered
+	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePalaceLobby_EventScript_RulesWhenInDanger::
+	msgbox BattleFrontier_BattlePalaceLobby_Text_ExplainRulesWhenInDanger
+	goto BattleFrontier_BattlePalaceLobby_EventScript_ReadRulesBoard
+	end

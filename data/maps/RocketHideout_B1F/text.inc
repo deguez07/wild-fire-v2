@@ -51,3 +51,23 @@ RocketHideout_B1F_Text_Grunt5PostBattle::
     .string "Uh-oh, that ruckus somehow opened\n"
     .string "the door!$"
 
+
+RocketHideout_B1F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B1F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B1F_Text_Grunt3NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B1F_Text_Grunt4NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+RocketHideout_B1F_Text_Grunt5NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

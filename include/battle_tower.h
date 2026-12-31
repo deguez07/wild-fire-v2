@@ -2,38 +2,61 @@
 #define GUARD_BATTLE_TOWER_H
 
 #include "global.h"
-#include "constants/battle_tower.h"
 
-#define BATTLE_TOWER_EREADER_TRAINER_ID 200
-#define BATTLE_TOWER_RECORD_MIXING_TRAINER_BASE_ID 100
-
-struct BattleTowerTrainer
+struct BattleFrontierTrainer
 {
-    u8 trainerClass;
-    u8 name[3];
-    u8 teamFlags;
-    u16 greeting[6];
+    u8 facilityClass;
+    u8 trainerName[PLAYER_NAME_LENGTH + 1];
+    u16 speechBefore[EASY_CHAT_BATTLE_WORDS_COUNT];
+    u16 speechWin[EASY_CHAT_BATTLE_WORDS_COUNT];
+    u16 speechLose[EASY_CHAT_BATTLE_WORDS_COUNT];
+    const u16 *monSet; // Ends with 0xFFFF
 };
 
-struct BattleTowerPokemonTemplate
+struct FacilityMon
 {
     u16 species;
-    u8 heldItem;
-    u8 teamFlags;
-    u16 moves[4];
+    u16 moves[MAX_MON_MOVES];
+    u8 itemTableId;
     u8 evSpread;
     u8 nature;
 };
 
-extern const u16 gBattleTowerBannedSpecies[];
+#define TRAINER_ID_NONE 0xFFFF
 
-void ClearEReaderTrainer(struct BattleTowerEReaderTrainer *);
+extern const struct FacilityMon gBattleFrontierMons[];
+extern const struct BattleFrontierTrainer gBattleFrontierTrainers[];
+
+u16 GetFacilityMonHeldItem(const struct FacilityMon *facilityMon);
+void CreateFacilityMon(struct Pokemon *mon, const struct FacilityMon *facilityMon, u8 fixedIV, u32 otId);
+void CreateFacilityMonWithPersonality(struct Pokemon *mon, const struct FacilityMon *facilityMon, u8 fixedIV, u32 personality, u32 otId);
+
+// Battle Frontier trainers
+u16 GetRandomScaledFrontierTrainerId(u16 challengeNum, u8 battleNum);
+u16 GetRandomFrontierMon(u16 trainerId);
+u8 GetFrontierTrainerFixedIvs(u16 trainerId);
+void SetNextFrontierOpponent(void);
+void SetNextPikeOpponents(u8 roomType);
+u8 ChoosePyramidTrainer(u8 floor, u8 trainersBefore);
+u8 GetFrontierTrainerGender(u16 trainerId);
+u8 GetFrontierTrainerFrontSpriteId(u16 trainerId);
+u8 GetFrontierOpponentClass(u16 trainerId);
+void GetFrontierTrainerName(u8 *dst, u16 trainerId);
+void CopyFrontierTrainerText(u8 whichText, u16 trainerId);
+void FrontierSpeechToString(const u16 *words);
+void StartSpecialBattle(void);
+
+// The partner in the Battle Tower's Multi Battles
+bool8 HasTowerPartner(void);
+void LoadTowerPartnerCandidates(void);
+void ShowTowerPartnerMessage(void);
+u8 GetTowerPartnerGfx(void);
+
+// Trainer received by Mystery Event, for the house in Seven Island
+void ClearEReaderTrainer(struct BattleTowerEReaderTrainer *ereaderTrainer);
 void ValidateEReaderTrainer(void);
-u8 GetBattleTowerTrainerFrontSpriteId(void);
 u8 GetEreaderTrainerFrontSpriteId(void);
-void CopyEReaderTrainerName5(u8 *dest);
-void GetBattleTowerTrainerName(u8 *text);
 u8 GetEreaderTrainerClassId(void);
-u8 GetBattleTowerTrainerClassNameId(void);
+void CopyEReaderTrainerName5(u8 *trainerName);
 
 #endif //GUARD_BATTLE_TOWER_H

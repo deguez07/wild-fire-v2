@@ -282,6 +282,7 @@ static EWRAM_DATA struct SwitchMapMenu * sSwitchMapMenu = NULL;
 static EWRAM_DATA struct DungeonMapPreview * sDungeonMapPreview = NULL;
 static EWRAM_DATA struct MapOpenCloseAnim * sMapOpenCloseAnim = NULL;
 static EWRAM_DATA struct MapCursor * sMapCursor = NULL;
+static EWRAM_DATA MainCallback sFlyMapCancelCallback = NULL;
 static EWRAM_DATA struct PlayerIcon * sPlayerIcon = NULL;
 static EWRAM_DATA struct MapIcons * sMapIcons = NULL;
 static EWRAM_DATA struct RegionMapGpuRegs * sRegionMapGpuRegs[3] = {};
@@ -588,6 +589,8 @@ static const u8 sSeviiMapsecs[3][30] = {
         MAPSEC_SCUFIB_CHAMBER,
         MAPSEC_RIXY_CHAMBER,
         MAPSEC_VIAPOIS_CHAMBER,
+        MAPSEC_KANTO_BATTLE_FRONTIER, // unmarked spot at sea
+        MAPSEC_KANTO_ARTISAN_CAVE,
         MAPSEC_NONE
     }
 };
@@ -934,6 +937,8 @@ static const u8 sMapFlyDestinations[][3] = {
     [MAPSEC_RIXY_CHAMBER        - KANTO_MAPSEC_START] = {MAP(MAP_PALLET_TOWN),                           HEAL_LOCATION_NONE},
     [MAPSEC_VIAPOIS_CHAMBER     - KANTO_MAPSEC_START] = {MAP(MAP_PALLET_TOWN),                           HEAL_LOCATION_NONE},
     [MAPSEC_EMBER_SPA           - KANTO_MAPSEC_START] = {MAP(MAP_PALLET_TOWN),                           HEAL_LOCATION_NONE},
+    [MAPSEC_KANTO_BATTLE_FRONTIER - KANTO_MAPSEC_START] = {MAP(MAP_BATTLE_FRONTIER_OUTSIDE_WEST),        HEAL_LOCATION_NONE},
+    [MAPSEC_KANTO_ARTISAN_CAVE  - KANTO_MAPSEC_START] = {MAP(MAP_ARTISAN_CAVE_1F),                       HEAL_LOCATION_NONE},
 };
 
 static void RegionMap_DarkenPalette(u16 *pal, u16 size, u16 tint)
@@ -1049,7 +1054,7 @@ static void InitRegionMapType(void)
     sRegionMap->playersRegion = region;
 }
 
-static void CB2_OpenRegionMap(void)
+static void OpenRegionMapStep(void)
 {
     switch (sRegionMap->openState)
     {
@@ -1092,12 +1097,20 @@ static void CB2_OpenRegionMap(void)
             SetBg0andBg3Hidden(TRUE);
         break;
     default:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         CreateMainMapTask();
         SetRegionMapVBlankCB();
         break;
     }
     sRegionMap->openState++;
+}
+
+static void CB2_OpenRegionMap(void)
+{
+    u8 steps = GetMenuLoadSteps();
+
+    while (steps-- != 0 && gMain.callback2 == CB2_OpenRegionMap)
+        OpenRegionMapStep();
 }
 
 static bool8 LoadRegionMapGfx(void)
@@ -1288,7 +1301,7 @@ static void Task_RegionMap(u8 taskId)
         }
         break;
     case 5:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
     INCREMENT_MAIN_STATE_AND_BREAK:
         sRegionMap->mainState++;
         break;
@@ -1600,7 +1613,7 @@ static bool8 FadeSwitchMapMenuIn(void)
     if (sSwitchMapMenu->alpha < 16)
     {
         SetBldAlpha(16 - sSwitchMapMenu->alpha, sSwitchMapMenu->alpha);
-        sSwitchMapMenu->alpha += 2;
+        sSwitchMapMenu->alpha += IsGameSpeedFast() ? 4 : 2;
         return FALSE;
     }
     else
@@ -1613,7 +1626,7 @@ static bool8 FadeSwitchMapMenuOut(void)
 {
     if (sSwitchMapMenu->alpha >= 2)
     {
-        sSwitchMapMenu->alpha -= 2;
+        sSwitchMapMenu->alpha -= IsGameSpeedFast() ? 4 : 2;
         SetBldAlpha(16 - sSwitchMapMenu->alpha, sSwitchMapMenu->alpha);
         return FALSE;
     }
@@ -1726,7 +1739,7 @@ static bool8 BrightenScreenForSwitchMapMenu(void)
 {
     if (sSwitchMapMenu->blendY != 0)
     {
-        sSwitchMapMenu->blendY--;
+        sSwitchMapMenu->blendY -= IsGameSpeedFast() ? 3 : 1;
         SetGpuReg(REG_OFFSET_BLDY, sSwitchMapMenu->blendY);
         return FALSE;
     }
@@ -1773,7 +1786,7 @@ static bool8 DimScreenForSwitchMapMenu(void)
 {
     if (sSwitchMapMenu->blendY < 6)
     {
-        sSwitchMapMenu->blendY++;
+        sSwitchMapMenu->blendY += IsGameSpeedFast() ? 3 : 1;
         SetBldY(sSwitchMapMenu->blendY);
         return FALSE;
     }
@@ -1990,6 +2003,9 @@ static void Task_DungeonMapPreview(u8 taskId)
         sDungeonMapPreview->mainState++;
         break;
     case 1:
+        // Everything it loads stays in memory, so FAST can do it all at once.
+        while (IsGameSpeedFast() && !LoadMapPreviewGfx())
+            ;
         if (LoadMapPreviewGfx() == TRUE)
             sDungeonMapPreview->mainState++;
         break;
@@ -2012,6 +2028,8 @@ static void Task_DungeonMapPreview(u8 taskId)
         sDungeonMapPreview->mainState++;
         break;
     case 6:
+        if (IsGameSpeedFast())
+            UpdateDungeonMapPreview(FALSE); // twice as fast
         if (UpdateDungeonMapPreview(FALSE) == TRUE)
             sDungeonMapPreview->mainState++;
         break;
@@ -2019,6 +2037,8 @@ static void Task_DungeonMapPreview(u8 taskId)
         gTasks[taskId].func = Task_DrawDungeonMapPreviewFlavorText;
         break;
     case 8:
+        if (IsGameSpeedFast())
+            UpdateDungeonMapPreview(TRUE);
         if (UpdateDungeonMapPreview(TRUE) == TRUE)
         {
             sDungeonMapPreview->mainState++;
@@ -2044,9 +2064,9 @@ static void Task_DrawDungeonMapPreviewFlavorText(u8 taskId)
         break;
     case 1:
         // Delay
-        if (sDungeonMapPreview->timer++ > 40)
+        if (sDungeonMapPreview->timer++ > (IsGameSpeedFast() ? 6 : 40))
         {
-            sDungeonMapPreview->timer = 0;
+            sDungeonMapPreview->timer = IsGameSpeedFast() ? 21 : 0; // right to the tint
             sDungeonMapPreview->drawState++;
         }
         break;
@@ -2370,7 +2390,7 @@ static void Task_MapOpenAnim(u8 taskId)
     case 3:
         CopyBgTilemapBufferToVram(1);
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         SetRegionMapVBlankCB();
         sMapOpenCloseAnim->openState++;
         break;
@@ -2390,6 +2410,9 @@ static void Task_MapOpenAnim(u8 taskId)
         }
         break;
     case 6:
+        // At FAST, three steps in two frames.
+        if (IsGameSpeedFast() && sMapOpenCloseAnim->moveState % 3 == 1)
+            MoveMapEdgesOutward();
         if (MoveMapEdgesOutward() == TRUE)
             sMapOpenCloseAnim->openState++;
         break;
@@ -2435,6 +2458,8 @@ static void Task_MapOpenAnim(u8 taskId)
         sMapOpenCloseAnim->openState++;
         break;
     case 12:
+        if (IsGameSpeedFast() && sMapOpenCloseAnim->blendY > 2)
+            sMapOpenCloseAnim->blendY--;
         if (sMapOpenCloseAnim->blendY == 2)
         {
             SetMapEdgeInvisibility(NELEMS(sMapOpenCloseAnim->mapEdges), TRUE);
@@ -2587,6 +2612,8 @@ static void Task_MapCloseAnim(u8 taskId)
         sMapOpenCloseAnim->closeState++;
         break;
     case 5:
+        if (IsGameSpeedFast() && sMapOpenCloseAnim->blendY < 15)
+            sMapOpenCloseAnim->blendY++;
         if (sMapOpenCloseAnim->blendY == 15)
         {
             SetBldY(sMapOpenCloseAnim->blendY);
@@ -2605,6 +2632,9 @@ static void Task_MapCloseAnim(u8 taskId)
         sMapOpenCloseAnim->closeState++;
         break;
     case 7:
+        // At FAST, three steps in two frames.
+        if (IsGameSpeedFast() && sMapOpenCloseAnim->moveState % 3 == 1)
+            MoveMapEdgesInward();
         if (MoveMapEdgesInward() == TRUE)
             sMapOpenCloseAnim->closeState++;
         break;
@@ -2944,7 +2974,7 @@ static u16 GetDungeonMapsecUnderCursor(void)
         return MAPSEC_NONE;
 
     mapsec = GetSelectedMapSection(GetSelectedRegionMap(), LAYER_DUNGEON, sMapCursor->y, sMapCursor->x);
-    if (mapsec == MAPSEC_CERULEAN_CAVE && !FlagGet(FLAG_SYS_CAN_LINK_WITH_RS))
+    if (mapsec == MAPSEC_CERULEAN_CAVE && !FlagGet(FLAG_POSTGAME_UNLOCKED))
         mapsec = MAPSEC_NONE;
     return mapsec;
 }
@@ -3468,7 +3498,7 @@ static void LoadMapIcons(u8 taskId)
         break;
     case 3:
         BlendPalettes(PALETTES_ALL, 16, RGB_BLACK);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         sMapIcons->state++;
         break;
     case 4:
@@ -3592,7 +3622,7 @@ static void CreateDungeonIcons(void)
                 mapsec = GetSelectedMapSection(i, LAYER_DUNGEON, y, x);
                 if (mapsec == MAPSEC_NONE)
                     continue;
-                if (mapsec == MAPSEC_CERULEAN_CAVE && !FlagGet(FLAG_SYS_CAN_LINK_WITH_RS))
+                if (mapsec == MAPSEC_CERULEAN_CAVE && !FlagGet(FLAG_POSTGAME_UNLOCKED))
                     continue;
                 CreateDungeonIconSprite(i, numIcons, x, y, numIcons + 35, 10);
                 if (GetDungeonMapsecType(mapsec) != 2)
@@ -3870,6 +3900,13 @@ static void ClearOrDrawTopBar(bool8 clear)
     }
 }
 
+// Opens the fly map from the FLIGHT PASS. Backing out of the map returns to cancelCallback.
+void OpenFlyMapWithCancelCB(MainCallback cancelCallback)
+{
+    sFlyMapCancelCallback = cancelCallback;
+    SetMainCallback2(CB2_OpenFlyMap);
+}
+
 void CB2_OpenFlyMap(void)
 {
     InitFlyMap();
@@ -3881,7 +3918,7 @@ static void Task_FlyMap(u8 taskId)
     switch (sFlyMap->state)
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
         InitMapIcons(GetSelectedRegionMap(), taskId, GetMainMapTask());
         CreateMapCursor(0, 0);
         CreatePlayerIcon(1, 1);
@@ -3981,7 +4018,7 @@ static void Task_FlyMap(u8 taskId)
         sFlyMap->state++;
         break;
     case 6:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
         sFlyMap->state++;
         break;
     default:
@@ -4015,8 +4052,10 @@ static void FreeFlyMap(u8 taskId)
     FreeAllWindowBuffers();
     if (sFlyMap->selectedDestination == TRUE)
         SetMainCallback2(CB2_ReturnToField);
+    else if (sFlyMapCancelCallback != NULL)
+        SetMainCallback2(sFlyMapCancelCallback);
     else
-        SetMainCallback2(CB2_ReturnToPartyMenuFromFlyMap);
+        SetMainCallback2(CB2_ReturnToField);
     FREE_IF_NOT_NULL(sFlyMap);
 }
 
@@ -4026,7 +4065,6 @@ static void SetFlyWarpDestination(u16 mapsec)
     if (sMapFlyDestinations[idx][2])
     {
         SetWarpDestinationToHealLocation(sMapFlyDestinations[idx][2]);
-        SetUsedFlyQuestLogEvent(sMapFlyDestinations[idx]);
     }
     else
     {

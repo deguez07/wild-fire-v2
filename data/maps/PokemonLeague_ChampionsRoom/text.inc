@@ -43,6 +43,45 @@ PokemonLeague_ChampionsRoom_Text_Defeat::
     .string "My reign is over already?\n"
     .string "It's not fair!$"
 
+PokemonLeague_ChampionsRoom_Text_RematchRainDefeat::
+    .string "WHAT?!\n"
+    .string "My rain team got washed away?!\p"
+    .string "This can't be happening!$"
+
+PokemonLeague_ChampionsRoom_Text_RematchRefuseTitle::
+    .string "{RIVAL}: No…\n"
+    .string "No, no, no!\p"
+    .string "That one doesn't count!\p"
+    .string "I have another team right here,\n"
+    .string "and it's completely fresh!\p"
+    .string "Huh? Two teams is against the\n"
+    .string "rules?\p"
+    .string "Yeah, I'm cheating!\n"
+    .string "So what?\p"
+    .string "Your POKéMON look worn out.\p"
+    .string "Too bad! You don't get to heal\n"
+    .string "them!\p"
+    .string "The rain is over, {PLAYER}.\n"
+    .string "Now you'll burn under the sun!\p"
+    .string "I refuse to give you the\n"
+    .string "CHAMPION title!$"
+
+PokemonLeague_ChampionsRoom_Text_RematchSunDefeat::
+    .string "NO!\n"
+    .string "Not again!\p"
+    .string "I even cheated…\n"
+    .string "And I still lost?!$"
+
+PokemonLeague_ChampionsRoom_Text_RematchPostBattle::
+    .string "Two teams…\n"
+    .string "I used two whole teams!\p"
+    .string "I cheated, and you still beat me\n"
+    .string "with just one…\p"
+    .string "Fine! Take the title!\n"
+    .string "You're the POKéMON LEAGUE\l"
+    .string "CHAMPION!\p"
+    .string "Although I don't like to admit it…$"
+
 PokemonLeague_ChampionsRoom_Text_Victory::
     .string "はーはッ！\n"
     .string "かった！　かった！　かった！\p"

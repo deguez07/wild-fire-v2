@@ -17,6 +17,10 @@ FuchsiaCity_Gym_Text_KogaDefeat::
     .string "Here!\n"
     .string "Take the SOULBADGE!$"
 
+FuchsiaCity_Gym_Text_KogaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "face my ninja arts.$"
+
 FuchsiaCity_Gym_Text_KogaPostBattle::
     .string "When afflicted by TOXIC, a POKéMON\n"
     .string "suffers more and more.\p"
@@ -26,9 +30,8 @@ FuchsiaCity_Gym_Text_KogaPostBattle::
 
 FuchsiaCity_Gym_Text_KogaExplainSoulBadge::
     .string "Now that you have the SOULBADGE,\n"
-    .string "the DEFENSE of your POKéMON rises.\p"
-    .string "It also lets you SURF outside of\n"
-    .string "battle.\p"
+    .string "you can sail across the water\l"
+    .string "with a KYOGRE BOAT.\p"
     .string "Ah!\n"
     .string "Take this, too!$"
 
@@ -154,3 +157,27 @@ FuchsiaCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+
+FuchsiaCity_Gym_Text_PhilNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_EdgarNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_KirkNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_ShawnNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_KaydenNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+FuchsiaCity_Gym_Text_NateNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

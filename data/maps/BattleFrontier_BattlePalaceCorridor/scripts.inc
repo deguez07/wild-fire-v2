@@ -1,0 +1,90 @@
+BattleFrontier_BattlePalaceCorridor_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePalaceCorridor_OnFrame
+	.byte 0
+
+BattleFrontier_BattlePalaceCorridor_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattlePalaceCorridor_EventScript_WalkThroughCorridor
+	.2byte 0
+
+BattleFrontier_BattlePalaceCorridor_EventScript_WalkThroughCorridor::
+	lockall
+	delay 16
+	setvar VAR_TEMP_0, 1
+	textcolor NPC_TEXT_COLOR_MALE
+	applymovement LOCALID_PALACE_CORRIDOR_ATTENDANT, BattleFrontier_BattlePalaceCorridor_Movement_EnterCorridor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceCorridor_Movement_EnterCorridor
+	waitmovement 0
+	call BattleFrontier_BattlePalaceCorridor_EventScript_Comment
+	closemessage
+	applymovement LOCALID_PALACE_CORRIDOR_ATTENDANT, BattleFrontier_BattlePalaceCorridor_Movement_AttendantWalkToDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceCorridor_Movement_PlayerWalkToDoor
+	waitmovement 0
+	opendoor 10, 3
+	waitdooranim
+	applymovement LOCALID_PALACE_CORRIDOR_ATTENDANT, BattleFrontier_BattlePalaceCorridor_Movement_AttendantEnterDoor
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePalaceCorridor_Movement_PlayerEnterDoor
+	waitmovement 0
+	closedoor 10, 3
+	waitdooranim
+	warp MAP_BATTLE_FRONTIER_BATTLE_PALACE_BATTLE_ROOM, 7, 4
+	waitstate
+	end
+
+BattleFrontier_BattlePalaceCorridor_EventScript_Comment::
+	frontier_get FRONTIER_DATA_WIN_STREAK
+	goto_if_ge VAR_RESULT, 99, BattleFrontier_BattlePalaceCorridor_EventScript_LongStreakComment
+	goto_if_ge VAR_RESULT, 50, BattleFrontier_BattlePalaceCorridor_EventScript_StreakComment
+	random 3
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment1
+	case 1, BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment2
+	msgbox BattleFrontier_BattlePalaceCorridor_Text_MonDifferentWhenCornered
+	return
+
+BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment1::
+	msgbox BattleFrontier_BattlePalaceCorridor_Text_PeopleAndMonAreSame
+	return
+
+BattleFrontier_BattlePalaceCorridor_EventScript_RandomComment2::
+	msgbox BattleFrontier_BattlePalaceCorridor_Text_LetMonDoWhatItLikes
+	return
+
+BattleFrontier_BattlePalaceCorridor_EventScript_StreakComment::
+	msgbox BattleFrontier_BattlePalaceCorridor_Text_BeginningToUnderstandNature
+	return
+
+BattleFrontier_BattlePalaceCorridor_EventScript_LongStreakComment::
+	msgbox BattleFrontier_BattlePalaceCorridor_Text_HeartfeltBondBetweenYouAndMons
+	return
+
+BattleFrontier_BattlePalaceCorridor_Movement_EnterCorridor::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePalaceCorridor_Movement_AttendantWalkToDoor::
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePalaceCorridor_Movement_PlayerWalkToDoor::
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePalaceCorridor_Movement_PlayerEnterDoor::
+	walk_up
+BattleFrontier_BattlePalaceCorridor_Movement_AttendantEnterDoor::
+	walk_up
+	set_invisible
+	step_end

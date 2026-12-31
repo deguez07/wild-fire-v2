@@ -81,8 +81,8 @@ SevenIsland_SevaultCanyon_Text_MichellePostBattle::
     .string "deeply.$"
 
 SevenIsland_SevaultCanyon_Text_LexIntro::
-    .string "LEX: My darling NYA, together\n"
-    .string "we could win!$"
+    .string "LEX: NYA, watch closely.\n"
+    .string "This is how it's done!$"
 
 SevenIsland_SevaultCanyon_Text_LexDefeat::
     .string "LEX: I seem to have been too\n"
@@ -94,12 +94,12 @@ SevenIsland_SevaultCanyon_Text_LexPostBattle::
     .string "You have my gratitude.$"
 
 SevenIsland_SevaultCanyon_Text_LexNotEnoughMons::
-    .string "LEX: May I ask you to battle the\n"
-    .string "both of us at the same time?$"
+    .string "LEX: May I ask you to battle me\n"
+    .string "two-on-two?$"
 
 SevenIsland_SevaultCanyon_Text_NyaIntro::
-    .string "NYA: I'll do my best so I won't\n"
-    .string "drag down my mentor, LEX!$"
+    .string "NYA: I'll show my mentor, LEX,\n"
+    .string "what I've learned!$"
 
 SevenIsland_SevaultCanyon_Text_NyaDefeat::
     .string "NYA: Oh, no…\n"

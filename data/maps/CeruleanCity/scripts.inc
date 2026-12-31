@@ -45,21 +45,13 @@ CeruleanCity_EventScript_Rival::
 	call_if_eq VAR_STARTER_MON, 2, CeruleanCity_EventScript_RivalSquirtle
 	call_if_eq VAR_STARTER_MON, 1, CeruleanCity_EventScript_RivalBulbasaur
 	call_if_eq VAR_STARTER_MON, 0, CeruleanCity_EventScript_RivalCharmander
-	famechecker FAMECHECKER_BILL, 0
 	msgbox CeruleanCity_Text_RivalPostBattle
 	closemessage
 	playbgm MUS_RIVAL_EXIT, 0
-	call_if_eq VAR_TEMP_1, 0, CeruleanCity_EventScript_RivalStartExit
-	call_if_eq VAR_TEMP_1, 1, CeruleanCity_EventScript_RivalStartExit
-	call_if_eq VAR_TEMP_1, 2, CeruleanCity_EventScript_RivalStartExitRight
-	msgbox CeruleanCity_Text_OhRightLittlePresentAsFavor
+	call_if_eq VAR_TEMP_1, 0, CeruleanCity_EventScript_RivalExit
+	call_if_eq VAR_TEMP_1, 1, CeruleanCity_EventScript_RivalExit
+	call_if_eq VAR_TEMP_1, 2, CeruleanCity_EventScript_RivalExitRight
 	setvar VAR_MAP_SCENE_CERULEAN_CITY_RIVAL, 1
-	setflag FLAG_GOT_FAME_CHECKER
-	giveitem ITEM_FAME_CHECKER
-	msgbox CeruleanCity_Text_ExplainFameCheckerSmellYa
-	closemessage
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalExit
-	waitmovement 0
 	fadedefaultbgm
 	removeobject LOCALID_CERULEAN_RIVAL
 	releaseall
@@ -77,15 +69,15 @@ CeruleanCity_EventScript_RivalCharmander::
 	trainerbattle_no_intro TRAINER_RIVAL_CERULEAN_CHARMANDER, CeruleanCity_Text_RivalDefeat
 	return
 
-CeruleanCity_EventScript_RivalStartExit::
+CeruleanCity_EventScript_RivalExit::
 	applymovement LOCALID_PLAYER, CeruleanCity_Movement_PlayerWatchRivalExit
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalStartExit
+	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalExit
 	waitmovement 0
 	return
 
-CeruleanCity_EventScript_RivalStartExitRight::
+CeruleanCity_EventScript_RivalExitRight::
 	applymovement LOCALID_PLAYER, CeruleanCity_Movement_PlayerWatchRivalExitRight
-	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalStartExitRight
+	applymovement LOCALID_CERULEAN_RIVAL, CeruleanCity_Movement_RivalExitRight
 	waitmovement 0
 	return
 
@@ -113,45 +105,21 @@ CeruleanCity_Movement_RivalEnter::
 	walk_down
 	step_end
 
-CeruleanCity_Movement_RivalStartExit::
-	walk_right
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	delay_16
-	delay_16
-	walk_left
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
-CeruleanCity_Movement_RivalStartExitRight::
-	walk_left
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	walk_down
-	delay_16
-	delay_16
-	walk_right
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	walk_up
-	step_end
-
 CeruleanCity_Movement_RivalExit::
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+CeruleanCity_Movement_RivalExitRight::
+	walk_left
+	walk_down
 	walk_down
 	walk_down
 	walk_down
@@ -352,7 +320,6 @@ CeruleanCity_EventScript_BikeShopSign::
 
 CeruleanCity_EventScript_GymSign::
 	lockall
-	famechecker FAMECHECKER_MISTY, 0
 	msgbox CeruleanCity_Text_GymSign
 	releaseall
 	end

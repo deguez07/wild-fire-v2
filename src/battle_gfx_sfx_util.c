@@ -158,14 +158,29 @@ static void DoBattleSpriteAffineAnim(struct Sprite *sprite, bool8 arg1)
     AnimateSprite(sprite);
 }
 
+static void SpriteCB_TrainerSlideVertical(struct Sprite *sprite);
+
 void SpriteCB_TrainerSlideIn(struct Sprite *sprite)
 {
     if (!(gIntroSlideFlags & 1))
     {
         sprite->x2 += sprite->data[0];
         if (sprite->x2 == 0)
-            sprite->callback = SpriteCallbackDummy;
+        {
+            if (sprite->y2 != 0)
+                sprite->callback = SpriteCB_TrainerSlideVertical;
+            else
+                sprite->callback = SpriteCallbackDummy;
+        }
     }
+}
+
+// The player's side goes up with the ground they stand on in BattleIntroSlidePartner.
+static void SpriteCB_TrainerSlideVertical(struct Sprite *sprite)
+{
+    sprite->y2 -= 2 * GetBattleSlideSteps();
+    if (sprite->y2 == 0)
+        sprite->callback = SpriteCallbackDummy;
 }
 
 void InitAndLaunchChosenStatusAnimation(bool8 isStatus2, u32 status)
@@ -445,6 +460,45 @@ void DecompressTrainerFrontPic(u16 frontPicId, u8 battlerId)
     sheet.tag = gTrainerFrontPicTable[frontPicId].tag;
     LoadSpriteSheet(&sheet);
     LoadCompressedSpritePaletteUsingHeap(&gTrainerFrontPicPaletteTable[frontPicId]);
+}
+
+// In a battle with a partner run by the computer, the player and the partner face the screen when it starts,
+// because other trainers have no picture seen from behind. They slide in from the right.
+void CreateFrontPicForPlayerSide(u16 frontPicId, s16 x)
+{
+    struct Sprite *sprite;
+    u8 position = GetBattlerPosition(gActiveBattler);
+
+    DecompressPicFromTable(&gTrainerFrontPicTable[frontPicId], gMonSpritesGfxPtr->sprites[position], SPECIES_NONE);
+    LoadCompressedSpritePaletteUsingHeap(&gTrainerFrontPicPaletteTable[frontPicId]);
+    gMultiuseSpriteTemplate = gMonSpritesGfxPtr->templates[position];
+    gMultiuseSpriteTemplate.anims = gTrainerFrontAnimsPtrTable[frontPicId];
+
+    gBattlerSpriteIds[gActiveBattler] = CreateSprite(&gMultiuseSpriteTemplate, x,
+                                                     (8 - gTrainerFrontPicCoords[frontPicId].size) * 4 + 80,
+                                                     GetBattlerSpriteSubpriority(gActiveBattler));
+    sprite = &gSprites[gBattlerSpriteIds[gActiveBattler]];
+    FreeSpriteOamMatrix(sprite); // only a sprite without one can be flipped
+    sprite->oam.paletteNum = IndexOfSpritePaletteTag(gTrainerFrontPicPaletteTable[frontPicId].tag);
+    sprite->hFlip = TRUE;
+    sprite->x2 = DISPLAY_WIDTH;
+    sprite->y2 = 48;
+    sprite->data[0] = -2 * GetBattleSlideSteps();
+    sprite->callback = SpriteCB_TrainerSlideIn;
+}
+
+// The trainer throws a ball and leaves. It has to be over before their Pokémon comes out, which needs the picture's place.
+void SlideOutFrontPicForPlayerSide(void)
+{
+    struct Sprite *sprite = &gSprites[gBattlerSpriteIds[gActiveBattler]];
+
+    SetSpritePrimaryCoordsFromSecondaryCoords(sprite);
+    sprite->data[0] = IsFastBattleStart() ? 26 : 50;
+    sprite->data[2] = -40;
+    sprite->data[4] = sprite->y;
+    sprite->data[5] = gActiveBattler;
+    sprite->callback = StartAnimLinearTranslation;
+    StoreSpriteCallbackInData6(sprite, SpriteCB_FreePlayerSpriteLoadMonSprite);
 }
 
 void DecompressTrainerBackPalette(u16 index, u8 palette)

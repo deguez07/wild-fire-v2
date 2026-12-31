@@ -12,6 +12,36 @@ can still be added on top, e.g. `AI_LEVEL(5) | AI_SCRIPT_PREFER_BATON_PASS`.
 Trainers without `AI_LEVEL` keep their `AI_SCRIPT_*` flags exactly as before
 (only unused trainers are left that way).
 
+The Battle Frontier's trainers aren't in that file. Their level depends on the
+win streak: 4 for the first seven battles, and one more for every seven wins,
+up to 8. The Frontier Brains have level 9 when they give their Silver Symbol
+and 10 for the Gold one (`GetFrontierAiLevel` in `src/frontier_util.c`).
+In the Battle Tower's Multi Battles, your partner plays at the same level as the
+opponents. There are no Frontier Brains there.
+In the Battle Arena nobody can switch, so the AI sends its Pokémon in order. It also
+plays for the referee (`AI_BattleArena` in `src/battle_ai_main.c`): it avoids moves
+that fail there or protect it, and status moves and two-turn moves near the third turn.
+
+In the Battle Palace each Pokémon's nature picks the kind of move (`src/battle_palace.c`),
+and the AI picks the best move of that kind. Your Pokémon use the same AI level as the
+opponent's. In double battles the nature also picks the target.
+
+In the Battle Dome the streak counts tournaments, so the level goes up by one for each
+tournament won in a row. Before a battle, each opponent chooses two of their three Pokémon
+(`ChooseOpponentMons` in `src/battle_dome.c`). They look at the three that you entered, not at
+the two that you chose. The higher their level, the more often they choose the two with the
+best moves against your team instead of the worst: half of the time at level 4, almost always
+at level 8, and always for Tucker.
+
+In the Battle Pike the streak counts rooms, so the level goes up by one for each challenge of
+14 rooms completed in a row. The trainer in the room with the "somewhat-tough" battle has a
+better team, but the same level as the others. The wild Pokémon there pick any of their moves,
+like all wild Pokémon.
+
+In the Battle Pyramid the streak counts floors, so the level goes up by one for each challenge
+of seven floors completed in a row. Every Trainer on the floors of one challenge has the same
+level. The wild Pokémon there also pick any of their moves.
+
 ## What each level does
 
 Levels 1-3 use the vanilla FireRed AI scripts. From level 4 on, moves are
@@ -63,6 +93,11 @@ partner:
   Fire partner, Swagger or Flatter on a partner that can't be confused or holds a berry that
   cures confusion.
 - Smart switching (level 6+) checks its moves against both foes.
+
+In a Multi Battle, your partner's AI treats you the same way: it knows the move
+you just picked, and helps or avoids hitting your Pokémon by the rules above.
+Each trainer only switches among their own two Pokémon. Your partner remembers
+what it has seen of the foes, separately from what the foes remember of you.
 
 Level 5+ picks switch-ins by type matchup and damage in double battles; the
 full matchup check is for single battles, as in the expansion AI.
@@ -121,14 +156,15 @@ the AI's own guess, made from what it has seen before you choose.
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_BULBASAUR` | PokemonLeague_ChampionsRoom |
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_CHARMANDER` | PokemonLeague_ChampionsRoom |
 | 10 | Champion | `TRAINER_CHAMPION_REMATCH_SQUIRTLE` | PokemonLeague_ChampionsRoom |
+| 10 | Champion | `TRAINER_CHAMPION_REMATCH_SUN` | PokemonLeague_ChampionsRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA_2` | PokemonLeague_AgathasRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO_2` | PokemonLeague_BrunosRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_LANCE_2` | PokemonLeague_LancesRoom |
+| 10 | Elite Four | `TRAINER_ELITE_FOUR_LORELEI_2` | PokemonLeague_LoreleisRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA` | PokemonLeague_AgathasRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_AGATHA_2` | PokemonLeague_AgathasRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO` | PokemonLeague_BrunosRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_BRUNO_2` | PokemonLeague_BrunosRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_LANCE` | PokemonLeague_LancesRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_LANCE_2` | PokemonLeague_LancesRoom |
 | 9 | Elite Four | `TRAINER_ELITE_FOUR_LORELEI` | PokemonLeague_LoreleisRoom |
-| 9 | Elite Four | `TRAINER_ELITE_FOUR_LORELEI_2` | PokemonLeague_LoreleisRoom |
 | 8 | Boss | `TRAINER_BOSS_GIOVANNI_2` | SilphCo_11F |
 | 8 | Boss | `TRAINER_LEADER_GIOVANNI` | ViridianCity_Gym |
 | 8 | Gym leader | `TRAINER_LEADER_BLAINE` | CinnabarIsland_Gym |
@@ -151,6 +187,15 @@ the AI's own guess, made from what it has seen before you choose.
 | 7 | Rival | `TRAINER_RIVAL_SS_ANNE_BULBASAUR` | SSAnne_2F_Corridor |
 | 7 | Rival | `TRAINER_RIVAL_SS_ANNE_CHARMANDER` | SSAnne_2F_Corridor |
 | 7 | Rival | `TRAINER_RIVAL_SS_ANNE_SQUIRTLE` | SSAnne_2F_Corridor |
+| 7 | Rematch of BEAUTY_SHEILA | `TRAINER_BEAUTY_SHEILA_2` | (VS Seeker) |
+| 7 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_2` | (VS Seeker) |
+| 7 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_3` | (VS Seeker) |
+| 7 | Trainer | `TRAINER_BEAUTY_LOLA` | Route13 |
+| 7 | Trainer | `TRAINER_BEAUTY_SHEILA` | Route13 |
+| 7 | Trainer | `TRAINER_BIKER_JARED` | Route13 |
+| 7 | Trainer | `TRAINER_BIRD_KEEPER_PERRY` | Route13 |
+| 7 | Trainer | `TRAINER_BIRD_KEEPER_ROBERT` | Route13 |
+| 7 | Trainer | `TRAINER_PICNICKER_GWEN` | Route13 |
 | 6 | Gym leader | `TRAINER_LEADER_BROCK` | PewterCity_Gym |
 | 6 | Gym leader | `TRAINER_LEADER_MISTY` | CeruleanCity_Gym |
 | 6 | Gym trainer | `TRAINER_BLACK_BELT_ATSUSHI` | ViridianCity_Gym |
@@ -168,75 +213,32 @@ the AI's own guess, made from what it has seen before you choose.
 | 6 | Gym trainer | `TRAINER_SUPER_NERD_ZAC` | CinnabarIsland_Gym |
 | 6 | Gym trainer | `TRAINER_TAMER_COLE` | ViridianCity_Gym |
 | 6 | Gym trainer | `TRAINER_TAMER_JASON` | ViridianCity_Gym |
-| 6 | Post-game trainer | `TRAINER_AROMA_LADY_MIAH` | SevenIsland_SevaultCanyon_Entrance |
-| 6 | Post-game trainer | `TRAINER_AROMA_LADY_ROSE` | SixIsland_WaterPath |
 | 6 | Post-game trainer | `TRAINER_BIRD_KEEPER_CHAZ` | FiveIsland_MemorialPillar |
 | 6 | Post-game trainer | `TRAINER_BIRD_KEEPER_HAROLD` | FiveIsland_MemorialPillar |
 | 6 | Post-game trainer | `TRAINER_BIRD_KEEPER_MILO` | FiveIsland_MemorialPillar |
-| 6 | Post-game trainer | `TRAINER_BUG_CATCHER_GARRET` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_BUG_CATCHER_JONAH` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_BUG_CATCHER_VANCE` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_CAMPER_RILEY` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_COOLTRAINER_LEROY` | SevenIsland_SevaultCanyon |
-| 6 | Post-game trainer | `TRAINER_COOLTRAINER_MICHELLE` | SevenIsland_SevaultCanyon |
-| 6 | Post-game trainer | `TRAINER_COOL_COUPLE_LEX_NYA` | SevenIsland_SevaultCanyon |
-| 6 | Post-game trainer | `TRAINER_CRUSH_GIRL_CYNDY` | SevenIsland_SevaultCanyon |
-| 6 | Post-game trainer | `TRAINER_FISHERMAN_TYLOR` | SixIsland_OutcastIsland |
-| 6 | Post-game trainer | `TRAINER_GENTLEMAN_CLIFFORD` | SevenIsland_TanobyRuins |
 | 6 | Post-game trainer | `TRAINER_HIKER_DARYL` | SixIsland_RuinValley |
-| 6 | Post-game trainer | `TRAINER_HIKER_EARL` | SixIsland_WaterPath |
-| 6 | Post-game trainer | `TRAINER_JUGGLER_EDWARD` | SixIsland_WaterPath |
-| 6 | Post-game trainer | `TRAINER_JUGGLER_MASON` | SevenIsland_SevaultCanyon_Entrance |
 | 6 | Post-game trainer | `TRAINER_LADY_GILLIAN` | FiveIsland_ResortGorgeous |
 | 6 | Post-game trainer | `TRAINER_LADY_JACKI` | FiveIsland_ResortGorgeous |
 | 6 | Post-game trainer | `TRAINER_LADY_SELPHY` | FiveIsland_LostCave_Room10 |
-| 6 | Post-game trainer | `TRAINER_LASS_DALIA` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_LASS_JOANA` | SixIsland_PatternBush |
 | 6 | Post-game trainer | `TRAINER_PAINTER_CELINA` | FiveIsland_ResortGorgeous |
 | 6 | Post-game trainer | `TRAINER_PAINTER_DAISY` | FiveIsland_ResortGorgeous |
-| 6 | Post-game trainer | `TRAINER_PAINTER_EDNA` | SevenIsland_TanobyRuins |
 | 6 | Post-game trainer | `TRAINER_PAINTER_RAYNA` | FiveIsland_ResortGorgeous |
-| 6 | Post-game trainer | `TRAINER_PICNICKER_MARCY` | SixIsland_PatternBush |
 | 6 | Post-game trainer | `TRAINER_PKMN_BREEDER_ALIZE` | FiveIsland_WaterLabyrinth |
-| 6 | Post-game trainer | `TRAINER_PKMN_BREEDER_ALLISON` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_PKMN_BREEDER_BETHANY` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_PKMN_RANGER_JACKSON` | SevenIsland_SevaultCanyon |
-| 6 | Post-game trainer | `TRAINER_PKMN_RANGER_KATELYN` | SevenIsland_SevaultCanyon |
-| 6 | Post-game trainer | `TRAINER_PKMN_RANGER_MADELINE` | SevenIsland_SevaultCanyon_Entrance |
-| 6 | Post-game trainer | `TRAINER_PKMN_RANGER_NICOLAS` | SevenIsland_SevaultCanyon_Entrance |
 | 6 | Post-game trainer | `TRAINER_POKEMANIAC_HECTOR` | SixIsland_RuinValley |
 | 6 | Post-game trainer | `TRAINER_PSYCHIC_DARIO` | SevenIsland_TrainerTower |
-| 6 | Post-game trainer | `TRAINER_PSYCHIC_JACLYN` | SixIsland_GreenPath |
 | 6 | Post-game trainer | `TRAINER_PSYCHIC_LAURA` | FiveIsland_LostCave_Room4 |
 | 6 | Post-game trainer | `TRAINER_PSYCHIC_RODETTE` | SevenIsland_TrainerTower |
-| 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_BENJAMIN` | SevenIsland_TanobyRuins |
-| 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_BRANDON` | SevenIsland_TanobyRuins |
-| 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_FOSTER` | SixIsland_RuinValley |
-| 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_LARRY` | SixIsland_RuinValley |
 | 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_LAWSON` | FiveIsland_LostCave_Room1 |
-| 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_LAYTON` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_RUIN_MANIAC_STANLY` | SixIsland_RuinValley |
 | 6 | Post-game trainer | `TRAINER_SCIENTIST_GIDEON` | FiveIsland_RocketWarehouse |
-| 6 | Post-game trainer | `TRAINER_SIS_AND_BRO_AVA_GEB` | SixIsland_OutcastIsland |
-| 6 | Post-game trainer | `TRAINER_SWIMMER_FEMALE_DENISE` | SixIsland_WaterPath |
-| 6 | Post-game trainer | `TRAINER_SWIMMER_FEMALE_NICOLE` | SixIsland_OutcastIsland |
-| 6 | Post-game trainer | `TRAINER_SWIMMER_MALE_MYMO` | SixIsland_OutcastIsland |
-| 6 | Post-game trainer | `TRAINER_SWIMMER_MALE_SAMIR` | SixIsland_WaterPath |
 | 6 | Post-game trainer | `TRAINER_SWIMMER_MALE_TOBY` | FiveIsland_ResortGorgeous |
-| 6 | Post-game trainer | `TRAINER_TAMER_EVAN` | SevenIsland_SevaultCanyon |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_42` | FiveIsland_RocketWarehouse |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_45` | FourIsland_IcefallCave_Back |
-| 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_46` | SixIsland_OutcastIsland |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_47` | FiveIsland_RocketWarehouse |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_48` | FiveIsland_RocketWarehouse |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_49` | FiveIsland_Meadow |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_50` | FiveIsland_Meadow |
 | 6 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_51` | FiveIsland_Meadow |
-| 6 | Post-game trainer | `TRAINER_TWINS_MIU_MIA` | SixIsland_WaterPath |
-| 6 | Post-game trainer | `TRAINER_YOUNGSTER_CORDELL` | SixIsland_PatternBush |
 | 6 | Post-game trainer | `TRAINER_YOUNGSTER_DESTIN` | FiveIsland_ResortGorgeous |
-| 6 | Post-game trainer | `TRAINER_YOUNGSTER_NASH` | SixIsland_PatternBush |
-| 6 | Post-game trainer | `TRAINER_YOUNG_COUPLE_EVE_JON` | SevenIsland_SevaultCanyon_Entrance |
 | 6 | Rematch of BIRD_KEEPER_CHAZ | `TRAINER_BIRD_KEEPER_CHAZ_2` | (VS Seeker) |
 | 6 | Rematch of BIRD_KEEPER_HAROLD | `TRAINER_BIRD_KEEPER_HAROLD_2` | (VS Seeker) |
 | 6 | Rematch of BIRD_KEEPER_MILO | `TRAINER_BIRD_KEEPER_MILO_2` | (VS Seeker) |
@@ -244,10 +246,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 6 | Rematch of BLACK_BELT_HUGH | `TRAINER_BLACK_BELT_HUGH_3` | (VS Seeker) |
 | 6 | Rematch of BLACK_BELT_SHEA | `TRAINER_BLACK_BELT_SHEA_2` | (VS Seeker) |
 | 6 | Rematch of BLACK_BELT_SHEA | `TRAINER_BLACK_BELT_SHEA_3` | (VS Seeker) |
-| 6 | Rematch of COOLTRAINER_LEROY | `TRAINER_COOLTRAINER_LEROY_2` | (VS Seeker) |
-| 6 | Rematch of COOLTRAINER_MICHELLE | `TRAINER_COOLTRAINER_MICHELLE_2` | (VS Seeker) |
-| 6 | Rematch of COOL_COUPLE_LEX_NYA | `TRAINER_COOL_COUPLE_LEX_NYA_2` | (VS Seeker) |
-| 6 | Rematch of CRUSH_GIRL_CYNDY | `TRAINER_CRUSH_GIRL_CYNDY_2` | (VS Seeker) |
 | 6 | Rematch of CRUSH_GIRL_SHARON | `TRAINER_CRUSH_GIRL_SHARON_2` | (VS Seeker) |
 | 6 | Rematch of CRUSH_GIRL_SHARON | `TRAINER_CRUSH_GIRL_SHARON_3` | (VS Seeker) |
 | 6 | Rematch of CRUSH_GIRL_TANYA | `TRAINER_CRUSH_GIRL_TANYA_2` | (VS Seeker) |
@@ -255,33 +253,22 @@ the AI's own guess, made from what it has seen before you choose.
 | 6 | Rematch of CRUSH_KIN_MIK_KIA | `TRAINER_CRUSH_KIN_MIK_KIA_2` | (VS Seeker) |
 | 6 | Rematch of CRUSH_KIN_MIK_KIA | `TRAINER_CRUSH_KIN_MIK_KIA_3` | (VS Seeker) |
 | 6 | Rematch of FISHERMAN_WADE | `TRAINER_FISHERMAN_WADE_2` | (VS Seeker) |
-| 6 | Rematch of HIKER_EARL | `TRAINER_HIKER_EARL_2` | (VS Seeker) |
-| 6 | Rematch of JUGGLER_MASON | `TRAINER_JUGGLER_MASON_2` | (VS Seeker) |
 | 6 | Rematch of PAINTER_RAYNA | `TRAINER_PAINTER_RAYNA_2` | (VS Seeker) |
 | 6 | Rematch of PICNICKER_MISSY | `TRAINER_PICNICKER_MISSY_2` | (VS Seeker) |
 | 6 | Rematch of PICNICKER_MISSY | `TRAINER_PICNICKER_MISSY_3` | (VS Seeker) |
 | 6 | Rematch of PKMN_BREEDER_ALIZE | `TRAINER_PKMN_BREEDER_ALIZE_2` | (VS Seeker) |
-| 6 | Rematch of PKMN_RANGER_JACKSON | `TRAINER_PKMN_RANGER_JACKSON_2` | (VS Seeker) |
-| 6 | Rematch of PKMN_RANGER_KATELYN | `TRAINER_PKMN_RANGER_KATELYN_2` | (VS Seeker) |
-| 6 | Rematch of PKMN_RANGER_MADELINE | `TRAINER_PKMN_RANGER_MADELINE_2` | (VS Seeker) |
-| 6 | Rematch of PKMN_RANGER_NICOLAS | `TRAINER_PKMN_RANGER_NICOLAS_2` | (VS Seeker) |
 | 6 | Rematch of POKEMANIAC_HECTOR | `TRAINER_POKEMANIAC_HECTOR_2` | (VS Seeker) |
 | 6 | Rematch of PSYCHIC_DARIO | `TRAINER_PSYCHIC_DARIO_2` | (VS Seeker) |
-| 6 | Rematch of PSYCHIC_JACLYN | `TRAINER_PSYCHIC_JACLYN_2` | (VS Seeker) |
 | 6 | Rematch of PSYCHIC_RODETTE | `TRAINER_PSYCHIC_RODETTE_2` | (VS Seeker) |
-| 6 | Rematch of RUIN_MANIAC_LARRY | `TRAINER_RUIN_MANIAC_LARRY_2` | (VS Seeker) |
 | 6 | Rematch of SIS_AND_BRO_LIL_IAN | `TRAINER_SIS_AND_BRO_LIL_IAN_2` | (VS Seeker) |
 | 6 | Rematch of SIS_AND_BRO_LIL_IAN | `TRAINER_SIS_AND_BRO_LIL_IAN_3` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_FEMALE_ALICE | `TRAINER_SWIMMER_FEMALE_ALICE_2` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_FEMALE_MELISSA | `TRAINER_SWIMMER_FEMALE_MELISSA_2` | (VS Seeker) |
-| 6 | Rematch of SWIMMER_FEMALE_NICOLE | `TRAINER_SWIMMER_FEMALE_NICOLE_2` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_MALE_DARRIN | `TRAINER_SWIMMER_MALE_DARRIN_2` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_MALE_FINN | `TRAINER_SWIMMER_MALE_FINN_2` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_MALE_JACK | `TRAINER_SWIMMER_MALE_JACK_2` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_MALE_MATTHEW | `TRAINER_SWIMMER_MALE_MATTHEW_2` | (VS Seeker) |
-| 6 | Rematch of SWIMMER_MALE_SAMIR | `TRAINER_SWIMMER_MALE_SAMIR_2` | (VS Seeker) |
 | 6 | Rematch of SWIMMER_MALE_TONY | `TRAINER_SWIMMER_MALE_TONY_2` | (VS Seeker) |
-| 6 | Rematch of TAMER_EVAN | `TRAINER_TAMER_EVAN_2` | (VS Seeker) |
 | 6 | Rematch of TUBER_AMIRA | `TRAINER_TUBER_AMIRA_2` | (VS Seeker) |
 | 6 | Rematch of TWINS_JOY_MEG | `TRAINER_TWINS_JOY_MEG_2` | (VS Seeker) |
 | 6 | Rematch of YOUNGSTER_DESTIN | `TRAINER_YOUNGSTER_DESTIN_2` | (VS Seeker) |
@@ -332,7 +319,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Gym trainer | `TRAINER_TAMER_EDGAR` | FuchsiaCity_Gym |
 | 5 | Gym trainer | `TRAINER_TAMER_PHIL` | FuchsiaCity_Gym |
 | 5 | Rematch of BEAUTY_GRACE | `TRAINER_BEAUTY_GRACE_2` | (VS Seeker) |
-| 5 | Rematch of BEAUTY_SHEILA | `TRAINER_BEAUTY_SHEILA_2` | (VS Seeker) |
 | 5 | Rematch of BIKER_JAREN | `TRAINER_BIKER_JAREN_2` | (VS Seeker) |
 | 5 | Rematch of BIKER_JAXON | `TRAINER_BIKER_JAXON_2` | (VS Seeker) |
 | 5 | Rematch of BIKER_LUKAS | `TRAINER_BIKER_LUKAS_2` | (VS Seeker) |
@@ -345,8 +331,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Rematch of BIRD_KEEPER_JACOB | `TRAINER_BIRD_KEEPER_JACOB_3` | (VS Seeker) |
 | 5 | Rematch of BIRD_KEEPER_MARLON | `TRAINER_BIRD_KEEPER_MARLON_2` | (VS Seeker) |
 | 5 | Rematch of BIRD_KEEPER_MARLON | `TRAINER_BIRD_KEEPER_MARLON_3` | (VS Seeker) |
-| 5 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_2` | (VS Seeker) |
-| 5 | Rematch of BIRD_KEEPER_ROBERT | `TRAINER_BIRD_KEEPER_ROBERT_3` | (VS Seeker) |
 | 5 | Rematch of CAMPER_CHRIS | `TRAINER_CAMPER_CHRIS_2` | (VS Seeker) |
 | 5 | Rematch of CAMPER_CHRIS | `TRAINER_CAMPER_CHRIS_3` | (VS Seeker) |
 | 5 | Rematch of CAMPER_CHRIS | `TRAINER_CAMPER_CHRIS_4` | (VS Seeker) |
@@ -356,7 +340,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Rematch of CUE_BALL_CAMRON | `TRAINER_CUE_BALL_CAMRON_2` | (VS Seeker) |
 | 5 | Rematch of CUE_BALL_COREY | `TRAINER_CUE_BALL_COREY_2` | (VS Seeker) |
 | 5 | Rematch of CUE_BALL_ISAIAH | `TRAINER_CUE_BALL_ISAIAH_2` | (VS Seeker) |
-| 5 | Rematch of FISHERMAN_ELLIOT | `TRAINER_FISHERMAN_ELLIOT_2` | (VS Seeker) |
 | 5 | Rematch of GAMER_RICH | `TRAINER_GAMER_RICH_2` | (VS Seeker) |
 | 5 | Rematch of HIKER_JEREMY | `TRAINER_HIKER_JEREMY_2` | (VS Seeker) |
 | 5 | Rematch of HIKER_TRENT | `TRAINER_HIKER_TRENT_2` | (VS Seeker) |
@@ -368,18 +351,12 @@ the AI's own guess, made from what it has seen before you choose.
 | 5 | Rematch of PICNICKER_BECKY | `TRAINER_PICNICKER_BECKY_2` | (VS Seeker) |
 | 5 | Rematch of PICNICKER_BECKY | `TRAINER_PICNICKER_BECKY_3` | (VS Seeker) |
 | 5 | Rematch of PICNICKER_BECKY | `TRAINER_PICNICKER_BECKY_4` | (VS Seeker) |
-| 5 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_2` | (VS Seeker) |
-| 5 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_3` | (VS Seeker) |
-| 5 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_4` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_HERMAN | `TRAINER_POKEMANIAC_HERMAN_2` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_HERMAN | `TRAINER_POKEMANIAC_HERMAN_3` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_MARK | `TRAINER_POKEMANIAC_MARK_2` | (VS Seeker) |
 | 5 | Rematch of POKEMANIAC_MARK | `TRAINER_POKEMANIAC_MARK_3` | (VS Seeker) |
-| 5 | Rematch of ROCKER_LUCA | `TRAINER_ROCKER_LUCA_2` | (VS Seeker) |
 | 5 | Rematch of SUPER_NERD_GLENN | `TRAINER_SUPER_NERD_GLENN_2` | (VS Seeker) |
 | 5 | Rematch of TWINS_ELI_ANNE | `TRAINER_TWINS_ELI_ANNE_2` | (VS Seeker) |
-| 5 | Rematch of YOUNG_COUPLE_GIA_JES | `TRAINER_YOUNG_COUPLE_GIA_JES_2` | (VS Seeker) |
-| 5 | Rematch of YOUNG_COUPLE_GIA_JES | `TRAINER_YOUNG_COUPLE_GIA_JES_3` | (VS Seeker) |
 | 5 | Trainer | `TRAINER_AROMA_LADY_NIKKI` | ThreeIsland_BondBridge |
 | 5 | Trainer | `TRAINER_AROMA_LADY_VIOLET` | ThreeIsland_BondBridge |
 | 5 | Trainer | `TRAINER_BIKER_GOON` | ThreeIsland |
@@ -484,16 +461,13 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Rematch of YOUNGSTER_YASU | `TRAINER_YOUNGSTER_YASU_2` | (VS Seeker) |
 | 4 | Rematch of YOUNGSTER_YASU | `TRAINER_YOUNGSTER_YASU_3` | (VS Seeker) |
 | 4 | Trainer | `TRAINER_BEAUTY_GRACE` | Route15 |
-| 4 | Trainer | `TRAINER_BEAUTY_LOLA` | Route13 |
 | 4 | Trainer | `TRAINER_BEAUTY_OLIVIA` | Route15 |
-| 4 | Trainer | `TRAINER_BEAUTY_SHEILA` | Route13 |
 | 4 | Trainer | `TRAINER_BIKER_ALEX` | Route15 |
 | 4 | Trainer | `TRAINER_BIKER_BILLY` | Route17 |
 | 4 | Trainer | `TRAINER_BIKER_ERNEST` | Route15 |
 | 4 | Trainer | `TRAINER_BIKER_GERALD` | Route14 |
 | 4 | Trainer | `TRAINER_BIKER_HIDEO` | Route16 |
 | 4 | Trainer | `TRAINER_BIKER_ISAAC` | Route14 |
-| 4 | Trainer | `TRAINER_BIKER_JARED` | Route13 |
 | 4 | Trainer | `TRAINER_BIKER_JAREN` | Route8 |
 | 4 | Trainer | `TRAINER_BIKER_JAXON` | Route17 |
 | 4 | Trainer | `TRAINER_BIKER_LAO` | Route16 |
@@ -513,16 +487,12 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_JACOB` | Route18 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_MARLON` | Route14 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_MITCH` | Route14 |
-| 4 | Trainer | `TRAINER_BIRD_KEEPER_PERRY` | Route13 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_RAMIRO` | Route18 |
-| 4 | Trainer | `TRAINER_BIRD_KEEPER_ROBERT` | Route13 |
-| 4 | Trainer | `TRAINER_BIRD_KEEPER_SEBASTIAN` | Route13 |
 | 4 | Trainer | `TRAINER_BIRD_KEEPER_WILTON` | Route18 |
 | 4 | Trainer | `TRAINER_BUG_CATCHER_BRENT` | Route9 |
 | 4 | Trainer | `TRAINER_BUG_CATCHER_CONNER` | Route9 |
 | 4 | Trainer | `TRAINER_CAMPER_CHRIS` | Route9 |
 | 4 | Trainer | `TRAINER_CAMPER_DREW` | Route9 |
-| 4 | Trainer | `TRAINER_CAMPER_JUSTIN` | Route12 |
 | 4 | Trainer | `TRAINER_CHANNELER_ANGELICA` | PokemonTower_6F |
 | 4 | Trainer | `TRAINER_CHANNELER_CARLY` | PokemonTower_3F |
 | 4 | Trainer | `TRAINER_CHANNELER_EMILIA` | PokemonTower_6F |
@@ -545,11 +515,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_CUE_BALL_LUKE` | Route16 |
 | 4 | Trainer | `TRAINER_CUE_BALL_RAUL` | Route17 |
 | 4 | Trainer | `TRAINER_CUE_BALL_ZEEK` | Route17 |
-| 4 | Trainer | `TRAINER_FISHERMAN_ANDREW` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_CHIP` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_ELLIOT` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_HANK` | Route12 |
-| 4 | Trainer | `TRAINER_FISHERMAN_NED` | Route12 |
 | 4 | Trainer | `TRAINER_GAMER_RICH` | Route8 |
 | 4 | Trainer | `TRAINER_GAMER_STAN` | Route8 |
 | 4 | Trainer | `TRAINER_HIKER_ALAN` | Route9 |
@@ -569,21 +534,17 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_LASS_MEGAN` | Route8 |
 | 4 | Trainer | `TRAINER_LASS_PAIGE` | Route8 |
 | 4 | Trainer | `TRAINER_PICNICKER_ALICIA` | Route9 |
-| 4 | Trainer | `TRAINER_PICNICKER_ALMA` | Route13 |
 | 4 | Trainer | `TRAINER_PICNICKER_ARIANA` | RockTunnel_1F |
 | 4 | Trainer | `TRAINER_PICNICKER_BECKY` | Route15 |
 | 4 | Trainer | `TRAINER_PICNICKER_CAITLIN` | Route9 |
 | 4 | Trainer | `TRAINER_PICNICKER_CAROL` | Route10 |
 | 4 | Trainer | `TRAINER_PICNICKER_CELIA` | Route15 |
 | 4 | Trainer | `TRAINER_PICNICKER_DANA` | RockTunnel_1F |
-| 4 | Trainer | `TRAINER_PICNICKER_GWEN` | Route13 |
 | 4 | Trainer | `TRAINER_PICNICKER_HEIDI` | Route10 |
 | 4 | Trainer | `TRAINER_PICNICKER_KINDRA` | Route15 |
 | 4 | Trainer | `TRAINER_PICNICKER_LEAH` | RockTunnel_1F |
 | 4 | Trainer | `TRAINER_PICNICKER_MARTHA` | RockTunnel_B1F |
 | 4 | Trainer | `TRAINER_PICNICKER_SOFIA` | RockTunnel_B1F |
-| 4 | Trainer | `TRAINER_PICNICKER_SUSIE` | Route13 |
-| 4 | Trainer | `TRAINER_PICNICKER_VALERIE` | Route13 |
 | 4 | Trainer | `TRAINER_PICNICKER_YAZMIN` | Route15 |
 | 4 | Trainer | `TRAINER_POKEMANIAC_ASHTON` | RockTunnel_1F |
 | 4 | Trainer | `TRAINER_POKEMANIAC_COOPER` | RockTunnel_B1F |
@@ -591,7 +552,6 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_POKEMANIAC_MARK` | Route10 |
 | 4 | Trainer | `TRAINER_POKEMANIAC_STEVE` | RockTunnel_B1F |
 | 4 | Trainer | `TRAINER_POKEMANIAC_WINSTON` | RockTunnel_B1F |
-| 4 | Trainer | `TRAINER_ROCKER_LUCA` | Route12 |
 | 4 | Trainer | `TRAINER_SCIENTIST_BEAU` | SilphCo_5F |
 | 4 | Trainer | `TRAINER_SCIENTIST_CONNOR` | SilphCo_2F |
 | 4 | Trainer | `TRAINER_SCIENTIST_ED` | SilphCo_9F |
@@ -641,8 +601,67 @@ the AI's own guess, made from what it has seen before you choose.
 | 4 | Trainer | `TRAINER_TEAM_ROCKET_GRUNT_9` | RocketHideout_B1F |
 | 4 | Trainer | `TRAINER_TWINS_ELI_ANNE` | Route8 |
 | 4 | Trainer | `TRAINER_TWINS_KIRI_JAN` | Route14 |
-| 4 | Trainer | `TRAINER_YOUNG_COUPLE_GIA_JES` | Route12 |
 | 4 | Trainer | `TRAINER_YOUNG_COUPLE_LEA_JED` | Route16 |
+| 3 | Post-game trainer | `TRAINER_AROMA_LADY_MIAH` | SevenIsland_SevaultCanyon_Entrance |
+| 3 | Post-game trainer | `TRAINER_AROMA_LADY_ROSE` | SixIsland_WaterPath |
+| 3 | Post-game trainer | `TRAINER_BEAUTY_EVE` | SevenIsland_SevaultCanyon_Entrance |
+| 3 | Post-game trainer | `TRAINER_BUG_CATCHER_GARRET` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_BUG_CATCHER_JONAH` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_BUG_CATCHER_VANCE` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_CAMPER_RILEY` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_COOLTRAINER_LEROY` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_COOLTRAINER_LEX` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_COOLTRAINER_MICHELLE` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_COOLTRAINER_NYA` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_CRUSH_GIRL_CYNDY` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_FISHERMAN_TYLOR` | SixIsland_OutcastIsland |
+| 3 | Post-game trainer | `TRAINER_GENTLEMAN_CLIFFORD` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_GENTLEMAN_JON` | SevenIsland_SevaultCanyon_Entrance |
+| 3 | Post-game trainer | `TRAINER_HIKER_EARL` | SixIsland_WaterPath |
+| 3 | Post-game trainer | `TRAINER_JUGGLER_EDWARD` | SixIsland_WaterPath |
+| 3 | Post-game trainer | `TRAINER_JUGGLER_MASON` | SevenIsland_SevaultCanyon_Entrance |
+| 3 | Post-game trainer | `TRAINER_LASS_DALIA` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_LASS_JOANA` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_PAINTER_EDNA` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_PICNICKER_MARCY` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_PKMN_BREEDER_ALLISON` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_PKMN_BREEDER_BETHANY` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_PKMN_RANGER_JACKSON` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_PKMN_RANGER_KATELYN` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_PKMN_RANGER_MADELINE` | SevenIsland_SevaultCanyon_Entrance |
+| 3 | Post-game trainer | `TRAINER_PKMN_RANGER_NICOLAS` | SevenIsland_SevaultCanyon_Entrance |
+| 3 | Post-game trainer | `TRAINER_PSYCHIC_JACLYN` | SixIsland_GreenPath |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_BENJAMIN` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_BRANDON` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_FOSTER` | SixIsland_RuinValley |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_LARRY` | SixIsland_RuinValley |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_LAYTON` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_RUIN_MANIAC_STANLY` | SixIsland_RuinValley |
+| 3 | Post-game trainer | `TRAINER_SIS_AND_BRO_AVA_GEB` | SixIsland_OutcastIsland |
+| 3 | Post-game trainer | `TRAINER_SWIMMER_FEMALE_DENISE` | SixIsland_WaterPath |
+| 3 | Post-game trainer | `TRAINER_SWIMMER_FEMALE_NICOLE` | SixIsland_GreenPath |
+| 3 | Post-game trainer | `TRAINER_SWIMMER_MALE_MYMO` | SixIsland_GreenPath |
+| 3 | Post-game trainer | `TRAINER_SWIMMER_MALE_SAMIR` | SixIsland_WaterPath |
+| 3 | Post-game trainer | `TRAINER_TAMER_EVAN` | SevenIsland_SevaultCanyon |
+| 3 | Post-game trainer | `TRAINER_TEAM_ROCKET_GRUNT_46` | SixIsland_OutcastIsland |
+| 3 | Post-game trainer | `TRAINER_TWINS_MIU_MIA` | SixIsland_WaterPath |
+| 3 | Post-game trainer | `TRAINER_YOUNGSTER_CORDELL` | SixIsland_PatternBush |
+| 3 | Post-game trainer | `TRAINER_YOUNGSTER_NASH` | SixIsland_PatternBush |
+| 3 | Rematch of COOLTRAINER_LEROY | `TRAINER_COOLTRAINER_LEROY_2` | (VS Seeker) |
+| 3 | Rematch of COOLTRAINER_LEX | `TRAINER_COOLTRAINER_LEX_2` | (VS Seeker) |
+| 3 | Rematch of COOLTRAINER_MICHELLE | `TRAINER_COOLTRAINER_MICHELLE_2` | (VS Seeker) |
+| 3 | Rematch of CRUSH_GIRL_CYNDY | `TRAINER_CRUSH_GIRL_CYNDY_2` | (VS Seeker) |
+| 3 | Rematch of HIKER_EARL | `TRAINER_HIKER_EARL_2` | (VS Seeker) |
+| 3 | Rematch of JUGGLER_MASON | `TRAINER_JUGGLER_MASON_2` | (VS Seeker) |
+| 3 | Rematch of PKMN_RANGER_JACKSON | `TRAINER_PKMN_RANGER_JACKSON_2` | (VS Seeker) |
+| 3 | Rematch of PKMN_RANGER_KATELYN | `TRAINER_PKMN_RANGER_KATELYN_2` | (VS Seeker) |
+| 3 | Rematch of PKMN_RANGER_MADELINE | `TRAINER_PKMN_RANGER_MADELINE_2` | (VS Seeker) |
+| 3 | Rematch of PKMN_RANGER_NICOLAS | `TRAINER_PKMN_RANGER_NICOLAS_2` | (VS Seeker) |
+| 3 | Rematch of PSYCHIC_JACLYN | `TRAINER_PSYCHIC_JACLYN_2` | (VS Seeker) |
+| 3 | Rematch of RUIN_MANIAC_LARRY | `TRAINER_RUIN_MANIAC_LARRY_2` | (VS Seeker) |
+| 3 | Rematch of SWIMMER_FEMALE_NICOLE | `TRAINER_SWIMMER_FEMALE_NICOLE_2` | (VS Seeker) |
+| 3 | Rematch of SWIMMER_MALE_SAMIR | `TRAINER_SWIMMER_MALE_SAMIR_2` | (VS Seeker) |
+| 3 | Rematch of TAMER_EVAN | `TRAINER_TAMER_EVAN_2` | (VS Seeker) |
 | 3 | Gym trainer | `TRAINER_CAMPER_LIAM` | PewterCity_Gym |
 | 3 | Trainer | `TRAINER_BUG_CATCHER_CALE` | Route24 |
 | 3 | Trainer | `TRAINER_BUG_CATCHER_COLTON` | Route3 |
@@ -714,6 +733,25 @@ the AI's own guess, made from what it has seen before you choose.
 | 3 | Trainer | `TRAINER_YOUNGSTER_TIMMY` | Route24 |
 | 3 | Trainer | `TRAINER_YOUNGSTER_TYLER` | SSAnne_1F_Room2 |
 | 3 | Trainer | `TRAINER_YOUNGSTER_YASU` | Route11 |
+| 3 | Rematch of FISHERMAN_ELLIOT | `TRAINER_FISHERMAN_ELLIOT_2` | (VS Seeker) |
+| 3 | Rematch of ROCKER_LUCA | `TRAINER_ROCKER_LUCA_2` | (VS Seeker) |
+| 3 | Rematch of BEAUTY_GIA | `TRAINER_BEAUTY_GIA_2` | (VS Seeker) |
+| 3 | Rematch of BEAUTY_GIA | `TRAINER_BEAUTY_GIA_3` | (VS Seeker) |
+| 3 | Trainer | `TRAINER_CAMPER_JUSTIN` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_ANDREW` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_CHIP` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_ELLIOT` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_HANK` | Route12 |
+| 3 | Trainer | `TRAINER_FISHERMAN_NED` | Route12 |
+| 3 | Trainer | `TRAINER_ROCKER_LUCA` | Route12 |
+| 3 | Trainer | `TRAINER_BEAUTY_GIA` | Route12 |
+| 3 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_2` | (VS Seeker) |
+| 3 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_3` | (VS Seeker) |
+| 3 | Rematch of PICNICKER_SUSIE | `TRAINER_PICNICKER_SUSIE_4` | (VS Seeker) |
+| 3 | Trainer | `TRAINER_BIRD_KEEPER_SEBASTIAN` | Route13 |
+| 3 | Trainer | `TRAINER_PICNICKER_ALMA` | Route13 |
+| 3 | Trainer | `TRAINER_PICNICKER_SUSIE` | Route13 |
+| 3 | Trainer | `TRAINER_PICNICKER_VALERIE` | Route13 |
 | 2 | Trainer | `TRAINER_BUG_CATCHER_ANTHONY` | ViridianForest |
 | 2 | Trainer | `TRAINER_BUG_CATCHER_CHARLIE` | ViridianForest |
 | 2 | Trainer | `TRAINER_BUG_CATCHER_DOUG` | ViridianForest |

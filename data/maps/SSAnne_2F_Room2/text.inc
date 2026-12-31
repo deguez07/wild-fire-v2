@@ -21,3 +21,10 @@ SSAnne_2F_Room2_Text_DalePostBattle::
     .string "The cruise ship's party should be\n"
     .string "over by now.$"
 
+SSAnne_2F_Room2_Text_DaleNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SSAnne_2F_Room2_Text_BrooksNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

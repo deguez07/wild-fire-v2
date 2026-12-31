@@ -26,3 +26,10 @@ PokemonMansion_B1F_Text_MewtwoIsFarTooPowerful::
     .string "We have failed to curb its vicious\n"
     .string "tendencies…$"
 
+PokemonMansion_B1F_Text_IvanNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonMansion_B1F_Text_LewisNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

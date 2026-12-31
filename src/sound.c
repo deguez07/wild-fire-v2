@@ -253,6 +253,16 @@ bool8 IsFanfareTaskInactive(void)
     return TRUE;
 }
 
+// Cuts short the fanfare that's playing. On the next frame, the music goes on.
+void SkipFanfare(u16 songNum)
+{
+    if (!IsFanfareTaskInactive())
+    {
+        m4aSongNumStop(songNum);
+        sFanfareCounter = 0;
+    }
+}
+
 static void Task_Fanfare(u8 taskId)
 {
     if (sFanfareCounter)
@@ -354,7 +364,7 @@ void PlayCry_ReleaseDouble(u16 species, s8 pan, u8 mode)
     }
     else
     {
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 85);
         PlayCryInternal(species, pan, CRY_VOLUME, CRY_PRIORITY_NORMAL, mode);
     }

@@ -13,3 +13,6 @@ FiveIsland_LostCave_Room1_Text_LawsonPostBattle::
     .string "Maybe the number of boulders is\n"
     .string "a hint…$"
 
+FiveIsland_LostCave_Room1_Text_LawsonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

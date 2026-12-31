@@ -48,3 +48,15 @@ Route21_North_Text_CueBallDefeat::
 Route21_North_Text_CueBallPostBattle::
 	.string "うきやすそう　だと？\n"
 	.string "うるせー　おおきな　おせわだッ！$"
+
+Route21_North_Text_RonaldNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route21_North_Text_WadeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+Route21_North_Text_SpencerNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

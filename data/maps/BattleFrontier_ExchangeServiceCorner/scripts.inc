@@ -1,0 +1,203 @@
+BattleFrontier_ExchangeServiceCorner_MapScripts::
+	.byte 0
+
+@ VAR_TEMP_2 has the clerk (EXCHANGE_CORNER_*), VAR_0x8008 the price and VAR_0x8009 the prize
+BattleFrontier_ExchangeServiceCorner_EventScript_VitaminClerk::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK
+	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin::
+	setvar VAR_0x8008, 1
+	setvar VAR_0x8004, LISTMENU_FRONTIER_VITAMINS
+	special ListMenu
+	waitstate
+	switch VAR_RESULT
+	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_Protein
+	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_Calcium
+	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_Iron
+	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_Zinc
+	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_Carbos
+	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_HPUp
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Protein::
+	setvar VAR_0x8009, ITEM_PROTEIN
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Calcium::
+	setvar VAR_0x8009, ITEM_CALCIUM
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Iron::
+	setvar VAR_0x8009, ITEM_IRON
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Zinc::
+	setvar VAR_0x8009, ITEM_ZINC
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Carbos::
+	setvar VAR_0x8009, ITEM_CARBOS
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_HPUp::
+	setvar VAR_0x8009, ITEM_HP_UP
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_HoldItemClerk::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, EXCHANGE_CORNER_HOLD_ITEM_CLERK
+	call BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem::
+	setvar VAR_0x8004, LISTMENU_FRONTIER_HOLD_ITEMS
+	special ListMenu
+	waitstate
+	switch VAR_RESULT
+	case 0, BattleFrontier_ExchangeServiceCorner_EventScript_Leftovers
+	case 1, BattleFrontier_ExchangeServiceCorner_EventScript_WhiteHerb
+	case 2, BattleFrontier_ExchangeServiceCorner_EventScript_QuickClaw
+	case 3, BattleFrontier_ExchangeServiceCorner_EventScript_MentalHerb
+	case 4, BattleFrontier_ExchangeServiceCorner_EventScript_BrightPowder
+	case 5, BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceBand
+	case 6, BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock
+	case 7, BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand
+	case 8, BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Leftovers::
+	setvar VAR_0x8008, 48
+	setvar VAR_0x8009, ITEM_LEFTOVERS
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_WhiteHerb::
+	setvar VAR_0x8008, 48
+	setvar VAR_0x8009, ITEM_WHITE_HERB
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_QuickClaw::
+	setvar VAR_0x8008, 48
+	setvar VAR_0x8009, ITEM_QUICK_CLAW
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_MentalHerb::
+	setvar VAR_0x8008, 48
+	setvar VAR_0x8009, ITEM_MENTAL_HERB
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_BrightPowder::
+	setvar VAR_0x8008, 64
+	setvar VAR_0x8009, ITEM_BRIGHT_POWDER
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ChoiceBand::
+	setvar VAR_0x8008, 64
+	setvar VAR_0x8009, ITEM_CHOICE_BAND
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_KingsRock::
+	setvar VAR_0x8008, 64
+	setvar VAR_0x8009, ITEM_KINGS_ROCK
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_FocusBand::
+	setvar VAR_0x8008, 64
+	setvar VAR_0x8009, ITEM_FOCUS_BAND
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ScopeLens::
+	setvar VAR_0x8008, 64
+	setvar VAR_0x8009, ITEM_SCOPE_LENS
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ClerkWelcome::
+	message BattleFrontier_ExchangeServiceCorner_Text_WelcomePleaseChoosePrize
+	waitmessage
+	special ShowBattlePointsWindow
+	return
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ChooseAgain::
+	message BattleFrontier_ExchangeServiceCorner_Text_PleaseChoosePrize
+	waitmessage
+	goto_if_eq VAR_TEMP_2, EXCHANGE_CORNER_VITAMIN_CLERK, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseVitamin
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseHoldItem
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_TryPurchasePrize::
+	bufferitemname STR_VAR_1, VAR_0x8009
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_ConfirmPrize, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_ExchangeServiceCorner_EventScript_ChooseAgain
+	specialvar VAR_TEMP_1, GetFrontierBattlePoints
+	goto_if_lt VAR_TEMP_1, VAR_0x8008, BattleFrontier_ExchangeServiceCorner_EventScript_NotEnoughPoints
+	checkitemspace VAR_0x8009
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_ExchangeServiceCorner_EventScript_BagFull
+	copyvar VAR_0x8004, VAR_0x8008
+	special TakeFrontierBattlePoints
+	additem VAR_0x8009
+	special UpdateBattlePointsWindow
+	playse SE_SHOP
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_HereIsYourPrize
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseAgain
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_NotEnoughPoints::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_DontHaveEnoughPoints
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_ChooseAgain
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_BagFull::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_DontHaveSpaceToHoldIt
+	goto BattleFrontier_ExchangeServiceCorner_EventScript_CloseCounter
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ClerkGoodbye::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_ThankYouVisitWithPoints
+BattleFrontier_ExchangeServiceCorner_EventScript_CloseCounter::
+	closemessage
+	special CloseBattlePointsWindow
+	release
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_ClosedCounterClerk::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_CounterClosed, MSGBOX_NPC
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_PokefanF::
+	lock
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_GetYouAnythingYouWant
+	release
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_RichBoy::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_WishIHadAllDolls, MSGBOX_NPC
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Sailor::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_ItemsWillGetMonTougher, MSGBOX_NPC
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Girl::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_MoreBattlePointsForRecord, MSGBOX_NPC
+	end
+
+BattleFrontier_ExchangeServiceCorner_EventScript_Man::
+	msgbox BattleFrontier_ExchangeServiceCorner_Text_GoGetYourOwnDoll, MSGBOX_NPC
+	end

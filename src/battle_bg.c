@@ -422,6 +422,8 @@ static const u32 sBattleTerrainTilemap_Building[] = INCBIN_U32("graphics/battle_
 static const u32 sBattleTerrainAnimTiles_Building[] = INCBIN_U32("graphics/battle_terrain/building/anim.4bpp.lz");
 static const u32 sBattleTerrainAnimTilemap_Building[] = INCBIN_U32("graphics/battle_terrain/building/anim.bin.lz");
 
+static const u32 sMultiBattleIntroTilemap_Opponent[] = INCBIN_U32("graphics/battle_frontier/multi_battle_intro_bg_opponent.bin.lz");
+static const u32 sMultiBattleIntroTilemap_Player[] = INCBIN_U32("graphics/battle_frontier/multi_battle_intro_bg_player.bin.lz");
 static const u32 sBattleTerrainPalette_Link[] = INCBIN_U32("graphics/battle_terrain/indoor/link.gbapal.lz");
 static const u32 sBattleTerrainPalette_Gym[] = INCBIN_U32("graphics/battle_terrain/indoor/gym.gbapal.lz");
 static const u32 sBattleTerrainPalette_Leader[] = INCBIN_U32("graphics/battle_terrain/indoor/leader.gbapal.lz");
@@ -699,7 +701,8 @@ void LoadBattleMenuWindowGfx(void)
     gPlttBufferUnfaded[BG_PLTT_ID(5) + 15] = RGB( 26,  26,  25);
     CpuCopy16(&gPlttBufferUnfaded[BG_PLTT_ID(5) + 12], &gPlttBufferFaded[BG_PLTT_ID(5) + 12], PLTT_SIZEOF(4));
 
-    if (gBattleTypeFlags & (BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_POKEDUDE))
+    // The text box of Oak or the referee
+    if (gBattleTypeFlags & (BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_ARENA))
     {
         Menu_LoadStdPalAt(BG_PLTT_ID(7));
         LoadMenuMessageWindowGfx(0, 0x030, BG_PLTT_ID(7));
@@ -998,9 +1001,16 @@ void DrawBattleEntryBackground(void)
         gBattle_BG2_Y = -164;
         LoadCompressedSpriteSheetUsingHeap(&sVsLettersSpriteSheet);
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
+    else if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
     {
-        LoadBattleTerrainEntryGfx(BATTLE_TERRAIN_GRASS);
+        // The opponents' half and the player's half slide in on their own (BattleIntroSlidePartner).
+        // They use the tiles of the arena.
+        SetBgAttribute(1, BG_ATTR_CHARBASEINDEX, 2);
+        SetBgAttribute(2, BG_ATTR_CHARBASEINDEX, 2);
+        CopyToBgTilemapBuffer(1, sMultiBattleIntroTilemap_Opponent, 0, 0);
+        CopyToBgTilemapBuffer(2, sMultiBattleIntroTilemap_Player, 0, 0);
+        CopyBgTilemapBufferToVram(1);
+        CopyBgTilemapBufferToVram(2);
     }
     else if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
     {
@@ -1051,11 +1061,6 @@ static u8 GetBattleTerrainOverride(void)
     if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
     {
         return BATTLE_TERRAIN_LINK;
-    }
-    else if (gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
-    {
-        gBattleTerrain = BATTLE_TERRAIN_GRASS;
-        return BATTLE_TERRAIN_GRASS;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {

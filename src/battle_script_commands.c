@@ -15,11 +15,17 @@
 #include "task.h"
 #include "naming_screen.h"
 #include "overworld.h"
+#include "new_menu_helpers.h"
 #include "party_menu.h"
 #include "trainer_pokemon_sprites.h"
 #include "field_specials.h"
+#include "m4a.h"
+#include "battle_arena.h"
+#include "battle_palace.h"
 #include "battle.h"
 #include "battle_message.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "battle_anim.h"
 #include "battle_ai_engine.h"
 #include "battle_ai_script_commands.h"
@@ -309,6 +315,7 @@ static void Cmd_subattackerhpbydmg(void);
 static void Cmd_removeattackerstatus1(void);
 static void Cmd_finishaction(void);
 static void Cmd_finishturn(void);
+static void Cmd_trainerslideout(void);
 
 void (* const gBattleScriptingCommandsTable[])(void) =
 {
@@ -560,6 +567,7 @@ void (* const gBattleScriptingCommandsTable[])(void) =
     Cmd_removeattackerstatus1,                   //0xF5
     Cmd_finishaction,                            //0xF6
     Cmd_finishturn,                              //0xF7
+    Cmd_trainerslideout,                         //0xF8
 };
 
 struct StatFractions
@@ -1013,8 +1021,7 @@ static void Cmd_accuracycheck(void)
      || (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE
         && !BtlCtrl_OakOldMan_TestState2Flag(2)
         && gBattleMoves[move].power == 0
-        && GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER)
-     || (gBattleTypeFlags & BATTLE_TYPE_POKEDUDE))
+        && GetBattlerSide(gBattlerAttacker) == B_SIDE_PLAYER))
     {
         JumpIfMoveFailed(7, move);
         return;
@@ -1197,10 +1204,8 @@ static void Cmd_critcalc(void)
 
     if ((gBattleMons[gBattlerTarget].ability != ABILITY_BATTLE_ARMOR && gBattleMons[gBattlerTarget].ability != ABILITY_SHELL_ARMOR)
      && !(gStatuses3[gBattlerAttacker] & STATUS3_CANT_SCORE_A_CRIT)
-     && !(gBattleTypeFlags & BATTLE_TYPE_OLD_MAN_TUTORIAL)
      && !(Random() % sCriticalHitChance[critChance])
-     && (!(gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE) || BtlCtrl_OakOldMan_TestState2Flag(1))
-     && !(gBattleTypeFlags & BATTLE_TYPE_POKEDUDE))
+     && (!(gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE) || BtlCtrl_OakOldMan_TestState2Flag(1)))
         gCritMultiplier = 2;
     else
         gCritMultiplier = 1;
@@ -2046,6 +2051,18 @@ static void Cmd_printselectionstring(void)
     gBattleCommunication[MSG_DISPLAY] = 1;
 }
 
+// Whether the last message ended by waiting for a button, so the player has read it already.
+static bool8 HasPlayerClosedLastMessage(void)
+{
+    u16 length = StringLength(gDisplayedStringBattle);
+
+    if (length != 0 && gDisplayedStringBattle[length - 1] == CHAR_PROMPT_CLEAR)
+        return TRUE;
+    return length > 1
+        && gDisplayedStringBattle[length - 2] == EXT_CTRL_CODE_BEGIN
+        && gDisplayedStringBattle[length - 1] == EXT_CTRL_CODE_PAUSE_UNTIL_PRESS;
+}
+
 static void Cmd_waitmessage(void)
 {
     if (gBattleControllerExecFlags == 0)
@@ -2057,7 +2074,9 @@ static void Cmd_waitmessage(void)
         else
         {
             u16 toWait = T2_READ_16(gBattlescriptCurrInstr + 1);
-            if (++gPauseCounterBattle >= toWait)
+
+            // At FAST, there is no time to read a message that is gone.
+            if (++gPauseCounterBattle >= toWait || (IsGameSpeedFast() && HasPlayerClosedLastMessage()))
             {
                 gPauseCounterBattle = 0;
                 gBattlescriptCurrInstr += 3;
@@ -2133,10 +2152,6 @@ void SetMoveEffect(bool8 primary, u8 certain)
         gEffectBattler = gBattlerTarget;
         gBattleScripting.battler = gBattlerAttacker;
     }
-    if (gBattleTypeFlags & BATTLE_TYPE_POKEDUDE && gBattleCommunication[MOVE_EFFECT_BYTE] != 1
-        && GetBattlerSide(gEffectBattler) == B_SIDE_OPPONENT)
-        INCREMENT_RETURN
-
     if (gBattleMons[gEffectBattler].ability == ABILITY_SHIELD_DUST && !(gHitMarker & HITMARKER_STATUS_ABILITY_EFFECT)
         && !primary && gBattleCommunication[MOVE_EFFECT_BYTE] <= 9)
         INCREMENT_RETURN
@@ -3118,7 +3133,41 @@ static void Cmd_jumpiftype(void)
         gBattlescriptCurrInstr += 7;
 }
 
-static void Cmd_getexp(void)
+// EVs take effect immediately: after a party mon gains EVs, recalculate its
+// stats and, if it is on the field, copy them into its battle struct and
+// redraw its healthbox. A transformed mon keeps its copied stats; only its
+// HP and max HP (which Transform doesn't copy) are refreshed.
+static void ApplyEVGainToStats(u8 monId)
+{
+    struct Pokemon *mon = &gPlayerParty[monId];
+    u8 battler;
+
+    CalculateMonStats(mon);
+
+    for (battler = B_POSITION_PLAYER_LEFT; battler < MAX_BATTLERS_COUNT; battler += 2)
+    {
+        if (battler != B_POSITION_PLAYER_LEFT && !(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
+            break;
+        if (gBattlerPartyIndexes[battler] != monId
+         || (gAbsentBattlerFlags & gBitTable[battler])
+         || gBattleMons[battler].hp == 0)
+            continue;
+
+        gBattleMons[battler].hp = GetMonData(mon, MON_DATA_HP);
+        gBattleMons[battler].maxHP = GetMonData(mon, MON_DATA_MAX_HP);
+        if (!(gBattleMons[battler].status2 & STATUS2_TRANSFORMED))
+        {
+            gBattleMons[battler].attack = GetMonData(mon, MON_DATA_ATK);
+            gBattleMons[battler].defense = GetMonData(mon, MON_DATA_DEF);
+            gBattleMons[battler].speed = GetMonData(mon, MON_DATA_SPEED);
+            gBattleMons[battler].spAttack = GetMonData(mon, MON_DATA_SPATK);
+            gBattleMons[battler].spDefense = GetMonData(mon, MON_DATA_SPDEF);
+        }
+        UpdateHealthboxAttribute(gHealthboxSpriteIds[battler], mon, HEALTHBOX_ALL);
+    }
+}
+
+static void GetExpStep(void)
 {
     u16 item;
     s32 i; // also used as stringId
@@ -3206,9 +3255,8 @@ static void Cmd_getexp(void)
                 holdEffect = ItemId_GetHoldEffect(item);
 
             // With the Exp. Share V2 key item in the bag, every party mon (except eggs)
-            // is treated as if it participated in the battle.
+            // gets exp: participants get the full amount, non-participants get 80%.
             viaExpShareV2 = CheckBagHasItem(ITEM_EXP_SHARE_V2, 1)
-                         && !(gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
                          && !GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_IS_EGG);
 
             if (holdEffect != HOLD_EFFECT_EXP_SHARE && !(gBattleStruct->sentInPokes & 1) && !viaExpShareV2)
@@ -3219,6 +3267,13 @@ static void Cmd_getexp(void)
             }
             else if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_LEVEL) == MAX_LEVEL)
             {
+                // No exp at level 100, but EVs are still gained (and applied at once).
+                // Only mons that took part earn EVs; neither Exp. Share shares them.
+                if ((gBattleStruct->sentInPokes & 1) && GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HP))
+                {
+                    MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
+                    ApplyEVGainToStats(gBattleStruct->expGetterMonId);
+                }
                 *(&gBattleStruct->sentInPokes) >>= 1;
                 gBattleScripting.getexpState = 5;
                 gBattleMoveDamage = 0; // used for exp
@@ -3226,7 +3281,7 @@ static void Cmd_getexp(void)
             else
             {
                 // music change in wild battle after fainting a poke
-                if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_POKEDUDE)) && gBattleMons[0].hp != 0 && !gBattleStruct->wildVictorySong)
+                if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) && gBattleMons[0].hp != 0 && !gBattleStruct->wildVictorySong)
                 {
                     BattleStopLowHpSound();
                     PlayBGM(MUS_VICTORY_WILD);
@@ -3235,8 +3290,15 @@ static void Cmd_getexp(void)
 
                 if (GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_HP))
                 {
-                    if ((gBattleStruct->sentInPokes & 1) || viaExpShareV2)
-                        gBattleMoveDamage = *exp; // participant (or Exp. Share V2): full exp
+                    if (gBattleStruct->sentInPokes & 1)
+                        gBattleMoveDamage = *exp; // participant: full exp
+                    else if (viaExpShareV2)
+                    {
+                        // Exp. Share V2 non-participant: 80% of the full exp
+                        gBattleMoveDamage = (*exp * 80) / 100;
+                        if (gBattleMoveDamage == 0)
+                            gBattleMoveDamage = 1;
+                    }
                     else if (holdEffect == HOLD_EFFECT_EXP_SHARE)
                         gBattleMoveDamage = gExpShareExp;
                     else
@@ -3244,10 +3306,12 @@ static void Cmd_getexp(void)
 
                     if (holdEffect == HOLD_EFFECT_LUCKY_EGG)
                         gBattleMoveDamage = (gBattleMoveDamage * 150) / 100;
+                    // Exp. Booster key item in the bag doubles all exp
+                    if (CheckBagHasItem(ITEM_EXP_BOOSTER, 1))
+                        gBattleMoveDamage *= 2;
                     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
                         gBattleMoveDamage = (gBattleMoveDamage * 150) / 100;
-                    if (IsTradedMon(&gPlayerParty[gBattleStruct->expGetterMonId])
-                     && !(gBattleTypeFlags & BATTLE_TYPE_POKEDUDE))
+                    if (IsTradedMon(&gPlayerParty[gBattleStruct->expGetterMonId]))
                     {
                         gBattleMoveDamage = (gBattleMoveDamage * 150) / 100;
                         i = STRINGID_ABOOSTED;
@@ -3281,7 +3345,12 @@ static void Cmd_getexp(void)
                     PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff3, 5, gBattleMoveDamage);
 
                     PrepareStringBattle(STRINGID_PKMNGAINEDEXP, gBattleStruct->expGetterBattlerId);
-                    MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
+                    // Only mons that took part earn EVs; neither Exp. Share shares them.
+                    if (gBattleStruct->sentInPokes & 1)
+                    {
+                        MonGainEVs(&gPlayerParty[gBattleStruct->expGetterMonId], gBattleMons[gBattlerFainted].species);
+                        ApplyEVGainToStats(gBattleStruct->expGetterMonId);
+                    }
                 }
                 gBattleStruct->sentInPokes >>= 1;
                 gBattleScripting.getexpState++;
@@ -3390,6 +3459,18 @@ static void Cmd_getexp(void)
         }
         break;
     }
+}
+
+static void Cmd_getexp(void)
+{
+    const u8 *instr = gBattlescriptCurrInstr;
+
+    // At FAST, party members that get nothing are skipped in one frame instead of two each.
+    // It stops at everything there is to show or to wait for: the next message, the bar, a level.
+    do
+    {
+        GetExpStep();
+    } while (IsGameSpeedFast() && gBattleControllerExecFlags == 0 && gBattlescriptCurrInstr == instr);
 }
 
 // For battles that aren't BATTLE_TYPE_LINK, the only thing this
@@ -3810,6 +3891,9 @@ static void Cmd_return(void)
 
 static void Cmd_end(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_AddSkillPoints(gBattlerAttacker);
+
     gMoveResultFlags = 0;
     gActiveBattler = 0;
     gCurrentActionFuncId = B_ACTION_TRY_FINISH;
@@ -4515,6 +4599,12 @@ static void Cmd_switchindataupdate(void)
 
     SwitchInClearSetData();
 
+    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+    {
+        gBattleStruct->palacePinchBattlers &= ~gBitTable[gActiveBattler];
+        BattlePalace_StartsActingInPinch(gActiveBattler); // Without a message
+    }
+
     gBattleScripting.battler = gActiveBattler;
 
     PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, gActiveBattler, gBattlerPartyIndexes[gActiveBattler]);
@@ -4532,9 +4622,8 @@ static void Cmd_switchinanim(void)
     if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
         && !(gBattleTypeFlags & (BATTLE_TYPE_LINK
                                  | BATTLE_TYPE_LEGENDARY
-                                 | BATTLE_TYPE_OLD_MAN_TUTORIAL
-                                 | BATTLE_TYPE_POKEDUDE
                                  | BATTLE_TYPE_EREADER_TRAINER
+                                 | BATTLE_TYPE_BATTLE_TOWER
                                  | BATTLE_TYPE_GHOST)))
         HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
 
@@ -4544,6 +4633,9 @@ static void Cmd_switchinanim(void)
     MarkBattlerForControllerExec(gActiveBattler);
 
     gBattlescriptCurrInstr += 3;
+
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_InitPoints();
 }
 
 static void Cmd_jumpifcantswitch(void)
@@ -4559,17 +4651,15 @@ static void Cmd_jumpifcantswitch(void)
     {
         gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 2);
     }
-    else if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    else if (IsBattlerPartyShared(gActiveBattler))
     {
         if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT)
             party = gEnemyParty;
         else
             party = gPlayerParty;
 
-        i = 0;
-        if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gActiveBattler)) == TRUE)
-            i = 3;
-        for (lastMonId = i + 3; i < lastMonId; i++)
+        i = GetBattlerMultiPartyStart(gActiveBattler);
+        for (lastMonId = i + MULTI_PARTY_SIZE; i < lastMonId; i++)
         {
             if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
              && !GetMonData(&party[i], MON_DATA_IS_EGG)
@@ -4941,14 +5031,14 @@ static void Cmd_switchhandleorder(void)
         }
         break;
     case 1:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             UpdatePartyOwnerOnSwitch_NonMulti(gActiveBattler);
         break;
     case 2:
         gBattleCommunication[0] = gBattleBufferB[gActiveBattler][1];
         *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = gBattleBufferB[gActiveBattler][1];
 
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        if (IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
         {
             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) &= 0xF;
             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) |= (gBattleBufferB[gActiveBattler][2] & 0xF0);
@@ -5057,10 +5147,7 @@ static void Cmd_switchineffects(void)
 
 static void Cmd_trainerslidein(void)
 {
-    if (!gBattlescriptCurrInstr[1])
-        gActiveBattler = GetBattlerAtPosition(B_POSITION_PLAYER_LEFT);
-    else
-        gActiveBattler = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+    gActiveBattler = GetBattlerAtPosition(gBattlescriptCurrInstr[1]);
     BtlController_EmitTrainerSlide(BUFFER_A);
     MarkBattlerForControllerExec(gActiveBattler);
 
@@ -5090,6 +5177,11 @@ static void Cmd_playfaintcry(void)
     gActiveBattler = GetBattlerForBattleScript(gBattlescriptCurrInstr[1]);
     BtlController_EmitFaintingCry(BUFFER_A);
     MarkBattlerForControllerExec(gActiveBattler);
+
+    // The pause of B_WAIT_TIME_LONG that follows is 16 frames at FAST: the Pokemon falls and its
+    // message appears while the cry sounds.
+    if (IsGameSpeedFast())
+        gPauseCounterBattle = B_WAIT_TIME_LONG - 16;
 
     gBattlescriptCurrInstr += 2;
 }
@@ -5186,7 +5278,7 @@ static void Cmd_yesnoboxlearnmove(void)
             if (gBattleCommunication[1] == 0)
             {
                 HandleBattleWindow(23, 8, 29, 13, WINDOW_CLEAR);
-                BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+                BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
                 gBattleScripting.learnMoveState++;
             }
             else
@@ -5220,32 +5312,24 @@ static void Cmd_yesnoboxlearnmove(void)
             {
                 u16 moveId = GetMonData(&gPlayerParty[gBattleStruct->expGetterMonId], MON_DATA_MOVE1 + movePosition);
                 
-                if (IsHMMove2(moveId))
+                gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
+
+                PREPARE_MOVE_BUFFER(gBattleTextBuff2, moveId)
+
+                RemoveMonPPBonus(&gPlayerParty[gBattleStruct->expGetterMonId], movePosition);
+                SetMonMoveSlot(&gPlayerParty[gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
+
+                if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId && MOVE_IS_PERMANENT(0, movePosition))
                 {
-                    PrepareStringBattle(STRINGID_HMMOVESCANTBEFORGOTTEN, gActiveBattler);
-                    gBattleScripting.learnMoveState = 5;
+                    RemoveBattleMonPPBonus(&gBattleMons[0], movePosition);
+                    SetBattleMonMoveSlot(&gBattleMons[0], gMoveToLearn, movePosition);
                 }
-                else
+                if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE
+                    && gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId
+                    && MOVE_IS_PERMANENT(2, movePosition))
                 {
-                    gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
-
-                    PREPARE_MOVE_BUFFER(gBattleTextBuff2, moveId)
-
-                    RemoveMonPPBonus(&gPlayerParty[gBattleStruct->expGetterMonId], movePosition);
-                    SetMonMoveSlot(&gPlayerParty[gBattleStruct->expGetterMonId], gMoveToLearn, movePosition);
-
-                    if (gBattlerPartyIndexes[0] == gBattleStruct->expGetterMonId && MOVE_IS_PERMANENT(0, movePosition))
-                    {
-                        RemoveBattleMonPPBonus(&gBattleMons[0], movePosition);
-                        SetBattleMonMoveSlot(&gBattleMons[0], gMoveToLearn, movePosition);
-                    }
-                    if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE
-                        && gBattlerPartyIndexes[2] == gBattleStruct->expGetterMonId
-                        && MOVE_IS_PERMANENT(2, movePosition))
-                    {
-                        RemoveBattleMonPPBonus(&gBattleMons[2], movePosition);
-                        SetBattleMonMoveSlot(&gBattleMons[2], gMoveToLearn, movePosition);
-                    }
+                    RemoveBattleMonPPBonus(&gBattleMons[2], movePosition);
+                    SetBattleMonMoveSlot(&gBattleMons[2], gMoveToLearn, movePosition);
                 }
             }
         }
@@ -5391,7 +5475,10 @@ static void Cmd_getmoneyreward(void)
     {
         moneyReward = ComputeWhiteOutMoneyLoss();
     }
-    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, 5, moneyReward);
+    // The text buffer only renders up to MAX_MONEY_DIGITS digits correctly
+    if (moneyReward > MAX_MONEY)
+        moneyReward = MAX_MONEY;
+    PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, moneyReward);
     if (moneyReward)
         gBattlescriptCurrInstr += 5;
     else
@@ -5816,7 +5903,7 @@ static bool8 SlideInLevelUpBanner(void)
     if (gBattle_BG2_X == LEVEL_UP_BANNER_START)
         DrawLevelUpBannerText();
 
-    gBattle_BG2_X += 8;
+    gBattle_BG2_X += IsGameSpeedFast() ? 32 : 8;
     if (gBattle_BG2_X >= LEVEL_UP_BANNER_END)
         gBattle_BG2_X = LEVEL_UP_BANNER_END;
 
@@ -6222,6 +6309,56 @@ static void Cmd_various(void)
         break;
     case VARIOUS_WAIT_FANFARE:
         if (!IsFanfareTaskInactive())
+            return;
+        break;
+    case VARIOUS_WAIT_CRY:
+        if (!IsCryFinished())
+            return;
+        break;
+    case VARIOUS_VOLUME_DOWN:
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 85);
+        break;
+    case VARIOUS_VOLUME_UP:
+        m4aMPlayVolumeControl(&gMPlayInfo_BGM, TRACKS_ALL, 256);
+        break;
+    case VARIOUS_SET_REPEATED_STATUS:
+        BattleArena_SetRepeatedStatus(gActiveBattler);
+        break;
+    case VARIOUS_ARENA_JUDGMENT_WINDOW:
+        i = BattleArena_ShowJudgmentWindow(&gBattleCommunication[0]);
+        if (i == ARENA_RESULT_RUNNING)
+            return;
+        gBattleCommunication[1] = i;
+        break;
+    case VARIOUS_ARENA_MON_LOST:
+        BattleArena_LoseMon(gActiveBattler);
+        break;
+    case VARIOUS_ARENA_DRAW_REFEREE_BOX:
+        BtlCtrl_DrawVoiceoverMessageFrame();
+        break;
+    case VARIOUS_ARENA_ERASE_REFEREE_BOX:
+        BtlCtrl_RemoveVoiceoverMessageFrame();
+        break;
+    case VARIOUS_ARENA_REFEREE_TEXT:
+        BattleArena_PrintRefereeText(gBattlescriptCurrInstr[1]);
+        break;
+    case VARIOUS_ARENA_WAIT_REFEREE_TEXT:
+        if (IsTextPrinterActive(B_WIN_OAK_OLD_MAN))
+            return;
+        break;
+    case VARIOUS_PALACE_PINCH_MESSAGE:
+        for (; gBattleCommunication[0] < gBattlersCount; gBattleCommunication[0]++)
+        {
+            if (BattlePalace_StartsActingInPinch(gBattleCommunication[0]))
+            {
+                gBattleScripting.battler = gBattleCommunication[0];
+                PrepareStringBattle(BattlePalace_GetPinchStringId(gBattleScripting.battler), gBattleScripting.battler);
+                break;
+            }
+        }
+        break;
+    case VARIOUS_PALACE_TRY_ESCAPE_STATUS:
+        if (BattlePalace_TryEscapeStatus(gActiveBattler))
             return;
         break;
     }
@@ -6929,12 +7066,10 @@ static void Cmd_forcerandomswitch(void)
         else
             party = gEnemyParty;
 
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        if (IsBattlerPartyShared(gBattlerTarget))
         {
             valid = 0;
-            val = 0;
-            if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
-                val = PARTY_SIZE / 2;
+            val = GetBattlerMultiPartyStart(gBattlerTarget);
             for (i = val; i < val + (PARTY_SIZE / 2); i++)
             {
                 if (GetMonData(&party[i], MON_DATA_SPECIES) != SPECIES_NONE
@@ -6955,23 +7090,18 @@ static void Cmd_forcerandomswitch(void)
             }
         }
 
-        // Fails if there's only 1 mon left in single battle or there's less than 3 left in non-multi double battle.
-        if ((valid < 2 && (gBattleTypeFlags & (BATTLE_TYPE_DOUBLE | BATTLE_TYPE_MULTI)) != BATTLE_TYPE_DOUBLE)
-         || (valid < 3 && (gBattleTypeFlags & BATTLE_TYPE_DOUBLE) && !(gBattleTypeFlags & BATTLE_TYPE_MULTI)))
+        // Fails if the trainer has only 1 mon left, or less than 3 in a double battle where both on the field are theirs.
+        if (valid < (gBattleTypeFlags & BATTLE_TYPE_DOUBLE && !IsBattlerPartyShared(gBattlerTarget) ? 3 : 2))
         {
             gBattlescriptCurrInstr = T1_READ_PTR(gBattlescriptCurrInstr + 1);
         }
         else if (TryDoForceSwitchOut())
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+            if (IsBattlerPartyShared(gBattlerTarget))
             {
                 do
                 {
-                    val = Random() % (PARTY_SIZE / 2);
-                    if (GetLinkTrainerFlankId(GetBattlerMultiplayerId(gBattlerTarget)) == 1)
-                        i = val + (PARTY_SIZE / 2);
-                    else
-                        i = val;
+                    i = GetBattlerMultiPartyStart(gBattlerTarget) + Random() % (PARTY_SIZE / 2);
                 }
                 while (i == gBattlerPartyIndexes[gBattlerTarget]
                       || i == gBattlerPartyIndexes[gBattlerTarget ^ 2]
@@ -7000,7 +7130,7 @@ static void Cmd_forcerandomswitch(void)
                 }
             }
             *(gBattleStruct->monToSwitchIntoId + gBattlerTarget) = i;
-            if (!IsMultiBattle())
+            if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
                 UpdatePartyOwnerOnSwitch_NonMulti(gBattlerTarget);
             SwitchPartyOrderLinkMulti(gBattlerTarget, i, 0);
             SwitchPartyOrderLinkMulti(gBattlerTarget ^ BIT_FLANK, i, 1);
@@ -7081,7 +7211,9 @@ static void Cmd_givepaydaymoney(void)
         u32 bonusMoney = gPaydayMoney * gBattleStruct->moneyMultiplier;
         AddMoney(&gSaveBlock1Ptr->money, bonusMoney);
 
-        PREPARE_HWORD_NUMBER_BUFFER(gBattleTextBuff1, 5, bonusMoney)
+        if (bonusMoney > MAX_MONEY)
+            bonusMoney = MAX_MONEY;
+        PREPARE_WORD_NUMBER_BUFFER(gBattleTextBuff1, MAX_MONEY_DIGITS, bonusMoney);
 
         BattleScriptPush(gBattlescriptCurrInstr + 1);
         gBattlescriptCurrInstr = BattleScript_PrintPayDayMoneyString;
@@ -8369,6 +8501,7 @@ static void Cmd_jumpifnopursuitswitchdmg(void)
         && !(gBattleMons[gBattlerTarget].status1 & (STATUS1_SLEEP | STATUS1_FREEZE))
         && gBattleMons[gBattlerAttacker].hp
         && !gDisableStructs[gBattlerTarget].truantCounter
+        && gBattleStruct->palaceFailScripts[gBattlerTarget] == NULL
         && gChosenMoveByBattler[gBattlerTarget] == MOVE_PURSUIT)
     {
         s32 i;
@@ -9278,6 +9411,13 @@ static void Cmd_pickup(void)
     u16 species, heldItem;
     u32 ability;
 
+    // The other facilities give back the held items from before the battle anyway
+    if (InBattlePike())
+    {
+        gBattlescriptCurrInstr++;
+        return;
+    }
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
         species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES_OR_EGG);
@@ -9290,6 +9430,12 @@ static void Cmd_pickup(void)
         {
             s32 random = Random() % 100;
 
+            if (InBattlePyramid())
+            {
+                heldItem = GetPyramidPickupItem();
+                SetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM, &heldItem);
+                continue;
+            }
             for (j = 0; j < 15; ++j)
                 if (sPickupItems[j].chance > random)
                     break;
@@ -9495,12 +9641,6 @@ static void Cmd_handleballthrow(void)
         MarkBattlerForControllerExec(gActiveBattler);
         gBattlescriptCurrInstr = BattleScript_TrainerBallBlock;
     }
-    else if (gBattleTypeFlags & (BATTLE_TYPE_POKEDUDE | BATTLE_TYPE_OLD_MAN_TUTORIAL))
-    {
-        BtlController_EmitBallThrowAnim(BUFFER_A, BALL_3_SHAKES_SUCCESS);
-        MarkBattlerForControllerExec(gActiveBattler);
-        gBattlescriptCurrInstr = BattleScript_OldMan_Pokedude_CaughtMessage;
-    }
     else
     {
         u32 odds;
@@ -9546,9 +9686,11 @@ static void Cmd_handleballthrow(void)
                     ballMultiplier = 10;
                 break;
             case ITEM_TIMER_BALL:
-                ballMultiplier = gBattleResults.battleTurnCounter + 10;
-                if (ballMultiplier > 40)
-                    ballMultiplier = 40;
+                // +0.4x per turn, capped at 5x. Check first so the u8 can't overflow.
+                if (gBattleResults.battleTurnCounter < 10)
+                    ballMultiplier = gBattleResults.battleTurnCounter * 4 + 10;
+                else
+                    ballMultiplier = 50;
                 break;
             case ITEM_LUXURY_BALL:
             case ITEM_PREMIER_BALL:
@@ -9679,7 +9821,7 @@ static void Cmd_displaydexinfo(void)
     switch (gBattleCommunication[0])
     {
     case 0:
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_WHITE);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_WHITE);
         gBattleCommunication[0]++;
         break;
     case 1:
@@ -9718,7 +9860,7 @@ static void Cmd_displaydexinfo(void)
                                             0,
                                             0xFFFF);
             CpuFill32(0, gPlttBufferFaded, BG_PLTT_SIZE);
-            BeginNormalPaletteFade(0x1FFFF, 0, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(0x1FFFF, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
             ShowBg(0);
             ShowBg(3);
             gBattleCommunication[0]++;
@@ -9831,7 +9973,15 @@ static void Cmd_trygivecaughtmonnick(void)
             if (gBattleCommunication[CURSOR_POSITION] == 0)
             {
                 gBattleCommunication[MULTIUSE_STATE]++;
-                BeginFastPaletteFade(3);
+                if (IsGameSpeedFast())
+                {
+                    ResetPaletteFadeControl(); // or a fade of the Ball's would keep this one out
+                    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
+                }
+                else
+                {
+                    BeginFastPaletteFade(3);
+                }
             }
             else
             {
@@ -9896,4 +10046,13 @@ static void Cmd_finishturn(void)
 {
     gCurrentActionFuncId = B_ACTION_FINISHED;
     gCurrentTurnActionNumber = gBattlersCount;
+}
+
+static void Cmd_trainerslideout(void)
+{
+    gActiveBattler = GetBattlerAtPosition(gBattlescriptCurrInstr[1]);
+    BtlController_EmitTrainerSlideBack(BUFFER_A);
+    MarkBattlerForControllerExec(gActiveBattler);
+
+    gBattlescriptCurrInstr += 2;
 }

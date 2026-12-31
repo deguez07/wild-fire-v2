@@ -147,6 +147,7 @@ SECTIONS {
         src/fldeff_cut.o(.text);
         src/mail_data.o(.text);
         src/map_name_popup.o(.text);
+        src/autosave.o(.text);
         src/item_menu_icons.o(.text);
         src/battle_anim_mon_movement.o(.text);
         src/item.o(.text);
@@ -224,6 +225,7 @@ SECTIONS {
         src/battle_anim_effects_3.o(.text);
         src/learn_move.o(.text);
         src/fldeff_softboiled.o(.text);
+        src/battle_frontier.o(.text);
         src/battle_tower.o(.text);
         src/battle_controller_oak_old_man.o(.text);
         src/player_pc.o(.text);
@@ -270,7 +272,6 @@ SECTIONS {
         src/union_room_chat_objects.o(.text);
         src/help_system.o(.text);
         src/quest_log_battle.o(.text);
-        src/fame_checker.o(.text);
         src/menu2.o(.text);
         src/oak_speech.o(.text);
         src/tm_case.o(.text);
@@ -281,7 +282,6 @@ SECTIONS {
         src/wild_pokemon_area.o(.text);
         src/dynamic_placeholder_text_util.o(.text);
         src/berry_pouch.o(.text);
-        src/itemfinder.o(.text);
         src/buy_menu_helpers.o(.text);
         src/slot_machine.o(.text);
         src/roamer.o(.text);
@@ -302,10 +302,8 @@ SECTIONS {
         src/text_window.o(.text);
         src/quest_log_player.o(.text);
         src/dodrio_berry_picking.o(.text);
-        src/battle_controller_pokedude.o(.text);
         src/quest_log_objects.o(.text);
         src/dodrio_berry_picking_comm.o(.text);
-        src/teachy_tv.o(.text);
         src/ereader_helpers.o(.text);
         src/digit_obj_util.o(.text);
         src/ss_anne.o(.text);
@@ -471,6 +469,7 @@ SECTIONS {
         src/pokemon_icon.o(.rodata);
         src/fldeff_cut.o(.rodata);
         src/map_name_popup.o(.rodata);
+        src/autosave.o(.rodata);
         src/item_menu_icons.o(.rodata);
         src/battle_anim_mon_movement.o(.rodata);
         src/item.o(.rodata);
@@ -524,6 +523,7 @@ SECTIONS {
         src/battle_controller_safari.o(.rodata);
         src/battle_anim_effects_3.o(.rodata);
         src/learn_move.o(.rodata);
+        src/battle_frontier.o(.rodata);
         src/battle_tower.o(.rodata);
         src/battle_controller_oak_old_man.o(.rodata);
         src/player_pc.o(.rodata);
@@ -569,7 +569,6 @@ SECTIONS {
         src/union_room_chat_display.o(.rodata);
         src/union_room_chat_objects.o(.rodata);
         src/help_system.o(.rodata);
-        src/fame_checker.o(.rodata);
         src/menu2.o(.rodata);
         src/oak_speech.o(.rodata);
         src/tm_case.o(.rodata);
@@ -580,7 +579,6 @@ SECTIONS {
         src/wild_pokemon_area.o(.rodata);
         src/dynamic_placeholder_text_util.o(.rodata);
         src/berry_pouch.o(.rodata);
-        src/itemfinder.o(.rodata);
         src/buy_menu_helpers.o(.rodata);
         src/slot_machine.o(.rodata);
         src/roamer.o(.rodata);
@@ -603,8 +601,6 @@ SECTIONS {
         src/text_window_graphics.o(.rodata);
         src/quest_log_player.o(.rodata);
         src/dodrio_berry_picking.o(.rodata);
-        src/battle_controller_pokedude.o(.rodata);
-        src/teachy_tv.o(.rodata);
         src/digit_obj_util.o(.rodata);
         src/ss_anne.o(.rodata);
         src/cereader_tool.o(.rodata);
@@ -691,7 +687,6 @@ SECTIONS {
         sound/songs/midi/se_note_c_high.o(.rodata);
         sound/songs/midi/se_puddle.o(.rodata);
         sound/songs/midi/se_bridge_walk.o(.rodata);
-        sound/songs/midi/se_itemfinder.o(.rodata);
         sound/songs/midi/se_ding_dong.o(.rodata);
         sound/songs/midi/se_balloon_red.o(.rodata);
         sound/songs/midi/se_balloon_blue.o(.rodata);
@@ -958,7 +953,6 @@ SECTIONS {
         sound/songs/midi/mus_mystery_gift.o(.rodata);
         sound/songs/midi/mus_berry_pick.o(.rodata);
         sound/songs/midi/mus_sevii_cave.o(.rodata);
-        sound/songs/midi/mus_teachy_tv_show.o(.rodata);
         sound/songs/midi/mus_sevii_route.o(.rodata);
         sound/songs/midi/mus_sevii_dungeon.o(.rodata);
         sound/songs/midi/mus_sevii_123.o(.rodata);
@@ -972,7 +966,64 @@ SECTIONS {
         sound/songs/midi/mus_encounter_deoxys.o(.rodata);
         sound/songs/midi/mus_trainer_tower.o(.rodata);
         sound/songs/midi/mus_slow_pallet.o(.rodata);
-        sound/songs/midi/mus_teachy_tv_menu.o(.rodata);
+        sound/songs/midi/se_m_flamethrower_fast.o(.rodata);
+        sound/songs/midi/se_m_attract2_fast.o(.rodata);
+        sound/songs/midi/se_m_solar_beam_fast.o(.rodata);
+        sound/songs/midi/se_m_surf_fast.o(.rodata);
+        sound/songs/midi/se_m_perish_song_fast.o(.rodata);
+        sound/songs/midi/se_m_earthquake_fast.o(.rodata);
+        sound/songs/midi/se_m_sing_fast.o(.rodata);
+        sound/songs/midi/se_m_grasswhistle_fast.o(.rodata);
+        sound/songs/midi/se_m_cosmic_power_fast.o(.rodata);
+        sound/songs/midi/se_m_encore2_fast.o(.rodata);
+        sound/songs/midi/se_m_sacred_fire2_fast.o(.rodata);
+        sound/songs/midi/se_m_leer_fast.o(.rodata);
+        sound/songs/midi/se_m_mega_kick_fast.o(.rodata);
+        sound/songs/midi/se_m_haze_fast.o(.rodata);
+        sound/songs/midi/se_m_twister_fast.o(.rodata);
+        sound/songs/midi/se_m_rain_dance_fast.o(.rodata);
+        sound/songs/midi/se_m_morning_sun_fast.o(.rodata);
+        sound/songs/midi/se_m_nightmare_fast.o(.rodata);
+        sound/songs/midi/se_m_sweet_scent_fast.o(.rodata);
+        sound/songs/midi/se_m_petal_dance_fast.o(.rodata);
+        sound/songs/midi/se_m_sandstorm_fast.o(.rodata);
+        sound/songs/midi/se_m_heat_wave_fast.o(.rodata);
+        sound/songs/midi/se_m_hydro_pump_fast.o(.rodata);
+        sound/songs/midi/se_m_whirlpool_fast.o(.rodata);
+        sound/songs/midi/se_m_stat_increase_fast.o(.rodata);
+        sound/songs/midi/se_m_sand_tomb_fast.o(.rodata);
+        sound/songs/midi/se_m_teleport_fast.o(.rodata);
+        sound/songs/midi/se_m_acid_armor_fast.o(.rodata);
+        sound/songs/midi/se_m_gust_fast.o(.rodata);
+        sound/songs/midi/se_m_minimize_fast.o(.rodata);
+        sound/songs/midi/se_m_tri_attack2_fast.o(.rodata);
+        sound/songs/midi/se_m_reflect_fast.o(.rodata);
+        sound/songs/midi/se_m_barrier_fast.o(.rodata);
+        sound/songs/midi/se_m_swords_dance_fast.o(.rodata);
+        sound/songs/midi/se_m_baton_pass_fast.o(.rodata);
+        sound/songs/midi/se_m_fire_punch_fast.o(.rodata);
+        sound/songs/midi/se_m_stat_decrease_fast.o(.rodata);
+        sound/songs/midi/se_m_take_down_fast.o(.rodata);
+        sound/songs/midi/mus_b_frontier.o(.rodata);
+        sound/songs/midi/mus_b_tower_rs.o(.rodata);
+        sound/songs/midi/mus_b_tower.o(.rodata);
+        sound/songs/midi/mus_b_dome.o(.rodata);
+        sound/songs/midi/mus_b_dome_lobby.o(.rodata);
+        sound/songs/midi/mus_b_palace.o(.rodata);
+        sound/songs/midi/mus_b_arena.o(.rodata);
+        sound/songs/midi/mus_b_factory.o(.rodata);
+        sound/songs/midi/mus_b_pike.o(.rodata);
+        sound/songs/midi/mus_b_pyramid.o(.rodata);
+        sound/songs/midi/mus_b_pyramid_top.o(.rodata);
+        sound/songs/midi/mus_vs_frontier_brain.o(.rodata);
+        sound/songs/midi/mus_petalburg_woods.o(.rodata);
+        sound/songs/midi/mus_obtain_b_points.o(.rodata);
+        sound/songs/midi/mus_obtain_symbol.o(.rodata);
+        sound/songs/midi/se_arena_timeup1.o(.rodata);
+        sound/songs/midi/se_arena_timeup2.o(.rodata);
+        sound/songs/midi/se_pike_curtain_close.o(.rodata);
+        sound/songs/midi/se_pike_curtain_open.o(.rodata);
+        sound/songs/midi/mus_lilycove_museum.o(.rodata);
     } > ROM =0
 
     lib_rodata :

@@ -280,14 +280,14 @@ static void Task_ShopMenu(u8 taskId)
 static void Task_HandleShopMenuBuy(u8 taskId)
 {
     SetWordTaskArg(taskId, 0xE, (u32)CB2_InitBuyMenu);
-    FadeScreen(FADE_TO_BLACK, 0);
+    FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
     gTasks[taskId].func = Task_GoToBuyOrSellMenu;
 }
 
 static void Task_HandleShopMenuSell(u8 taskId)
 {
     SetWordTaskArg(taskId, 0xE, (u32)CB2_GoToSellMenu);
-    FadeScreen(FADE_TO_BLACK, 0);
+    FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
     gTasks[taskId].func = Task_GoToBuyOrSellMenu;
 }
 
@@ -324,7 +324,7 @@ static void Task_GoToBuyOrSellMenu(u8 taskId)
 
 static void MapPostLoadHook_ReturnToShopMenu(void)
 {
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_ReturnToShopMenu, 8);
 }
 
@@ -399,7 +399,7 @@ static void CB2_InitBuyMenu(void)
         taskId = CreateTask(Task_BuyMenu, 8);
         gTasks[taskId].tListTaskId = ListMenuInit(&gMultiuseListMenuTemplate, 0, 0);
         BlendPalettes(PALETTES_ALL, 0x10, RGB_BLACK);
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0x10, 0, RGB_BLACK);
+        BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0x10, 0, RGB_BLACK);
         SetVBlankCallback(VBlankCB_BuyMenu);
         SetMainCallback2(CB2_BuyMenu);
         break;
@@ -528,7 +528,7 @@ bool8 BuyMenuBuildListMenuTemplate(void)
     {
         PokeMartWriteNameAndIdAt(&sShopMenuListMenu[i], sShopData.itemList[i], sShopMenuItemStrings[i]);
     }
-    StringCopy(sShopMenuItemStrings[i], gFameCheckerText_Cancel);
+    StringCopy(sShopMenuItemStrings[i], gText_Cancel);
     sShopMenuListMenu[i].label = sShopMenuItemStrings[i];
     sShopMenuListMenu[i].index = -2;
     gMultiuseListMenuTemplate.items = sShopMenuListMenu;
@@ -613,13 +613,16 @@ static void BuyMenuPrintPriceInList(u8 windowId, u32 item, u8 y)
 
     if (item != INDEX_CANCEL)
     {
-        ConvertIntToDecimalStringN(gStringVar1, ItemId_GetPrice(item), 0, 4);
-        x = 4 - StringLength(gStringVar1);
+        // Up to 5 digits (prices are u16). Pad with spaces so prices stay
+        // right-aligned; the column starts one 5px small-font digit further
+        // left than vanilla's 4-digit layout so its right edge is unchanged.
+        ConvertIntToDecimalStringN(gStringVar1, ItemId_GetPrice(item), 0, 5);
+        x = 5 - StringLength(gStringVar1);
         loc = gStringVar4;
         while (x-- != 0)
             *loc++ = 0;
         StringExpandPlaceholders(loc, gText_PokedollarVar1);
-        BuyMenuPrint(windowId, FONT_SMALL, gStringVar4, 0x69, y, 0, 0, TEXT_SKIP_DRAW, 1);
+        BuyMenuPrint(windowId, FONT_SMALL, gStringVar4, 0x69 - 5, y, 0, 0, TEXT_SKIP_DRAW, 1);
     }
 }
 
@@ -1040,7 +1043,7 @@ static void BuyMenuReturnToItemList(u8 taskId)
 static void ExitBuyMenu(u8 taskId)
 {
     gFieldCallback = MapPostLoadHook_ReturnToShopMenu;
-    BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_ExitBuyMenu;
 }
 

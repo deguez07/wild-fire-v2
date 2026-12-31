@@ -24,3 +24,10 @@ SSAnne_B1F_Room1_Text_BarnyPostBattle::
     .string "I was going to make you my\n"
     .string "assistant, too!$"
 
+SSAnne_B1F_Room1_Text_BarnyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SSAnne_B1F_Room1_Text_PhillipNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

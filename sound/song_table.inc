@@ -64,7 +64,7 @@ gSongTable::
 	song se_note_c_high, 2, 2
 	song se_puddle, 2, 2
 	song se_bridge_walk, 2, 2
-	song se_itemfinder, 1, 1
+	song dummy_song_header, 1, 1
 	song se_ding_dong, 1, 1
 	song se_balloon_red, 2, 2
 	song se_balloon_blue, 2, 2
@@ -331,7 +331,7 @@ gSongTable::
 	song mus_mystery_gift, 0, 0
 	song mus_berry_pick, 0, 0
 	song mus_sevii_cave, 0, 0
-	song mus_teachy_tv_show, 0, 0
+	song mus_dummy, 0, 0
 	song mus_sevii_route, 0, 0
 	song mus_sevii_dungeon, 0, 0
 	song mus_sevii_123, 0, 0
@@ -345,7 +345,65 @@ gSongTable::
 	song mus_encounter_deoxys, 0, 0
 	song mus_trainer_tower, 0, 0
 	song mus_slow_pallet, 0, 0
-	song mus_teachy_tv_menu, 0, 0
+	song mus_dummy, 0, 0
+	song se_m_flamethrower_fast, 1, 1
+	song se_m_attract2_fast, 1, 1
+	song se_m_solar_beam_fast, 2, 2
+	song se_m_surf_fast, 1, 1
+	song se_m_perish_song_fast, 1, 1
+	song se_m_earthquake_fast, 2, 2
+	song se_m_sing_fast, 1, 1
+	song se_m_grasswhistle_fast, 1, 1
+	song se_m_cosmic_power_fast, 2, 2
+	song se_m_encore2_fast, 2, 2
+	song se_m_sacred_fire2_fast, 2, 2
+	song se_m_leer_fast, 1, 1
+	song se_m_mega_kick_fast, 1, 1
+	song se_m_haze_fast, 1, 1
+	song se_m_twister_fast, 2, 2
+	song se_m_rain_dance_fast, 1, 1
+	song se_m_morning_sun_fast, 1, 1
+	song se_m_nightmare_fast, 1, 1
+	song se_m_sweet_scent_fast, 1, 1
+	song se_m_petal_dance_fast, 1, 1
+	song se_m_sandstorm_fast, 1, 1
+	song se_m_heat_wave_fast, 1, 1
+	song se_m_hydro_pump_fast, 1, 1
+	song se_m_whirlpool_fast, 1, 1
+	song se_m_stat_increase_fast, 1, 1
+	song se_m_sand_tomb_fast, 1, 1
+	song se_m_teleport_fast, 1, 1
+	song se_m_acid_armor_fast, 1, 1
+	song se_m_gust_fast, 2, 2
+	song se_m_minimize_fast, 1, 1
+	song se_m_tri_attack2_fast, 1, 1
+	song se_m_reflect_fast, 1, 1
+	song se_m_barrier_fast, 1, 1
+	song se_m_swords_dance_fast, 1, 1
+	song se_m_baton_pass_fast, 1, 1
+	song se_m_fire_punch_fast, 1, 1
+	song se_m_stat_decrease_fast, 1, 1
+	song se_m_take_down_fast, 2, 2
+	song mus_b_frontier, 0, 0
+	song mus_b_tower_rs, 0, 0
+	song mus_b_tower, 0, 0
+	song mus_b_dome, 0, 0
+	song mus_b_dome_lobby, 0, 0
+	song mus_b_palace, 0, 0
+	song mus_b_arena, 0, 0
+	song mus_b_factory, 0, 0
+	song mus_b_pike, 0, 0
+	song mus_b_pyramid, 0, 0
+	song mus_b_pyramid_top, 0, 0
+	song mus_vs_frontier_brain, 0, 0
+	song mus_petalburg_woods, 0, 0
+	song mus_obtain_b_points, 2, 2
+	song mus_obtain_symbol, 2, 2
+	song se_arena_timeup1, 1, 1
+	song se_arena_timeup2, 1, 1
+	song se_pike_curtain_close, 1, 1
+	song se_pike_curtain_open, 1, 1
+	song mus_lilycove_museum, 0, 0
 
 dummy_song_header:
 	.byte 0, 0, 0, 0

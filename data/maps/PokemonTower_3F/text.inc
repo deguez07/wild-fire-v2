@@ -34,3 +34,14 @@ PokemonTower_3F_Text_PatriciaPostBattle::
     .string "The others above…\n"
     .string "They must have been possessed.$"
 
+PokemonTower_3F_Text_PatriciaNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_3F_Text_CarlyNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonTower_3F_Text_HopeNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

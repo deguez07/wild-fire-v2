@@ -633,7 +633,7 @@ static void AnimIceEffectParticle(struct Sprite *sprite)
 static void AnimFlickerIceEffectParticle(struct Sprite *sprite)
 {
     sprite->invisible ^= 1;
-    if (++sprite->data[0] == 20)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 10 : 20))
         DestroySpriteAndMatrix(sprite);
 }
 
@@ -960,7 +960,7 @@ static void AnimTask_HazeScrollingFog_Step(u8 taskId)
     switch (gTasks[taskId].data[12])
     {
     case 0:
-        if (++gTasks[taskId].data[10] == 4)
+        if (++gTasks[taskId].data[10] == (IsFastBattleAnim() ? 2 : 4))
         {
             gTasks[taskId].data[10] = 0;
             ++gTasks[taskId].data[9];
@@ -974,14 +974,14 @@ static void AnimTask_HazeScrollingFog_Step(u8 taskId)
         }
         break;
     case 1:
-        if (++gTasks[taskId].data[11] == 0x51)
+        if (++gTasks[taskId].data[11] == (IsFastBattleAnim() ? 30 : 0x51))
         {
             gTasks[taskId].data[11] = 9;
             ++gTasks[taskId].data[12];
         }
         break;
     case 2:
-        if (++gTasks[taskId].data[10] == 4)
+        if (++gTasks[taskId].data[10] == (IsFastBattleAnim() ? 2 : 4))
         {
             gTasks[taskId].data[10] = 0;
             --gTasks[taskId].data[11];
@@ -1068,14 +1068,14 @@ static void AnimTask_MistBallFog_Step(u8 taskId)
         }
         break;
     case 1:
-        if (++gTasks[taskId].data[11] == 0x51)
+        if (++gTasks[taskId].data[11] == (IsFastBattleAnim() ? 44 : 0x51))
         {
             gTasks[taskId].data[11] = 5;
             ++gTasks[taskId].data[12];
         }
         break;
     case 2:
-        if (++gTasks[taskId].data[10] == 4)
+        if (++gTasks[taskId].data[10] == (IsFastBattleAnim() ? 2 : 4))
         {
             gTasks[taskId].data[10] = 0;
             gTasks[taskId].data[11] -= 1;
@@ -1166,12 +1166,12 @@ static void MovePoisonGasCloud(struct Sprite *sprite)
         value = gSineTable[sprite->data[5]];
         sprite->x2 += value >> 4;
         if (sprite->data[6])
-            sprite->data[5] = (sprite->data[5] - 8) & 0xFF;
+            sprite->data[5] = (sprite->data[5] - (IsFastBattleAnim() ? 14 : 8)) & 0xFF;
         else
-            sprite->data[5] = (sprite->data[5] + 8) & 0xFF;
+            sprite->data[5] = (sprite->data[5] + (IsFastBattleAnim() ? 14 : 8)) & 0xFF;
         if (sprite->data[0] <= 0)
         {
-            sprite->data[0] = 80;
+            sprite->data[0] = IsFastBattleAnim() ? 44 : 80;
             sprite->x = GetBattlerSpriteCoord(gBattleAnimTarget, BATTLER_COORD_X);
             sprite->data[1] = sprite->x;
             sprite->data[2] = sprite->x;
@@ -1205,7 +1205,7 @@ static void MovePoisonGasCloud(struct Sprite *sprite)
                 sprite->oam.priority = sprite->data[7] >> 8;
             else
                 sprite->oam.priority = (sprite->data[7] >> 8) + 1;
-            sprite->data[5] = (sprite->data[5] + 4) & 0xFF;
+            sprite->data[5] = (sprite->data[5] + (IsFastBattleAnim() ? 7 : 4)) & 0xFF;
         }
         else
         {
@@ -1219,7 +1219,7 @@ static void MovePoisonGasCloud(struct Sprite *sprite)
         }
         if (sprite->data[0] <= 0)
         {
-            sprite->data[0] = 0x300;
+            sprite->data[0] = IsFastBattleAnim() ? 0x500 : 0x300;
             sprite->data[1] = sprite->x += sprite->x2;
             sprite->data[3] = sprite->y += sprite->y2;
             sprite->data[4] = sprite->y + 4;
@@ -1279,7 +1279,7 @@ static void AnimTask_Hail2(u8 taskId)
                 ++task->data[1];
             if (++task->data[2] == 3)
             {
-                if (++task->data[3] == 10)
+                if (++task->data[3] == (IsFastBattleAnim() ? 7 : 10))
                     ++task->data[0];
                 else
                     --task->data[0];
@@ -1390,7 +1390,7 @@ static void AnimHailBegin(struct Sprite *sprite)
 
 static void AnimHailContinue(struct Sprite *sprite)
 {
-    if (++sprite->data[0] == 20)
+    if (++sprite->data[0] == (IsFastBattleAnim() ? 12 : 20))
     {
         --gTasks[sprite->data[6]].data[sprite->data[7]];
         FreeOamMatrix(sprite->oam.matrixNum);

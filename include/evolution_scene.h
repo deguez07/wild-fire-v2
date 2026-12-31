@@ -9,5 +9,6 @@ void BeginEvolutionScene(struct Pokemon* mon, u16 speciesToEvolve, u8, u8 partyI
 void EvolutionScene(struct Pokemon* mon, u16 speciesToEvolve, u8, u8 partyId);
 void TradeEvolutionScene(struct Pokemon* mon, u16 speciesToEvolve, u8 preEvoSpriteId, u8 partyId);
 void IsMovingBackgroundTaskRunning(void);
+bool8 IsEvolutionSceneActive(void);
 
 #endif // GUARD_EVOLUTION_SCENE_H

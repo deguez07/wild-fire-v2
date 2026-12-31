@@ -31,3 +31,6 @@ SilphCo_10F_Text_FloorSign::
     .string "SILPH CO. HEAD OFFICE\n"
     .string "10F$"
 
+SilphCo_10F_Text_GruntNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

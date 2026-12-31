@@ -45,7 +45,7 @@ PokedexRating_EventScript_Rate::
 	msgbox PokedexRating_Text_SeenXOwnedY
 	call_if_unset FLAG_OAKS_RATING_IS_VIA_PC, PokedexRating_EventScript_SetTextColor
 	call PokedexRating_EventScript_ShowRatingMsg
-	specialvar VAR_RESULT, HasAllMons
+	specialvar VAR_RESULT, HasCaughtEverySpecies
 	goto_if_eq VAR_RESULT, TRUE, PokedexRating_EventScript_DexComplete
 	goto PokedexRating_EventScript_EndRating
 	end

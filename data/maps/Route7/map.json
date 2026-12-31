@@ -66,9 +66,9 @@
       "x": 16,
       "y": 15,
       "elevation": 3,
-      "item": "ITEM_WEPEAR_BERRY",
+      "item": "ITEM_ASPEAR_BERRY",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE7_WEPEAR_BERRY",
-      "quantity": 1,
+      "quantity": 10,
       "underfoot": false
     }
   ]

@@ -1,0 +1,188 @@
+@ The player's object stays hidden in the middle for the camera. The one that walks is a copy.
+
+BattleFrontier_BattleTowerMultiBattleRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_BattleTowerMultiBattleRoom_OnTransition
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleTowerMultiBattleRoom_OnWarp
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleTowerMultiBattleRoom_OnFrame
+	.byte 0
+
+@ The opponents come in two by two
+BattleFrontier_BattleTowerMultiBattleRoom_OnTransition::
+	setflag FLAG_TEMP_11
+	frontier_setpartnerobj
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_HidePlayer
+	.2byte 0
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_HidePlayer::
+	setvar VAR_TEMP_1, 1
+	hideobjectat LOCALID_PLAYER, MAP_BATTLE_FRONTIER_BATTLE_TOWER_MULTI_BATTLE_ROOM
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom
+	.2byte 0
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_EnterRoom::
+	lockall
+	setvar VAR_TEMP_0, 1
+	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_PlayerEnter
+	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_PartnerEnter
+	waitmovement 0
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter
+	@ Coming back from a rest
+	call BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AttendantsApproach
+	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter::
+	frontier_setopponent
+	addobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1
+	addobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2
+	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Enter
+	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Enter
+	waitmovement 0
+	delay 15
+	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_OpponentTalk
+	waitmovement 0
+	frontier_getopponentintro 0
+	msgbox gStringVar4
+	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_OpponentTalk
+	waitmovement 0
+	frontier_getopponentintro 1
+	msgbox gStringVar4
+	call BattleFrontier_BattleTowerBattleRoom_EventScript_DoTowerBattle
+	goto_if_ne VAR_RESULT, B_OUTCOME_WON, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost
+	frontier_battlewon
+	goto_if_eq VAR_RESULT, FRONTIER_STAGES_PER_CHALLENGE, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyWon
+	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Exit
+	applymovement LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Exit
+	waitmovement 0
+	removeobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_1
+	removeobject LOCALID_TOWER_MULTI_BATTLE_OPPONENT_2
+	call BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AttendantsApproach
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_RestoreMonsToFullHealth
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents::
+	textcolor NPC_TEXT_COLOR_FEMALE
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	message BattleFrontier_BattleTowerMultiBattleRoom_Text_ReadyForOpponents
+	waitmessage
+	multichoice 19, 5, MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE, TRUE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge
+	case 1, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskPauseChallenge
+	case 2, BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge
+	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskPauseChallenge::
+	msgbox BattleFrontier_BattleTowerBattleRoom_Text_SaveAndQuitGame, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, BattleFrontier_BattleTowerBattleRoom_EventScript_PauseChallenge
+	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskRetireChallenge::
+	message BattleFrontier_BattleTowerBattleRoom_Text_CancelYourChallenge
+	waitmessage
+	multichoicedefault 20, 8, MULTICHOICE_YES_NO, 1, FALSE
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleTowerBattleRoom_EventScript_WarpToLobbyLost
+	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AskReadyForOpponents
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_ContinueChallenge::
+	closemessage
+	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle
+	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle
+	waitmovement 0
+	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos
+	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos
+	waitmovement 0
+	goto BattleFrontier_BattleTowerMultiBattleRoom_EventScript_OpponentsEnter
+	end
+
+BattleFrontier_BattleTowerMultiBattleRoom_EventScript_AttendantsApproach::
+	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_1, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproach
+	applymovement LOCALID_TOWER_MULTI_BATTLE_ATTENDANT_2, BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproach
+	waitmovement 0
+	applymovement LOCALID_TOWER_MULTI_BATTLE_PLAYER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
+	applymovement LOCALID_TOWER_MULTI_BATTLE_PARTNER, BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant
+	waitmovement 0
+	return
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_PlayerEnter::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_right
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_PartnerEnter::
+	walk_left
+	walk_up
+	walk_up
+	walk_up
+	face_right
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceAttendant::
+	face_left
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_FaceBattle::
+	walk_in_place_faster_right
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Enter::
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Enter::
+	walk_right
+	walk_down
+	walk_down
+	walk_down
+	face_left
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_OpponentTalk::
+	walk_in_place_left
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent1Exit::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_Opponent2Exit::
+	walk_up
+	walk_up
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantApproach::
+	walk_right
+	walk_right
+	step_end
+
+BattleFrontier_BattleTowerMultiBattleRoom_Movement_AttendantReturnToPos::
+	walk_left
+	walk_left
+	walk_in_place_faster_right
+	step_end

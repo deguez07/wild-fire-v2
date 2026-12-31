@@ -341,7 +341,7 @@ static bool8 InitHallOfFameScreen(void)
         if (!DrawHofBackground())
         {
             SetVBlankCallback(VBlankCB_HofIdle);
-            BeginNormalPaletteFade(PALETTES_ALL, 0, 16, 0, RGB_BLACK);
+            BeginNormalPaletteFade(PALETTES_ALL, GetMenuFadeDelay(), 16, 0, RGB_BLACK);
             gMain.state++;
         }
         break;
@@ -527,7 +527,7 @@ static void Task_Hof_PlayMonCryAndPrintInfo(u8 taskId)
         if (currMon->species != SPECIES_EGG)
             PlayCry_Normal(currMon->species, 0);
         HallOfFame_PrintMonInfo(currMon, 0, 14);
-        gTasks[taskId].data[3] = 120;
+        gTasks[taskId].data[3] = IsGameSpeedFast() ? 60 : 120;
         gTasks[taskId].func = Task_Hof_TryDisplayAnotherMon;
     }
 }
@@ -571,7 +571,7 @@ static void Task_Hof_PaletteFadeAndPrintWelcomeText(u8 taskId)
 
     HallOfFame_PrintWelcomeText(0, 15);
     PlaySE(SE_APPLAUSE);
-    gTasks[taskId].data[3] = 400;
+    gTasks[taskId].data[3] = IsGameSpeedFast() ? 230 : 400;
     gTasks[taskId].func = Task_Hof_ApplauseAndConfetti;
 }
 
@@ -580,7 +580,7 @@ static void Task_Hof_ApplauseAndConfetti(u8 taskId)
     if (gTasks[taskId].data[3] != 0)
     {
         gTasks[taskId].data[3]--;
-        if ((gTasks[taskId].data[3] & 3) == 0 && gTasks[taskId].data[3] > 110)
+        if ((gTasks[taskId].data[3] & 3) == 0 && gTasks[taskId].data[3] > (IsGameSpeedFast() ? 60 : 110))
             Hof_SpawnConfetti();
     }
     else
@@ -621,7 +621,7 @@ static void Task_Hof_SpawnPlayerPic(u8 taskId)
     gTasks[taskId].data[4] = CreateTrainerPicSprite(PlayerGenderToFrontTrainerPicId(gSaveBlock2Ptr->playerGender, TRUE), TRUE, 0x78, 0x48, 6, 0xFFFF);
     AddWindow(&sWindowTemplate);
     LoadStdWindowGfx(1, 0x21D, BG_PLTT_ID(13));
-    gTasks[taskId].data[3] = 120;
+    gTasks[taskId].data[3] = IsGameSpeedFast() ? 20 : 120;
     gTasks[taskId].func = Task_Hof_WaitAndPrintPlayerInfo;
 }
 
@@ -633,7 +633,7 @@ static void Task_Hof_WaitAndPrintPlayerInfo(u8 taskId)
     }
     else if (gSprites[gTasks[taskId].data[4]].x != 192)
     {
-        gSprites[gTasks[taskId].data[4]].x++;
+        gSprites[gTasks[taskId].data[4]].x += IsGameSpeedFast() ? 4 : 1; // 72 pixels in all
     }
     else
     {
@@ -650,7 +650,7 @@ static void Task_Hof_ExitOnKeyPressed(u8 taskId)
 {
     if (JOY_NEW(A_BUTTON))
     {
-        FadeOutBGM(4);
+        FadeOutBGM(IsGameSpeedFast() ? 2 : 4);
         gTasks[taskId].func = Task_Hof_HandlePaletteOnExit;
     }
 }
@@ -658,7 +658,7 @@ static void Task_Hof_ExitOnKeyPressed(u8 taskId)
 static void Task_Hof_HandlePaletteOnExit(u8 taskId)
 {
     CpuCopy16(gPlttBufferFaded, gPlttBufferUnfaded, PLTT_SIZE);
-    BeginNormalPaletteFade(PALETTES_ALL, 8, 0, 16, RGB_BLACK);
+    BeginNormalPaletteFade(PALETTES_ALL, IsGameSpeedFast() ? 0 : 8, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_Hof_HandleExit;
 }
 

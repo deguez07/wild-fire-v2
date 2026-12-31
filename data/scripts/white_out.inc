@@ -41,6 +41,10 @@ EventScript_FieldPoison::
 	end
 
 EventScript_FieldWhiteOut::
+	pike_isinside
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePike_EventScript_WhitedOut
+	pyramid_isinside
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramid_EventScript_WhitedOut
 	checkmoney 1
 	goto_if_eq VAR_RESULT, FALSE, EventScript_FieldWhiteOutNoMoney
 	goto_if_eq VAR_RESULT, TRUE, EventScript_FieldWhiteOutHasMoney

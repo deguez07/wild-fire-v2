@@ -6,8 +6,8 @@ Route14_Text_CarterDefeat::
     .string "Not good enough quite yet.$"
 
 Route14_Text_CarterPostBattle::
-    .string "You have some HMs, right? POKéMON\n"
-    .string "can't forget those moves easily.$"
+    .string "A TM can only be used once, so\n"
+    .string "choose which POKéMON gets it well.$"
 
 Route14_Text_MitchIntro::
     .string "My bird POKéMON should be ready\n"
@@ -23,8 +23,8 @@ Route14_Text_MitchPostBattle::
 Route14_Text_BeckIntro::
     .string "They have TMs on sale at the\n"
     .string "CELADON DEPT. STORE.\p"
-    .string "TMs aren't really rare, but not\n"
-    .string "many people have HMs.$"
+    .string "TMs aren't really rare, but some\n"
+    .string "of them are one of a kind.$"
 
 Route14_Text_BeckDefeat::
     .string "Aww, bummer!$"
@@ -38,8 +38,8 @@ Route14_Text_BeckPostBattle::
 Route14_Text_MarlonIntro::
     .string "Have you taught your bird POKéMON\n"
     .string "how to FLY?\p"
-    .string "You'll be able to soar with it into\n"
-    .string "the sky!$"
+    .string "It'll soar out of reach, then swoop\n"
+    .string "down on its foe!$"
 
 Route14_Text_MarlonDefeat::
     .string "Shot down in flames!$"
@@ -154,3 +154,43 @@ Route14_Text_JanPostBattle::
 Route14_Text_JanNotEnoughMons::
     .string "JAN: You want to battle?\n"
     .string "You don't have enough POKéMON.$"
+
+Route14_Text_CarterNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_MitchNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_BeckNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_MarlonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_IsaacNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_MalikNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_DonaldNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_GeraldNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_LukasNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+Route14_Text_BennyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

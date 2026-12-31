@@ -27,21 +27,6 @@ CeruleanCity_Text_RivalPostBattle::
     .string "Well, I better get rolling!\n"
     .string "Smell ya later!$"
 
-CeruleanCity_Text_OhRightLittlePresentAsFavor::
-    .string "Oh, yeah, right.\p"
-    .string "I feel sorry for you. No, really.\n"
-    .string "You're always plodding behind me.\p"
-    .string "So here, I'll give you a little\n"
-    .string "present as a favor.$"
-
-CeruleanCity_Text_ExplainFameCheckerSmellYa::
-    .string "A chatty gossip like you…\n"
-    .string "That thing's perfect.\p"
-    .string "I don't need it because I don't\n"
-    .string "give a hoot about others.\p"
-    .string "All right, this time I really am\n"
-    .string "gone. Smell ya!$"
-
 @ RB translation: "Heh! You're no match for my genius!"
 CeruleanCity_Text_RivalVictory::
     .string "なんたって！\n"
@@ -81,16 +66,16 @@ CeruleanCity_Text_TrainerLifeIsToughIsntIt::
     .string "It's a tough life, isn't it?$"
 
 CeruleanCity_Text_YouCanCutDownSmallTrees::
-    .string "Did you know that you can CUT down\n"
-    .string "small trees?\p"
+    .string "Did you know that a CHAINSAW can\n"
+    .string "cut down small trees?\p"
     .string "Even that small tree in front of\n"
-    .string "the shop can be CUT down.\p"
+    .string "the shop can be cut down.\p"
     .string "I think there's a way around it,\n"
     .string "though.$"
 
 CeruleanCity_Text_IfSlowbroWasntThereCouldCutTree::
     .string "If that SLOWBRO wasn't there, you\n"
-    .string "could CUT down the small tree.\p"
+    .string "could cut down the small tree.\p"
     .string "That way, you could get to the\n"
     .string "other side.\p"
     .string "I think there's a way around it,\n"

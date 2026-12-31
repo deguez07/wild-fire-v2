@@ -9,6 +9,11 @@
 #include "task.h"
 #include "trig.h"
 
+// The wallpaper, the icons, the title and its arrows all move 192 pixels, in step.
+// At FAST in half the frames. An even shorter one would leave out columns of icons.
+#define BOX_SCROLL_SPEED (IsGameSpeedFast() ? 12 : 6)
+#define BOX_SCROLL_FRAMES (IsGameSpeedFast() ? 16 : 32)
+
 static void SpriteCB_BoxMonIconScrollOut(struct Sprite *sprite);
 static void SetBoxSpeciesAndPersonalities(u8 boxId);
 static void MovePartySpriteToNextSlot(struct Sprite *sprite, u16 idx);
@@ -496,8 +501,8 @@ static void InitBoxMonIconScroll(u8 boxId, s8 direction)
     gStorage->iconScrollState = 0;
     gStorage->iconScrollToBoxId = boxId;
     gStorage->iconScrollDirection = direction;
-    gStorage->iconScrollDistance = 32;
-    gStorage->iconScrollSpeed = -(6 * direction);
+    gStorage->iconScrollDistance = BOX_SCROLL_FRAMES;
+    gStorage->iconScrollSpeed = -(BOX_SCROLL_SPEED * direction);
     gStorage->iconScrollNumIncoming = 0;
     SetBoxSpeciesAndPersonalities(boxId);
     if (direction > 0)
@@ -1080,9 +1085,9 @@ void SetUpScrollToBox(u8 boxId)
 {
     s8 direction = DetermineBoxScrollDirection(boxId);
 
-    gStorage->scrollSpeed = (direction > 0) ? 6 : -6;
+    gStorage->scrollSpeed = (direction > 0) ? BOX_SCROLL_SPEED : -BOX_SCROLL_SPEED;
     gStorage->scrollUnused1 = (direction > 0) ? 1 : 2;
-    gStorage->scrollTimer = 32;
+    gStorage->scrollTimer = BOX_SCROLL_FRAMES;
     gStorage->scrollToBoxIdUnused = boxId;
     gStorage->scrollUnused2 = (direction <= 0) ? 5 : 0;
     gStorage->scrollDirectionUnused = direction;
@@ -1338,13 +1343,13 @@ static void CreateIncomingBoxTitle(u8 boxId, s8 direction)
         u8 spriteId = CreateSprite(&template, i * 32 + adjustedX, 28, 24);
 
         gStorage->nextBoxTitleSprites[i] = &gSprites[spriteId];
-        gStorage->nextBoxTitleSprites[i]->data[0] = (-direction) * 6;
+        gStorage->nextBoxTitleSprites[i]->data[0] = (-direction) * BOX_SCROLL_SPEED;
         gStorage->nextBoxTitleSprites[i]->data[1] = i * 32 + x;
         gStorage->nextBoxTitleSprites[i]->data[2] = 0;
         gStorage->nextBoxTitleSprites[i]->callback = SpriteCB_IncomingBoxTitle;
         StartSpriteAnim(gStorage->nextBoxTitleSprites[i], i);
 
-        gStorage->curBoxTitleSprites[i]->data[0] = (-direction) * 6;
+        gStorage->curBoxTitleSprites[i]->data[0] = (-direction) * BOX_SCROLL_SPEED;
         gStorage->curBoxTitleSprites[i]->data[1] = 1;
         gStorage->curBoxTitleSprites[i]->callback = SpriteCB_OutgoingBoxTitle;
     }
@@ -1434,15 +1439,15 @@ static void StartBoxScrollArrowsSlide(s8 direction)
     }
     if (direction < 0)
     {
-        gStorage->arrowSprites[0]->sTimer = 29;
-        gStorage->arrowSprites[1]->sTimer = 5;
+        gStorage->arrowSprites[0]->sTimer = BOX_SCROLL_FRAMES - 3;
+        gStorage->arrowSprites[1]->sTimer = IsGameSpeedFast() ? 3 : 5;
         gStorage->arrowSprites[0]->data[2] = 72;
         gStorage->arrowSprites[1]->data[2] = 72;
     }
     else
     {
-        gStorage->arrowSprites[0]->sTimer = 5;
-        gStorage->arrowSprites[1]->sTimer = 29;
+        gStorage->arrowSprites[0]->sTimer = IsGameSpeedFast() ? 3 : 5;
+        gStorage->arrowSprites[1]->sTimer = BOX_SCROLL_FRAMES - 3;
         gStorage->arrowSprites[0]->data[2] = DISPLAY_WIDTH + 8;
         gStorage->arrowSprites[1]->data[2] = DISPLAY_WIDTH + 8;
     }

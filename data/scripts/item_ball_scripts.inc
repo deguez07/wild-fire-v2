@@ -1,5 +1,5 @@
 Route2_EventScript_ItemEther::
-	finditem ITEM_ETHER
+	finditem ITEM_UP_GRADE
 	end
 
 Route2_EventScript_ItemParalyzeHeal::
@@ -51,47 +51,47 @@ MtMoon_B2F_EventScript_ItemTM46::
 	end
 
 Route4_EventScript_ItemTM05::
-	finditem ITEM_LUCKY_EGG
+	finditem ITEM_OLD_AMBER
 	end
 
 Route24_EventScript_ItemTM45::
-	finditem ITEM_TM45
+	finditem ITEM_TM25
 	end
 
 Route25_EventScript_ItemTM43::
-	finditem ITEM_TM43
+	finditem ITEM_TM02
 	end
 
 SSAnne_1F_Room2_EventScript_ItemTM31::
-	finditem ITEM_TM31
+	finditem ITEM_MOON_STONE
 	end
 
 SSAnne_2F_Room2_EventScript_ItemStardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_SUN_STONE
 	end
 
 SSAnne_2F_Room4_EventScript_ItemXAttack::
-	finditem ITEM_X_ATTACK
+	finditem ITEM_WATER_STONE
 	end
 
 SSAnne_B1F_Room2_EventScript_ItemTM44::
-	finditem ITEM_TM44
+	finditem ITEM_FIRE_STONE
 	end
 
 SSAnne_B1F_Room3_EventScript_ItemEther::
-	finditem ITEM_ETHER
+	finditem ITEM_THUNDER_STONE
 	end
 
 SSAnne_B1F_Room5_EventScript_ItemSuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_DRAGON_SCALE
 	end
 
 SSAnne_Kitchen_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_METAL_COAT
 	end
 
 Route9_EventScript_ItemTM40::
-	finditem ITEM_TM40
+	finditem ITEM_DEEP_SEA_SCALE
 	end
 
 RocketHideout_B1F_EventScript_ItemEscapeRope::
@@ -103,19 +103,19 @@ RocketHideout_B1F_EventScript_ItemHyperPotion::
 	end
 
 RocketHideout_B2F_EventScript_ItemXSpeed::
-	finditem ITEM_X_SPEED
+	finditem ITEM_BLACK_BELT
 	end
 
 RocketHideout_B2F_EventScript_ItemMoonStone::
-	finditem ITEM_MOON_STONE
+	finditem ITEM_BLUE_SCARF
 	end
 
 RocketHideout_B2F_EventScript_ItemTM12::
-	finditem ITEM_TM12
+	finditem ITEM_BRIGHT_POWDER
 	end
 
 RocketHideout_B2F_EventScript_ItemSuperPotion::
-	finditem ITEM_SUPER_POTION
+	finditem ITEM_CHARCOAL
 	end
 
 RocketHideout_B3F_EventScript_ItemRareCandy::
@@ -123,39 +123,39 @@ RocketHideout_B3F_EventScript_ItemRareCandy::
 	end
 
 RocketHideout_B3F_EventScript_ItemTM21::
-	finditem ITEM_TM21
+	finditem ITEM_DRAGON_FANG
 	end
 
 RocketHideout_B4F_EventScript_ItemTM49::
-	finditem ITEM_TM49
+	finditem ITEM_HARD_STONE
 	end
 
 RocketHideout_B4F_EventScript_ItemMaxEther::
-	finditem ITEM_MAX_ETHER
+	finditem ITEM_EVERSTONE
 	end
 
 RocketHideout_B4F_EventScript_ItemCalcium::
-	finditem ITEM_CALCIUM
+	finditem ITEM_GREEN_SCARF
 	end
 
 PokemonTower_3F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_MAGNET
 	end
 
 PokemonTower_4F_EventScript_ItemElixir::
-	finditem ITEM_ELIXIR
+	finditem ITEM_MIRACLE_SEED
 	end
 
 PokemonTower_4F_EventScript_ItemAwakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_PINK_SCARF
 	end
 
 PokemonTower_4F_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_MYSTIC_WATER
 	end
 
 PokemonTower_5F_EventScript_ItemNugget::
-	finditem ITEM_NUGGET
+	finditem ITEM_POISON_BARB
 	end
 
 PokemonTower_6F_EventScript_ItemRareCandy::
@@ -163,7 +163,7 @@ PokemonTower_6F_EventScript_ItemRareCandy::
 	end
 
 PokemonTower_6F_EventScript_ItemXAccuracy::
-	finditem ITEM_X_ACCURACY
+	finditem ITEM_RED_SCARF
 	end
 
 Route12_EventScript_ItemTM48::
@@ -175,7 +175,7 @@ Route12_EventScript_ItemIron::
 	end
 
 Route15_EventScript_ItemTM18::
-	finditem ITEM_TM18
+	finditem ITEM_SCOPE_LENS
 	end
 
 SafariZone_Center_EventScript_ItemNugget::
@@ -223,27 +223,27 @@ SafariZone_West_EventScript_ItemMaxRevive::
 	end
 
 SilphCo_3F_EventScript_ItemHyperPotion::
-	finditem ITEM_HYPER_POTION
+	finditem ITEM_SHARP_BEAK
 	end
 
 SilphCo_4F_EventScript_ItemMaxRevive::
-	finditem ITEM_MAX_REVIVE
+	finditem ITEM_SOFT_SAND
 	end
 
 SilphCo_4F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_SOUL_DEW
 	end
 
 SilphCo_4F_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+	finditem ITEM_SILVER_POWDER
 	end
 
 SilphCo_5F_EventScript_ItemProtein::
-	finditem ITEM_PROTEIN
+	finditem ITEM_TWISTED_SPOON
 	end
 
 SilphCo_5F_EventScript_ItemTM01::
-	finditem ITEM_TM01
+	finditem ITEM_WHITE_HERB
 	end
 
 SilphCo_5F_EventScript_ItemCardKey::
@@ -255,7 +255,7 @@ SilphCo_6F_EventScript_ItemHPUp::
 	end
 
 SilphCo_6F_EventScript_ItemXSpecial::
-	finditem ITEM_X_SPECIAL
+	finditem ITEM_YELLOW_SCARF
 	end
 
 SilphCo_7F_EventScript_ItemCalcium::
@@ -271,7 +271,7 @@ SilphCo_10F_EventScript_ItemCarbos::
 	end
 
 SilphCo_10F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM24
 	end
 
 SilphCo_10F_EventScript_ItemRareCandy::
@@ -279,11 +279,11 @@ SilphCo_10F_EventScript_ItemRareCandy::
 	end
 
 PowerPlant_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_PP_MAX
 	end
 
 PowerPlant_EventScript_ItemTM17::
-	finditem ITEM_TM17
+	finditem ITEM_TM24
 	end
 
 PowerPlant_EventScript_ItemTM25::
@@ -291,19 +291,19 @@ PowerPlant_EventScript_ItemTM25::
 	end
 
 PowerPlant_EventScript_ItemThunderStone::
-	finditem ITEM_THUNDER_STONE
+	finditem ITEM_MAX_REVIVE
 	end
 
 PowerPlant_EventScript_ItemElixir::
-	finditem ITEM_ELIXIR
+	finditem ITEM_MAX_ELIXIR
 	end
 
 PokemonMansion_1F_EventScript_ItemCarbos::
-	finditem ITEM_CARBOS
+	finditem ITEM_TM13
 	end
 
 PokemonMansion_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_TM35
 	end
 
 PokemonMansion_2F_EventScript_ItemCalcium::
@@ -311,7 +311,7 @@ PokemonMansion_2F_EventScript_ItemCalcium::
 	end
 
 PokemonMansion_3F_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_PP_MAX
 	end
 
 PokemonMansion_3F_EventScript_ItemIron::
@@ -343,15 +343,15 @@ VictoryRoad_1F_EventScript_ItemTM02::
 	end
 
 VictoryRoad_2F_EventScript_ItemGuardSpec::
-	finditem ITEM_GUARD_SPEC
+	finditem ITEM_RARE_CANDY
 	end
 
 VictoryRoad_2F_EventScript_ItemTM07::
-	finditem ITEM_TM07
+	finditem ITEM_PP_MAX
 	end
 
 VictoryRoad_2F_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 VictoryRoad_2F_EventScript_ItemTM37::
@@ -359,7 +359,7 @@ VictoryRoad_2F_EventScript_ItemTM37::
 	end
 
 VictoryRoad_3F_EventScript_ItemMaxRevive::
-	finditem ITEM_MAX_REVIVE
+	finditem ITEM_RARE_CANDY
 	end
 
 VictoryRoad_3F_EventScript_ItemTM50::
@@ -367,35 +367,35 @@ VictoryRoad_3F_EventScript_ItemTM50::
 	end
 
 CeruleanCave_1F_EventScript_ItemMaxElixir::
-	finditem ITEM_MAX_ELIXIR
+	finditem ITEM_PP_MAX
 	end
 
 CeruleanCave_1F_EventScript_ItemNugget::
-	finditem ITEM_NUGGET
+	finditem ITEM_TM13
 	end
 
 CeruleanCave_1F_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_TM02
 	end
 
 CeruleanCave_2F_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_TM24
 	end
 
 CeruleanCave_2F_EventScript_ItemPPUp::
-	finditem ITEM_PP_UP
+	finditem ITEM_TM29
 	end
 
 CeruleanCave_2F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM26
 	end
 
 CeruleanCave_B1F_EventScript_ItemMaxRevive::
-	finditem ITEM_MAX_REVIVE
+	finditem ITEM_TM30
 	end
 
 CeruleanCave_B1F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM35
 	end
 
 FuchsiaCity_WardensHouse_EventScript_ItemRareCandy::
@@ -407,7 +407,7 @@ TwoIsland_EventScript_ItemRevive::
 	end
 
 ThreeIsland_EventScript_ItemZinc::
-	finditem ITEM_ZINC
+	finditem ITEM_RARE_CANDY
 	end
 
 ViridianForest_EventScript_ItemPotion2::
@@ -423,31 +423,31 @@ MtMoon_B2F_EventScript_ItemAntidote::
 	end
 
 Route11_EventScript_ItemXDefend::
-	finditem ITEM_X_DEFEND
+	finditem ITEM_TM13
 	end
 
 Route9_EventScript_ItemBurnHeal::
-	finditem ITEM_BURN_HEAL
+	finditem ITEM_DEEP_SEA_TOOTH
 	end
 
 RockTunnel_1F_EventScript_ItemRepel::
-	finditem ITEM_REPEL
+	finditem ITEM_KINGS_ROCK
 	end
 
 RockTunnel_1F_EventScript_ItemPearl::
-	finditem ITEM_PEARL
+	finditem ITEM_TM53
 	end
 
 RockTunnel_1F_EventScript_ItemEscapeRope::
-	finditem ITEM_ESCAPE_ROPE
+	finditem ITEM_LEAF_STONE
 	end
 
 RockTunnel_B1F_EventScript_ItemRevive::
-	finditem ITEM_REVIVE
+	finditem ITEM_TM29
 	end
 
 RockTunnel_B1F_EventScript_ItemMaxEther::
-	finditem ITEM_MAX_ETHER
+	finditem ITEM_TM26
 	end
 
 SilphCo_8F_EventScript_ItemIron::
@@ -459,15 +459,15 @@ SilphCo_11F_EventScript_ItemZinc::
 	end
 
 PokemonMansion_1F_EventScript_ItemProtein::
-	finditem ITEM_PROTEIN
+	finditem ITEM_TM24
 	end
 
 PokemonMansion_2F_EventScript_ItemZinc::
-	finditem ITEM_ZINC
+	finditem ITEM_TM26
 	end
 
 PokemonMansion_2F_EventScript_ItemHPUp::
-	finditem ITEM_HP_UP
+	finditem ITEM_TM02
 	end
 
 ViridianCity_EventScript_ItemPotion::
@@ -475,11 +475,11 @@ ViridianCity_EventScript_ItemPotion::
 	end
 
 Route11_EventScript_ItemGreatBall::
-	finditem ITEM_GREAT_BALL
+	finditem ITEM_TM26
 	end
 
 Route11_EventScript_ItemAwakening::
-	finditem ITEM_AWAKENING
+	finditem ITEM_TM35
 	end
 
 PokemonTower_5F_EventScript_ItemCleanseTag::
@@ -487,7 +487,7 @@ PokemonTower_5F_EventScript_ItemCleanseTag::
 	end
 
 CeladonCity_EventScript_ItemEther::
-	finditem ITEM_ETHER
+	finditem ITEM_PP_MAX
 	end
 
 RocketHideout_B3F_EventScript_ItemBlackGlasses::
@@ -499,51 +499,51 @@ SafariZone_North_EventScript_ItemQuickClaw::
 	end
 
 SeafoamIslands_1F_EventScript_ItemIceHeal::
-	finditem ITEM_ICE_HEAL
+	finditem ITEM_FULL_RESTORE
 	end
 
 SeafoamIslands_B1F_EventScript_ItemWaterStone::
-	finditem ITEM_WATER_STONE
+	finditem ITEM_TM14
 	end
 
 SeafoamIslands_B1F_EventScript_ItemRevive::
-	finditem ITEM_REVIVE
+	finditem ITEM_MAX_REVIVE
 	end
 
 SeafoamIslands_B2F_EventScript_ItemBigPearl::
-	finditem ITEM_BIG_PEARL
+	finditem ITEM_TM38
 	end
 
 SeafoamIslands_B4F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_TM25
 	end
 
 FourIsland_EventScript_ItemStarPiece::
-	finditem ITEM_STAR_PIECE
+	finditem ITEM_RARE_CANDY
 	end
 
 FourIsland_EventScript_ItemStardust::
-	finditem ITEM_STARDUST
+	finditem ITEM_RARE_CANDY
 	end
 
 OneIsland_KindleRoad_EventScript_ItemEther::
-	finditem ITEM_ETHER
+	finditem ITEM_WHITE_HERB
 	end
 
 OneIsland_KindleRoad_EventScript_ItemMaxRepel::
-	finditem ITEM_MAX_REPEL
+	finditem ITEM_RARE_CANDY
 	end
 
 OneIsland_KindleRoad_EventScript_ItemCarbos::
-	finditem ITEM_CARBOS
+	finditem ITEM_TM35
 	end
 
 FiveIsland_Meadow_EventScript_ItemMaxPotion::
-	finditem ITEM_MAX_POTION
+	finditem ITEM_RARE_CANDY
 	end
 
 FiveIsland_Meadow_EventScript_ItemPPUp::
-	finditem ITEM_PP_UP
+	finditem ITEM_PP_MAX
 	end
 
 FiveIsland_MemorialPillar_EventScript_ItemMetalCoat::
@@ -551,11 +551,11 @@ FiveIsland_MemorialPillar_EventScript_ItemMetalCoat::
 	end
 
 SixIsland_OutcastIsland_EventScript_ItemPPUp::
-	finditem ITEM_PP_UP
+	finditem ITEM_PP_MAX
 	end
 
 SixIsland_WaterPath_EventScript_ItemElixir::
-	finditem ITEM_ELIXIR
+	finditem ITEM_RARE_CANDY
 	end
 
 SixIsland_WaterPath_EventScript_ItemDragonScale::
@@ -563,15 +563,15 @@ SixIsland_WaterPath_EventScript_ItemDragonScale::
 	end
 
 SixIsland_RuinValley_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_RARE_CANDY
 	end
 
 SixIsland_RuinValley_EventScript_ItemHPUp::
-	finditem ITEM_HP_UP
+	finditem ITEM_RARE_CANDY
 	end
 
 SixIsland_RuinValley_EventScript_ItemSunStone::
-	finditem ITEM_SUN_STONE
+	finditem ITEM_RARE_CANDY
 	end
 
 SevenIsland_SevaultCanyon_EventScript_ItemKingsRock::
@@ -587,39 +587,39 @@ SevenIsland_SevaultCanyon_EventScript_ItemNugget::
 	end
 
 ThreeIsland_BerryForest_EventScript_ItemMaxEther::
-	finditem ITEM_MAX_ETHER
+	finditem ITEM_PP_MAX
 	end
 
 ThreeIsland_BerryForest_EventScript_ItemFullHeal::
-	finditem ITEM_FULL_HEAL
+	finditem ITEM_RARE_CANDY
 	end
 
 ThreeIsland_BerryForest_EventScript_ItemMaxElixir::
-	finditem ITEM_MAX_ELIXIR
+	finditem ITEM_RARE_CANDY
 	end
 
 MtEmber_Exterior_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_RARE_CANDY
 	end
 
 MtEmber_Exterior_EventScript_ItemFireStone::
-	finditem ITEM_FIRE_STONE
+	finditem ITEM_RARE_CANDY
 	end
 
 MtEmber_Exterior_EventScript_ItemDireHit::
-	finditem ITEM_DIRE_HIT
+	finditem ITEM_TM50
 	end
 
 FourIsland_IcefallCave_1F_EventScript_ItemUltraBall::
-	finditem ITEM_ULTRA_BALL
+	finditem ITEM_RARE_CANDY
 	end
 
-FourIsland_IcefallCave_1F_EventScript_ItemHM07::
-	finditem ITEM_HM07
+FourIsland_IcefallCave_1F_EventScript_ItemAquaAscender::
+	finditem ITEM_AQUA_ASCENDER
 	end
 
 FourIsland_IcefallCave_B1F_EventScript_ItemFullRestore::
-	finditem ITEM_FULL_RESTORE
+	finditem ITEM_RARE_CANDY
 	end
 
 FourIsland_IcefallCave_B1F_EventScript_ItemNeverMeltIce::
@@ -627,7 +627,7 @@ FourIsland_IcefallCave_B1F_EventScript_ItemNeverMeltIce::
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemBigPearl::
-	finditem ITEM_BIG_PEARL
+	finditem ITEM_RARE_CANDY
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemTM36::
@@ -635,7 +635,7 @@ FiveIsland_RocketWarehouse_EventScript_ItemTM36::
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemPearl::
-	finditem ITEM_PEARL
+	finditem ITEM_RARE_CANDY
 	end
 
 FiveIsland_RocketWarehouse_EventScript_ItemUpGrade::
@@ -667,5 +667,13 @@ SevenIsland_SevaultCanyon_House_EventScript_ItemLuckyPunch::
 	end
 
 SilphCo_4F_EventScript_ItemTM41::
-	finditem ITEM_TM41
+	finditem ITEM_SPELL_TAG
+	end
+
+ArtisanCave_1F_EventScript_ItemCarbos::
+	finditem ITEM_CARBOS
+	end
+
+ArtisanCave_B1F_EventScript_ItemHPUp::
+	finditem ITEM_HP_UP
 	end

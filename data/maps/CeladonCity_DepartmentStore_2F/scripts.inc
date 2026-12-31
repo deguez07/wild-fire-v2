@@ -19,22 +19,68 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkItems::
 	faceplayer
 	message Text_MayIHelpYou
 	waitmessage
+	goto_if_set FLAG_OAK_FINISHED_TIME_MACHINE, CeladonCity_DepartmentStore_2F_EventScript_ClerkItemsWithMasterBall
 	pokemart CeladonCity_DepartmentStore_2F_Items
+	msgbox Text_PleaseComeAgain
+	release
+	end
+
+CeladonCity_DepartmentStore_2F_EventScript_ClerkItemsWithMasterBall::
+	pokemart CeladonCity_DepartmentStore_2F_ItemsWithMasterBall
 	msgbox Text_PleaseComeAgain
 	release
 	end
 
 	.align 2
 CeladonCity_DepartmentStore_2F_Items::
+	.2byte ITEM_POKE_BALL
 	.2byte ITEM_GREAT_BALL
-	.2byte ITEM_SUPER_POTION
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_NET_BALL
+	.2byte ITEM_TIMER_BALL
 	.2byte ITEM_REVIVE
+	.2byte ITEM_MAX_REVIVE
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_MAX_POTION
+	.2byte ITEM_FULL_RESTORE
 	.2byte ITEM_ANTIDOTE
 	.2byte ITEM_PARALYZE_HEAL
 	.2byte ITEM_AWAKENING
 	.2byte ITEM_BURN_HEAL
 	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REPEL
 	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ESCAPE_ROPE
+	.2byte ITEM_NONE
+	release
+	end
+
+@ Stock after Prof. Oak has seen all 386 species. Keep in sync with the list above.
+	.align 2
+CeladonCity_DepartmentStore_2F_ItemsWithMasterBall::
+	.2byte ITEM_POKE_BALL
+	.2byte ITEM_GREAT_BALL
+	.2byte ITEM_ULTRA_BALL
+	.2byte ITEM_MASTER_BALL
+	.2byte ITEM_NET_BALL
+	.2byte ITEM_TIMER_BALL
+	.2byte ITEM_REVIVE
+	.2byte ITEM_MAX_REVIVE
+	.2byte ITEM_HYPER_POTION
+	.2byte ITEM_MAX_POTION
+	.2byte ITEM_FULL_RESTORE
+	.2byte ITEM_ANTIDOTE
+	.2byte ITEM_PARALYZE_HEAL
+	.2byte ITEM_AWAKENING
+	.2byte ITEM_BURN_HEAL
+	.2byte ITEM_ICE_HEAL
+	.2byte ITEM_FULL_HEAL
+	.2byte ITEM_REPEL
+	.2byte ITEM_SUPER_REPEL
+	.2byte ITEM_MAX_REPEL
+	.2byte ITEM_ESCAPE_ROPE
 	.2byte ITEM_NONE
 	release
 	end
@@ -52,12 +98,18 @@ CeladonCity_DepartmentStore_2F_EventScript_ClerkTMs::
 
 	.align 2
 CeladonCity_DepartmentStore_2F_TMs::
-	.2byte ITEM_TM05
-	.2byte ITEM_TM15
-	.2byte ITEM_TM28
-	.2byte ITEM_TM31
-	.2byte ITEM_TM43
-	.2byte ITEM_TM45
+	.2byte ITEM_TM02
+	.2byte ITEM_TM13
+	.2byte ITEM_TM24
+	.2byte ITEM_TM26
+	.2byte ITEM_TM29
+	.2byte ITEM_TM30
+	.2byte ITEM_TM35
+	.2byte ITEM_TM36
+	.2byte ITEM_TM50
+	.2byte ITEM_TM53
+	.2byte ITEM_TM54
+	.2byte ITEM_TM57
 	.2byte ITEM_NONE
 	release
 	end

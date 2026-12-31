@@ -1,6 +1,7 @@
 #include "global.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "frontier_util.h"
 #include "util.h"
 #include "item.h"
 #include "random.h"
@@ -384,11 +385,7 @@ void BattleAI_SetupAIData(void)
     // Decide a random target battlerId in doubles.
     if (gBattleTypeFlags & BATTLE_TYPE_DOUBLE)
     {
-#ifndef BUGFIX
-        gBattlerTarget = (Random() & BIT_FLANK);
-#else
         gBattlerTarget = (Random() & BIT_FLANK) + BATTLE_OPPOSITE(GetBattlerSide(gActiveBattler));
-#endif
 
         if (gAbsentBattlerFlags & gBitTable[gBattlerTarget])
             gBattlerTarget ^= BIT_FLANK;
@@ -410,6 +407,8 @@ static u32 GetBattleAiFlags(void)
         return AI_SCRIPT_SAFARI;
     else if (gBattleTypeFlags & BATTLE_TYPE_ROAMER)
         return AI_SCRIPT_ROAMING;
+    else if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
+        return AI_LEVEL(GetFrontierAiLevel());
     else if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER)) && (gTrainerBattleOpponent_A != TRAINER_SECRET_BASE))
     {
         if (gBattleTypeFlags & BATTLE_TYPE_WILD_SCRIPTED)

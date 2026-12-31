@@ -13,10 +13,10 @@
 #include "field_specials.h"
 #include "field_weather.h"
 #include "fieldmap.h"
+#include "frontier_pass.h"
 #include "item.h"
 #include "item_menu.h"
 #include "item_use.h"
-#include "itemfinder.h"
 #include "mail.h"
 #include "event_object_lock.h"
 #include "metatile_behavior.h"
@@ -28,13 +28,13 @@
 #include "script.h"
 #include "strings.h"
 #include "task.h"
-#include "teachy_tv.h"
 #include "tm_case.h"
 #include "vs_seeker.h"
 #include "constants/sound.h"
 #include "constants/items.h"
 #include "constants/item_effects.h"
 #include "constants/maps.h"
+#include "constants/party_menu.h"
 #include "constants/moves.h"
 #include "constants/songs.h"
 #include "constants/field_weather.h"
@@ -57,16 +57,16 @@ static void Task_InitTMCaseFromField(u8 taskId);
 static void InitBerryPouchFromBag(void);
 static void Task_InitBerryPouchFromField(u8 taskId);
 static void InitBerryPouchFromBattle(void);
-static void InitTeachyTvFromBag(void);
-static void Task_InitTeachyTvFromField(u8 taskId);
 static void Task_UseRepel(u8 taskId);
 static void RemoveUsedItem(void);
 static void Task_UsedBlackWhiteFlute(u8 taskId);
 static void ItemUseOnFieldCB_EscapeRope(u8 taskId);
 static void UseTownMapFromBag(void);
 static void Task_UseTownMapFromField(u8 taskId);
-static void UseFameCheckerFromBag(void);
-static void Task_UseFameCheckerFromField(u8 taskId);
+static void UseFrontierPassFromBag(void);
+static void Task_UseFrontierPassFromField(u8 taskId);
+static void OpenFlyMapFromBag(void);
+static void Task_OpenFlyMapFromField(u8 taskId);
 static void Task_BattleUse_StatBooster_DelayAndPrint(u8 taskId);
 static void Task_BattleUse_StatBooster_WaitButton_ReturnToBattle(u8 taskId);
 
@@ -169,7 +169,7 @@ static void SetUpItemUseOnFieldCallback(u8 taskId)
 
 static void FieldCB_FadeInFromBlack(void)
 {
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_WaitFadeIn_CallItemUseOnFieldCB, 8);
 }
 
@@ -220,7 +220,7 @@ static bool8 FieldCB2_UseItemFromField(void)
 {
     FreezeObjectEvents();
     LockPlayerFieldControls();
-    FadeInFromBlack();
+    FadeInFromMenu();
     CreateTask(Task_ItemUseWaitForFade, 10);
     gExitStairsMovementDisabled = FALSE;
     return TRUE;
@@ -325,13 +325,6 @@ static void ItemUseOnFieldCB_Rod(u8 taskId)
 {
     StartFishing(ItemId_GetSecondaryId(gSpecialVar_ItemId));
     DestroyTask(taskId);
-}
-
-void ItemUseOutOfBattle_Itemfinder(u8 taskId)
-{
-    IncrementGameStat(GAME_STAT_USED_ITEMFINDER);
-    sItemUseOnFieldCB = ItemUseOnFieldCB_Itemfinder;
-    SetUpItemUseOnFieldCallback(taskId);
 }
 
 void FieldUseFunc_CoinCase(u8 taskId)
@@ -458,7 +451,7 @@ void FieldUseFunc_TmCase(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_InitTMCaseFromField;
     }
 }
@@ -489,7 +482,7 @@ void FieldUseFunc_BerryPouch(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_InitBerryPouchFromField;
     }
 }
@@ -519,38 +512,6 @@ void BattleUseFunc_BerryPouch(u8 taskId)
 static void InitBerryPouchFromBattle(void)
 {
     InitBerryPouch(BERRYPOUCH_FROMBATTLE, CB2_BagMenuFromBattle, 0);
-}
-
-void FieldUseFunc_TeachyTv(u8 taskId)
-{
-    ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, NULL, gSpecialVar_ItemId, 0xFFFF);
-    if (gTasks[taskId].data[3] == 0)
-    {
-        ItemMenu_SetExitCallback(InitTeachyTvFromBag);
-        ItemMenu_StartFadeToExitCallback(taskId);
-    }
-    else
-    {
-        StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
-        gTasks[taskId].func = Task_InitTeachyTvFromField;
-    }
-}
-
-static void InitTeachyTvFromBag(void)
-{
-    InitTeachyTvController(0, CB2_BagMenuFromStartMenu);
-}
-
-static void Task_InitTeachyTvFromField(u8 taskId)
-{
-    if (!gPaletteFade.active)
-    {
-        CleanupOverworldWindowsAndTilemaps();
-        SetFieldCallback2ForItemUse();
-        InitTeachyTvController(0, CB2_ReturnToField);
-        DestroyTask(taskId);
-    }
 }
 
 void FieldUseFunc_Repel(u8 taskId)
@@ -662,7 +623,7 @@ void FieldUseFunc_TownMap(u8 taskId)
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
         gTasks[taskId].func = Task_UseTownMapFromField;
     }
 }
@@ -683,43 +644,131 @@ static void Task_UseTownMapFromField(u8 taskId)
     }
 }
 
-void FieldUseFunc_FameChecker(u8 taskId)
+void FieldUseFunc_FrontierPass(u8 taskId)
 {
-    ItemUse_SetQuestLogEvent(QL_EVENT_USED_ITEM, NULL, gSpecialVar_ItemId, 0xFFFF);
     if (gTasks[taskId].data[3] == 0)
     {
-        ItemMenu_SetExitCallback(UseFameCheckerFromBag);
+        ItemMenu_SetExitCallback(UseFrontierPassFromBag);
         ItemMenu_StartFadeToExitCallback(taskId);
     }
     else
     {
         StopPokemonLeagueLightingEffectTask();
-        FadeScreen(FADE_TO_BLACK, 0);
-        gTasks[taskId].func = Task_UseFameCheckerFromField;
+        FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
+        gTasks[taskId].func = Task_UseFrontierPassFromField;
     }
 }
 
-static void UseFameCheckerFromBag(void)
+static void UseFrontierPassFromBag(void)
 {
-    UseFameChecker(CB2_BagMenuFromStartMenu);
+    ShowFrontierPass(CB2_BagMenuFromStartMenu);
 }
 
-static void Task_UseFameCheckerFromField(u8 taskId)
+static void Task_UseFrontierPassFromField(u8 taskId)
 {
     if (!gPaletteFade.active)
     {
         CleanupOverworldWindowsAndTilemaps();
         SetFieldCallback2ForItemUse();
-        UseFameChecker(CB2_ReturnToField);
+        ShowFrontierPass(CB2_ReturnToField);
         DestroyTask(taskId);
     }
+}
+
+static const u8 *const sFieldMoveItemBadgeNames[] = {
+    [FIELD_MOVE_FLASH]      = gText_BoulderBadge,
+    [FIELD_MOVE_CUT]        = gText_CascadeBadge,
+    [FIELD_MOVE_FLY]        = gText_ThunderBadge,
+    [FIELD_MOVE_STRENGTH]   = gText_RainbowBadge,
+    [FIELD_MOVE_SURF]       = gText_SoulBadge,
+    [FIELD_MOVE_ROCK_SMASH] = gText_MarshBadge,
+    [FIELD_MOVE_WATERFALL]  = gText_VolcanoBadge,
+};
+
+// Shared field function of the key items that replaced the HMs (FLASHLIGHT, CHAINSAW, FLIGHT PASS,
+// EXOSKELETON, KYOGRE BOAT, IRON GLOVES and AQUA ASCENDER). Works from the BAG and from SELECT.
+void FieldUseFunc_FieldMoveItem(u8 taskId)
+{
+    u8 fieldMove = gSpecialVar_ItemId - FIRST_FIELD_MOVE_ITEM;
+    bool8 inField = gTasks[taskId].data[3];
+
+    if (FlagGet(FLAG_BADGE01_GET + fieldMove) != TRUE)
+    {
+        StringCopy(gStringVar1, sFieldMoveItemBadgeNames[fieldMove]);
+        CopyItemName(gSpecialVar_ItemId, gStringVar2);
+        DisplayItemMessageInCurrentContext(taskId, inField, FONT_NORMAL, gText_FieldMoveItemNeedsBadge);
+        return;
+    }
+    if (SetUpFieldMoveFromKeyItem(fieldMove) != TRUE)
+    {
+        PrintNotTheTimeToUseThat(taskId, inField);
+        return;
+    }
+
+    if (fieldMove == FIELD_MOVE_FLY)
+    {
+        if (!inField)
+        {
+            ItemMenu_SetExitCallback(OpenFlyMapFromBag);
+            ItemMenu_StartFadeToExitCallback(taskId);
+        }
+        else
+        {
+            StopPokemonLeagueLightingEffectTask();
+            FadeScreen(FADE_TO_BLACK, GetMenuFadeDelay());
+            gTasks[taskId].func = Task_OpenFlyMapFromField;
+        }
+    }
+    else if (!inField)
+    {
+        // SetUpFieldMoveFromKeyItem set gFieldCallback2, which runs the move once the field fades in.
+        ItemMenu_SetExitCallback(CB2_ReturnToField);
+        Bag_BeginCloseWin0Animation();
+        ItemMenu_StartFadeToExitCallback(taskId);
+    }
+    else
+    {
+        // Used with SELECT: we're already in the field, so run the move right away.
+        gFieldCallback2 = NULL;
+        DestroyTask(taskId);
+        ClearPlayerHeldMovementAndUnfreezeObjectEvents();
+        UnlockPlayerFieldControls();
+        gPostMenuFieldCallback();
+    }
+}
+
+static void OpenFlyMapFromBag(void)
+{
+    OpenFlyMapWithCancelCB(CB2_BagMenuFromStartMenu);
+}
+
+static void Task_OpenFlyMapFromField(u8 taskId)
+{
+    if (!gPaletteFade.active)
+    {
+        CleanupOverworldWindowsAndTilemaps();
+        SetFieldCallback2ForItemUse();
+        OpenFlyMapWithCancelCB(CB2_ReturnToField);
+        DestroyTask(taskId);
+    }
+}
+
+// Underground maps where the VS Seeker is allowed despite their map type.
+static bool8 IsVsSeekerAllowedUndergroundMap(void)
+{
+    return gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_MOON_1F)
+        && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_MOON_1F)
+         || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_MOON_B1F)
+         || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_MOON_B2F));
 }
 
 void FieldUseFunc_VsSeeker(u8 taskId)
 {
     if ((gMapHeader.mapType != MAP_TYPE_ROUTE
       && gMapHeader.mapType != MAP_TYPE_TOWN
-      && gMapHeader.mapType != MAP_TYPE_CITY)
+      && gMapHeader.mapType != MAP_TYPE_CITY
+      && !IsVsSeekerAllowedUndergroundMap()
+      && !CurrentMapHasVsSeekerRematches())
      || (gSaveBlock1Ptr->location.mapGroup == MAP_GROUP(MAP_MT_EMBER_EXTERIOR)
       && (gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_MT_EMBER_EXTERIOR)
        || gSaveBlock1Ptr->location.mapNum == MAP_NUM(MAP_THREE_ISLAND_BERRY_FOREST)
@@ -751,14 +800,33 @@ void BattleUseFunc_PokeBallEtc(u8 taskId)
         DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_BoxFull, Task_ReturnToBagFromContextMenu);
 }
 
+// Wild Fire: the player can't use healing, PP-restoring or battle-effect
+// items during trainer battles. Opposing trainers can still use theirs.
+static bool8 TryBlockItemUseInTrainerBattle(u8 taskId)
+{
+    if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+        return FALSE;
+
+    StringExpandPlaceholders(gStringVar4, gText_ItemsCantBeUsedInTrainerBattles);
+    if (GetPocketByItemId(gSpecialVar_ItemId) == POCKET_BERRY_POUCH)
+        DisplayItemMessageInBerryPouch(taskId, FONT_NORMAL, gStringVar4, Task_BerryPouch_DestroyDialogueWindowAndRefreshListMenu);
+    else
+        DisplayItemMessageInBag(taskId, FONT_NORMAL, gStringVar4, Task_ReturnToBagFromContextMenu);
+    return TRUE;
+}
+
 void BattleUseFunc_PokeFlute(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     Bag_BeginCloseWin0Animation();
     ItemMenu_StartFadeToExitCallback(taskId);
 }
 
 void BattleUseFunc_StatBooster(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     if (ExecuteTableBasedItemEffect(&gPlayerParty[gBattlerPartyIndexes[gBattlerInMenuId]], gSpecialVar_ItemId, gBattlerPartyIndexes[gBattlerInMenuId], 0))
         DisplayItemMessageInBag(taskId, FONT_NORMAL, gText_WontHaveEffect, Task_ReturnToBagFromContextMenu);
     else
@@ -806,6 +874,8 @@ static void ItemUse_SwitchToPartyMenuInBattle(u8 taskId)
 
 void BattleUseFunc_Medicine(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     gItemUseCB = ItemUseCB_MedicineStep;
     ItemUse_SwitchToPartyMenuInBattle(taskId);
 }
@@ -819,6 +889,8 @@ static void BattleUseFunc_SacredAsh(u8 taskId)
 
 void BattleUseFunc_Ether(u8 taskId)
 {
+    if (TryBlockItemUseInTrainerBattle(taskId))
+        return;
     gItemUseCB = ItemUseCB_TryRestorePP;
     ItemUse_SwitchToPartyMenuInBattle(taskId);
 }

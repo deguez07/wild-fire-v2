@@ -56,3 +56,22 @@ VictoryRoad_2F_Text_GregoryPostBattle::
 VictoryRoad_2F_Text_Gyaoo::
     .string "ギヤーオ！$"
 
+VictoryRoad_2F_Text_DawsonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_2F_Text_DaisukeNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_2F_Text_NelsonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_2F_Text_GregoryNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+VictoryRoad_2F_Text_VincentNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

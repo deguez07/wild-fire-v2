@@ -1,0 +1,425 @@
+BattleFrontier_BattlePyramidLobby_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePyramidLobby_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePyramidLobby_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePyramidLobby_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePyramidLobby_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattlePyramidLobby_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_SAVING, BattleFrontier_BattlePyramidLobby_EventScript_QuitWithoutSaving
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_WON, BattleFrontier_BattlePyramidLobby_EventScript_WonChallenge
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_LOST, BattleFrontier_BattlePyramidLobby_EventScript_LostChallenge
+	.2byte 0
+
+BattleFrontier_BattlePyramidLobby_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+@ If the player had rested before, they still have the BATTLE BAG
+BattleFrontier_BattlePyramidLobby_EventScript_QuitWithoutSaving::
+	lockall
+	special HealPlayerParty
+	pyramid_clearhelditems
+	battlebag_exchange FALSE
+	textcolor NPC_TEXT_COLOR_MALE
+	msgbox BattleFrontier_BattlePyramidLobby_Text_DidntSaveBeforeQuittingTakeBag
+	call BattleFrontier_BattlePyramidLobby_EventScript_GotBagBack
+	closemessage
+	frontier_set FRONTIER_DATA_WIN_STREAK, 0
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_GotBagBack::
+	message BattleFrontier_BattlePyramidLobby_Text_GotBagBack
+	waitmessage
+	playse SE_EXP_MAX
+	waitse
+	waitbuttonpress
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_WonChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	frontier_isbrain
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramidLobby_EventScript_DefeatedKing
+	msgbox BattleFrontier_BattlePyramidLobby_Text_YouveConqueredPyramid
+	goto BattleFrontier_BattlePyramidLobby_EventScript_GiveBattlePoints
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_DefeatedKing::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_YouveDefeatedPyramidKing
+BattleFrontier_BattlePyramidLobby_EventScript_GiveBattlePoints::
+	pyramid_hashelditems
+	call_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramidLobby_EventScript_StoreHeldItems
+	msgbox BattleFrontier_BattlePyramidLobby_Text_UsedBattleBagWillBeKept
+	battlebag_exchange FALSE
+	message BattleFrontier_BattlePyramidLobby_Text_TurnedBattleBagOver
+	waitmessage
+	playse SE_EXP_MAX
+	waitse
+	waitbuttonpress
+	msgbox BattleFrontier_BattlePyramidLobby_Text_GiveYouTheseBattlePoints
+	frontier_givepoints
+	call BattleFrontier_EventScript_ObtainedBattlePoints
+	goto BattleFrontier_BattlePyramidLobby_EventScript_RecordResult
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_LostChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	battlebag_exchange FALSE
+	msgbox BattleFrontier_BattlePyramidLobby_Text_DisappointingHereIsBag
+	call BattleFrontier_BattlePyramidLobby_EventScript_GotBagBack
+	frontier_set FRONTIER_DATA_WIN_STREAK_ACTIVE, FALSE
+BattleFrontier_BattlePyramidLobby_EventScript_RecordResult::
+	message BattleFrontier_BattlePyramidLobby_Text_RecordResultsWait
+	waitmessage
+	special LoadPlayerParty
+	special HealPlayerParty
+	pyramid_clearhelditems
+	special SavePlayerParty
+	frontier_save FRONTIER_STATUS_NONE
+	playse SE_SAVE
+	waitse
+	msgbox BattleFrontier_BattlePyramidLobby_Text_LookForwardToNextChallenge
+	closemessage
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	releaseall
+	end
+
+@ The items found in the Pyramid stay there
+BattleFrontier_BattlePyramidLobby_EventScript_StoreHeldItems::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_MonHoldingItemCannotTake
+	battlebag_storehelditems
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramidLobby_EventScript_HeldItemsStored
+	msgbox BattleFrontier_BattlePyramidLobby_Text_BagCannotHoldTossItems, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, BattleFrontier_BattlePyramidLobby_EventScript_TossItems
+BattleFrontier_BattlePyramidLobby_EventScript_LeaveHeldItems::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ReturnedEverythingMonsHeld
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_TossItems::
+	closemessage
+	fadescreen FADE_TO_BLACK
+	battlebag_open
+	waitstate
+	battlebag_storehelditems
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramidLobby_EventScript_HeldItemsStored
+	msgbox BattleFrontier_BattlePyramidLobby_Text_StillHoldingItemTossMore, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, BattleFrontier_BattlePyramidLobby_EventScript_TossItems
+	goto BattleFrontier_BattlePyramidLobby_EventScript_LeaveHeldItems
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_HeldItemsStored::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HeldItemsMovedToBag
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_Attendant::
+	lock
+	faceplayer
+	call BattleFrontier_BattlePyramidLobby_EventScript_SetFacility
+	msgbox BattleFrontier_BattlePyramidLobby_Text_WelcomeToBattlePyramid
+BattleFrontier_BattlePyramidLobby_EventScript_AskTakeChallenge::
+	message BattleFrontier_BattlePyramidLobby_Text_EmbarkOnChallenge
+	waitmessage
+	multichoice 17, 6, MULTICHOICE_CHALLENGE_INFO_EXIT, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePyramidLobby_EventScript_TryEnterChallenge
+	case 1, BattleFrontier_BattlePyramidLobby_EventScript_ExplainChallenge
+	goto BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_SetFacility::
+	setvar VAR_FRONTIER_FACILITY, FRONTIER_FACILITY_PYRAMID
+	setvar VAR_FRONTIER_BATTLE_MODE, FRONTIER_MODE_SINGLES
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_ExplainChallenge::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainBattlePyramid
+	goto BattleFrontier_BattlePyramidLobby_EventScript_AskTakeChallenge
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_TryEnterChallenge::
+	frontier_checkineligible
+	goto_if_eq VAR_RESULT, TRUE, BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMons
+	special SavePlayerParty
+	msgbox BattleFrontier_BattlePyramidLobby_Text_SelectThreeMons
+	fadescreen FADE_TO_BLACK
+	special ChoosePartyForBattleFrontier
+	waitstate
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge
+	msgbox BattleFrontier_BattlePyramidLobby_Text_OkayToSaveBeforeChallenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge
+	frontier_set FRONTIER_DATA_SELECTED_MON_ORDER
+	setvar VAR_TEMP_CHALLENGE_STATUS, 0
+	frontier_startchallenge
+	pyramid_startchallenge
+	special LoadPlayerParty
+	closemessage
+	delay 2
+	call EventScript_AskSaveGame
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePyramidLobby_EventScript_SaveFailed
+	goto BattleFrontier_BattlePyramidLobby_EventScript_EnterChallenge
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_NotEnoughValidMons::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_NotEnoughValidMons
+	goto BattleFrontier_EventScript_BannedSpecies
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_SaveFailed::
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_NONE
+	goto BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_LoadPartyAndCancelChallenge::
+	special LoadPlayerParty
+BattleFrontier_BattlePyramidLobby_EventScript_CancelChallenge::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_AwaitFutureChallenge
+	release
+	end
+
+@ From here on, the challenge is lost if the game is turned off without resting
+BattleFrontier_BattlePyramidLobby_EventScript_EnterChallenge::
+	special SavePlayerParty
+	frontier_setpartyorder
+	special HealPlayerParty
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ShowYouIntoPyramid
+	closemessage
+	applymovement LOCALID_PYRAMID_LOBBY_ATTENDANT, BattleFrontier_BattlePyramidLobby_Movement_AttendantWalkToPanel
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePyramidLobby_Movement_PlayerWalkToPanel
+	waitmovement 0
+	msgbox BattleFrontier_BattlePyramidLobby_Text_WeWillHoldBagForSafekeeping
+	frontier_get FRONTIER_DATA_WIN_STREAK
+	call_if_eq VAR_RESULT, 0, BattleFrontier_BattlePyramidLobby_EventScript_NewBattleBag
+	call_if_ne VAR_RESULT, 0, BattleFrontier_BattlePyramidLobby_EventScript_PreviousBattleBag
+	battlebag_exchange TRUE
+	message BattleFrontier_BattlePyramidLobby_Text_ExchangedBagForBattleBag
+	waitmessage
+	playse SE_EXP_MAX
+	waitse
+	waitbuttonpress
+	msgbox BattleFrontier_BattlePyramidLobby_Text_StepOnFloorPanel
+	closemessage
+	applymovement LOCALID_PYRAMID_LOBBY_ATTENDANT, BattleFrontier_BattlePyramidLobby_Movement_AttendantMoveAside
+	waitmovement 0
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePyramidLobby_Movement_PlayerStepOnPanel
+	waitmovement 0
+	warp MAP_BATTLE_FRONTIER_BATTLE_PYRAMID_FLOOR, 1, 1 @ Moved to the floor's entrance
+	waitstate
+	end
+
+@ These two keep VAR_RESULT
+BattleFrontier_BattlePyramidLobby_EventScript_NewBattleBag::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_PleaseTakeThisBattleBag
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_PreviousBattleBag::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_PleaseTakePreviousBattleBag
+	return
+
+BattleFrontier_BattlePyramidLobby_Movement_AttendantWalkToPanel::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+BattleFrontier_BattlePyramidLobby_Movement_PlayerWalkToPanel::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePyramidLobby_Movement_AttendantMoveAside::
+	walk_right
+	face_left
+	step_end
+
+BattleFrontier_BattlePyramidLobby_Movement_PlayerStepOnPanel::
+	walk_up
+	walk_up
+	step_end
+
+@ About the wild Pokémon that the player would find if they entered now
+BattleFrontier_BattlePyramidLobby_EventScript_HintGiver::
+	lock
+	faceplayer
+	msgbox BattleFrontier_BattlePyramidLobby_Text_TellYouWhatMisfortunesAwait
+	msgbox BattleFrontier_BattlePyramidLobby_Text_Aah
+	call BattleFrontier_BattlePyramidLobby_EventScript_SetFacility
+	call BattleFrontier_BattlePyramidLobby_EventScript_GiveHint
+	msgbox BattleFrontier_BattlePyramidLobby_Text_BelieveMyFortunesOrNot
+	release
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_GiveHint::
+	frontier_get FRONTIER_DATA_WIN_STREAK_ACTIVE
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_BattlePyramidLobby_EventScript_HintParalysis
+	pyramid_getround
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePyramidLobby_EventScript_HintParalysis
+	case 1, BattleFrontier_BattlePyramidLobby_EventScript_HintPoison
+	case 2, BattleFrontier_BattlePyramidLobby_EventScript_HintBurn
+	case 3, BattleFrontier_BattlePyramidLobby_EventScript_HintPPWaste
+	case 4, BattleFrontier_BattlePyramidLobby_EventScript_HintLevitate
+	case 5, BattleFrontier_BattlePyramidLobby_EventScript_HintTrapAbility
+	case 6, BattleFrontier_BattlePyramidLobby_EventScript_HintIce
+	case 7, BattleFrontier_BattlePyramidLobby_EventScript_HintExplosion
+	case 8, BattleFrontier_BattlePyramidLobby_EventScript_HintPsychic
+	case 9, BattleFrontier_BattlePyramidLobby_EventScript_HintRock
+	case 10, BattleFrontier_BattlePyramidLobby_EventScript_HintFighting
+	case 11, BattleFrontier_BattlePyramidLobby_EventScript_HintWeather
+	case 12, BattleFrontier_BattlePyramidLobby_EventScript_HintBug
+	case 13, BattleFrontier_BattlePyramidLobby_EventScript_HintDark
+	case 14, BattleFrontier_BattlePyramidLobby_EventScript_HintWater
+	case 15, BattleFrontier_BattlePyramidLobby_EventScript_HintGhost
+	case 16, BattleFrontier_BattlePyramidLobby_EventScript_HintSteel
+	case 17, BattleFrontier_BattlePyramidLobby_EventScript_HintFlyingDragon
+	case 18, BattleFrontier_BattlePyramidLobby_EventScript_HintStoneEvolve
+	case 19, BattleFrontier_BattlePyramidLobby_EventScript_HintNormal
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintParalysis::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintParalysis
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintPoison::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintPoison
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintBurn::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintBurn
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintPPWaste::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintPPWaste
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintLevitate::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintLevitate
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintTrapAbility::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintTrapAbility
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintIce::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintIce
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintExplosion::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintExplosion
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintPsychic::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintPsychic
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintRock::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintRock
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintFighting::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintFighting
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintWeather::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintWeather
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintBug::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintBug
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintDark::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintDark
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintWater::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintWater
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintGhost::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintGhost
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintSteel::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintSteel
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintFlyingDragon::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintFlyingDragon
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintStoneEvolve::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintStoneEvolve
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_HintNormal::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_HintNormal
+	return
+
+BattleFrontier_BattlePyramidLobby_EventScript_ShowResults::
+	lockall
+	frontier_results FRONTIER_FACILITY_PYRAMID, FRONTIER_MODE_SINGLES
+	goto BattleFrontier_EventScript_CloseResults
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_Woman::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_TrainersNoticeRunning, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_FatMan::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_LostLotOfItems, MSGBOX_NPC
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_RulesBoard::
+	lockall
+	msgbox BattleFrontier_BattlePyramidLobby_Text_RulesAreListed
+BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard::
+	message BattleFrontier_BattlePyramidLobby_Text_ReadWhichHeading
+	waitmessage
+	multichoice 15, 2, MULTICHOICE_BATTLE_PYRAMID_RULES, FALSE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattlePyramidLobby_EventScript_RulesPokemon
+	case 1, BattleFrontier_BattlePyramidLobby_EventScript_RulesTrainers
+	case 2, BattleFrontier_BattlePyramidLobby_EventScript_RulesMaze
+	case 3, BattleFrontier_BattlePyramidLobby_EventScript_RulesBag
+	releaseall
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_RulesPokemon::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainMonRules
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_RulesTrainers::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainTrainerRules
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_RulesMaze::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainMazeRules
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
+	end
+
+BattleFrontier_BattlePyramidLobby_EventScript_RulesBag::
+	msgbox BattleFrontier_BattlePyramidLobby_Text_ExplainBagRules
+	goto BattleFrontier_BattlePyramidLobby_EventScript_ReadRulesBoard
+	end

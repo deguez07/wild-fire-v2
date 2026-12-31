@@ -158,3 +158,35 @@ SaffronCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+
+SaffronCity_Gym_Text_SabrinaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_JohanNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_TyronNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_CameronNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_PrestonNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_AmandaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_StacyNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+SaffronCity_Gym_Text_TashaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

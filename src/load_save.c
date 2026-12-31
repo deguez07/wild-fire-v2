@@ -2,6 +2,7 @@
 #include "gflib.h"
 #include "gba/flash_internal.h"
 #include "load_save.h"
+#include "autosave.h"
 #include "pokemon.h"
 #include "pokemon_storage_system.h"
 #include "random.h"
@@ -114,6 +115,7 @@ void MoveSaveBlocks_ResetHeap(void)
     *gSaveBlock2Ptr = *saveBlock2Copy;
     *gSaveBlock1Ptr = *saveBlock1Copy;
     *gPokemonStoragePtr = *pokemonStorageCopy;
+    SetBagPocketsPointers(); // Now that it's known which bag the player has
 
     // heap was destroyed in the copying process, so reset it
     InitHeap(gHeap, HEAP_SIZE);
@@ -122,10 +124,14 @@ void MoveSaveBlocks_ResetHeap(void)
     gMain.hblankCallback = hblankCB;
     gMain.vblankCallback = vblankCB;
 
-    // create a new encryption key
-    encryptionKey = (Random() << 0x10) + (Random());
-    ApplyNewEncryptionKeyToAllEncryptedData(encryptionKey);
-    gSaveBlock2Ptr->encryptionKey = encryptionKey;
+    // create a new encryption key, unless an autosave is being written: its
+    // sectors are taken at different times and must all use the same key
+    if (!Autosave_IsWritingSave())
+    {
+        encryptionKey = (Random() << 0x10) + (Random());
+        ApplyNewEncryptionKeyToAllEncryptedData(encryptionKey);
+        gSaveBlock2Ptr->encryptionKey = encryptionKey;
+    }
 #if REVISION >= 0xA
     svc_SetSaveBlock2(gSaveBlock2Ptr);
 #endif

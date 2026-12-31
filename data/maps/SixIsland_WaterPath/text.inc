@@ -25,19 +25,19 @@ SixIsland_WaterPath_Text_EdwardPostBattle::
 
 SixIsland_WaterPath_Text_SamirIntro::
     .string "What, you're suggesting that you're\n"
-    .string "sick of seeing SWIMMERS like me?\p"
+    .string "sick of COOLTRAINERS like me?\p"
     .string "Aww, don't be hatin'!$"
 
 SixIsland_WaterPath_Text_SamirDefeat::
     .string "Oh, no, no, no.$"
 
 SixIsland_WaterPath_Text_SamirPostBattle::
-    .string "I couldn't lift the stigma of being\n"
-    .string "a SWIMMER…$"
+    .string "I couldn't live up to the name\n"
+    .string "COOLTRAINER…$"
 
 SixIsland_WaterPath_Text_DeniseIntro::
     .string "My boyfriend's always busy, so I\n"
-    .string "come swimming by myself.$"
+    .string "come out here to train by myself.$"
 
 SixIsland_WaterPath_Text_DeniseDefeat::
     .string "Awww, I knew this would happen!$"

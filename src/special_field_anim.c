@@ -1,4 +1,5 @@
 #include "global.h"
+#include "new_menu_helpers.h"
 #include "event_data.h"
 #include "task.h"
 #include "field_player_avatar.h"
@@ -164,6 +165,8 @@ static void Task_DrawEscalator(u8 taskId)
         tTransitionStage = (tTransitionStage + 1) % ESCALATOR_STAGES;
         tDrawingEscalator = FALSE;
     }
+    else if ((state & 3) && IsFastMapChange())
+        Task_DrawEscalator(taskId); // 4 times as fast
 }
 
 static u8 CreateEscalatorTask(bool16 goingUp)

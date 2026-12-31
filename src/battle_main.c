@@ -4,9 +4,12 @@
 #include "battle_anim.h"
 #include "battle_ai_engine.h"
 #include "battle_ai_script_commands.h"
+#include "battle_arena.h"
+#include "battle_pyramid.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_main.h"
+#include "new_menu_helpers.h"
 #include "battle_message.h"
 #include "battle_scripts.h"
 #include "battle_setup.h"
@@ -41,6 +44,7 @@
 #include "constants/items.h"
 #include "constants/moves.h"
 #include "constants/pokemon.h"
+#include "autosave.h"
 #include "constants/songs.h"
 #include "constants/trainers.h"
 
@@ -54,7 +58,6 @@ static void HandleAction_SafariZoneBallThrow(void);
 static void HandleAction_ThrowBait(void);
 static void HandleAction_ThrowRock(void);
 static void HandleAction_SafariZoneRun(void);
-static void HandleAction_OldManBallThrow(void);
 static void HandleAction_TryFinish(void);
 static void HandleAction_NothingIsFainted(void);
 static void HandleAction_ActionFinished(void);
@@ -66,12 +69,23 @@ static void HandleEndTurn_MonFled(void);
 static void HandleEndTurn_FinishBattle(void);
 static void CB2_InitBattleInternal(void);
 static void CB2_PreInitMultiBattle(void);
+static void CB2_PreInitIngamePartnerBattle(void);
 static void CB2_HandleStartMultiBattle(void);
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum);
+static u8 GetTrainerMonFixedIV(u16 iv)
+{
+    if (iv == TRAINER_IV_RANDOM)
+        return USE_RANDOM_IVS;
+    return iv * MAX_PER_STAT_IVS / 255;
+}
+
+static void SetTrainerMonEVs(struct Pokemon *mon, const u8 *evs);
+static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum);
+static void SetTrainerMonHiddenPower(struct Pokemon *mon, u8 type);
+static void SetTrainerMonFriendship(struct Pokemon *mon, u8 friendship);
 static void CB2_HandleStartBattle(void);
 static void TryCorrectShedinjaLanguage(struct Pokemon *mon);
 static void BattleMainCB1(void);
-static void CB2_QuitPokedudeBattle(void);
 static void SpriteCB_UnusedDebugSprite_Step(struct Sprite *sprite);
 static void CB2_EndLinkBattle(void);
 static void EndLinkBattleInSteps(void);
@@ -451,38 +465,38 @@ const u8 gTypeNames[NUMBER_OF_MON_TYPES][TYPE_NAME_LENGTH + 1] =
 // This is a factor in how much money you get for beating a trainer.
 const struct TrainerMoney gTrainerMoneyTable[] =
 {
-    {TRAINER_CLASS_LEADER, 25},
-    {TRAINER_CLASS_ELITE_FOUR, 25},
+    {TRAINER_CLASS_LEADER, 50},
+    {TRAINER_CLASS_ELITE_FOUR, 50},
     {TRAINER_CLASS_PKMN_PROF, 25},
-    {TRAINER_CLASS_RIVAL_EARLY, 4},
-    {TRAINER_CLASS_RIVAL_LATE, 9},
-    {TRAINER_CLASS_CHAMPION, 25},
+    {TRAINER_CLASS_RIVAL_EARLY, 10},
+    {TRAINER_CLASS_RIVAL_LATE, 22},
+    {TRAINER_CLASS_CHAMPION, 50},
     {TRAINER_CLASS_YOUNGSTER, 4},
     {TRAINER_CLASS_BUG_CATCHER, 3},
     {TRAINER_CLASS_HIKER, 9},
-    {TRAINER_CLASS_BIRD_KEEPER, 6},
+    {TRAINER_CLASS_BIRD_KEEPER, 12},
     {TRAINER_CLASS_PICNICKER, 5},
     {TRAINER_CLASS_SUPER_NERD, 6},
-    {TRAINER_CLASS_FISHERMAN, 9},
-    {TRAINER_CLASS_TEAM_ROCKET, 8},
+    {TRAINER_CLASS_FISHERMAN, 14},
+    {TRAINER_CLASS_TEAM_ROCKET, 15},
     {TRAINER_CLASS_LASS, 4},
     {TRAINER_CLASS_BEAUTY, 18},
     {TRAINER_CLASS_BLACK_BELT, 6},
-    {TRAINER_CLASS_CUE_BALL, 6},
-    {TRAINER_CLASS_CHANNELER, 8},
+    {TRAINER_CLASS_CUE_BALL, 14},
+    {TRAINER_CLASS_CHANNELER, 12},
     {TRAINER_CLASS_ROCKER, 6},
     {TRAINER_CLASS_GENTLEMAN, 18},
     {TRAINER_CLASS_BURGLAR, 22},
-    {TRAINER_CLASS_SWIMMER_M, 1},
+    {TRAINER_CLASS_SWIMMER_M, 10},
     {TRAINER_CLASS_ENGINEER, 12},
     {TRAINER_CLASS_JUGGLER, 10},
-    {TRAINER_CLASS_SAILOR, 8},
-    {TRAINER_CLASS_COOLTRAINER, 9},
+    {TRAINER_CLASS_SAILOR, 15},
+    {TRAINER_CLASS_COOLTRAINER, 12},
     {TRAINER_CLASS_POKEMANIAC, 12},
     {TRAINER_CLASS_TAMER, 10},
     {TRAINER_CLASS_CAMPER, 5},
     {TRAINER_CLASS_PSYCHIC, 5},
-    {TRAINER_CLASS_BIKER, 5},
+    {TRAINER_CLASS_BIKER, 14},
     {TRAINER_CLASS_GAMER, 18},
     {TRAINER_CLASS_SCIENTIST, 12},
     {TRAINER_CLASS_CRUSH_GIRL, 6},
@@ -490,7 +504,7 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_PKMN_BREEDER, 7},
     {TRAINER_CLASS_PKMN_RANGER, 9},
     {TRAINER_CLASS_AROMA_LADY, 7},
-    {TRAINER_CLASS_RUIN_MANIAC, 12},
+    {TRAINER_CLASS_RUIN_MANIAC, 15},
     {TRAINER_CLASS_LADY, 50},
     {TRAINER_CLASS_PAINTER, 4},
     {TRAINER_CLASS_TWINS, 3},
@@ -498,10 +512,10 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_SIS_AND_BRO, 1},
     {TRAINER_CLASS_COOL_COUPLE, 6},
     {TRAINER_CLASS_CRUSH_KIN, 6},
-    {TRAINER_CLASS_SWIMMER_F, 1},
+    {TRAINER_CLASS_SWIMMER_F, 10},
     {TRAINER_CLASS_PLAYER, 1},
     {TRAINER_CLASS_RS_LEADER, 25},
-    {TRAINER_CLASS_RS_ELITE_FOUR, 25},
+    {TRAINER_CLASS_RS_ELITE_FOUR, 50},
     {TRAINER_CLASS_RS_LASS, 4},
     {TRAINER_CLASS_RS_YOUNGSTER, 4},
     {TRAINER_CLASS_PKMN_TRAINER, 15},
@@ -543,8 +557,8 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_RS_PKMN_RANGER, 12},
     {TRAINER_CLASS_MAGMA_ADMIN, 10},
     {TRAINER_CLASS_RS_AROMA_LADY, 10},
-    {TRAINER_CLASS_RS_RUIN_MANIAC, 15},
-    {TRAINER_CLASS_RS_COOLTRAINER, 12},
+    {TRAINER_CLASS_RS_RUIN_MANIAC, 18},
+    {TRAINER_CLASS_RS_COOLTRAINER, 15},
     {TRAINER_CLASS_RS_POKEMANIAC, 15},
     {TRAINER_CLASS_KINDLER, 8},
     {TRAINER_CLASS_RS_CAMPER, 4},
@@ -554,7 +568,7 @@ const struct TrainerMoney gTrainerMoneyTable[] =
     {TRAINER_CLASS_OLD_COUPLE, 10},
     {TRAINER_CLASS_AQUA_ADMIN, 10},
     {TRAINER_CLASS_AQUA_LEADER, 20},
-    {TRAINER_CLASS_BOSS, 25},
+    {TRAINER_CLASS_BOSS, 50},
     { 0xFF, 5},
 };
 
@@ -571,7 +585,6 @@ static void (*const sTurnActionsFuncsTable[])(void) =
     [B_ACTION_SAFARI_BAIT]            = HandleAction_ThrowBait,
     [B_ACTION_SAFARI_GO_NEAR]         = HandleAction_ThrowRock,
     [B_ACTION_SAFARI_RUN]             = HandleAction_SafariZoneRun,
-    [B_ACTION_OLDMAN_THROW]           = HandleAction_OldManBallThrow,
     [B_ACTION_EXEC_SCRIPT]            = HandleAction_RunBattleScript,
     [B_ACTION_TRY_FINISH]             = HandleAction_TryFinish,
     [B_ACTION_FINISHED]               = HandleAction_ActionFinished,
@@ -616,7 +629,13 @@ void CB2_InitBattle(void)
     AllocateBattleResources();
     AllocateBattleSpritesData();
     AllocateMonSpritesGfx();
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        SetHelpContext(HELPCONTEXT_TRAINER_BATTLE_DOUBLE);
+        SetMainCallback2(CB2_PreInitIngamePartnerBattle);
+        gBattleCommunication[MULTIUSE_STATE] = 0;
+    }
+    else if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
     {
         HandleLinkBattleSetup();
         SetMainCallback2(CB2_PreInitMultiBattle);
@@ -662,20 +681,30 @@ static void CB2_InitBattleInternal(void)
     SetGpuReg(REG_OFFSET_WINOUT, 0);
 
     gBattle_WIN0H = DISPLAY_WIDTH;
-    gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
-    ScanlineEffect_Clear();
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        // Each half of the screen has its own background in this intro (see BattleIntroSlidePartner).
+        gBattle_WIN0V = WIN_RANGE(0, DISPLAY_HEIGHT - 1);
+        gBattle_WIN1H = DISPLAY_WIDTH;
+        gBattle_WIN1V = WIN_RANGE(0, 32);
+    }
+    else
+    {
+        gBattle_WIN0V = WIN_RANGE(DISPLAY_HEIGHT / 2, DISPLAY_HEIGHT / 2 + 1);
+        ScanlineEffect_Clear();
 
-    for (i = 0; i < 80; ++i)
-    {
-        gScanlineEffectRegBuffers[0][i] = 0xF0;
-        gScanlineEffectRegBuffers[1][i] = 0xF0;
+        for (i = 0; i < 80; ++i)
+        {
+            gScanlineEffectRegBuffers[0][i] = 0xF0;
+            gScanlineEffectRegBuffers[1][i] = 0xF0;
+        }
+        for (; i < 160; ++i)
+        {
+            gScanlineEffectRegBuffers[0][i] = 0xFF10;
+            gScanlineEffectRegBuffers[1][i] = 0xFF10;
+        }
+        ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
     }
-    for (; i < 160; ++i)
-    {
-        gScanlineEffectRegBuffers[0][i] = 0xFF10;
-        gScanlineEffectRegBuffers[1][i] = 0xFF10;
-    }
-    ScanlineEffect_SetParams(sIntroScanlineParams16Bit);
 
     ResetPaletteFade();
     gBattle_BG0_X = 0;
@@ -699,7 +728,7 @@ static void CB2_InitBattleInternal(void)
     SetVBlankCallback(VBlankCB_Battle);
     SetUpBattleVars();
 
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    if ((gBattleTypeFlags & BATTLE_TYPE_MULTI) && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))
         SetMainCallback2(CB2_HandleStartMultiBattle);
     else
         SetMainCallback2(CB2_HandleStartBattle);
@@ -1085,25 +1114,25 @@ static void CB2_HandleStartBattle(void)
     }
 }
 
-static void PrepareOwnMultiPartnerBuffer(void)
+static void PrepareMultiPartnerBuffer(struct Pokemon *party)
 {
     s32 i, j;
     u8 *nick, *cur;
 
     for (i = 0; i < 3; i++)
     {
-        gMultiPartnerParty[i].species = GetMonData(&gPlayerParty[i], MON_DATA_SPECIES);
-        gMultiPartnerParty[i].heldItem = GetMonData(&gPlayerParty[i], MON_DATA_HELD_ITEM);
+        gMultiPartnerParty[i].species = GetMonData(&party[i], MON_DATA_SPECIES);
+        gMultiPartnerParty[i].heldItem = GetMonData(&party[i], MON_DATA_HELD_ITEM);
         nick = gMultiPartnerParty[i].nickname;
-        GetMonData(&gPlayerParty[i], MON_DATA_NICKNAME, nick);
-        gMultiPartnerParty[i].level = GetMonData(&gPlayerParty[i], MON_DATA_LEVEL);
-        gMultiPartnerParty[i].hp = GetMonData(&gPlayerParty[i], MON_DATA_HP);
-        gMultiPartnerParty[i].maxhp = GetMonData(&gPlayerParty[i], MON_DATA_MAX_HP);
-        gMultiPartnerParty[i].status = GetMonData(&gPlayerParty[i], MON_DATA_STATUS);
-        gMultiPartnerParty[i].personality = GetMonData(&gPlayerParty[i], MON_DATA_PERSONALITY);
-        gMultiPartnerParty[i].gender = GetMonGender(&gPlayerParty[i]);
+        GetMonData(&party[i], MON_DATA_NICKNAME, nick);
+        gMultiPartnerParty[i].level = GetMonData(&party[i], MON_DATA_LEVEL);
+        gMultiPartnerParty[i].hp = GetMonData(&party[i], MON_DATA_HP);
+        gMultiPartnerParty[i].maxhp = GetMonData(&party[i], MON_DATA_MAX_HP);
+        gMultiPartnerParty[i].status = GetMonData(&party[i], MON_DATA_STATUS);
+        gMultiPartnerParty[i].personality = GetMonData(&party[i], MON_DATA_PERSONALITY);
+        gMultiPartnerParty[i].gender = GetMonGender(&party[i]);
         StripExtCtrlCodes(nick);
-        if (GetMonData(&gPlayerParty[i], MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
+        if (GetMonData(&party[i], MON_DATA_LANGUAGE) != LANGUAGE_JAPANESE)
         {
             for (cur = nick, j = 0; cur[j] != EOS; j++)
                 ;
@@ -1115,12 +1144,39 @@ static void PrepareOwnMultiPartnerBuffer(void)
     memcpy(gBattleStruct->multiBuffer.multiBattleMons, gMultiPartnerParty, sizeof(gMultiPartnerParty));
 }
 
+// Shows the partner's Pokémon next to the player's before the battle.
+static void CB2_PreInitIngamePartnerBattle(void)
+{
+    RunTasks();
+    AnimateSprites();
+    BuildOamBuffer();
+    switch (gBattleCommunication[MULTIUSE_STATE])
+    {
+    case 0:
+        PrepareMultiPartnerBuffer(&gPlayerParty[MULTI_PARTY_SIZE]);
+        gBattleCommunication[MULTIUSE_STATE]++;
+        gBattleStruct->savedCallback = gMain.savedCallback;
+        gBattleStruct->savedBattleTypeFlags = gBattleTypeFlags;
+        gMain.savedCallback = CB2_PreInitIngamePartnerBattle;
+        ShowPartyMenuToShowcaseMultiBattleParty();
+        break;
+    case 1:
+        if (!gPaletteFade.active)
+        {
+            gBattleTypeFlags = gBattleStruct->savedBattleTypeFlags;
+            gMain.savedCallback = gBattleStruct->savedCallback;
+            SetMainCallback2(CB2_InitBattleInternal);
+        }
+        break;
+    }
+}
+
 static void CB2_PreInitMultiBattle(void)
 {
     s32 i;
     u8 playerMultiplierId;
     u8 r4 = 0xF;
-    u16 *savedBattleTypeFlags;
+    u32 *savedBattleTypeFlags;
     void (**savedCallback)(void);
 
     playerMultiplierId = GetMultiplayerId();
@@ -1136,7 +1192,7 @@ static void CB2_PreInitMultiBattle(void)
     case 0:
         if (gReceivedRemoteLinkPlayers && IsLinkTaskFinished())
         {
-            PrepareOwnMultiPartnerBuffer();
+            PrepareMultiPartnerBuffer(gPlayerParty);
             SendBlock(BitmaskAllOtherLinkPlayers(), gBattleStruct->multiBuffer.multiBattleMons, sizeof(gBattleStruct->multiBuffer.multiBattleMons));
             gBattleCommunication[MULTIUSE_STATE]++;
         }
@@ -1452,37 +1508,7 @@ void BattleMainCB2(void)
     RunTextPrinters();
     UpdatePaletteFade();
     RunTasks();
-
-    if (JOY_HELD(B_BUTTON) && gBattleTypeFlags & BATTLE_TYPE_POKEDUDE)
-    {
-        gSpecialVar_Result = gBattleOutcome = B_OUTCOME_DREW;
-        ResetPaletteFadeControl();
-        BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
-        SetMainCallback2(CB2_QuitPokedudeBattle);
-    }
-}
-
-void FreeRestoreBattleData(void)
-{
-    gMain.callback1 = gPreBattleCallback1;
-    gScanlineEffect.state = 3;
-    gMain.inBattle = FALSE;
-    ZeroEnemyPartyMons();
-    m4aSongNumStop(SE_LOW_HEALTH);
-    FreeMonSpritesGfx();
-    FreeBattleSpritesData();
-    FreeBattleResources();
-}
-
-static void CB2_QuitPokedudeBattle(void)
-{
-    UpdatePaletteFade();
-    if (!gPaletteFade.active)
-    {
-        FreeRestoreBattleData();
-        FreeAllWindowBuffers();
-        SetMainCallback2(gMain.savedCallback);
-    }
+    Autosave_UpdateInBattle();
 }
 
 static void SpriteCB_UnusedDebugSprite(struct Sprite *sprite)
@@ -1537,6 +1563,57 @@ static void SpriteCB_UnusedDebugSprite_Step(struct Sprite *sprite)
     }
 }
 
+// nature is TRAINER_NATURE(NATURE_*), or 0 to keep the one the personality gives.
+// Stepping by 0x100 keeps the low byte, which decides gender. 256 and
+// NUM_NATURES are coprime, so every nature is reached.
+static void CreateTrainerMon(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u32 personality, u8 nature)
+{
+    if (nature != 0)
+    {
+        while (personality % NUM_NATURES != nature - 1)
+            personality += 0x100;
+    }
+    CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_RANDOM_NO_SHINY, 0);
+}
+
+static void SetTrainerMonEVs(struct Pokemon *mon, const u8 *evs)
+{
+    s32 i;
+
+    // MON_DATA_*_EV are consecutive, in the same order as the evs array
+    for (i = 0; i < NUM_STATS; i++)
+        SetMonData(mon, MON_DATA_HP_EV + i, &evs[i]);
+    CalculateMonStats(mon);
+}
+
+// Trainer mons are created with the first ability. Species without a second one
+// keep it, since selecting the empty slot would leave them with no ability.
+static void SetTrainerMonAbility(struct Pokemon *mon, u8 abilityNum)
+{
+    u16 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+
+    if (abilityNum && gSpeciesInfo[species].abilities[1])
+        SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+}
+
+// type is TYPE_*, or 0 (TYPE_NORMAL, which Hidden Power can't be) to keep the
+// IVs from the party's .iv.
+static void SetTrainerMonHiddenPower(struct Pokemon *mon, u8 type)
+{
+    if (type != TYPE_NORMAL)
+        SetMonHiddenPowerType(mon, type);
+}
+
+// friendship is TRAINER_FRIENDSHIP(0-255), or 0 (omitted) for max friendship.
+static void SetTrainerMonFriendship(struct Pokemon *mon, u8 friendship)
+{
+    if (friendship == 0)
+        friendship = MAX_FRIENDSHIP;
+    else
+        friendship--;
+    SetMonData(mon, MON_DATA_FRIENDSHIP, &friendship);
+}
+
 static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
 {
     u32 nameHash = 0;
@@ -1574,8 +1651,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
+                CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
+                SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
                 break;
             }
             case F_TRAINER_PARTY_CUSTOM_MOVESET:
@@ -1586,8 +1667,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
+                CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
+                SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)
                 {
@@ -1604,8 +1689,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
+                CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
+                SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
 
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
                 break;
@@ -1618,8 +1707,12 @@ static u8 CreateNPCTrainerParty(struct Pokemon *party, u16 trainerNum)
                     nameHash += gSpeciesNames[partyData[i].species][j];
 
                 personalityValue += nameHash << 8;
-                fixedIV = partyData[i].iv * MAX_PER_STAT_IVS / 255;
-                CreateMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, TRUE, personalityValue, OT_ID_RANDOM_NO_SHINY, 0);
+                fixedIV = GetTrainerMonFixedIV(partyData[i].iv);
+                CreateTrainerMon(&party[i], partyData[i].species, partyData[i].lvl, fixedIV, personalityValue, partyData[i].nature);
+                SetTrainerMonEVs(&party[i], partyData[i].evs);
+                SetTrainerMonAbility(&party[i], partyData[i].abilityNum);
+                SetTrainerMonHiddenPower(&party[i], partyData[i].hiddenPowerType);
+                SetTrainerMonFriendship(&party[i], partyData[i].friendship);
                 SetMonData(&party[i], MON_DATA_HELD_ITEM, &partyData[i].heldItem);
 
                 for (j = 0; j < MAX_MON_MOVES; j++)
@@ -1893,7 +1986,7 @@ static void SpriteCB_MoveWildMonToRight(struct Sprite *sprite)
 {
     if ((gIntroSlideFlags & 1) == 0)
     {
-        sprite->x2 += 2;
+        sprite->x2 += 2 * GetBattleSlideSteps();
         if (sprite->x2 == 0)
         {
             sprite->callback = SpriteCB_WildMonShowHealthbox;
@@ -2257,7 +2350,7 @@ static void BattleStartClearSetData(void)
 
     gHitMarker = 0;
 
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE)) && gSaveBlock2Ptr->optionsBattleSceneOff)
+    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && gSaveBlock2Ptr->optionsBattleSceneOff)
         gHitMarker |= HITMARKER_NO_ANIMATIONS;
 
     gBattleScripting.battleStyle = gSaveBlock2Ptr->optionsBattleStyle;
@@ -2300,8 +2393,8 @@ static void BattleStartClearSetData(void)
         *(i + 2 * 8 + (u8 *)(gBattleStruct->lastTakenMoveFrom) + 0) = 0;
         *(i + 3 * 8 + (u8 *)(gBattleStruct->lastTakenMoveFrom) + 0) = 0;
     }
-    *(gBattleStruct->AI_monToSwitchIntoId + 0) = PARTY_SIZE;
-    *(gBattleStruct->AI_monToSwitchIntoId + 1) = PARTY_SIZE;
+    for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+        gBattleStruct->AI_monToSwitchIntoId[i] = PARTY_SIZE;
     *(&gBattleStruct->givenExpMons) = 0;
     for (i = 0; i < 11; i++)
         gBattleResults.catchAttempts[i] = 0;
@@ -2429,6 +2522,7 @@ void SwitchInClearSetData(void)
 
     gBattleResources->flags->flags[gActiveBattler] = 0;
     gCurrentMove = MOVE_NONE;
+    gBattleStruct->arenaTurnCounter = 0xFF; // 0 when the next turn starts
 }
 
 void FaintClearSetData(void)
@@ -2441,6 +2535,7 @@ void FaintClearSetData(void)
 
     gBattleMons[gActiveBattler].status2 = 0;
     gStatuses3[gActiveBattler] = 0;
+    gBattleStruct->palacePinchBattlers &= ~gBitTable[gActiveBattler];
 
     for (i = 0; i < gBattlersCount; i++)
     {
@@ -2587,6 +2682,9 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
             ptr = (u8 *)&gBattleMons[gActiveBattler];
             for (i = 0; i < sizeof(struct BattlePokemon); i++)
                 ptr[i] = 0;
+            // Names must stay terminated: the end of the battle copies the nickname to gBattleResults.
+            gBattleMons[gActiveBattler].nickname[0] = EOS;
+            gBattleMons[gActiveBattler].otName[0] = EOS;
             gAbsentBattlerFlags |= gBitTable[gActiveBattler];
         }
         else
@@ -2622,10 +2720,9 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
             }
             if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
                 && !(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
-                                    | BATTLE_TYPE_POKEDUDE
+                                    | BATTLE_TYPE_BATTLE_TOWER
                                     | BATTLE_TYPE_LINK
                                     | BATTLE_TYPE_GHOST
-                                    | BATTLE_TYPE_OLD_MAN_TUTORIAL
                                     | BATTLE_TYPE_LEGENDARY)))
             {
                 HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
@@ -2641,10 +2738,9 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                         HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
                 }
                 else if (!(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
-                                            | BATTLE_TYPE_POKEDUDE
+                                            | BATTLE_TYPE_BATTLE_TOWER
                                             | BATTLE_TYPE_LINK
                                             | BATTLE_TYPE_GHOST
-                                            | BATTLE_TYPE_OLD_MAN_TUTORIAL
                                             | BATTLE_TYPE_LEGENDARY)))
                 {
                     HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
@@ -2653,13 +2749,15 @@ static void BattleIntroDrawTrainersOrMonsSprites(void)
                 MarkBattlerForControllerExec(gActiveBattler);
             }
         }
-        if (gBattleTypeFlags & BATTLE_TYPE_MULTI
-            && (GetBattlerPosition(gActiveBattler) == B_POSITION_PLAYER_RIGHT || GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT))
+        if ((gBattleTypeFlags & BATTLE_TYPE_MULTI && GetBattlerPosition(gActiveBattler) == B_POSITION_PLAYER_RIGHT)
+         || (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS) && GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT))
         {
             BtlController_EmitDrawTrainerPic(BUFFER_A);
             MarkBattlerForControllerExec(gActiveBattler);
         }
     }
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_InitPoints();
     gBattleMainFunc = BattleIntroDrawPartySummaryScreens;
 }
 
@@ -2780,7 +2878,7 @@ static void BattleIntroOpponentSendsOutMonAnimation(void)
                 BtlController_EmitIntroTrainerBallThrow(0);
                 MarkBattlerForControllerExec(gActiveBattler);
             }
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI && GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT)
+            if (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS) && GetBattlerPosition(gActiveBattler) == B_POSITION_OPPONENT_RIGHT)
             {
                 BtlController_EmitIntroTrainerBallThrow(0);
                 MarkBattlerForControllerExec(gActiveBattler);
@@ -2797,10 +2895,9 @@ static void BattleIntroRecordMonsToDex(void)
         for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
             if (GetBattlerSide(gActiveBattler) == B_SIDE_OPPONENT
              && !(gBattleTypeFlags & (BATTLE_TYPE_EREADER_TRAINER
-                                   | BATTLE_TYPE_POKEDUDE
+                                   | BATTLE_TYPE_BATTLE_TOWER
                                    | BATTLE_TYPE_LINK
                                    | BATTLE_TYPE_GHOST
-                                   | BATTLE_TYPE_OLD_MAN_TUTORIAL
                                    | BATTLE_TYPE_LEGENDARY)))
                 HandleSetPokedexFlag(SpeciesToNationalPokedexNum(gBattleMons[gActiveBattler].species), FLAG_SET_SEEN, gBattleMons[gActiveBattler].personality);
         gBattleMainFunc = BattleIntroPrintPlayerSendsOut;
@@ -2944,6 +3041,11 @@ static void TryDoEventsBeforeFirstTurn(void)
     gBattleStruct->turnCountersTracker = 0;
     gMoveResultFlags = 0;
     gRandomTurnNumber = Random();
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+    {
+        StopCryAndClearCrySongs();
+        BattleScriptExecute(BattleScript_ArenaTurnBeginning);
+    }
 }
 
 static void HandleEndTurn_ContinueBattle(void)
@@ -3007,6 +3109,7 @@ void BattleTurnPassed(void)
     }
     if (gBattleResults.battleTurnCounter < 0xFF)
         ++gBattleResults.battleTurnCounter;
+    gBattleStruct->arenaTurnCounter++;
     for (i = 0; i < gBattlersCount; i++)
     {
         gChosenActionByBattler[i] = B_ACTION_NONE;
@@ -3017,6 +3120,14 @@ void BattleTurnPassed(void)
     *(&gBattleStruct->absentBattlerFlags) = gAbsentBattlerFlags;
     gBattleMainFunc = HandleTurnActionSelectionState;
     gRandomTurnNumber = Random();
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA && gBattleStruct->arenaTurnCounter == 0)
+        BattleScriptExecute(BattleScript_ArenaTurnBeginning);
+    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+    {
+        for (i = 0; i < MAX_BATTLERS_COUNT; i++)
+            gBattleStruct->palaceFailScripts[i] = NULL;
+        BattleScriptExecute(BattleScript_PalacePinchMessages);
+    }
 }
 
 u8 IsRunningFromBattleImpossible(void)
@@ -3127,7 +3238,8 @@ static void HandleTurnActionSelectionState(void)
         {
         case STATE_BEFORE_ACTION_CHOSEN: // Choose an action.
             *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = PARTY_SIZE;
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI
+            // A partner run by the computer waits for the player's choice, like a second Pokémon of the player would.
+            if ((gBattleTypeFlags & BATTLE_TYPE_MULTI && !(gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER))
              || (position & BIT_FLANK) == B_FLANK_LEFT
              || gBattleStruct->absentBattlerFlags & gBitTable[GetBattlerAtPosition(BATTLE_PARTNER(position))]
              || gBattleCommunication[GetBattlerAtPosition(BATTLE_PARTNER(position))] == STATE_WAIT_ACTION_CONFIRMED)
@@ -3199,7 +3311,9 @@ static void HandleTurnActionSelectionState(void)
                     }
                     break;
                 case B_ACTION_USE_ITEM:
-                    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER))
+                    // The BATTLE BAG can be used against wild Pokémon
+                    if (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_EREADER_TRAINER)
+                     && !(InBattlePyramid() && !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)))
                     {
                         gSelectionBattleScripts[gActiveBattler] = BattleScript_ActionSelectionItemsCantBeUsed;
                         gBattleCommunication[gActiveBattler] = STATE_SELECTION_SCRIPT;
@@ -3215,7 +3329,9 @@ static void HandleTurnActionSelectionState(void)
                     break;
                 case B_ACTION_SWITCH:
                     *(gBattleStruct->battlerPartyIndexes + gActiveBattler) = gBattlerPartyIndexes[gActiveBattler];
-                    if (gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION) || gStatuses3[gActiveBattler] & STATUS3_ROOTED)
+                    if (gBattleMons[gActiveBattler].status2 & (STATUS2_WRAPPED | STATUS2_ESCAPE_PREVENTION)
+                     || gStatuses3[gActiveBattler] & STATUS3_ROOTED
+                     || gBattleTypeFlags & BATTLE_TYPE_ARENA)
                     {
                         BtlController_EmitChoosePokemon(BUFFER_A, PARTY_ACTION_CANT_SWITCH, 6, ABILITY_NONE, gBattleStruct->battlerPartyOrders[gActiveBattler]);
                     }
@@ -3331,7 +3447,7 @@ static void HandleTurnActionSelectionState(void)
                     else
                     {
                         *(gBattleStruct->monToSwitchIntoId + gActiveBattler) = gBattleBufferB[gActiveBattler][1];
-                        if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+                        if (IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
                         {
                             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) &= 0xF;
                             *(gActiveBattler * 3 + (u8 *)(gBattleStruct->battlerPartyOrders) + 0) |= (gBattleBufferB[gActiveBattler][2] & 0xF0);
@@ -3359,9 +3475,6 @@ static void HandleTurnActionSelectionState(void)
                     break;
                 case B_ACTION_SAFARI_RUN:
                     gHitMarker |= HITMARKER_RUN;
-                    gBattleCommunication[gActiveBattler]++;
-                    break;
-                case B_ACTION_OLDMAN_THROW:
                     gBattleCommunication[gActiveBattler]++;
                     break;
                 }
@@ -3459,11 +3572,6 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         holdEffect = ItemId_GetHoldEffect(gBattleMons[battler1].item);
         holdEffectParam = ItemId_GetHoldEffectParam(gBattleMons[battler1].item);
     }
-    // badge boost
-    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
-     && FlagGet(FLAG_BADGE03_GET)
-     && GetBattlerSide(battler1) == B_SIDE_PLAYER)
-        speedBattler1 = (speedBattler1 * 110) / 100;
     if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
         speedBattler1 /= 2;
     if (gBattleMons[battler1].status1 & STATUS1_PARALYSIS)
@@ -3484,11 +3592,6 @@ u8 GetWhoStrikesFirst(u8 battler1, u8 battler2, bool8 ignoreChosenMoves)
         holdEffect = ItemId_GetHoldEffect(gBattleMons[battler2].item);
         holdEffectParam = ItemId_GetHoldEffectParam(gBattleMons[battler2].item);
     }
-    // badge boost
-    if (!(gBattleTypeFlags & BATTLE_TYPE_LINK)
-     && FlagGet(FLAG_BADGE03_GET)
-     && GetBattlerSide(battler2) == B_SIDE_PLAYER)
-        speedBattler2 = (speedBattler2 * 110) / 100;
     if (holdEffect == HOLD_EFFECT_MACHO_BRACE)
         speedBattler2 /= 2;
     if (gBattleMons[battler2].status1 & STATUS1_PARALYSIS)
@@ -3700,7 +3803,8 @@ static void CheckFocusPunch_ClearVarsBeforeTurnStarts(void)
             if (gChosenMoveByBattler[gActiveBattler] == MOVE_FOCUS_PUNCH
              && !(gBattleMons[gActiveBattler].status1 & STATUS1_SLEEP)
              && !(gDisableStructs[gBattlerAttacker].truantCounter)
-             && !(gProtectStructs[gActiveBattler].noValidMoves))
+             && !(gProtectStructs[gActiveBattler].noValidMoves)
+             && gBattleStruct->palaceFailScripts[gActiveBattler] == NULL)
             {
                 BattleScriptExecute(BattleScript_FocusPunchSetUp);
                 return;
@@ -3756,10 +3860,13 @@ static void HandleEndTurn_BattleWon(void)
         gBattlescriptCurrInstr = BattleScript_LinkBattleWonOrLost;
         gBattleOutcome &= ~(B_OUTCOME_LINK_BATTLE_RAN);
     }
-    else if (gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER))
+    else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER))
     {
         BattleStopLowHpSound();
-        PlayBGM(MUS_VICTORY_TRAINER);
+        if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER && gTrainerBattleOpponent_A == TRAINER_FRONTIER_BRAIN)
+            PlayBGM(MUS_VICTORY_GYM_LEADER);
+        else
+            PlayBGM(MUS_VICTORY_TRAINER);
         gBattlescriptCurrInstr = BattleScript_BattleTowerTrainerBattleWon;
     }
     else if (gBattleTypeFlags & BATTLE_TYPE_TRAINER && !(gBattleTypeFlags & BATTLE_TYPE_LINK))
@@ -3848,7 +3955,7 @@ static void HandleEndTurn_FinishBattle(void)
 {
     if (gCurrentActionFuncId == B_ACTION_TRY_FINISH || gCurrentActionFuncId == B_ACTION_FINISHED)
     {
-        if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_OLD_MAN_TUTORIAL | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_SAFARI | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_LINK)))
+        if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_EREADER_TRAINER | BATTLE_TYPE_BATTLE_TOWER | BATTLE_TYPE_SAFARI | BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_LINK)))
         {
             for (gActiveBattler = 0; gActiveBattler < gBattlersCount; gActiveBattler++)
             {
@@ -3867,11 +3974,24 @@ static void HandleEndTurn_FinishBattle(void)
                 }
             }
         }
-        TrySetQuestLogBattleEvent();
-        if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
-            ClearRematchStateByTrainerId();
-        BeginFastPaletteFade(3);
-        FadeOutMapMusic(5);
+        // The Battle Frontier has its own trainer ids
+        if (!(gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER))
+        {
+            TrySetQuestLogBattleEvent();
+            if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+                ClearRematchStateByTrainerId();
+        }
+        if (IsGameSpeedFast())
+        {
+            ResetPaletteFadeControl(); // or a fade of a single sprite would keep this one out
+            BeginNormalPaletteFade(PALETTES_ALL, GetWarpFadeDelay(), 0, 16, RGB_BLACK);
+            FadeOutMapMusic(2);
+        }
+        else
+        {
+            BeginFastPaletteFade(3);
+            FadeOutMapMusic(5);
+        }
         gBattleMainFunc = FreeResetData_ReturnToOvOrDoEvolutions;
         gCB2_AfterEvolution = BattleMainCB2;
     }
@@ -3886,7 +4006,8 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void)
     if (!gPaletteFade.active)
     {
         ResetSpriteData();
-        if (gLeveledUpInBattle == 0 || gBattleOutcome != B_OUTCOME_WON)
+        // Catches award exp too, so a level-up from a capture must also evolve
+        if (gLeveledUpInBattle == 0 || (gBattleOutcome != B_OUTCOME_WON && gBattleOutcome != B_OUTCOME_CAUGHT))
             gBattleMainFunc = ReturnFromBattleToOverworld;
         else
             gBattleMainFunc = TryEvolvePokemon;
@@ -4152,6 +4273,19 @@ static void HandleAction_UseMove(void)
         }
     }
     gBattlescriptCurrInstr = gBattleScriptsForMoveEffects[gBattleMoves[gCurrentMove].effect];
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_AddMindPoints(gBattlerAttacker);
+    if (gBattleStruct->palaceFailScripts[gBattlerAttacker] != NULL)
+    {
+        if (gBattleMons[gBattlerAttacker].hp == 0)
+        {
+            gCurrentActionFuncId = B_ACTION_FINISHED;
+            return;
+        }
+        gBattleScripting.battler = gBattlerAttacker;
+        gBattlescriptCurrInstr = gBattleStruct->palaceFailScripts[gBattlerAttacker];
+        gBattleStruct->palaceFailScripts[gBattlerAttacker] = NULL;
+    }
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
@@ -4265,6 +4399,15 @@ bool8 TryRunFromBattle(u8 battler)
         gLastUsedItem = gBattleMons[battler].item;
         gProtectStructs[battler].fleeType = FLEE_ITEM;
         effect++;
+    }
+    else if (InBattlePyramid())
+    {
+        // Harder on the higher floors, also for the faster ones
+        u32 chance = gBattleMons[battler].speed * GetPyramidRunMultiplier() / gBattleMons[BATTLE_OPPOSITE(battler)].speed + gBattleStruct->runTries * 30;
+
+        if (chance > (Random() & 0xFF))
+            effect++;
+        ++gBattleStruct->runTries;
     }
     else if (gBattleMons[battler].ability == ABILITY_RUN_AWAY)
     {
@@ -4440,17 +4583,6 @@ static void HandleAction_SafariZoneRun(void)
     PlaySE(SE_FLEE);
     gCurrentTurnActionNumber = gBattlersCount;
     gBattleOutcome = B_OUTCOME_RAN;
-}
-
-static void HandleAction_OldManBallThrow(void)
-{
-    gBattlerAttacker = gBattlerByTurnOrder[gCurrentTurnActionNumber];
-    gBattle_BG0_X = 0;
-    gBattle_BG0_Y = 0;
-    PREPARE_MON_NICK_BUFFER(gBattleTextBuff1, gBattlerAttacker, gBattlerPartyIndexes[gBattlerAttacker])
-    gBattlescriptCurrInstr = gBattlescriptsForSafariActions[3];
-    gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
-    gActionsByTurnOrder[1] = B_ACTION_FINISHED;
 }
 
 static void HandleAction_TryFinish(void)

@@ -22,3 +22,22 @@ PokemonMansion_1F_Text_JohnsonPostBattle::
     .string "but I feel spooked.\p"
     .string "I ought to go soon.$"
 
+PokemonMansion_1F_Text_TedNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonMansion_1F_Text_BraydonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonMansion_1F_Text_ArnieNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonMansion_1F_Text_SimonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+PokemonMansion_1F_Text_JohnsonNotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

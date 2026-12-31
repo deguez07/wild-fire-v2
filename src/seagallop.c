@@ -1,22 +1,29 @@
 #include "global.h"
 #include "gflib.h"
+#include "new_menu_helpers.h"
 #include "scanline_effect.h"
 #include "trainer_pokemon_sprites.h"
 #include "text_window.h"
 #include "task.h"
 #include "help_system.h"
 #include "overworld.h"
+#include "event_object_movement.h"
 #include "event_data.h"
 #include "field_fadetransition.h"
 #include "field_weather.h"
+#include "constants/event_objects.h"
 #include "constants/songs.h"
 #include "constants/maps.h"
 #include "constants/seagallop.h"
 
 #define TILESTAG_FERRY 3000
 #define TILESTAG_WAKE  4000
+#define TILESTAG_TIDAL 4001
 
 #define PALTAG_FERRY_WAKE 3000
+#define PALTAG_TIDAL      3001
+
+#define SSTIDAL_WAKE_OFFSET 32
 
 static EWRAM_DATA void *sBg3TilemapBuffer = NULL;
 
@@ -38,6 +45,7 @@ static void SpriteCB_Ferry(struct Sprite *sprite);
 static void CreateWakeSprite(s16 x);
 static void SpriteCB_Wake(struct Sprite *sprite);
 static bool8 GetDirectionOfTravel(void);
+static bool8 IsSSTidalCrossing(void);
 
 static const u16 sWaterTiles[] = INCBIN_U16("graphics/seagallop/water.4bpp");
 static const u16 sWaterPal[] = INCBIN_U16("graphics/seagallop/water.gbapal");
@@ -46,6 +54,7 @@ static const u16 sWaterTilemap_EB[] = INCBIN_U16("graphics/seagallop/eb_tilemap.
 static const u16 sFerrySpriteTiles[] = INCBIN_U16("graphics/seagallop/ferry_sprite.4bpp");
 static const u16 sFerryAndWakePal[] = INCBIN_U16("graphics/seagallop/ferry_and_wake.gbapal");
 static const u16 sWakeSpriteTiles[] = INCBIN_U16("graphics/seagallop/wake.4bpp");
+static const u16 sSSTidalPal[] = INCBIN_U16("graphics/object_events/palettes/ss_tidal.gbapal");
 
 static const struct BgTemplate sBGTemplates[] = {
     {
@@ -71,7 +80,8 @@ static const s8 sSeag[][4] = {
     [SEAGALLOP_SEVEN_ISLAND]    = {MAP(MAP_SEVEN_ISLAND_HARBOR), 0x08, 0x05},
     [SEAGALLOP_CINNABAR_ISLAND] = {MAP(MAP_CINNABAR_ISLAND),     0x15, 0x07},
     [SEAGALLOP_NAVEL_ROCK]      = {MAP(MAP_NAVEL_ROCK_HARBOR),   0x08, 0x05},
-    [SEAGALLOP_BIRTH_ISLAND]    = {MAP(MAP_BIRTH_ISLAND_HARBOR), 0x08, 0x05}
+    [SEAGALLOP_BIRTH_ISLAND]    = {MAP(MAP_BIRTH_ISLAND_HARBOR), 0x08, 0x05},
+    [SEAGALLOP_BATTLE_FRONTIER] = {MAP(MAP_BATTLE_FRONTIER_OUTSIDE_WEST), 0x13, 0x43}
 };
 
 // Bitpacked array.  In the commented section, right-most bit is the
@@ -95,7 +105,8 @@ static const u16 sTravelDirectionMatrix[] = {
     [SEAGALLOP_SEVEN_ISLAND]    = 0x440, // 10001000000
     [SEAGALLOP_CINNABAR_ISLAND] = 0x7ff, // 11111111111
     [SEAGALLOP_NAVEL_ROCK]      = 0x6e0, // 11011100000
-    [SEAGALLOP_BIRTH_ISLAND]    = 0x000  // 00000000000
+    [SEAGALLOP_BIRTH_ISLAND]    = 0x000, // 00000000000
+    [SEAGALLOP_BATTLE_FRONTIER] = 0x001  // 00000000001
 };
 
 static const union AnimCmd sSpriteAnims_Ferry_WB[] = {
@@ -126,6 +137,24 @@ static const struct SpriteTemplate sFerrySpriteTemplate = {
     gDummySpriteAffineAnimTable,
     SpriteCB_Ferry
 };
+
+// The S.S. Tidal is the sprite that is docked at the Battle Frontier. It is
+// made of several smaller ones.
+static const struct OamData sOamData_SSTidal = {
+    .size = 0
+};
+
+static const struct SpriteTemplate sSSTidalSpriteTemplate = {
+    TILESTAG_TIDAL,
+    PALTAG_TIDAL,
+    &sOamData_SSTidal,
+    sSpriteAnimTable_Ferry,
+    NULL,
+    gDummySpriteAffineAnimTable,
+    SpriteCB_Ferry
+};
+
+static const struct SpritePalette sSSTidalSpritePalette = {sSSTidalPal, PALTAG_TIDAL};
 
 static const struct SpriteSheet sFerryAndWakeSpriteSheets[] = {
     {(const void *)sWakeSpriteTiles,  sizeof(sWakeSpriteTiles),  TILESTAG_WAKE},
@@ -270,11 +299,11 @@ static void ScrollBG(void)
 {
     if (GetDirectionOfTravel() == DIRN_EASTBOUND)
     {
-        ChangeBgX(3, 0x600, 1);
+        ChangeBgX(3, IsFastMapChange() ? 0x1200 : 0x600, 1);
     }
     else
     {
-        ChangeBgX(3, 0x600, 2);
+        ChangeBgX(3, IsFastMapChange() ? 0x1200 : 0x600, 2);
     }
 }
 
@@ -283,7 +312,7 @@ static void Task_Seagallop_1(u8 taskId)
     struct Task *task = &gTasks[taskId];
 
     ScrollBG();
-    if (++task->data[1] == 140)
+    if (++task->data[1] == (IsFastMapChange() ? 36 : 140))
     {
         Overworld_FadeOutMapMusic();
         WarpFadeOutScreen();
@@ -294,7 +323,7 @@ static void Task_Seagallop_1(u8 taskId)
 static void Task_Seagallop_2(u8 taskId)
 {
     ScrollBG();
-    if (BGMusicStopped() && !gPaletteFade.active)
+    if (IsOldMapMusicDone() && !gPaletteFade.active)
     {
         Task_Seagallop_3();
         HelpSystem_Enable();
@@ -382,6 +411,17 @@ static void LoadFerrySpriteResources(void)
 {
     LoadSpriteSheets(sFerryAndWakeSpriteSheets);
     LoadSpritePalettes(sFerryAndWakeSpritePalettes);
+    if (IsSSTidalCrossing())
+    {
+        const struct ObjectEventGraphicsInfo *info = GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_SS_TIDAL);
+        struct SpriteSheet sheet;
+
+        sheet.data = info->images->data;
+        sheet.size = info->size;
+        sheet.tag = TILESTAG_TIDAL;
+        LoadSpriteSheet(&sheet);
+        LoadSpritePalette(&sSSTidalSpritePalette);
+    }
 }
 
 static void FreeFerrySpriteResources(void)
@@ -389,12 +429,26 @@ static void FreeFerrySpriteResources(void)
     FreeSpriteTilesByTag(TILESTAG_FERRY);
     FreeSpriteTilesByTag(TILESTAG_WAKE);
     FreeSpritePaletteByTag(PALTAG_FERRY_WAKE);
+    FreeSpriteTilesByTag(TILESTAG_TIDAL);
+    FreeSpritePaletteByTag(PALTAG_TIDAL);
 }
 
 static void CreateFerrySprite(void)
 {
-    u8 spriteId = CreateSprite(&sFerrySpriteTemplate, 0, 92, 0);
-    gSprites[spriteId].data[0] = 48;
+    u8 spriteId;
+
+    if (IsSSTidalCrossing())
+    {
+        spriteId = CreateSprite(&sSSTidalSpriteTemplate, 0, 92, 0);
+        SetSubspriteTables(&gSprites[spriteId], GetObjectEventGraphicsInfo(OBJ_EVENT_GFX_SS_TIDAL)->subspriteTables);
+        gSprites[spriteId].subspriteTableNum = 1;
+        gSprites[spriteId].subspriteMode = SUBSPRITES_IGNORE_PRIORITY; // in front of its wake
+    }
+    else
+    {
+        spriteId = CreateSprite(&sFerrySpriteTemplate, 0, 92, 0);
+    }
+    gSprites[spriteId].data[0] = IsFastMapChange() ? 144 : 48;
     if (GetDirectionOfTravel() == DIRN_EASTBOUND)
     {
         StartSpriteAnim(&gSprites[spriteId], 1);
@@ -423,7 +477,11 @@ static void SpriteCB_Ferry(struct Sprite *sprite)
 
 static void CreateWakeSprite(s16 x)
 {
-    u8 spriteId = CreateSprite(&sWakeSpriteTemplate, x, 92, 8);
+    u8 spriteId;
+
+    if (IsSSTidalCrossing()) // longer than the Seagallop
+        x += (GetDirectionOfTravel() == DIRN_EASTBOUND) ? -SSTIDAL_WAKE_OFFSET : SSTIDAL_WAKE_OFFSET;
+    spriteId = CreateSprite(&sWakeSpriteTemplate, x, 92, 8);
     if (spriteId != MAX_SPRITES)
     {
         if (GetDirectionOfTravel() == DIRN_EASTBOUND)
@@ -448,6 +506,11 @@ static bool8 GetDirectionOfTravel(void)
         return DIRN_EASTBOUND;
     }
     return (sTravelDirectionMatrix[gSpecialVar_0x8004] >> gSpecialVar_0x8006) & 1;
+}
+
+static bool8 IsSSTidalCrossing(void)
+{
+    return gSpecialVar_0x8004 == SEAGALLOP_BATTLE_FRONTIER || gSpecialVar_0x8006 == SEAGALLOP_BATTLE_FRONTIER;
 }
 
 // For "All aboard SEAGALLOP HI-SPEED ##" text

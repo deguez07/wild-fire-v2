@@ -47,3 +47,11 @@ SilphCo_8F_Text_ToRocketBossMonsAreTools::
     .string "be used.\p"
     .string "What will happen if that tyrant\n"
     .string "takes over our company…$"
+
+SilphCo_8F_Text_Grunt1NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"
+
+SilphCo_8F_Text_Grunt2NotEnoughMons::
+    .string "You need two POKéMON to\n"
+    .string "battle me.$"

@@ -4,7 +4,7 @@ FuchsiaCity_WardensHouse_MapScripts::
 FuchsiaCity_WardensHouse_EventScript_Warden::
 	lock
 	faceplayer
-	goto_if_set FLAG_GOT_HM04, FuchsiaCity_WardensHouse_EventScript_ExplainStrength
+	goto_if_set FLAG_GOT_EXOSKELETON, FuchsiaCity_WardensHouse_EventScript_ExplainExoskeleton
 	goto_if_set FLAG_HIDE_SAFARI_ZONE_WEST_GOLD_TEETH, FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth
 	msgbox FuchsiaCity_WardensHouse_Text_HifFuffHefifoo, MSGBOX_YESNO
 	call_if_eq VAR_RESULT, YES, FuchsiaCity_WardensHouse_EventScript_WardenYes
@@ -23,8 +23,9 @@ FuchsiaCity_WardensHouse_EventScript_GiveGoldTeeth::
 	checkplayergender
 	call_if_eq VAR_RESULT, MALE, FuchsiaCity_WardensHouse_EventScript_WardenThanksMale
 	call_if_eq VAR_RESULT, FEMALE, FuchsiaCity_WardensHouse_EventScript_WardenThanksFemale
-	giveitem_msg FuchsiaCity_WardensHouse_Text_ReceivedHM04FromWarden, ITEM_HM04
-	setflag FLAG_GOT_HM04
+	giveitem_msg FuchsiaCity_WardensHouse_Text_ReceivedExoskeletonFromWarden, ITEM_EXOSKELETON, 1, MUS_OBTAIN_KEY_ITEM
+	msgbox FuchsiaCity_WardensHouse_Text_ExplainExoskeleton
+	setflag FLAG_GOT_EXOSKELETON
 	removeitem ITEM_GOLD_TEETH
 	release
 	end
@@ -45,8 +46,8 @@ FuchsiaCity_WardensHouse_EventScript_WardenNo::
 	msgbox FuchsiaCity_WardensHouse_Text_HeOhayHeHaHoo
 	return
 
-FuchsiaCity_WardensHouse_EventScript_ExplainStrength::
-	msgbox FuchsiaCity_WardensHouse_Text_ExplainStrength
+FuchsiaCity_WardensHouse_EventScript_ExplainExoskeleton::
+	msgbox FuchsiaCity_WardensHouse_Text_ExplainExoskeleton
 	release
 	end
 

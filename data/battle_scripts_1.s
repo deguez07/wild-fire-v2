@@ -1,6 +1,7 @@
 #include "constants/global.h"
 #include "constants/moves.h"
 #include "constants/battle.h"
+#include "constants/battle_arena.h"
 #include "constants/battle_move_effects.h"
 #include "constants/battle_script_commands.h"
 #include "constants/battle_anim.h"
@@ -301,6 +302,7 @@ BattleScript_EffectSleep::
 	goto BattleScript_MoveEnd
 
 BattleScript_AlreadyAsleep::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNALREADYASLEEP
 	waitmessage B_WAIT_TIME_LONG
@@ -600,6 +602,7 @@ BattleScript_EffectRoar::
 	jumpifstatus3 BS_TARGET, STATUS3_ROOTED, BattleScript_PrintMonIsRooted
 	accuracycheck BattleScript_ButItFailed, NO_ACC_CALC_CHECK_LOCK_ON
 	accuracycheck BattleScript_MoveMissedPause, ACC_CURR_MOVE
+	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_ButItFailed
 	forcerandomswitch BattleScript_ButItFailed
 
 BattleScript_EffectMultiHit::
@@ -706,6 +709,7 @@ BattleScript_EffectToxic::
 	goto BattleScript_MoveEnd
 
 BattleScript_AlreadyPoisoned::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_LONG
 	printstring STRINGID_PKMNALREADYPOISONED
 	waitmessage B_WAIT_TIME_LONG
@@ -753,6 +757,7 @@ BattleScript_RestCantSleep::
 	goto BattleScript_MoveEnd
 
 BattleScript_RestIsAlreadyAsleep::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNALREADYASLEEP2
 	waitmessage B_WAIT_TIME_LONG
@@ -917,6 +922,7 @@ BattleScript_EffectConfuse::
 	goto BattleScript_MoveEnd
 
 BattleScript_AlreadyConfused::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNALREADYCONFUSED
 	waitmessage B_WAIT_TIME_LONG
@@ -1023,6 +1029,7 @@ BattleScript_EffectParalyze::
 	goto BattleScript_MoveEnd
 
 BattleScript_AlreadyParalyzed::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNISALREADYPARALYZED
 	waitmessage B_WAIT_TIME_LONG
@@ -1099,6 +1106,7 @@ BattleScript_SubstituteString::
 	waitmessage B_WAIT_TIME_LONG
 	goto BattleScript_MoveEnd
 BattleScript_AlreadyHasSubstitute::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNHASSUBSTITUTE
 	waitmessage B_WAIT_TIME_LONG
@@ -1691,6 +1699,7 @@ BattleScript_EffectBatonPass::
 	attackcanceler
 	attackstring
 	ppreduce
+	jumpifbattletype BATTLE_TYPE_ARENA, BattleScript_ButItFailed
 	jumpifcantswitch SWITCH_IGNORE_ESCAPE_PREVENTION | BS_ATTACKER, BattleScript_ButItFailed
 	attackanimation
 	waitanimation
@@ -2191,6 +2200,7 @@ BattleScript_WaterVeilPrevents::
 	goto BattleScript_MoveEnd
 
 BattleScript_AlreadyBurned::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNALREADYHASBURN
 	waitmessage B_WAIT_TIME_LONG
@@ -2607,6 +2617,7 @@ BattleScript_TeeterDanceSubstitutePrevents::
 	goto BattleScript_TeeterDanceLoopIncrement
 
 BattleScript_TeeterDanceAlreadyConfused::
+	setrepeatedstatus BS_ATTACKER
 	pause B_WAIT_TIME_SHORT
 	printstring STRINGID_PKMNALREADYCONFUSED
 	waitmessage B_WAIT_TIME_LONG
@@ -2910,7 +2921,7 @@ BattleScript_LinkHandleFaintedMonMultipleEnd::
 
 BattleScript_LocalTrainerBattleWon::
 	printstring STRINGID_PLAYERDEFEATEDTRAINER1
-	trainerslidein BS_ATTACKER
+	trainerslidein B_POSITION_OPPONENT_LEFT
 	waitstate
 	printstring STRINGID_TRAINER1LOSETEXT
 	getmoneyreward BattleScript_LocalTrainerBattleWonGotMoney
@@ -2923,7 +2934,7 @@ BattleScript_PayDayMoneyAndPickUpItems::
 	end2
 
 BattleScript_LocalBattleLost::
-	jumpifbattletype BATTLE_TYPE_TRAINER_TOWER, BattleScript_BattleTowerLost
+	jumpifbattletype BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_BATTLE_TOWER, BattleScript_BattleTowerLost
 	jumpifbattletype BATTLE_TYPE_EREADER_TRAINER, BattleScript_EReaderOrSecretBaseTrainerEnd
 	jumpifhalfword CMP_EQUAL, gTrainerBattleOpponent_A, TRAINER_SECRET_BASE, BattleScript_EReaderOrSecretBaseTrainerEnd
 	jumpifbyte CMP_NOT_EQUAL, cMULTISTRING_CHOOSER, 0, BattleScript_RivalBattleLost
@@ -2957,13 +2968,17 @@ BattleScript_RivalBattleLost::
 	returnatktoball
 	waitstate
 BattleScript_RivalBattleLostSkipMonRecall::
-	trainerslidein BS_ATTACKER
+	trainerslidein B_POSITION_OPPONENT_LEFT
 	waitstate
 	printstring STRINGID_TRAINER1WINTEXT
 	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, 2, BattleScript_LocalBattleLostPrintWhiteOut
 	end2
 
 BattleScript_BattleTowerLost::
+	jumpifnotbattletype BATTLE_TYPE_TRAINER, BattleScript_LostToFrontierWildMon
+	jumpifbattletype BATTLE_TYPE_DOME, BattleScript_CheckDomeDrew
+	jumpifbattletype BATTLE_TYPE_TWO_OPPONENTS, BattleScript_LostToTwoTrainers
+BattleScript_BattleTowerLostPrintTrainersWinText::
 	getbattlersforrecall
 	jumpifbyte CMP_EQUAL, cMULTISTRING_CHOOSER, 0, BattleScript_BattleTowerLostLostSkipMonRecall
 	printfromtable gDoubleBattleRecallStrings
@@ -2973,12 +2988,38 @@ BattleScript_BattleTowerLost::
 	returnopponentmon2toball
 	waitstate
 BattleScript_BattleTowerLostLostSkipMonRecall::
-	trainerslidein BS_ATTACKER
+	trainerslidein B_POSITION_OPPONENT_LEFT
 	waitstate
 	printstring STRINGID_TRAINER1WINTEXT
 	jumpifnotbattletype BATTLE_TYPE_DOUBLE, BattleScript_BattleTowerLostLostSkipDouble
+	jumpifnotbattletype BATTLE_TYPE_TRAINER_TOWER, BattleScript_BattleTowerLostLostSkipDouble
 	printstring STRINGID_TRAINER2WINTEXT
 BattleScript_BattleTowerLostLostSkipDouble::
+	end2
+
+BattleScript_LostToFrontierWildMon::
+	printstring STRINGID_PLAYERWHITEOUT
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_LocalBattleLostPrintTrainersWinText
+
+@ The opponent has nothing to say until the referees decide
+BattleScript_CheckDomeDrew::
+	jumpifbyte CMP_NOT_EQUAL, gBattleOutcome, B_OUTCOME_DREW, BattleScript_BattleTowerLostPrintTrainersWinText
+	end2
+
+BattleScript_LostToTwoTrainers::
+	returnopponentmon1toball
+	waitstate
+	returnopponentmon2toball
+	waitstate
+	trainerslidein B_POSITION_OPPONENT_LEFT
+	waitstate
+	printstring STRINGID_TRAINER1WINTEXT
+	trainerslideout B_POSITION_OPPONENT_LEFT
+	waitstate
+	trainerslidein B_POSITION_OPPONENT_RIGHT
+	waitstate
+	printstring STRINGID_TRAINER2WINTEXT
 	end2
 
 BattleScript_LinkBattleWonOrLost::
@@ -2989,14 +3030,29 @@ BattleScript_LinkBattleWonOrLost::
 	end2
 
 BattleScript_BattleTowerTrainerBattleWon::
+	jumpifbattletype BATTLE_TYPE_TWO_OPPONENTS, BattleScript_TwoTrainersDefeated
 	printstring STRINGID_PLAYERDEFEATEDTRAINER1
-	trainerslidein BS_ATTACKER
+	trainerslidein B_POSITION_OPPONENT_LEFT
 	waitstate
-	jumpifnotbattletype BATTLE_TYPE_TRAINER_TOWER, BattleScript_BattleTowerEtcTrainerBattleWonSkipText
+	jumpifnotbattletype BATTLE_TYPE_TRAINER_TOWER | BATTLE_TYPE_BATTLE_TOWER, BattleScript_BattleTowerEtcTrainerBattleWonSkipText
 	printstring STRINGID_TRAINER1LOSETEXT
+	jumpifnotbattletype BATTLE_TYPE_TRAINER_TOWER, BattleScript_BattleTowerEtcTrainerBattleWonSkipText
 	jumpifnotbattletype BATTLE_TYPE_DOUBLE, BattleScript_BattleTowerEtcTrainerBattleWonSkipText
 	printstring STRINGID_TRAINER2LOSETEXT
 BattleScript_BattleTowerEtcTrainerBattleWonSkipText::
+	pickup
+	end2
+
+BattleScript_TwoTrainersDefeated::
+	printstring STRINGID_TWOENEMIESDEFEATED
+	trainerslidein B_POSITION_OPPONENT_LEFT
+	waitstate
+	printstring STRINGID_TRAINER1LOSETEXT
+	trainerslideout B_POSITION_OPPONENT_LEFT
+	waitstate
+	trainerslidein B_POSITION_OPPONENT_RIGHT
+	waitstate
+	printstring STRINGID_TRAINER2LOSETEXT
 	pickup
 	end2
 
@@ -4379,4 +4435,127 @@ BattleScript_ActionSelectionItemsCantBeUsed::
 
 BattleScript_FlushMessageBox::
 	printstring STRINGID_EMPTYSTRING3
+	return
+
+@ Battle Palace, at the end of a turn
+BattleScript_PalacePinchMessages::
+	setbyte gBattleCommunication, 0
+BattleScript_PalacePinchMessagesLoop::
+	palacepinchmessage
+	jumpifbyteequal gBattleCommunication, gBattlersCount, BattleScript_PalacePinchMessagesEnd
+	waitmessage B_WAIT_TIME_LONG
+	addbyte gBattleCommunication, 1
+	goto BattleScript_PalacePinchMessagesLoop
+
+BattleScript_PalacePinchMessagesEnd::
+	setbyte gBattleCommunication, 0
+	end2
+
+@ Battle Palace: the Pokémon chose a move, but it can't use it
+BattleScript_PalaceUnableToUseMove::
+	setbyte gBattleCommunication, 0
+	palacetryescapestatus BS_ATTACKER
+	printstring STRINGID_PKMNINCAPABLEOFPOWER
+	goto BattleScript_PalaceTurnLost
+
+BattleScript_PalaceMoveIsDisabled::
+	printstring STRINGID_PKMNMOVEISDISABLED
+	goto BattleScript_PalaceTurnLost
+
+BattleScript_PalaceMoveIsTormented::
+	printstring STRINGID_PKMNCANTUSEMOVETORMENT
+	goto BattleScript_PalaceTurnLost
+
+BattleScript_PalaceMoveIsTaunted::
+	printstring STRINGID_PKMNCANTUSEMOVETAUNT
+	goto BattleScript_PalaceTurnLost
+
+BattleScript_PalaceMoveIsImprisoned::
+	printstring STRINGID_PKMNCANTUSEMOVESEALED
+BattleScript_PalaceTurnLost::
+	waitmessage B_WAIT_TIME_LONG
+	moveendto MOVEEND_NEXT_TARGET
+	end
+
+@ Battle Arena: a new pair of Pokémon
+BattleScript_ArenaTurnBeginning::
+	waitcry
+	volumedown
+	playse SE_ARENA_TIMEUP1
+	pause 8
+	playse SE_ARENA_TIMEUP1
+	arenadrawrefereebox
+	arenarefereetext ARENA_REF_COMMENCE_BATTLE
+	pause B_WAIT_TIME_LONG
+	arenaeraserefereebox
+	volumeup
+	end2
+
+@ Battle Arena: both Pokémon are still standing after their three turns
+BattleScript_ArenaDoJudgment::
+	makevisible BS_PLAYER1
+	waitstate
+	makevisible BS_OPPONENT1
+	waitstate
+	volumedown
+	playse SE_ARENA_TIMEUP1
+	pause 8
+	playse SE_ARENA_TIMEUP1
+	pause B_WAIT_TIME_LONG
+	arenadrawrefereebox
+	arenarefereetext ARENA_REF_THATS_IT
+	pause B_WAIT_TIME_LONG
+	setbyte gBattleCommunication, 0
+	arenajudgmentwindow
+	pause B_WAIT_TIME_LONG
+	arenajudgmentwindow
+	arenarefereetext ARENA_REF_JUDGE_MIND
+	arenajudgmentwindow
+	arenarefereetext ARENA_REF_JUDGE_SKILL
+	arenajudgmentwindow
+	arenarefereetext ARENA_REF_JUDGE_BODY
+	arenajudgmentwindow
+	jumpifbyte CMP_EQUAL, gBattleCommunication + 1, ARENA_RESULT_PLAYER_LOST, BattleScript_ArenaJudgmentPlayerLost
+	jumpifbyte CMP_EQUAL, gBattleCommunication + 1, ARENA_RESULT_TIE, BattleScript_ArenaJudgmentDraw
+	arenarefereetext ARENA_REF_PLAYER_WON
+	arenajudgmentwindow
+	arenaeraserefereebox
+	printstring STRINGID_DEFEATEDOPPONENTBYREFEREE
+	waitmessage B_WAIT_TIME_LONG
+	goto BattleScript_ArenaOpponentMonLost
+
+BattleScript_ArenaJudgmentPlayerLost::
+	arenarefereetext ARENA_REF_OPPONENT_WON
+	arenajudgmentwindow
+	arenaeraserefereebox
+	printstring STRINGID_LOSTTOOPPONENTBYREFEREE
+	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_ArenaPlayerMonLost
+	end2
+
+BattleScript_ArenaJudgmentDraw::
+	arenarefereetext ARENA_REF_DRAW
+	arenajudgmentwindow
+	arenaeraserefereebox
+	printstring STRINGID_TIEDOPPONENTBYREFEREE
+	waitmessage B_WAIT_TIME_LONG
+	call BattleScript_ArenaPlayerMonLost
+BattleScript_ArenaOpponentMonLost::
+	playfaintcry BS_OPPONENT1
+	waitcry
+	dofaintanimation BS_OPPONENT1
+	cleareffectsonfaint BS_OPPONENT1
+	waitstate
+	arenamonlost BS_OPPONENT1
+	waitstate
+	end2
+
+BattleScript_ArenaPlayerMonLost::
+	playfaintcry BS_PLAYER1
+	waitcry
+	dofaintanimation BS_PLAYER1
+	cleareffectsonfaint BS_PLAYER1
+	waitstate
+	arenamonlost BS_PLAYER1
+	waitstate
 	return

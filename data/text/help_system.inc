@@ -134,7 +134,7 @@ Help_Text_WhatAreMoves::
 	.string "What are POKéMON moves?$"
 
 Help_Text_WhatAreHiddenMoves::
-	.string "What are HIDDEN moves?$"
+	.string "What are FIELD ITEMS?$"
 
 Help_Text_WhatMovesShouldIUse::
 	.string "What moves should I use?$"
@@ -166,11 +166,8 @@ Help_Text_WantToEndGame::
 Help_Text_WhatsAMon::
 	.string "What's a POKéMON?$"
 
-Help_Text_WhatIsThatPersonLike::
-	.string "What is that person like?$"
-
 Help_Text_WhatDoesHiddenMoveDo::
-	.string "What does a HIDDEN move do?$"
+	.string "What does a FIELD ITEM do?$"
 
 Help_Text_WhatDoIDoInSafari::
 	.string "What do I do in a SAFARI GAME?$"
@@ -403,13 +400,13 @@ Help_Text_AnswerWhatAreMoves::
 	.string "can be learned from machines.$"
 
 Help_Text_AnswerWhatAreHiddenMoves::
-	.string "HIDDEN moves are those that are\n"
+	.string "FIELD ITEMS are KEY ITEMS that are\n"
 	.string "especially important for your\l"
-	.string "adventure. To use such a move outside\l"
-	.string "of battle, open the “POKéMON” MENU\l"
-	.string "and make the POKéMON that knows the\l"
-	.string "move use it. A fainted POKéMON may use\l"
-	.string "a HIDDEN move outside of battle.$"
+	.string "adventure, like the CHAINSAW or the\l"
+	.string "KYOGRE BOAT. Walk up to an obstacle\l"
+	.string "to use one, or “USE” it from the\l"
+	.string "KEY ITEMS POCKET of the BAG. Each one\l"
+	.string "needs a certain BADGE to work.$"
 
 Help_Text_AnswerWhatMovesShouldIUse::
 	.string "Select “FIGHT,” and the MENU of moves\n"
@@ -425,7 +422,7 @@ Help_Text_AnswerWantToAddMoreMoves::
 	.string "moves. They are learned as the\l"
 	.string "POKéMON levels up. It can also be\l"
 	.string "taught a move using a TM (Technical\l"
-	.string "Machine) or HM (Hidden Machine).\l"
+	.string "Machine).\l"
 	.string "There are also people who teach moves.$"
 
 Help_Text_AnswerWantToMakeMonStronger::
@@ -488,19 +485,13 @@ Help_Text_AnswerWhatsAMon::
 	.string "They appear to obey the wishes of the\l"
 	.string "TRAINERS that caught them.$"
 
-Help_Text_AnswerWhatIsThatPersonLike::
-	.string "Use the FAME CHECKER among the\n"
-	.string "KEY ITEMS in your BAG.\l"
-	.string "It may give you a hint, so try it out.$"
-
 Help_Text_AnswerWhatDoesHiddenMoveDo::
-	.string "A HIDDEN move is taught to a POKéMON\n"
-	.string "using an HM (Hidden Machine).\l"
-	.string "A HIDDEN move is important for helping\l"
-	.string "your adventure. For example, one is\l"
-	.string "used to light up dark caves. Another\l"
-	.string "cuts down small trees. There is one\l"
-	.string "for traveling on water, and so on.$"
+	.string "FIELD ITEMS help you get past\n"
+	.string "obstacles. The FLASHLIGHT lights up\l"
+	.string "dark caves and the CHAINSAW cuts down\l"
+	.string "small trees. The KYOGRE BOAT lets you\l"
+	.string "travel on water, the FLIGHT PASS\l"
+	.string "calls the flying taxi, and so on.$"
 
 Help_Text_AnswerWhatDoIDoInSafari::
 	.string "Try to catch wild POKéMON by throwing\n"
@@ -574,7 +565,7 @@ Help_Text_UsingTM::
 	.string "    Using a TM$"
 
 Help_Text_UsingHM::
-	.string "    Using an HM$"
+	.string "    Using a FIELD ITEM$"
 
 Help_Text_UsingMoveOutsideOfBattle::
 	.string "Using a move outside of battle$"
@@ -799,22 +790,21 @@ Help_Text_HowToUseTM::
 	.string "   move in the TM.$"
 
 Help_Text_HowToUseHM::
-	.string "{CIRCLE_1} Open the MENU.\n"
-	.string "{CIRCLE_2} Open the “KEY ITEMS” POCKET in the\n"
-	.string "   “BAG.”\n"
-	.string "{CIRCLE_3} “OPEN” the TM CASE.\n"
-	.string "{CIRCLE_4} Select and “USE” an HM.\n"
-	.string "{CIRCLE_5} Select a POKéMON that can learn it.\n"
-	.string "HMs are hard to remove, so be careful!$"
+	.string "{CIRCLE_1} Walk up to a small tree, boulder,\n"
+	.string "   cracked rock, water or waterfall\n"
+	.string "   and press the A Button.\n"
+	.string "{CIRCLE_2} Or open the “KEY ITEMS” POCKET in\n"
+	.string "   the “BAG” and “USE” the item.\n"
+	.string "Each FIELD ITEM needs a certain BADGE!$"
 
 Help_Text_HowToUseMoveOutsideOfBattle::
 	.string "{CIRCLE_1} Open the MENU.\n"
 	.string "{CIRCLE_2} Select “POKéMON.”\n"
-	.string "{CIRCLE_3} Select a POKéMON that knows an\n"
-	.string "   HM move. The usable HM move(s)\n"
-	.string "   will be shown in blue. Select and\n"
-	.string "   use the desired move to destroy an\n"
-	.string "   obstacle, fly, surf, etc.$"
+	.string "{CIRCLE_3} Select a POKéMON that knows a\n"
+	.string "   move like TELEPORT or DIG. The\n"
+	.string "   usable move(s) will be shown in\n"
+	.string "   blue. Select and use the desired\n"
+	.string "   move.$"
 
 Help_Text_HowToRideBicycle::
 	.string "{CIRCLE_1} Open the MENU. Open the\n"
@@ -1142,7 +1132,7 @@ Help_Text_Badges::
 	.string "BADGES$"
 
 Help_Text_TextSpeed::
-	.string "TEXT SPEED$"
+	.string "GAME SPEED$"
 
 Help_Text_BattleScene::
 	.string "BATTLE SCENE$"
@@ -1166,10 +1156,10 @@ Help_Text_TM::
 	.string "TM$"
 
 Help_Text_HM::
-	.string "HM$"
+	.string "FIELD ITEM$"
 
 Help_Text_HMMove::
-	.string "HM MOVE$"
+	.string "FIELD MOVE$"
 
 Help_Text_Evolution::
 	.string "EVOLUTION$"
@@ -1396,7 +1386,8 @@ Help_Text_DefineBadges::
 Help_Text_DefineTextSpeed::
 	.string "You can adjust how quickly the text is\n"
 	.string "displayed. Choose one: SLOW, MID,\l"
-	.string "or FAST.$"
+	.string "or FAST. FAST also shortens battle\l"
+	.string "animations.$"
 
 Help_Text_DefineBattleScene::
 	.string "You can choose to turn the battle\n"
@@ -1442,22 +1433,18 @@ Help_Text_DefineTM::
 	.string "A TM breaks after a single use.$"
 
 Help_Text_DefineHM::
-	.string "An HM (Hidden Machine) is a device used\n"
-	.string "to teach a HIDDEN move to a POKéMON.\l"
-	.string "A HIDDEN move can be taught only to\l"
-	.string "those POKéMON capable of using it.\l"
-	.string "Unlike a TM, an HM can be used over\l"
-	.string "and over. A HIDDEN move can be tough\l"
-	.string "for a POKéMON to forget.$"
+	.string "A FIELD ITEM is a KEY ITEM that helps\n"
+	.string "you get past obstacles: FLASHLIGHT,\l"
+	.string "CHAINSAW, FLIGHT PASS, EXOSKELETON,\l"
+	.string "KYOGRE BOAT, IRON GLOVES and AQUA\l"
+	.string "ASCENDER. Each one can be used only\l"
+	.string "after earning a certain BADGE.$"
 
 Help_Text_DefineHMMove::
-	.string "HIDDEN moves are those that are\n"
-	.string "especially important for your\l"
-	.string "adventure. To use such a move outside\l"
-	.string "of battle, open the “POKéMON” MENU\l"
-	.string "and make the POKéMON that knows the\l"
-	.string "move use it. A fainted POKéMON may use\l"
-	.string "a HIDDEN move outside of battle.$"
+	.string "FIELD moves, like TELEPORT or DIG,\n"
+	.string "can be used outside of battle. Open\l"
+	.string "the “POKéMON” MENU and make the\l"
+	.string "POKéMON that knows the move use it.$"
 
 Help_Text_DefineEvolution::
 	.string "Among POKéMON, there are some that\n"

@@ -30,8 +30,8 @@ CeladonCity_Gym_Text_ErikaPostBattle::
 CeladonCity_Gym_Text_ExplainRainbowBadgeTakeThis::
     .string "The RAINBOWBADGE will make\n"
     .string "POKéMON up to Lv. 50 obey.\p"
-    .string "It also allows POKéMON to use\n"
-    .string "STRENGTH in and out of battle.\p"
+    .string "It also lets you use an\n"
+    .string "EXOSKELETON to move boulders.\p"
     .string "Please also take this with you.$"
 
 CeladonCity_Gym_Text_ReceivedTM19FromErika::
@@ -150,3 +150,35 @@ CeladonCity_Gym_Text_GymStatuePlayerWon::
     .string "WINNING TRAINERS:\n"
     .string "{RIVAL}, {PLAYER}$"
 
+
+CeladonCity_Gym_Text_KayNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_LisaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_TinaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_BridgetNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_TamiaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_LoriNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_MaryNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"
+
+CeladonCity_Gym_Text_ErikaNotEnoughMons::
+	.string "You need two POKéMON to\n"
+	.string "battle me.$"

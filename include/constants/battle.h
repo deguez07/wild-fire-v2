@@ -25,6 +25,8 @@
 
 #define MAX_BATTLERS_COUNT  4
 
+#define NUM_BATTLE_SIDES 2
+
 #define B_POSITION_PLAYER_LEFT        0
 #define B_POSITION_OPPONENT_LEFT      1
 #define B_POSITION_PLAYER_RIGHT       2
@@ -52,8 +54,8 @@
 #define BATTLE_TYPE_LINK_IN_BATTLE     (1 << 5) // Set on battle entry, cleared on exit. Checked rarely
 #define BATTLE_TYPE_MULTI              (1 << 6)
 #define BATTLE_TYPE_SAFARI             (1 << 7)
-#define BATTLE_TYPE_BATTLE_TOWER       (1 << 8)
-#define BATTLE_TYPE_OLD_MAN_TUTORIAL   (1 << 9) // Used in pokeemerald as BATTLE_TYPE_WALLY_TUTORIAL.
+#define BATTLE_TYPE_BATTLE_TOWER       (1 << 8) // Any facility of the Battle Frontier. Without TRAINER, the Battle Pike's wild Pokémon.
+#define BATTLE_TYPE_ARENA              (1 << 9) // Three turns for each pair of Pokémon, then the referee decides. No switching. Goes with BATTLE_TOWER.
 #define BATTLE_TYPE_ROAMER             (1 << 10)
 #define BATTLE_TYPE_EREADER_TRAINER    (1 << 11)
 #define BATTLE_TYPE_KYOGRE_GROUDON     (1 << 12)
@@ -61,11 +63,16 @@
 #define BATTLE_TYPE_GHOST_UNVEILED     (1 << 13) // Re-use of BATTLE_TYPE_LEGENDARY, when combined with BATTLE_TYPE_GHOST
 #define BATTLE_TYPE_REGI               (1 << 14)
 #define BATTLE_TYPE_GHOST              (1 << 15) // Used in pokeemerald as BATTLE_TYPE_TWO_OPPONENTS.
-#define BATTLE_TYPE_POKEDUDE           (1 << 16) // Used in pokeemerald as BATTLE_TYPE_DOME.
+#define BATTLE_TYPE_PALACE             (1 << 16) // The Pokémon choose their own moves by their nature. Goes with BATTLE_TOWER.
 #define BATTLE_TYPE_WILD_SCRIPTED      (1 << 17) // Used in pokeemerald as BATTLE_TYPE_PALACE.
-#define BATTLE_TYPE_LEGENDARY_FRLG     (1 << 18) // Used in pokeemerald as BATTLE_TYPE_ARENA.
+#define BATTLE_TYPE_LEGENDARY_FRLG     (1 << 18)
 #define BATTLE_TYPE_TRAINER_TOWER      (1 << 19) // Used in pokeemerald as BATTLE_TYPE_FACTORY.
+#define BATTLE_TYPE_DOME               (1 << 20) // The referees decide the draws. Goes with BATTLE_TOWER.
+#define BATTLE_TYPE_TWO_OPPONENTS      (1 << 21) // Two trainers (gTrainerBattleOpponent_A and B), each with half of the enemy party. Goes with DOUBLE.
+#define BATTLE_TYPE_INGAME_PARTNER     (1 << 22) // The player and a trainer run by the computer (gPartnerTrainerId). Goes with DOUBLE, MULTI and TWO_OPPONENTS.
 
+// A battle with four linked players, not one with a partner run by the computer.
+#define IS_BATTLE_TYPE_LINK_MULTI(flags) ((flags) & BATTLE_TYPE_MULTI && !((flags) & BATTLE_TYPE_INGAME_PARTNER))
 #define IS_BATTLE_TYPE_GHOST_WITHOUT_SCOPE(flags) ((flags) & BATTLE_TYPE_GHOST && !((flags) & BATTLE_TYPE_GHOST_UNVEILED))
 #define IS_BATTLE_TYPE_GHOST_WITH_SCOPE(flags) ((flags) & BATTLE_TYPE_GHOST && (flags) & BATTLE_TYPE_GHOST_UNVEILED)
 

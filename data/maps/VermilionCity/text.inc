@@ -129,3 +129,19 @@ VermilionCity_Text_Route2AideHasPackageForYou::
     .string "If you're in the ROUTE 2 area,\n"
     .string "please look for him.$"
 
+VermilionCity_Text_OhFrontierPassTakeYouToBattleFrontier::
+    .string "Oh! That's a FRONTIER PASS!\n"
+    .string "You must be some TRAINER!\p"
+    .string "The S.S. TIDAL sails from here to\n"
+    .string "the BATTLE FRONTIER.\p"
+    .string "We'll be happy to take you there\n"
+    .string "anytime.$"
+
+VermilionCity_Text_WhereWouldYouLikeToSail::
+    .string "Where would you like to sail?$"
+
+VermilionCity_Text_SSTidalDeparting::
+    .string "Okay, everything's in order for you\n"
+    .string "to board the S.S. TIDAL.\p"
+    .string "She will be departing for the\n"
+    .string "BATTLE FRONTIER immediately.$"

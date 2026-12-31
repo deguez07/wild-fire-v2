@@ -55,6 +55,10 @@
 #define B_TXT_TRAINER2_LOSE_TEXT 0x2E
 #define B_TXT_TRAINER2_WIN_TEXT 0x2F
 #define B_TXT_BUFF3 0x30
+#define B_TXT_TRAINER2_CLASS 0x31
+#define B_TXT_TRAINER2_NAME 0x32
+#define B_TXT_PARTNER_CLASS 0x33
+#define B_TXT_PARTNER_NAME 0x34
 
 // for B_TXT_BUFF1, B_TXT_BUFF2 and B_TXT_BUFF3
 
@@ -243,11 +247,6 @@ extern const u8 gText_Ice[];
 extern const u8 gText_Confusion[];
 extern const u8 gText_Love[];
 
-extern const u8 gText_BattleTowerBan_Space[];
-extern const u8 gText_BattleTowerBan_Newline1[];
-extern const u8 gText_BattleTowerBan_Newline2[];
-extern const u8 gText_BattleTowerBan_Is1[];
-extern const u8 gText_BattleTowerBan_Is2[];
 
 extern const u8 gText_SafariBalls[];
 extern const u8 gText_HighlightRed_Left[];

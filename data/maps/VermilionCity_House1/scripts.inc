@@ -1,6 +1,35 @@
+.equ REQUIRED_CAUGHT_MONS, 225
+
 VermilionCity_House1_MapScripts::
 	.byte 0
 
-VermilionCity_House1_EventScript_DummyNpc::
-	msgbox VermilionCity_House1_Text_DummyNpc, MSGBOX_NPC
+VermilionCity_House1_EventScript_Aide::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_FRONTIER_PASS, VermilionCity_House1_EventScript_AlreadyGotFrontierPass
+	call VermilionCity_House1_EventScript_GetAideRequestInfo
+	msgbox VermilionCity_House1_Text_GiveFrontierPassIfCaughtEnough, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, GetPokedexCount
+	buffernumberstring STR_VAR_3, VAR_0x8006
+	call VermilionCity_House1_EventScript_GetAideRequestInfo
+	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
+	msgbox VermilionCity_House1_Text_GreatHereYouGo
+	checkitemspace ITEM_FRONTIER_PASS
+	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
+	giveitem_msg VermilionCity_House1_Text_ReceivedFrontierPassFromAide, ITEM_FRONTIER_PASS, 1, MUS_OBTAIN_KEY_ITEM
+	setflag FLAG_GOT_FRONTIER_PASS
+	msgbox VermilionCity_House1_Text_ExplainFrontierPass
+	release
 	end
+
+VermilionCity_House1_EventScript_AlreadyGotFrontierPass::
+	msgbox VermilionCity_House1_Text_ExplainFrontierPass
+	release
+	end
+
+VermilionCity_House1_EventScript_GetAideRequestInfo::
+	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
+	bufferitemname STR_VAR_2, ITEM_FRONTIER_PASS
+	return

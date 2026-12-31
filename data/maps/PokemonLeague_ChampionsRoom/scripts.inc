@@ -62,7 +62,8 @@ PokemonLeague_ChampionsRoom_EventScript_EnterRoom::
 	clearflag FLAG_TEMP_5
 	setflag FLAG_DEFEATED_CHAMP
 	setflag FLAG_TEMP_4
-	msgbox PokemonLeague_ChampionsRoom_Text_PostBattle
+	call_if_unset FLAG_SYS_CAN_LINK_WITH_RS, PokemonLeague_ChampionsRoom_EventScript_PostBattle
+	call_if_set FLAG_SYS_CAN_LINK_WITH_RS, PokemonLeague_ChampionsRoom_EventScript_RematchPostBattle
 	playbgm MUS_SLOW_PALLET, 0
 	addobject LOCALID_CHAMPIONS_ROOM_PROF_OAK
 	msgbox PokemonLeague_ChampionsRoom_Text_OakPlayer
@@ -107,9 +108,15 @@ PokemonLeague_ChampionsRoom_EventScript_Battle::
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_Rematch::
+	@ Two battles in a row: rain team, then sun team. The player stays locked in
+	@ this script the whole time, so the party can't be healed in between.
 	call_if_eq VAR_STARTER_MON, 2, PokemonLeague_ChampionsRoom_EventScript_RematchSquirtle
 	call_if_eq VAR_STARTER_MON, 1, PokemonLeague_ChampionsRoom_EventScript_RematchBulbasaur
 	call_if_eq VAR_STARTER_MON, 0, PokemonLeague_ChampionsRoom_EventScript_RematchCharmander
+	setflag FLAG_TEMP_4
+	playbgm MUS_ENCOUNTER_RIVAL, 0
+	msgbox PokemonLeague_ChampionsRoom_Text_RematchRefuseTitle
+	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_SUN, PokemonLeague_ChampionsRoom_Text_RematchSunDefeat
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_Intro::
@@ -118,6 +125,14 @@ PokemonLeague_ChampionsRoom_EventScript_Intro::
 
 PokemonLeague_ChampionsRoom_EventScript_RematchIntro::
 	msgbox PokemonLeague_ChampionsRoom_Text_RematchIntro
+	return
+
+PokemonLeague_ChampionsRoom_EventScript_PostBattle::
+	msgbox PokemonLeague_ChampionsRoom_Text_PostBattle
+	return
+
+PokemonLeague_ChampionsRoom_EventScript_RematchPostBattle::
+	msgbox PokemonLeague_ChampionsRoom_Text_RematchPostBattle
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_BattleSquirtle::
@@ -133,15 +148,15 @@ PokemonLeague_ChampionsRoom_EventScript_BattleCharmander::
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_RematchSquirtle::
-	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_SQUIRTLE, PokemonLeague_ChampionsRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_SQUIRTLE, PokemonLeague_ChampionsRoom_Text_RematchRainDefeat
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_RematchBulbasaur::
-	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_BULBASAUR, PokemonLeague_ChampionsRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_BULBASAUR, PokemonLeague_ChampionsRoom_Text_RematchRainDefeat
 	return
 
 PokemonLeague_ChampionsRoom_EventScript_RematchCharmander::
-	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_CHARMANDER, PokemonLeague_ChampionsRoom_Text_Defeat
+	trainerbattle_no_intro TRAINER_CHAMPION_REMATCH_CHARMANDER, PokemonLeague_ChampionsRoom_Text_RematchRainDefeat
 	return
 
 PokemonLeague_ChampionsRoom_Movement_PlayerEnter::
