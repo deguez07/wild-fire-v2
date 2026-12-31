@@ -30,6 +30,7 @@
 #include "data.h"
 #include "pokedex.h"
 #include "text_window.h"
+#include "tilesets.h"
 #include "menu.h"
 #include "mystery_gift.h"
 #include "naming_screen.h"
@@ -244,6 +245,14 @@ static void Task_AnimatePcTurnOn(u8 taskId)
 #undef tState
 #undef tTimer
 
+// The Battle Frontier's buildings have Emerald's tilesets, with the PC in another place
+static u16 GetPcMetatileId(bool8 isOn)
+{
+    if (gMapHeader.mapLayout->primaryTileset != &gTileset_Building)
+        return isOn ? METATILE_FrontierBuilding_PCOn : METATILE_FrontierBuilding_PCOff;
+    return isOn ? METATILE_Building_PCOn : METATILE_Building_PCOff;
+}
+
 static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
 {
     u16 metatileId = 0;
@@ -269,7 +278,7 @@ static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
     if (flickerOff)
     {
         if (gSpecialVar_0x8004 == 0)
-            metatileId = METATILE_Building_PCOff;
+            metatileId = GetPcMetatileId(FALSE);
         else if (gSpecialVar_0x8004 == 1)
             metatileId = METATILE_GenericBuilding1_PlayersPCOff;
         else if (gSpecialVar_0x8004 == 2)
@@ -278,7 +287,7 @@ static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
     else
     {
         if (gSpecialVar_0x8004 == 0)
-            metatileId = METATILE_Building_PCOn;
+            metatileId = GetPcMetatileId(TRUE);
         else if (gSpecialVar_0x8004 == 1)
             metatileId = METATILE_GenericBuilding1_PlayersPCOn;
         else if (gSpecialVar_0x8004 == 2)
@@ -310,7 +319,7 @@ void AnimatePcTurnOff()
         break;
     }
     if (gSpecialVar_0x8004 == 0)
-        metatileId = METATILE_Building_PCOff;
+        metatileId = GetPcMetatileId(FALSE);
     else if (gSpecialVar_0x8004 == 1)
         metatileId = METATILE_GenericBuilding1_PlayersPCOff;
     else if (gSpecialVar_0x8004 == 2)

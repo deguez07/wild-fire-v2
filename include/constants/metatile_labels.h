@@ -308,6 +308,10 @@
 #define METATILE_FrontierOutside_Door_PokeCenter               0x061
 #define METATILE_FrontierOutside_Door_Sliding                  0x396
 #define METATILE_FrontierOutside_Door                          0x3FC
+// In the primary tilesets of all the Battle Frontier's buildings
+#define METATILE_FrontierBuilding_PCOff                        0x004
+#define METATILE_FrontierBuilding_PCOn                         0x005
+
 #define METATILE_BattleFrontier_CorridorOpenDoor_Top           0x207
 #define METATILE_BattleFrontier_CorridorOpenDoor_Bottom        0x20F
 #define METATILE_BattleFrontier_Door_Elevator                  0x20E
