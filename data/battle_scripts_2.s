@@ -49,20 +49,9 @@ gBattlescriptsForSafariActions::
 	.4byte BattleScript_WatchesCarefully
 	.4byte BattleScript_ThrowRock
 	.4byte BattleScript_ThrowBait
-	.4byte BattleScript_LeftoverWallyPrepToThrow
 
 BattleScript_ThrowBall::
-	jumpifbattletype BATTLE_TYPE_OLD_MAN_TUTORIAL, BattleScript_OldManThrowBall
-	jumpifbattletype BATTLE_TYPE_POKEDUDE, BattleScript_PokedudeThrowBall
 	printstring STRINGID_PLAYERUSEDITEM
-	handleballthrow
-
-BattleScript_OldManThrowBall::
-	printstring STRINGID_OLDMANUSEDITEM
-	handleballthrow
-
-BattleScript_PokedudeThrowBall::
-	printstring STRINGID_POKEDUDEUSED
 	handleballthrow
 
 BattleScript_ThrowSafariBall::
@@ -98,12 +87,6 @@ BattleScript_CaughtPokemonSkipNickname::
 	givecaughtmon
 BattleScript_CaughtPokemonDone::
 	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
-	finishturn
-
-BattleScript_OldMan_Pokedude_CaughtMessage::
-	printstring STRINGID_GOTCHAPKMNCAUGHT2
-	setbyte gBattleOutcome, B_OUTCOME_CAUGHT
-	endlinkbattle
 	finishturn
 
 BattleScript_ShakeBallThrow::
@@ -230,13 +213,3 @@ BattleScript_ThrowBait::
 	playanimation BS_ATTACKER, B_ANIM_BAIT_THROW
 	end2
 
-BattleScript_LeftoverWallyPrepToThrow::
-	printstring STRINGID_RETURNMON
-	waitmessage B_WAIT_TIME_LONG
-	returnatktoball
-	waitstate
-	trainerslidein BS_TARGET
-	waitstate
-	printstring STRINGID_YOUTHROWABALLNOWRIGHT
-	waitmessage B_WAIT_TIME_LONG
-	end2

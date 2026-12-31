@@ -1,0 +1,80 @@
+BattleFrontier_Lounge7_MapScripts::
+	.byte 0
+
+@ VAR_TEMP_2 has the list of the woman who's teaching
+BattleFrontier_Lounge7_EventScript_LeftMoveTutor::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, LISTMENU_FRONTIER_LEFT_TUTOR
+	goto_if_set FLAG_MET_FRONTIER_LEFT_TUTOR, BattleFrontier_Lounge7_EventScript_AlreadyMetLeftTutor
+	msgbox BattleFrontier_Lounge7_Text_LeftTutorIntro
+	setflag FLAG_MET_FRONTIER_LEFT_TUTOR
+	goto BattleFrontier_Lounge7_EventScript_ChooseMove
+	end
+
+BattleFrontier_Lounge7_EventScript_AlreadyMetLeftTutor::
+	msgbox BattleFrontier_Lounge7_Text_LeftTutorWelcomeBack
+	goto BattleFrontier_Lounge7_EventScript_ChooseMove
+	end
+
+BattleFrontier_Lounge7_EventScript_RightMoveTutor::
+	lock
+	faceplayer
+	setvar VAR_TEMP_2, LISTMENU_FRONTIER_RIGHT_TUTOR
+	goto_if_set FLAG_MET_FRONTIER_RIGHT_TUTOR, BattleFrontier_Lounge7_EventScript_AlreadyMetRightTutor
+	msgbox BattleFrontier_Lounge7_Text_RightTutorIntro
+	setflag FLAG_MET_FRONTIER_RIGHT_TUTOR
+	goto BattleFrontier_Lounge7_EventScript_ChooseMove
+	end
+
+BattleFrontier_Lounge7_EventScript_AlreadyMetRightTutor::
+	msgbox BattleFrontier_Lounge7_Text_RightTutorWelcomeBack
+BattleFrontier_Lounge7_EventScript_ChooseMove::
+	msgbox BattleFrontier_Lounge7_Text_TeachWhichMove
+	special ShowBattlePointsWindow
+@ The list shows the description of each move in the message box
+BattleFrontier_Lounge7_EventScript_ShowMoveList::
+	copyvar VAR_0x8004, VAR_TEMP_2
+	special ListMenu
+	waitstate
+	goto_if_ge VAR_RESULT, FRONTIER_TUTOR_MOVES_COUNT, BattleFrontier_Lounge7_EventScript_CloseMoveList
+	copyvar VAR_0x8006, VAR_RESULT
+	special BufferFrontierTutorMove
+	msgbox BattleFrontier_Lounge7_Text_MoveWillBeXBattlePoints, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_Lounge7_EventScript_ShowMoveList
+	specialvar VAR_TEMP_1, GetFrontierBattlePoints
+	goto_if_lt VAR_TEMP_1, VAR_0x8008, BattleFrontier_Lounge7_EventScript_NotEnoughPoints
+	msgbox BattleFrontier_Lounge7_Text_TeachMoveToWhichMon
+	fadescreen FADE_TO_BLACK
+	special CloseBattlePointsWindow
+	special ChooseMonForMoveTutor
+	waitstate
+	lock
+	faceplayer
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_Lounge7_EventScript_DontWantTo
+	copyvar VAR_0x8004, VAR_0x8008
+	special TakeFrontierBattlePoints
+	playse SE_SHOP
+	msgbox BattleFrontier_Lounge7_Text_IllTakeBattlePoints
+	release
+	end
+
+BattleFrontier_Lounge7_EventScript_NotEnoughPoints::
+	msgbox BattleFrontier_Lounge7_Text_HaventGotEnoughPoints
+	goto BattleFrontier_Lounge7_EventScript_ShowMoveList
+	end
+
+BattleFrontier_Lounge7_EventScript_CloseMoveList::
+	special CloseBattlePointsWindow
+BattleFrontier_Lounge7_EventScript_DontWantTo::
+	msgbox BattleFrontier_Lounge7_Text_YouDontWantTo
+	release
+	end
+
+BattleFrontier_Lounge7_EventScript_Sailor::
+	msgbox BattleFrontier_Lounge7_Text_ThinkLadiesDontGetAlong, MSGBOX_NPC
+	end
+
+BattleFrontier_Lounge7_EventScript_Gentleman::
+	msgbox BattleFrontier_Lounge7_Text_LadiesWereStrongAndBeautiful, MSGBOX_NPC
+	end

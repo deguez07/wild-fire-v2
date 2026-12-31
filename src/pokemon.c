@@ -16,6 +16,8 @@
 #include "battle_controllers.h"
 #include "evolution_scene.h"
 #include "battle_message.h"
+#include "battle_tower.h"
+#include "frontier_util.h"
 #include "battle_util.h"
 #include "link.h"
 #include "m4a.h"
@@ -68,7 +70,6 @@ static union PokemonSubstruct *GetSubstruct(struct BoxPokemon *boxMon, u32 perso
 static u16 GetDeoxysStat(struct Pokemon *mon, s32 statId);
 static bool8 IsShinyOtIdPersonality(u32 otId, u32 personality);
 static u16 ModifyStatByNature(u8 nature, u16 n, u8 statIndex);
-static u8 GetNatureFromPersonality(u32 personality);
 static bool8 PartyMonHasStatus(struct Pokemon *mon, u32 unused, u32 healMask, u8 battleId);
 static bool8 HealStatusConditions(struct Pokemon *mon, u32 unused, u32 healMask, u8 battleId);
 static bool8 IsPokemonStorageFull(void);
@@ -1358,7 +1359,7 @@ static const struct SpindaSpot sSpindaSpotGraphics[] =
 
 #include "data/pokemon/item_effects.h"
 
-static const s8 sNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
+const s8 gNatureStatTable[NUM_NATURES][NUM_NATURE_STATS] =
 {                      // Attack  Defense  Speed  Sp.Atk  Sp.Def
     [NATURE_HARDY]   = {    0,      0,      0,      0,      0   },
     [NATURE_LONELY]  = {   +1,     -1,      0,      0,      0   },
@@ -1555,24 +1556,6 @@ static const struct SpriteTemplate sTrainerBackSpriteTemplates[] =
         .oam = &gOamData_BattlerPlayer,
         .anims = NULL, 
         .images = gTrainerBackPicTable_RSMay,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_AllyMon,
-    },
-    [TRAINER_BACK_PIC_POKEDUDE] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattlerPlayer,
-        .anims = NULL, 
-        .images = gTrainerBackPicTable_Pokedude,
-        .affineAnims = gAffineAnims_BattleSpritePlayerSide,
-        .callback = SpriteCB_AllyMon,
-    },
-    [TRAINER_BACK_PIC_OLD_MAN] = {
-        .tileTag = TAG_NONE,
-        .paletteTag = 0,
-        .oam = &gOamData_BattlerPlayer,
-        .anims = NULL, 
-        .images = gTrainerBackPicTable_OldMan,
         .affineAnims = gAffineAnims_BattleSpritePlayerSide,
         .callback = SpriteCB_AllyMon,
     },
@@ -1898,20 +1881,6 @@ void CreateMonWithGenderNatureLetter(struct Pokemon *mon, u16 species, u8 level,
 }
 
 // Used to create the Old Man's Weedle?
-void CreateMaleMon(struct Pokemon *mon, u16 species, u8 level)
-{
-    u32 personality;
-    u32 otId;
-
-    do
-    {
-        otId = Random32();
-        personality = Random32();
-    }
-    while (GetGenderFromSpeciesAndPersonality(species, personality) != MON_MALE);
-    CreateMon(mon, species, level, USE_RANDOM_IVS, TRUE, personality, OT_ID_PRESET, otId);
-}
-
 void CreateMonWithIVsPersonality(struct Pokemon *mon, u16 species, u8 level, u32 ivs, u32 personality)
 {
     CreateMon(mon, species, level, 0, TRUE, personality, OT_ID_PLAYER_ID, 0);
@@ -1931,33 +1900,26 @@ static void CreateMonWithIVsOTID(struct Pokemon *mon, u16 species, u8 level, u8 
     CalculateMonStats(mon);
 }
 
-void CreateMonWithEVSpread(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 evSpread)
+// The EVs are split evenly among the stats in evSpread (F_EV_SPREAD_*)
+void CreateMonWithEVSpread(struct Pokemon *mon, u16 species, u8 level, u8 fixedIV, u8 evSpread, u32 personality, u32 otId)
 {
     s32 i;
     s32 statCount = 0;
     u16 evAmount;
-    u8 evsBits;
 
-    CreateMon(mon, species, level, fixedIV, FALSE, 0, OT_ID_PLAYER_ID, 0);
-
-    evsBits = evSpread;
+    CreateMon(mon, species, level, fixedIV, TRUE, personality, OT_ID_PRESET, otId);
 
     for (i = 0; i < NUM_STATS; i++)
     {
-        if (evsBits & 1)
+        if ((evSpread >> i) & 1)
             statCount++;
-        evsBits >>= 1;
     }
 
     evAmount = MAX_TOTAL_EVS / statCount;
-
-    evsBits = 1;
-
     for (i = 0; i < NUM_STATS; i++)
     {
-        if (evSpread & evsBits)
+        if ((evSpread >> i) & 1)
             SetMonData(mon, MON_DATA_HP_EV + i, &evAmount);
-        evsBits <<= 1;
     }
 
     CalculateMonStats(mon);
@@ -5180,7 +5142,7 @@ u8 GetNature(struct Pokemon *mon)
     return GetMonData(mon, MON_DATA_PERSONALITY, NULL) % NUM_NATURES;
 }
 
-static u8 GetNatureFromPersonality(u32 personality)
+u8 GetNatureFromPersonality(u32 personality)
 {
     return personality % NUM_NATURES;
 }
@@ -5582,7 +5544,7 @@ static u16 ModifyStatByNature(u8 nature, u16 stat, u8 statIndex)
     if (statIndex <= STAT_HP || statIndex > NUM_NATURE_STATS)
         return stat;
 
-    switch (sNatureStatTable[nature][statIndex - 1])
+    switch (gNatureStatTable[nature][statIndex - 1])
     {
     case 1:
         retVal = stat * 110;
@@ -5605,6 +5567,9 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
     u16 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
     u16 heldItem = GetMonData(mon, MON_DATA_HELD_ITEM, NULL);
     u8 holdEffect;
+
+    if (IsFrontierChallengeInProgress())
+        return;
 
     if (heldItem == ITEM_ENIGMA_BERRY)
     {
@@ -5641,7 +5606,7 @@ void AdjustFriendship(struct Pokemon *mon, u8 event)
         if (event == FRIENDSHIP_EVENT_LEAGUE_BATTLE)
         {
             // Only if it's a trainer battle with league progression significance
-            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER))
+            if (!(gBattleTypeFlags & BATTLE_TYPE_TRAINER) || gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER)
                 return;
             if (!(gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_LEADER
                 || gTrainers[gTrainerBattleOpponent_A].trainerClass == TRAINER_CLASS_ELITE_FOUR
@@ -6018,6 +5983,8 @@ static u16 GetBattleBGM(void)
         return MUS_RS_VS_TRAINER;
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         return MUS_RS_VS_TRAINER;
+    if (gBattleTypeFlags & BATTLE_TYPE_BATTLE_TOWER && gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        return gTrainerBattleOpponent_A == TRAINER_FRONTIER_BRAIN ? MUS_VS_FRONTIER_BRAIN : MUS_RS_VS_TRAINER;
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)
     {
         switch (gTrainers[gTrainerBattleOpponent_A].trainerClass)
@@ -6183,7 +6150,7 @@ void SetMonPreventsSwitchingString(void)
 
 void SetWildMonHeldItem(void)
 {
-    if (!(gBattleTypeFlags & (BATTLE_TYPE_POKEDUDE | BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_TRAINER)))
+    if (!(gBattleTypeFlags & (BATTLE_TYPE_LEGENDARY | BATTLE_TYPE_TRAINER)))
     {
         u16 rnd = Random() % 100;
         u16 species = GetMonData(&gEnemyParty[0], MON_DATA_SPECIES, NULL);
@@ -6286,6 +6253,12 @@ bool8 SetMonNature(struct Pokemon *mon, u8 nature)
 u8 *GetTrainerPartnerName(void)
 {
     u8 id = GetMultiplayerId();
+
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        GetFrontierTrainerName(gStringVar1, gPartnerTrainerId);
+        return gStringVar1;
+    }
     return gLinkPlayers[GetBattlerMultiplayerId(gLinkPlayers[id].id ^ 2)].name;
 }
 
@@ -6321,7 +6294,7 @@ bool8 ShouldIgnoreDeoxysForm(u8 caseId, u8 battlerId)
     default:
         return FALSE;
     case DEOXYS_CHECK_BATTLE_SPRITE:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             return FALSE;
         if (!gMain.inBattle)
             return FALSE;
@@ -6331,7 +6304,7 @@ bool8 ShouldIgnoreDeoxysForm(u8 caseId, u8 battlerId)
     case 2:
         break;
     case DEOXYS_CHECK_TRADE_MAIN:
-        if (!(gBattleTypeFlags & BATTLE_TYPE_MULTI))
+        if (!IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
             return FALSE;
         if (!gMain.inBattle)
             return FALSE;

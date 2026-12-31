@@ -668,7 +668,7 @@ u8 GetTextSpeedSetting(void)
 // animation scripts, which use IsFastBattleAnim.
 bool8 IsGameSpeedFast(void)
 {
-    if (gMain.inBattle && (gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE)))
+    if (gMain.inBattle && (gBattleTypeFlags & BATTLE_TYPE_LINK))
         return FALSE;
     return gSaveBlock2Ptr->optionsTextSpeed == OPTIONS_TEXT_SPEED_FAST;
 }

@@ -669,3 +669,11 @@ SevenIsland_SevaultCanyon_House_EventScript_ItemLuckyPunch::
 SilphCo_4F_EventScript_ItemTM41::
 	finditem ITEM_SPELL_TAG
 	end
+
+ArtisanCave_1F_EventScript_ItemCarbos::
+	finditem ITEM_CARBOS
+	end
+
+ArtisanCave_B1F_EventScript_ItemHPUp::
+	finditem ITEM_HP_UP
+	end

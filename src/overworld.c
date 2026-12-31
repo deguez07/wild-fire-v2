@@ -1,5 +1,8 @@
 #include "global.h"
+#include "battle_pyramid.h"
+#include "item.h"
 #include "gflib.h"
+#include "battle_frontier.h"
 #include "bg_regs.h"
 #include "cable_club.h"
 #include "credits.h"
@@ -406,6 +409,12 @@ void ApplyNewEncryptionKeyToGameStats(u32 newKey)
 static void LoadObjEventTemplatesFromHeader(void)
 {
     u8 i, j;
+
+    if (InBattlePyramidFloor())
+    {
+        LoadPyramidFloorObjects();
+        return;
+    }
     for (i = 0, j = 0; i < gMapHeader.events->objectEventCount; i++)
     {
         if (gMapHeader.events->objectEvents[i].kind == OBJ_KIND_CLONE)
@@ -440,6 +449,11 @@ static void LoadSaveblockObjEventScripts(void)
     const struct ObjectEventTemplate * src = gMapHeader.events->objectEvents;
     struct ObjectEventTemplate * savObjTemplates = gSaveBlock1Ptr->objectEventTemplates;
 
+    if (InBattlePyramidFloor())
+    {
+        LoadPyramidFloorObjectScripts();
+        return;
+    }
     for (i = 0; i < OBJECT_EVENT_TEMPLATES_COUNT; i++)
     {
         savObjTemplates[i].script = src[i].script;
@@ -754,6 +768,7 @@ bool8 SetDiveWarpDive(u16 x, u16 y)
 void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
 {
     int paletteIndex;
+    const struct Tileset *oldPrimaryTileset = gMapHeader.mapLayout->primaryTileset;
 
     Autosave_OnMapChangeStart();
     SetWarpDestination(mapGroup, mapNum, -1, -1, -1);
@@ -773,9 +788,17 @@ void LoadMapFromCameraTransition(u8 mapGroup, u8 mapNum)
     RunOnTransitionMapScript();
     TryRegenerateRenewableHiddenItems();
     InitMap();
+    paletteIndex = NUM_PALS_IN_PRIMARY;
+    // Connected maps share a primary tileset, except the two halves of the Battle Frontier
+    if (gMapHeader.mapLayout->primaryTileset != oldPrimaryTileset)
+    {
+        CopyPrimaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
+        LoadPrimaryTilesetPalette(gMapHeader.mapLayout);
+        paletteIndex = 0;
+    }
     CopySecondaryTilesetToVramUsingHeap(gMapHeader.mapLayout);
     LoadSecondaryTilesetPalette(gMapHeader.mapLayout);
-    for (paletteIndex = 7; paletteIndex < 13; paletteIndex++)
+    for (; paletteIndex < NUM_PALS_TOTAL; paletteIndex++)
         ApplyWeatherGammaShiftToPal(paletteIndex);
     InitSecondaryTilesetAnimation();
     UpdateLocationHistoryForRoamer();
@@ -1252,6 +1275,10 @@ bool8 IsMapTypeOutdoors(u8 mapType)
 
 bool8 Overworld_MapTypeAllowsTeleportAndFly(u8 mapType)
 {
+    // The S.S. Tidal is the only way out of the Battle Frontier
+    if (IsInBattleFrontierArea())
+        return FALSE;
+
     if (mapType == MAP_TYPE_ROUTE
         || mapType == MAP_TYPE_TOWN
         || mapType == MAP_TYPE_OCEAN_ROUTE
@@ -1707,6 +1734,7 @@ void CB2_ContinueSavedGame(void)
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     ResetSafariZoneFlag_();
+    SetBagPocketsPointers();
     LoadSaveblockMapHeader();
     LoadSaveblockObjEventScripts();
     UnfreezeObjectEvents();
@@ -1770,9 +1798,12 @@ static void VBlankCB_Field(void)
 static void InitCurrentFlashLevelScanlineEffect(void)
 {
     u8 flashLevel = Overworld_GetFlashLevel();
-    if (flashLevel != 0)
+    if (flashLevel != 0 || InBattlePyramidFloor())
     {
-        WriteFlashScanlineEffectBuffer(flashLevel);
+        if (InBattlePyramidFloor())
+            WritePyramidLightScanlineEffectBuffer();
+        else
+            WriteFlashScanlineEffectBuffer(flashLevel);
         ScanlineEffect_SetParams((struct ScanlineEffectParams){
             .dmaDest = &REG_WIN0H,
             .dmaControl = (2 >> 1) | ((DMA_16BIT | DMA_DEST_RELOAD | DMA_SRC_INC | DMA_REPEAT | DMA_START_HBLANK | DMA_ENABLE) << 16),

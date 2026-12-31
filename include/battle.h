@@ -4,6 +4,7 @@
 #include <limits.h>
 #include "global.h"
 #include "constants/battle.h"
+#include "constants/battle_arena.h"
 #include "constants/battle_script_commands.h"
 #include "battle_util.h"
 #include "battle_script_commands.h"
@@ -40,7 +41,6 @@
 #define B_ACTION_SAFARI_BAIT               6
 #define B_ACTION_SAFARI_GO_NEAR            7
 #define B_ACTION_SAFARI_RUN                8
-#define B_ACTION_OLDMAN_THROW              9
 #define B_ACTION_EXEC_SCRIPT               10
 #define B_ACTION_TRY_FINISH                11
 #define B_ACTION_FINISHED                  12
@@ -472,13 +472,13 @@ struct BattleStruct
     u8 expGetterBattlerId;
     u8 field_90; // unused
     u8 absentBattlerFlags;
-    u8 AI_monToSwitchIntoId[2];
-    u8 simulatedInputState[4];  // used by Oak/Old Man/Pokedude controllers
+    u8 AI_monToSwitchIntoId[MAX_BATTLERS_COUNT];
+    u8 simulatedInputState[4];  // used by the Oak controller
     u8 lastTakenMove[MAX_BATTLERS_COUNT * 2 * 2]; // ask gamefreak why they declared it that way
     u16 hpOnSwitchout[2];
     u8 abilityPreventingSwitchout;
     u8 hpScale;
-    u16 savedBattleTypeFlags;
+    u32 savedBattleTypeFlags;
     void (*savedCallback)(void);
     u8 synchronizeMoveEffect;
     u8 multiplayerId;
@@ -506,7 +506,14 @@ struct BattleStruct
         struct LinkBattlerHeader linkBattlerHeader;
         struct MultiBattlePokemonTx multiBattleMons[3];
     } multiBuffer;
-    u8 padding_1E4[0x1C];
+    s8 arenaMindPoints[2]; // Only for BATTLE_TYPE_ARENA, up to arenaWindowIds
+    s8 arenaSkillPoints[2];
+    u16 arenaStartHp[2]; // When the current pair of Pokémon came face to face
+    u8 arenaTurnCounter;
+    u8 arenaRepeatedStatus; // Bits for battlers
+    u8 arenaWindowIds[ARENA_JUDGMENT_WINDOWS];
+    u8 palacePinchBattlers; // Bits for battlers. Only for BATTLE_TYPE_PALACE, like palaceFailScripts
+    const u8 *palaceFailScripts[MAX_BATTLERS_COUNT]; // For a Pokémon that won't manage to use the move it chose
 }; // size == 0x200 bytes
 
 extern struct BattleStruct *gBattleStruct;
@@ -669,15 +676,6 @@ struct MonSpritesGfx
     u16 *multiUseBuffer;
 };
 
-struct PokedudeBattlerState
-{
-    u8 action_idx;
-    u8 move_idx;
-    u8 timer;
-    u8 msg_idx;
-    u8 saved_bg0y;
-};
-
 extern u16 gBattle_BG0_X;
 extern u16 gBattle_BG0_Y;
 extern u16 gBattle_BG1_X;
@@ -696,6 +694,8 @@ extern u16 gLastUsedItem;
 extern u32 gBattleTypeFlags;
 extern struct MonSpritesGfx *gMonSpritesGfxPtr;
 extern u16 gTrainerBattleOpponent_A;
+extern u16 gTrainerBattleOpponent_B;
+extern u16 gPartnerTrainerId;
 extern u16 gMoveToLearn;
 extern u16 gBattleMovePower;
 extern struct BattleEnigmaBerry gEnigmaBerries[MAX_BATTLERS_COUNT];
@@ -723,7 +723,6 @@ extern u8 gBattleBufferB[MAX_BATTLERS_COUNT][0x200];
 extern u8 gActionSelectionCursor[MAX_BATTLERS_COUNT];
 extern void (*gPreBattleCallback1)(void);
 extern bool8 gDoingBattleAnim;
-extern struct PokedudeBattlerState *gPokedudeBattlerStates[MAX_BATTLERS_COUNT];
 extern u8 *gBattleAnimBgTileBuffer;
 extern u8 *gBattleAnimBgTilemapBuffer;
 extern void (*gBattleMainFunc)(void);

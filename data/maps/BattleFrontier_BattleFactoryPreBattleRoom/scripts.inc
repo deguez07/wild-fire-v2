@@ -1,0 +1,196 @@
+BattleFrontier_BattleFactoryPreBattleRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattleFactoryPreBattleRoom_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattleFactoryPreBattleRoom_OnWarp
+	.byte 0
+
+@ Whoever warps here leaves a FACTORY_ENTER_* in VAR_0x8006
+BattleFrontier_BattleFactoryPreBattleRoom_OnWarp::
+	map_script_2 VAR_TEMP_1, 0, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_SetUpObjects
+	.2byte 0
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_SetUpObjects::
+	setvar VAR_TEMP_1, 1
+	copyvar VAR_TEMP_2, VAR_0x8006
+	turnobject LOCALID_PLAYER, DIR_NORTH
+	goto_if_ne VAR_TEMP_2, FACTORY_ENTER_FROM_BATTLE, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EndSetUpObjects
+	setobjectxy LOCALID_FACTORY_PRE_BATTLE_ATTENDANT, 8, 7
+	turnobject LOCALID_FACTORY_PRE_BATTLE_ATTENDANT, DIR_SOUTH
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EndSetUpObjects::
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EnterRoom
+	.2byte 0
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EnterRoom::
+	lockall
+	textcolor NPC_TEXT_COLOR_MALE
+	setvar VAR_TEMP_0, 1
+	goto_if_eq VAR_TEMP_2, FACTORY_ENTER_FROM_BATTLE, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ReturnFromBattle
+	applymovement LOCALID_FACTORY_PRE_BATTLE_ATTENDANT, BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantEnterRoom
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryPreBattleRoom_Movement_PlayerEnterRoom
+	waitmovement 0
+	goto_if_eq VAR_TEMP_2, FACTORY_ENTER_RESUME, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ResumeChallenge
+	factory_generaterentals
+	call BattleFrontier_BattleFactoryPreBattleRoom_EventScript_GiveHints
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_HoldMonsChooseFromSelection
+	closemessage
+	fadescreen FADE_TO_BLACK
+	factory_rentmons
+	waitstate
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EnterBattleRoom::
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_RightThisWay
+	closemessage
+	applymovement LOCALID_FACTORY_PRE_BATTLE_ATTENDANT, BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantWalkToBattleRoom
+	applymovement LOCALID_PLAYER, BattleFrontier_BattleFactoryPreBattleRoom_Movement_PlayerWalkToBattleRoom
+	waitmovement 0
+	warp MAP_BATTLE_FRONTIER_BATTLE_FACTORY_BATTLE_ROOM, 6, 11
+	waitstate
+	end
+
+@ Chooses the next opponent and says something about their team
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_GiveHints::
+	frontier_setopponent
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_InvestigatedUpcomingOpponent
+	factory_typehint
+	msgbox gStringVar4
+	factory_stylehint
+	msgbox gStringVar4
+	return
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ResumeChallenge::
+	factory_resume
+	goto BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForOpponent
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ReturnFromBattle::
+	factory_prepareswap
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_LetUsRestoreMons
+	playfanfare MUS_HEAL
+	waitfanfare
+	special HealPlayerParty
+	frontier_getbrainstatus
+	goto_if_eq VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForOpponent
+	closemessage
+	playse SE_POKENAV_ON
+	waitse
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_WaitFewMoments
+	closemessage
+	applymovement LOCALID_FACTORY_PRE_BATTLE_ATTENDANT, BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantTakeCall
+	waitmovement 0
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_UnderstoodSirWillDo
+	closemessage
+	applymovement LOCALID_FACTORY_PRE_BATTLE_ATTENDANT, BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantReturnToPlayer
+	waitmovement 0
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_MessageFromHeadComeRightNow
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForOpponent::
+	frontier_getbrainstatus
+	goto_if_ne VAR_RESULT, FRONTIER_BRAIN_NOT_READY, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForHead
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	addvar VAR_RESULT, 1
+	buffernumberstring STR_VAR_1, VAR_RESULT
+	message BattleFrontier_BattleFactoryPreBattleRoom_Text_ReadyForOpponent
+	waitmessage
+	multichoice 19, 5, MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE, TRUE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ContinueChallenge
+	case 1, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskPauseChallenge
+	case 2, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskRetireChallenge
+	goto BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForOpponent
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForHead::
+	message BattleFrontier_BattleFactoryPreBattleRoom_Text_PreparedToFaceHead
+	waitmessage
+	multichoice 19, 5, MULTICHOICE_FRONTIER_GO_ON_REST_RETIRE, TRUE
+	switch VAR_RESULT
+	case 0, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ContinueToHead
+	case 1, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskPauseChallenge
+	case 2, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskRetireChallenge
+	goto BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForHead
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskPauseChallenge::
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_SaveAndQuitGame, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForOpponent
+	message BattleFrontier_BattleFactoryPreBattleRoom_Text_SavingDataPleaseWait
+	waitmessage
+	frontier_save FRONTIER_STATUS_PAUSED
+	playse SE_SAVE
+	waitse
+	fadescreen FADE_TO_BLACK
+	frontier_reset
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskRetireChallenge::
+	message BattleFrontier_BattleFactoryPreBattleRoom_Text_RetireFromChallenge
+	waitmessage
+	multichoicedefault 20, 8, MULTICHOICE_YES_NO, 1, FALSE
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattleFactoryBattleRoom_EventScript_WarpToLobbyLost
+	goto BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskReadyForOpponent
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ContinueToHead::
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_CantTellAnythingAboutHead
+	goto BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskSwapMon
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_ContinueChallenge::
+	call BattleFrontier_BattleFactoryPreBattleRoom_EventScript_GiveHints
+BattleFrontier_BattleFactoryPreBattleRoom_EventScript_AskSwapMon::
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_LikeToSwapMon, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EnterBattleRoom
+	closemessage
+	fadescreen FADE_TO_BLACK
+	factory_swapmons
+	waitstate
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EnterBattleRoom
+	msgbox BattleFrontier_BattleFactoryPreBattleRoom_Text_YourSwapIsComplete
+	goto BattleFrontier_BattleFactoryPreBattleRoom_EventScript_EnterBattleRoom
+	end
+
+BattleFrontier_BattleFactoryPreBattleRoom_Movement_PlayerEnterRoom::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantEnterRoom::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	face_down
+	step_end
+
+BattleFrontier_BattleFactoryPreBattleRoom_Movement_PlayerWalkToBattleRoom::
+	walk_up
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantWalkToBattleRoom::
+	walk_right
+	walk_right
+	walk_up
+	walk_up
+	set_invisible
+	step_end
+
+BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantTakeCall::
+	walk_left
+	walk_left
+	walk_left
+	step_end
+
+BattleFrontier_BattleFactoryPreBattleRoom_Movement_AttendantReturnToPlayer::
+	walk_right
+	walk_right
+	walk_right
+	face_down
+	step_end

@@ -18,6 +18,8 @@ static void BattleIntroSlide1(u8 taskId);
 static void BattleIntroSlide2(u8 taskId);
 static void BattleIntroSlide3(u8 taskId);
 static void BattleIntroSlideLink(u8 taskId);
+static void Task_BattleIntroSlidePartner(u8 taskId);
+static void BattleIntroSlidePartner(u8 taskId);
 
 static const TaskFunc sBattleIntroSlideFuncs[] =
 {
@@ -104,11 +106,10 @@ u8 GetBattleSlideSteps(void)
 }
 
 // At FAST, the row of balls, the throw and the Pokemon coming out are shorter when a battle starts.
-// Linked battles and the Poke Dude's lesson keep the original, because their trainers don't have
-// a shorter version.
+// Linked battles keep the original, because their trainers don't have a shorter version.
 bool8 IsFastBattleStart(void)
 {
-    return IsGameSpeedFast() && !(gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE));
+    return IsGameSpeedFast() && !(gBattleTypeFlags & BATTLE_TYPE_LINK);
 }
 
 void HandleIntroSlide(u8 terrain)
@@ -118,6 +119,10 @@ void HandleIntroSlide(u8 terrain)
     if (gBattleTypeFlags & BATTLE_TYPE_LINK)
     {
         taskId = CreateTask(BattleIntroSlideLink, 0);
+    }
+    else if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        taskId = CreateTask(Task_BattleIntroSlidePartner, 0);
     }
     else if ((gBattleTypeFlags & BATTLE_TYPE_KYOGRE_GROUDON) && gGameVersion != VERSION_RUBY)
     {
@@ -521,4 +526,87 @@ static void DrawBattlerOnBgDMA(u8 arg0, u8 arg1, u8 battlerPosition, u8 arg3, u8
     for (i = arg1; i < arg1 + 8; ++i)
         for (j = arg0; j < arg0 + 8; ++j)
             *((u16 *)(BG_VRAM) + (i * 32) + (j + (arg6 << 10))) = offset++ | (arg4 << 12);
+}
+
+static void Task_BattleIntroSlidePartner(u8 taskId)
+{
+    struct Task *task = &gTasks[taskId];
+    s16 state = task->data[0];
+    u8 steps = GetBattleSlideSteps();
+
+    // A new part always begins on a new frame, which is when the trainers notice it.
+    do
+    {
+        BattleIntroSlidePartner(taskId);
+    } while (--steps != 0 && task->isActive && task->data[0] == state);
+}
+
+// Battles with a partner run by the computer. The opponents slide in from the left in the top half of the
+// screen (BG1) and the player and the partner from the right in the bottom half (BG2), lower than usual because
+// the text box isn't there yet. Then the text box comes up and the bottom half goes up with it.
+static void BattleIntroSlidePartner(u8 taskId)
+{
+    switch (gTasks[taskId].data[0])
+    {
+    case 0:
+        gTasks[taskId].data[2] = 1;
+        ++gTasks[taskId].data[0];
+        break;
+    case 1:
+        if (--gTasks[taskId].data[2] == 0)
+        {
+            ++gTasks[taskId].data[0];
+            SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(28) | BGCNT_TXT512x256);
+            SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(2) | BGCNT_CHARBASE(2) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT512x256);
+            SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) | DISPCNT_OBJ_1D_MAP | DISPCNT_OBJ_ON | DISPCNT_WIN0_ON | DISPCNT_WIN1_ON | DISPCNT_OBJWIN_ON);
+            SetGpuReg(REG_OFFSET_WININ, WININ_WIN1_BG1 | WININ_WIN1_BG2 | WININ_WIN1_BG3 | WININ_WIN1_OBJ | WININ_WIN1_CLR);
+            SetGpuReg(REG_OFFSET_WINOUT, WINOUT_WIN01_BG_ALL | WINOUT_WIN01_OBJ | WINOUT_WIN01_CLR | WINOUT_WINOBJ_BG_ALL | WINOUT_WINOBJ_OBJ | WINOUT_WINOBJ_CLR);
+            gBattle_BG0_Y = -48;
+            gBattle_BG1_X = DISPLAY_WIDTH;
+            gBattle_BG2_X = -DISPLAY_WIDTH;
+        }
+        break;
+    case 2:
+        // Window 0 is the part that stays black.
+        gBattle_WIN0V += 0x100;
+        if ((gBattle_WIN0V & 0xFF00) != 0x100)
+            --gBattle_WIN0V;
+        if ((gBattle_WIN0V & 0xFF00) == 0x2000)
+        {
+            ++gTasks[taskId].data[0];
+            gTasks[taskId].data[2] = DISPLAY_WIDTH;
+            gIntroSlideFlags &= ~1;
+        }
+        break;
+    case 3:
+        if ((gBattle_WIN0V & 0xFF00) != 0x4C00)
+            gBattle_WIN0V += 0x3FC;
+        if (gTasks[taskId].data[2])
+            gTasks[taskId].data[2] -= 2;
+        gBattle_BG1_X = gTasks[taskId].data[2];
+        gBattle_BG2_X = -gTasks[taskId].data[2];
+        if (!gTasks[taskId].data[2])
+            ++gTasks[taskId].data[0];
+        break;
+    case 4:
+        gBattle_BG0_Y += 2;
+        gBattle_BG2_Y += 2;
+        if ((gBattle_WIN0V & 0xFF00) != 0x5000)
+            gBattle_WIN0V += 0xFF;
+        if (!gBattle_BG0_Y)
+        {
+            CpuFill32(0, (void *)BG_SCREEN_ADDR(28), BG_SCREEN_SIZE * 4);
+            SetGpuReg(REG_OFFSET_DISPCNT, GetGpuReg(REG_OFFSET_DISPCNT) & ~DISPCNT_WIN1_ON);
+            SetBgAttribute(1, BG_ATTR_CHARBASEINDEX, 0);
+            SetBgAttribute(2, BG_ATTR_CHARBASEINDEX, 0);
+            SetGpuReg(REG_OFFSET_BG1CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(28) | BGCNT_TXT256x512);
+            SetGpuReg(REG_OFFSET_BG2CNT, BGCNT_PRIORITY(0) | BGCNT_CHARBASE(0) | BGCNT_16COLOR | BGCNT_SCREENBASE(30) | BGCNT_TXT512x256);
+            gScanlineEffect.state = 3;
+            ++gTasks[taskId].data[0];
+        }
+        break;
+    case 5:
+        BattleIntroSlideEnd(taskId);
+        break;
+    }
 }

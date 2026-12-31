@@ -1,0 +1,44 @@
+BattleFrontier_BattlePikeCorridor_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeCorridor_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeCorridor_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeCorridor_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePikeCorridor_OnFrame::
+	map_script_2 VAR_TEMP_0, 0, BattleFrontier_BattlePikeCorridor_EventScript_EnterCorridor
+	.2byte 0
+
+BattleFrontier_BattlePikeCorridor_EventScript_EnterCorridor::
+	lockall
+	setvar VAR_TEMP_0, 1
+	delay 16
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeCorridor_Movement_PlayerEnterCorridor
+	applymovement LOCALID_PIKE_CORRIDOR_ATTENDANT, BattleFrontier_BattlePikeCorridor_Movement_AttendantEnterCorridor
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattlePikeCorridor_Text_YourChallengeHasBegun
+	closemessage
+	applymovement LOCALID_PLAYER, BattleFrontier_BattlePikeCorridor_Movement_PlayerExitCorridor
+	waitmovement 0
+	goto BattleFrontier_BattlePike_EventScript_GoToThreePathRoom
+	end
+
+BattleFrontier_BattlePikeCorridor_Movement_PlayerEnterCorridor::
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeCorridor_Movement_PlayerExitCorridor::
+	walk_up
+	walk_up
+	step_end
+
+BattleFrontier_BattlePikeCorridor_Movement_AttendantEnterCorridor::
+	walk_up
+	walk_up
+	walk_left
+	face_down
+	step_end

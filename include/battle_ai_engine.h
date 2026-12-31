@@ -70,7 +70,7 @@ typedef u16 uq4_12_t;
 // moves with 100% accuracy when the AI compares them.
 #define AI_ACCURACY_SURE_HIT 101
 
-// What the AI has seen of one of the player's party mons in this battle.
+// What the battle has shown of a party mon.
 struct AiPartyKnowledge
 {
     u16 moves[MAX_MON_MOVES]; // moves it has used, in their move slot; MOVE_NONE if not seen
@@ -110,21 +110,23 @@ struct AiLogicData
     bool8 shouldConsiderExplosion;        // rolled once per decision, more likely at low HP
     bool8 ready; // TRUE once AI_SetLogicDataForTurn has run for this decision
     u8 knowledgeFlags;                    // AI_KNOW_* and AI_PREDICT_* of the trainer
+    u8 foeSide;                           // the side the AI plays against: the player's, unless the AI is the player's partner
     u16 knownMoves[MAX_BATTLERS_COUNT][MAX_MON_MOVES]; // AI_GetMovesArray of battlers the AI doesn't fully know
 
-    // Predictions about the player's side, made once per turn (AI_SetupPredictions).
+    // Predictions about the other side, made once per turn (AI_SetupPredictions). The player's
+    // partner and the opponents make their own ones, each about different battlers.
     u16 predictedMove[MAX_BATTLERS_COUNT];   // the move the AI expects, MOVE_NONE if it can't tell
     u8 predictedSwitchin[MAX_BATTLERS_COUNT]; // the mon the AI expects to come in, PARTY_SIZE if none
     u8 predictedSwitches;                  // bit per battler the AI expects to switch out
-    bool8 predictSwitchRoll;               // this turn's roll to act on predicted switches
+    bool8 predictSwitchRoll[NUM_BATTLE_SIDES]; // this turn's roll to act on predicted switches, by foeSide
     bool8 predictingMove;                  // the AI acts on predictedMove this turn
     bool8 predictingSwitch;                // the AI acts on predictedSwitches this turn
-    bool8 predictionInProgress;            // TRUE while the AI plays the player's side
-    u8 predictionTurn;                     // turn of the predictions, plus 1 (0: none)
+    bool8 predictionInProgress;            // TRUE while the AI plays the other side
+    u8 predictionTurn[NUM_BATTLE_SIDES];   // turn of the predictions, plus 1 (0: none), by foeSide
     u8 predictionBattler;                  // AI battler the predictions were made for
 
-    // Kept for the whole battle; never restored by the simulations above.
-    struct AiPartyKnowledge playerParty[PARTY_SIZE];
+    // Kept for the whole battle; never restored by the simulations above. Has to be the last member.
+    struct AiPartyKnowledge partyKnowledge[NUM_BATTLE_SIDES][PARTY_SIZE];
 };
 
 #define AI_LOGIC_DATA (gBattleResources->aiLogicData)
@@ -169,7 +171,8 @@ u16 AI_GetWeather(void);
 // typical attacks of its types at level 8 (MOVE_NONE where it knows nothing).
 u16 *AI_GetMovesArray(u8 battler);
 
-// What the AI knows about the player's side
+// What the AI knows about the other side
+bool32 AI_IsFoe(u8 battler);
 bool32 AI_KnowsBattler(u8 battler);                         // AI's own side, or a level 9+ trainer
 bool32 AI_CanSeePartyMon(u8 battler, u8 partyIndex);        // known, or has been on the field
 u16 AI_GetPartyMonMove(u8 battler, u8 partyIndex, u8 slot); // MOVE_NONE if the AI hasn't seen it
@@ -201,7 +204,7 @@ void AI_ClearLogicData(void);
 // Saves the battlers' data, the AI's view and the AI's thinking, puts the
 // battler's moves, item and ability as the AI sees them in gBattleMons (so the
 // AI can think as that battler) and restores everything at the end. The
-// knowledge in playerParty is kept.
+// knowledge in partyKnowledge is kept.
 void *AI_BeginPlayAsBattler(u8 battler);
 void AI_EndPlayAsBattler(void *backup);
 

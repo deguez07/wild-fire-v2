@@ -280,7 +280,7 @@
       "item": "ITEM_LEFTOVERS",
       "flag": "FLAG_HIDDEN_ITEM_ROUTE12_LEFTOVERS",
       "quantity": 1,
-      "underfoot": true
+      "underfoot": false
     },
     {
       "type": "hidden_item",

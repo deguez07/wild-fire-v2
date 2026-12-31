@@ -205,7 +205,6 @@ VermilionCity_Gym_EventScript_SetBeamsOn::
 
 VermilionCity_Gym_EventScript_LtSurge::
 	trainerbattle_double TRAINER_LEADER_LT_SURGE, VermilionCity_Gym_Text_LtSurgeIntro, VermilionCity_Gym_Text_LtSurgeDefeat, VermilionCity_Gym_Text_LtSurgeNotEnoughMons, VermilionCity_Gym_EventScript_DefeatedLtSurge, NO_MUSIC
-	famechecker FAMECHECKER_LTSURGE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, VermilionCity_Gym_EventScript_LtSurgeRematch
 	goto_if_unset FLAG_GOT_TM34_FROM_SURGE, VermilionCity_Gym_EventScript_GiveTM34
@@ -220,8 +219,6 @@ VermilionCity_Gym_EventScript_LtSurgeRematch::
 	end
 
 VermilionCity_Gym_EventScript_DefeatedLtSurge::
-	famechecker FAMECHECKER_LTSURGE, 1
-	famechecker FAMECHECKER_LTSURGE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	call_if_unset FLAG_GOT_FLASHLIGHT, VermilionCity_Gym_EventScript_ShowOaksAide
 	clearflag FLAG_HIDE_FAME_CHECKER_LT_SURGE_JOURNAL
 	setflag FLAG_DEFEATED_LT_SURGE
@@ -253,7 +250,6 @@ VermilionCity_Gym_EventScript_Dwayne::
 	trainerbattle_double TRAINER_SAILOR_DWAYNE, VermilionCity_Gym_Text_DwayneIntro, VermilionCity_Gym_Text_DwayneDefeat, VermilionCity_Gym_Text_DwayneNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, VermilionCity_Gym_EventScript_DwayneRematch
-	famechecker FAMECHECKER_LTSURGE, 4
 	msgbox VermilionCity_Gym_Text_DwaynePostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -278,7 +274,6 @@ VermilionCity_Gym_EventScript_Tucker::
 	trainerbattle_double TRAINER_GENTLEMAN_TUCKER, VermilionCity_Gym_Text_TuckerIntro, VermilionCity_Gym_Text_TuckerDefeat, VermilionCity_Gym_Text_TuckerNotEnoughMons, VermilionCity_Gym_EventScript_DefeatedTucker
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, VermilionCity_Gym_EventScript_TuckerRematch
-	famechecker FAMECHECKER_LTSURGE, 3
 	msgbox VermilionCity_Gym_Text_TuckerPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -288,7 +283,6 @@ VermilionCity_Gym_EventScript_TuckerRematch::
 	end
 
 VermilionCity_Gym_EventScript_DefeatedTucker::
-	famechecker FAMECHECKER_LTSURGE, 2
 	release
 	end
 

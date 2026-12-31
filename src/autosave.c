@@ -2,6 +2,7 @@
 #include "gflib.h"
 #include "autosave.h"
 #include "fieldmap.h"
+#include "frontier_util.h"
 #include "link.h"
 #include "load_save.h"
 #include "new_game.h"
@@ -462,6 +463,10 @@ static bool8 CanAutosave(void)
         return FALSE;
 
     if (WasSavedRecently())
+        return FALSE;
+
+    // Challenges are saved by their scripts, with the player back in the lobby.
+    if (IsFrontierChallengeInProgress())
         return FALSE;
 
     // After starting a new game over an existing file, leave it to the manual

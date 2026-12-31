@@ -47,7 +47,6 @@ CinnabarIsland_Gym_OnLoadOpenDoor6::
 
 CinnabarIsland_Gym_EventScript_Blaine::
 	trainerbattle_double TRAINER_LEADER_BLAINE, CinnabarIsland_Gym_Text_BlaineIntro, CinnabarIsland_Gym_Text_BlaineDefeat, CinnabarIsland_Gym_Text_BlaineNotEnoughMons, CinnabarIsland_Gym_EventScript_DefeatedBlaine, NO_MUSIC
-	famechecker FAMECHECKER_BLAINE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_Gym_EventScript_BlaineRematch
 	goto_if_unset FLAG_GOT_TM38_FROM_BLAINE, CinnabarIsland_Gym_EventScript_GiveTM38
@@ -62,8 +61,6 @@ CinnabarIsland_Gym_EventScript_BlaineRematch::
 	end
 
 CinnabarIsland_Gym_EventScript_DefeatedBlaine::
-	famechecker FAMECHECKER_BLAINE, 1
-	famechecker FAMECHECKER_BLAINE, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	setflag FLAG_DEFEATED_BLAINE
 	setflag FLAG_BADGE07_GET
 	setrespawn HEAL_LOCATION_CINNABAR_ISLAND
@@ -125,7 +122,6 @@ CinnabarIsland_Gym_EventScript_Derek::
 	trainerbattle_double TRAINER_SUPER_NERD_DEREK, CinnabarIsland_Gym_Text_DerekIntro, CinnabarIsland_Gym_Text_DerekDefeat, CinnabarIsland_Gym_Text_DerekNotEnoughMons, CinnabarIsland_Gym_EventScript_DefeatedDerek
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, CinnabarIsland_Gym_EventScript_DerekRematch
-	famechecker FAMECHECKER_BLAINE, 2
 	msgbox CinnabarIsland_Gym_Text_DerekPostBattle, MSGBOX_AUTOCLOSE
 	end
 

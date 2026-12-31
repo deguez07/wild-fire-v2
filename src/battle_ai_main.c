@@ -5,6 +5,7 @@
 #include "battle_ai_switch.h"
 #include "battle_ai_util.h"
 #include "battle_anim.h"
+#include "battle_arena.h"
 #include "battle_util.h"
 #include "pokemon.h"
 #include "random.h"
@@ -75,6 +76,7 @@ static s32 AI_PreferBatonPass(u8 battlerAtk, u8 battlerDef, u16 move, s32 score)
 static s32 AI_HPAware(u8 battlerAtk, u8 battlerDef, u16 move, s32 score);
 static s32 AI_PredictSwitch(u8 battlerAtk, u8 battlerDef, u16 move, s32 score);
 static s32 AI_DoubleBattle(u8 battlerAtk, u8 battlerDef, u16 move, s32 score);
+static s32 AI_BattleArena(u8 battlerAtk, u8 battlerDef, u16 move, s32 score);
 static void AI_CompareDamagingMoves(u8 battlerAtk, u8 battlerDef);
 
 // Indexed by the bit number of AI_LOGIC_*.
@@ -182,6 +184,14 @@ static void RunScoringSteps(u8 battlerAtk, u8 battlerDef, u8 slotMask)
                 aiData->moveScores[i] = 0;
         }
     }
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+    {
+        for (i = 0; i < MAX_MON_MOVES; i++)
+        {
+            if ((slotMask & gBitTable[i]) && aiData->moveScores[i] > 0)
+                aiData->moveScores[i] = AI_BattleArena(battlerAtk, battlerDef, gBattleMons[battlerAtk].moves[i], aiData->moveScores[i]);
+        }
+    }
     AI_THINKING_STRUCT->movesetIndex = 0;
 }
 
@@ -267,7 +277,8 @@ static u8 ScoreMovesAgainstTarget(u8 battlerAtk, u8 battlerDef, const s8 *startS
 // AI_THINKING_STRUCT->score (100, or 0 if unusable). In single battles the
 // target is battlerDef. In double battles, like the expansion AI, the moves
 // are scored against every other battler and the best target wins; the
-// partner is only picked for a move scoring at least 100.
+// partner is only picked for a move scoring at least 100. In the Battle
+// Palace a Pokémon's nature has already picked the target.
 static u8 ScoreAndChooseMove(u8 battlerAtk, u8 battlerDef, u8 *targetOut)
 {
     struct AiLogicData *aiData = AI_DATA;
@@ -293,7 +304,7 @@ static u8 ScoreAndChooseMove(u8 battlerAtk, u8 battlerDef, u8 *targetOut)
     if (usableMoves == 0) // never happens: the battle uses Struggle without asking the AI
         usableMoves = 1;
 
-    if (!IsDoubleBattle())
+    if (!IsDoubleBattle() || gBattleTypeFlags & BATTLE_TYPE_PALACE)
     {
         target = battlerDef;
         slot = ScoreMovesAgainstTarget(battlerAtk, battlerDef, startScores, usableMoves, &bestScore);
@@ -370,7 +381,7 @@ u8 BattleAI_ChooseMoveIndexWithLogic(void)
 #if AI_DEBUG_CHECKS
     for (i = 0; i < gBattlersCount; i++)
     {
-        if (GetBattlerSide(i) == B_SIDE_PLAYER && IsBattlerAlive(i))
+        if (AI_IsFoe(i) && IsBattlerAlive(i))
             DebugPrintfLevel(MGBA_LOG_INFO, "AIKNOWN turn=%d lvl=%d opp=%d species=%d known=%d,%d,%d,%d real=%d,%d,%d,%d ability=%d/%d item=%d/%d",
                 gBattleResults.battleTurnCounter, AI_THINKING_STRUCT->aiLevel, i, gBattleMons[i].species,
                 AI_GetMovesArray(i)[0], AI_GetMovesArray(i)[1], AI_GetMovesArray(i)[2], AI_GetMovesArray(i)[3],
@@ -392,7 +403,7 @@ u8 BattleAI_ChooseMoveIndexWithLogic(void)
 }
 
 // ---------------------------------------------------------------------------
-// Predicting the player (levels 7+)
+// Predicting the other side (levels 7+)
 // ---------------------------------------------------------------------------
 
 // Chance that the AI acts on a predicted switch, as in the expansion AI. The
@@ -434,7 +445,8 @@ void AI_SetupPredictions(u8 battlerAi)
     u8 turn = gBattleResults.battleTurnCounter + 1;
     u16 predictedMove[MAX_BATTLERS_COUNT];
     u8 predictedSwitchin[MAX_BATTLERS_COUNT];
-    u8 predictedSwitches = 0;
+    u8 predictedSwitches = aiData->predictedSwitches;
+    u8 side = aiData->foeSide;
     u8 battler;
     void *backup;
 
@@ -445,16 +457,18 @@ void AI_SetupPredictions(u8 battlerAi)
 
     // Predict once per turn, so every decision of the turn (both AI battlers
     // in a double battle) agrees.
-    if (aiData->predictionTurn != turn)
+    if (aiData->predictionTurn[side] != turn)
     {
-        for (battler = 0; battler < MAX_BATTLERS_COUNT; battler++)
-        {
-            predictedMove[battler] = MOVE_NONE;
-            predictedSwitchin[battler] = PARTY_SIZE;
-        }
+        memcpy(predictedMove, aiData->predictedMove, sizeof(predictedMove));
+        memcpy(predictedSwitchin, aiData->predictedSwitchin, sizeof(predictedSwitchin));
         for (battler = 0; battler < gBattlersCount; battler++)
         {
-            if (GetBattlerSide(battler) != B_SIDE_PLAYER || !IsBattlerAlive(battler))
+            if (!AI_IsFoe(battler))
+                continue;
+            predictedMove[battler] = MOVE_NONE;
+            predictedSwitchin[battler] = PARTY_SIZE;
+            predictedSwitches &= ~gBitTable[battler];
+            if (!IsBattlerAlive(battler))
                 continue;
             backup = AI_BeginPlayAsBattler(battler);
             if (backup == NULL)
@@ -474,24 +488,24 @@ void AI_SetupPredictions(u8 battlerAi)
         memcpy(aiData->predictedMove, predictedMove, sizeof(predictedMove));
         memcpy(aiData->predictedSwitchin, predictedSwitchin, sizeof(predictedSwitchin));
         aiData->predictedSwitches = predictedSwitches;
-        aiData->predictSwitchRoll = RandomPercentage(PREDICT_SWITCH_CHANCE);
-        aiData->predictionTurn = turn;
+        aiData->predictSwitchRoll[side] = RandomPercentage(PREDICT_SWITCH_CHANCE);
+        aiData->predictionTurn[side] = turn;
         aiData->predictionBattler = battlerAi;
 #if AI_DEBUG_CHECKS
         for (battler = 0; battler < gBattlersCount; battler++)
         {
-            if (GetBattlerSide(battler) == B_SIDE_PLAYER && IsBattlerAlive(battler))
+            if (AI_IsFoe(battler) && IsBattlerAlive(battler))
                 DebugPrintfLevel(MGBA_LOG_INFO, "AIPREDICT turn=%d opp=%d species=%d known=%d,%d,%d,%d move=%d switch=%d in=%d roll=%d",
                     turn - 1, battler, gBattleMons[battler].species,
                     AI_GetMovesArray(battler)[0], AI_GetMovesArray(battler)[1], AI_GetMovesArray(battler)[2], AI_GetMovesArray(battler)[3],
                     predictedMove[battler], (predictedSwitches & gBitTable[battler]) != 0, predictedSwitchin[battler],
-                    aiData->predictSwitchRoll);
+                    aiData->predictSwitchRoll[side]);
         }
 #endif
     }
 
     aiData->predictingMove = (flags & AI_PREDICT_MOVE) != 0;
-    aiData->predictingSwitch = (flags & AI_PREDICT_SWITCH) && aiData->predictSwitchRoll;
+    aiData->predictingSwitch = (flags & AI_PREDICT_SWITCH) && aiData->predictSwitchRoll[side];
 }
 
 // ---------------------------------------------------------------------------
@@ -2479,6 +2493,52 @@ static s32 AI_PredictSwitch(u8 battlerAtk, u8 battlerDef, u16 move, s32 score)
 // Does hitting the partner with this ability's type help it? Volt Absorb and
 // Water Absorb heal it (only an HP aware AI counts on that), Flash Fire powers
 // up its Fire moves.
+// Battle Arena: nobody can switch, and what pays off after the third turn is worth nothing.
+// The Mind points of the judgment count too.
+static s32 AI_BattleArena(u8 battlerAtk, u8 battlerDef, u16 move, s32 score)
+{
+    s32 turnsLeft = ARENA_TURNS - gBattleStruct->arenaTurnCounter; // with this one
+    s32 mindPoints = BattleArena_GetMindPoints(move);
+
+    if (mindPoints < 0)
+        ADJUST_SCORE(-2);
+
+    switch (gBattleMoves[move].effect)
+    {
+    case EFFECT_ROAR:
+    case EFFECT_BATON_PASS:
+    case EFFECT_PERISH_SONG:
+    case EFFECT_MEAN_LOOK:
+        ADJUST_SCORE(-10);
+        break;
+    case EFFECT_FUTURE_SIGHT:
+        if (turnsLeft < ARENA_TURNS)
+            ADJUST_SCORE(-10);
+        break;
+    case EFFECT_RESTORE_HP:
+    case EFFECT_SOFTBOILED:
+    case EFFECT_MORNING_SUN:
+    case EFFECT_SYNTHESIS:
+    case EFFECT_MOONLIGHT:
+    case EFFECT_SWALLOW:
+    case EFFECT_REST:
+        break; // the HP left is judged
+    case EFFECT_SEMI_INVULNERABLE:
+        if (turnsLeft == 1 && !(gBattleMons[battlerAtk].status2 & STATUS2_MULTIPLETURNS))
+            ADJUST_SCORE(-10);
+        break;
+    default:
+        if (turnsLeft == 1 && IsTwoTurnNotSemiInvulnerableMove(battlerAtk, move) && !(gBattleMons[battlerAtk].status2 & STATUS2_MULTIPLETURNS))
+            ADJUST_SCORE(-10);
+        else if (turnsLeft == 1 && mindPoints == 0)
+            ADJUST_SCORE(-5);
+        else if (turnsLeft == 2 && mindPoints == 0)
+            ADJUST_SCORE(-2);
+        break;
+    }
+    return score;
+}
+
 static bool32 ShouldTriggerPartnerAbility(u8 partner, u8 ability)
 {
     switch (ability)

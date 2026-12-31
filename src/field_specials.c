@@ -1,5 +1,7 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_frontier.h"
+#include "frontier_util.h"
 #include "quest_log.h"
 #include "list_menu.h"
 #include "diploma.h"
@@ -28,6 +30,7 @@
 #include "data.h"
 #include "pokedex.h"
 #include "text_window.h"
+#include "tilesets.h"
 #include "menu.h"
 #include "mystery_gift.h"
 #include "naming_screen.h"
@@ -66,7 +69,7 @@ static void AnimateElevatorWindowView(u16 nfloors, bool8 direction);
 static void Task_AnimateElevatorWindowView(u8 taskId);
 static void Task_CreateScriptListMenu(u8 taskId);
 static void CreateScriptListMenu(void);
-static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used);
+static void ScriptListMenuMoveCursorFunction(s32 itemIndex, bool8 is, struct ListMenu * used);
 static void Task_ListMenuHandleInput(u8 taskId);
 static void Task_DestroyListMenu(u8 taskId);
 static void Task_SuspendListMenu(u8 taskId);
@@ -240,6 +243,14 @@ static void Task_AnimatePcTurnOn(u8 taskId)
 #undef tState
 #undef tTimer
 
+// The Battle Frontier's buildings have Emerald's tilesets, with the PC in another place
+static u16 GetPcMetatileId(bool8 isOn)
+{
+    if (gMapHeader.mapLayout->primaryTileset != &gTileset_Building)
+        return isOn ? METATILE_FrontierBuilding_PCOn : METATILE_FrontierBuilding_PCOff;
+    return isOn ? METATILE_Building_PCOn : METATILE_Building_PCOff;
+}
+
 static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
 {
     u16 metatileId = 0;
@@ -265,7 +276,7 @@ static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
     if (flickerOff)
     {
         if (gSpecialVar_0x8004 == 0)
-            metatileId = METATILE_Building_PCOff;
+            metatileId = GetPcMetatileId(FALSE);
         else if (gSpecialVar_0x8004 == 1)
             metatileId = METATILE_GenericBuilding1_PlayersPCOff;
         else if (gSpecialVar_0x8004 == 2)
@@ -274,7 +285,7 @@ static void PcTurnOnUpdateMetatileId(bool16 flickerOff)
     else
     {
         if (gSpecialVar_0x8004 == 0)
-            metatileId = METATILE_Building_PCOn;
+            metatileId = GetPcMetatileId(TRUE);
         else if (gSpecialVar_0x8004 == 1)
             metatileId = METATILE_GenericBuilding1_PlayersPCOn;
         else if (gSpecialVar_0x8004 == 2)
@@ -306,7 +317,7 @@ void AnimatePcTurnOff()
         break;
     }
     if (gSpecialVar_0x8004 == 0)
-        metatileId = METATILE_Building_PCOff;
+        metatileId = GetPcMetatileId(FALSE);
     else if (gSpecialVar_0x8004 == 1)
         metatileId = METATILE_GenericBuilding1_PlayersPCOff;
     else if (gSpecialVar_0x8004 == 2)
@@ -809,6 +820,25 @@ static const u16 sElevatorWindowMetatilesGoingDown[][3] = {
     }
 };
 
+// The Battle Tower's elevator only goes up
+static const u16 sBattleTowerElevatorWindowMetatiles[][3] = {
+    {
+        METATILE_BattleFrontier_Elevator_Top0,
+        METATILE_BattleFrontier_Elevator_Top1,
+        METATILE_BattleFrontier_Elevator_Top2
+    },
+    {
+        METATILE_BattleFrontier_Elevator_Mid0,
+        METATILE_BattleFrontier_Elevator_Mid1,
+        METATILE_BattleFrontier_Elevator_Mid2
+    },
+    {
+        METATILE_BattleFrontier_Elevator_Bottom0,
+        METATILE_BattleFrontier_Elevator_Bottom1,
+        METATILE_BattleFrontier_Elevator_Bottom2
+    }
+};
+
 static const u8 sElevatorAnimationDuration[] = {
     8,
     16,
@@ -1078,6 +1108,21 @@ void AnimateElevator(void)
     PlaySE(SE_ELEVATOR);
 }
 
+// Longer streaks battle on higher floors
+void BufferBattleTowerElevatorFloors(void)
+{
+    static const u8 sStreakThresholds[] = {7, 14, 21, 28, 35, 49, 63, 77, 91};
+    u8 i;
+
+    for (i = 0; i < ARRAY_COUNT(sStreakThresholds) - 1; i++)
+    {
+        if (GetFrontierWinStreak() < sStreakThresholds[i])
+            break;
+    }
+    gSpecialVar_0x8005 = 4;
+    gSpecialVar_0x8006 = i + 5;
+}
+
 static void Task_ElevatorShake(u8 taskId)
 {
     s16 *data = gTasks[taskId].data;
@@ -1143,6 +1188,10 @@ static void Task_AnimateElevatorWindowView(u8 taskId)
     u8 i;
     u8 j;
     s16 *data = gTasks[taskId].data;
+    const u16 (*metatiles)[3] = sElevatorWindowMetatilesGoingUp;
+
+    if (IsInBattleFrontierArea())
+        metatiles = sBattleTowerElevatorWindowMetatiles;
     if (data[1] == (IsFastMapChange() ? 3 : 6))
     {
         data[0]++;
@@ -1151,7 +1200,7 @@ static void Task_AnimateElevatorWindowView(u8 taskId)
             for (i = 0; i < 3; i++)
             {
                 for (j = 0; j < 3; j++)
-                    MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, sElevatorWindowMetatilesGoingUp[i][data[0] % 3] | MAPGRID_COLLISION_MASK);
+                    MapGridSetMetatileIdAt(j + 1 + MAP_OFFSET, i + MAP_OFFSET, metatiles[i][data[0] % 3] | MAPGRID_COLLISION_MASK);
             }
         }
         else
@@ -1285,6 +1334,33 @@ void ListMenu(void)
         task->data[6] = 0;
         task->data[15] = taskId;
         break;
+    case LISTMENU_FRONTIER_FACILITIES:
+        task->data[0] = 6;
+        task->data[1] = 10;
+        task->data[2] = 29; // Clamped to the right edge
+        task->data[3] = 1;
+        task->data[4] = 12;
+        task->data[5] = 11;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
+    case LISTMENU_FRONTIER_VITAMINS:
+    case LISTMENU_FRONTIER_HOLD_ITEMS:
+    case LISTMENU_FRONTIER_LEFT_TUTOR:
+    case LISTMENU_FRONTIER_RIGHT_TUTOR:
+        task->data[0] = 6;
+        task->data[1] = FRONTIER_TUTOR_MOVES_COUNT + 1;
+        if (gSpecialVar_0x8004 == LISTMENU_FRONTIER_VITAMINS)
+            task->data[1] = 6 + 1;
+        else if (gSpecialVar_0x8004 == LISTMENU_FRONTIER_HOLD_ITEMS)
+            task->data[1] = 9 + 1;
+        task->data[2] = 29; // Clamped to the right edge so the Battle Points stay visible
+        task->data[3] = 1;
+        task->data[4] = 8;
+        task->data[5] = 12;
+        task->data[6] = 0;
+        task->data[15] = taskId;
+        break;
     case 99:
         break;
     default:
@@ -1337,6 +1413,45 @@ static const u8 sPrizeLabelB_16[] = _("THICK CLUB{CLEAR_TO 0x58}{FONT_SMALL}3,50
 static const u8 sPrizeLabelB_17[] = _("TWISTEDSPOON{CLEAR_TO 0x58}{FONT_SMALL}1,500");
 static const u8 sPrizeLabelB_18[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}100");
 static const u8 sPrizeLabelB_19[] = _("YELLOW FLUTE{CLEAR_TO 0x58}{FONT_SMALL}1,600");
+
+// Battle Frontier prize lists, in the order of the clerks' scripts
+static const u8 sPrizeLabelVitamin_0[] = _("PROTEIN{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_1[] = _("CALCIUM{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_2[] = _("IRON{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_3[] = _("ZINC{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_4[] = _("CARBOS{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelVitamin_5[] = _("HP UP{CLEAR_TO 0x58}{FONT_SMALL}1BP");
+static const u8 sPrizeLabelHoldItem_0[] = _("LEFTOVERS{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_1[] = _("WHITE HERB{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_2[] = _("QUICK CLAW{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_3[] = _("MENTAL HERB{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelHoldItem_4[] = _("BRIGHTPOWDER{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_5[] = _("CHOICE BAND{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_6[] = _("KING'S ROCK{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_7[] = _("FOCUS BAND{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+static const u8 sPrizeLabelHoldItem_8[] = _("SCOPE LENS{CLEAR_TO 0x58}{FONT_SMALL}64BP");
+
+// The moves of the old women in Lounge 7, in the order of sFrontierTutorMoves in src/battle_frontier.c
+static const u8 sPrizeLabelLeftTutor_0[] = _("SOFTBOILED{CLEAR_TO 0x58}{FONT_SMALL}16BP");
+static const u8 sPrizeLabelLeftTutor_1[] = _("SEISMIC TOSS{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelLeftTutor_2[] = _("DREAM EATER{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelLeftTutor_3[] = _("MEGA PUNCH{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelLeftTutor_4[] = _("MEGA KICK{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_5[] = _("BODY SLAM{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_6[] = _("ROCK SLIDE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_7[] = _("COUNTER{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_8[] = _("THUNDER WAVE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelLeftTutor_9[] = _("SWORDS DANCE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_0[] = _("DEFENSE CURL{CLEAR_TO 0x58}{FONT_SMALL}16BP");
+static const u8 sPrizeLabelRightTutor_1[] = _("SNORE{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_2[] = _("MUD-SLAP{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_3[] = _("SWIFT{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_4[] = _("ICY WIND{CLEAR_TO 0x58}{FONT_SMALL}24BP");
+static const u8 sPrizeLabelRightTutor_5[] = _("ENDURE{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_6[] = _("PSYCH UP{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_7[] = _("ICE PUNCH{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_8[] = _("THUNDERPUNCH{CLEAR_TO 0x58}{FONT_SMALL}48BP");
+static const u8 sPrizeLabelRightTutor_9[] = _("FIRE PUNCH{CLEAR_TO 0x58}{FONT_SMALL}48BP");
 
 static const u8 *const sListMenuLabels[][22] = {
     [LISTMENU_BADGES] = 
@@ -1459,6 +1574,70 @@ static const u8 *const sListMenuLabels[][22] = {
         sPrizeLabelB_19,
         gText_NoThanks_2,
     },
+    [LISTMENU_FRONTIER_FACILITIES] =
+    {
+        gText_BattleTower2,
+        gText_BattleDome,
+        gText_BattlePalace,
+        gText_BattleArena,
+        gText_BattleFactory,
+        gText_BattlePike,
+        gText_BattlePyramid,
+        gText_RankingHall,
+        gText_ExchangeCorner,
+        gOtherText_Exit,
+    },
+    [LISTMENU_FRONTIER_VITAMINS] =
+    {
+        sPrizeLabelVitamin_0,
+        sPrizeLabelVitamin_1,
+        sPrizeLabelVitamin_2,
+        sPrizeLabelVitamin_3,
+        sPrizeLabelVitamin_4,
+        sPrizeLabelVitamin_5,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_HOLD_ITEMS] =
+    {
+        sPrizeLabelHoldItem_0,
+        sPrizeLabelHoldItem_1,
+        sPrizeLabelHoldItem_2,
+        sPrizeLabelHoldItem_3,
+        sPrizeLabelHoldItem_4,
+        sPrizeLabelHoldItem_5,
+        sPrizeLabelHoldItem_6,
+        sPrizeLabelHoldItem_7,
+        sPrizeLabelHoldItem_8,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_LEFT_TUTOR] =
+    {
+        sPrizeLabelLeftTutor_0,
+        sPrizeLabelLeftTutor_1,
+        sPrizeLabelLeftTutor_2,
+        sPrizeLabelLeftTutor_3,
+        sPrizeLabelLeftTutor_4,
+        sPrizeLabelLeftTutor_5,
+        sPrizeLabelLeftTutor_6,
+        sPrizeLabelLeftTutor_7,
+        sPrizeLabelLeftTutor_8,
+        sPrizeLabelLeftTutor_9,
+        gText_NoThanks_2,
+    },
+    [LISTMENU_FRONTIER_RIGHT_TUTOR] =
+    {
+        sPrizeLabelRightTutor_0,
+        sPrizeLabelRightTutor_1,
+        sPrizeLabelRightTutor_2,
+        sPrizeLabelRightTutor_3,
+        sPrizeLabelRightTutor_4,
+        sPrizeLabelRightTutor_5,
+        sPrizeLabelRightTutor_6,
+        sPrizeLabelRightTutor_7,
+        sPrizeLabelRightTutor_8,
+        sPrizeLabelRightTutor_9,
+        gText_NoThanks_2,
+    },
     [LISTMENU_HIDDEN_POWER_TYPES] = // Order must match sHiddenPowerMenuTypes
     {
         gTypeNames[TYPE_FIGHTING],
@@ -1477,7 +1656,7 @@ static const u8 *const sListMenuLabels[][22] = {
         gTypeNames[TYPE_ICE],
         gTypeNames[TYPE_DRAGON],
         gTypeNames[TYPE_DARK],
-        gFameCheckerText_Cancel,
+        gText_Cancel,
     },
 };
 
@@ -1518,7 +1697,7 @@ static const u8 *GetScriptListMenuLabel(u16 menu, u8 index)
     {
         if (index < NUM_NATURES)
             return gNatureNamePointers[sNatureMenuOrder[index]];
-        return gFameCheckerText_Cancel;
+        return gText_Cancel;
     }
     return sListMenuLabels[menu][index];
 }
@@ -1585,11 +1764,13 @@ static void CreateScriptListMenu(void)
     sFieldSpecialsListMenuTemplate.cursorKind = 0;
 }
 
-static void ScriptListMenuMoveCursorFunction(s32 nothing, bool8 is, struct ListMenu * used)
+static void ScriptListMenuMoveCursorFunction(s32 itemIndex, bool8 is, struct ListMenu * used)
 {
     u8 taskId;
     struct Task *task;
     PlaySE(SE_SELECT);
+    if (gSpecialVar_0x8004 == LISTMENU_FRONTIER_LEFT_TUTOR || gSpecialVar_0x8004 == LISTMENU_FRONTIER_RIGHT_TUTOR)
+        ShowFrontierTutorMoveDescription(gSpecialVar_0x8004 - LISTMENU_FRONTIER_LEFT_TUTOR, itemIndex);
     taskId = FindTaskIdByFunc(Task_ListMenuHandleInput);
     if (taskId != 0xFF)
     {
@@ -2886,4 +3067,11 @@ void ChangeMonAbility(void)
 
     abilityNum = !GetMonData(mon, MON_DATA_ABILITY_NUM);
     SetMonData(mon, MON_DATA_ABILITY_NUM, &abilityNum);
+}
+
+// The rooms of the Battle Tower's Multi Battles and the Battle Arena are an even number of tiles wide
+void OffsetCameraForBattle(void)
+{
+    SetCameraPanningCallback(NULL);
+    SetCameraPanning(8, 0);
 }

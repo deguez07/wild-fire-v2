@@ -406,6 +406,10 @@ B_DEF_PREFIX3 = FD 2D
 B_TRAINER2_LOSE_TEXT = FD 2E
 B_TRAINER2_WIN_TEXT = FD 2F
 B_BUFF3 = FD 30
+B_TRAINER2_CLASS = FD 31
+B_TRAINER2_NAME = FD 32
+B_PARTNER_CLASS = FD 33
+B_PARTNER_NAME = FD 34
 
 @ indicates the end of a town/city name (before " TOWN" or " CITY")
 NAME_END = FC 00
@@ -537,7 +541,6 @@ SE_NOTE_B                 = 3D 00
 SE_NOTE_C_HIGH            = 3E 00
 SE_PUDDLE                 = 3F 00
 SE_BRIDGE_WALK            = 40 00
-SE_ITEMFINDER             = 41 00
 SE_DING_DONG              = 42 00
 SE_BALLOON_RED            = 43 00
 SE_BALLOON_BLUE           = 44 00
@@ -804,7 +807,6 @@ MUS_NET_CENTER            = 48 01
 MUS_MYSTERY_GIFT          = 49 01
 MUS_BERRY_PICK            = 4A 01
 MUS_SEVII_CAVE            = 4B 01
-MUS_TEACHY_TV_SHOW        = 4C 01
 MUS_SEVII_ROUTE           = 4D 01
 MUS_SEVII_DUNGEON         = 4E 01
 MUS_SEVII_123             = 4F 01
@@ -818,7 +820,6 @@ MUS_ENCOUNTER_GYM_LEADER  = 56 01
 MUS_ENCOUNTER_DEOXYS      = 57 01
 MUS_TRAINER_TOWER         = 58 01
 MUS_SLOW_PALLET           = 59 01
-MUS_TEACHY_TV_MENU        = 5A 01
 
 A_BUTTON        = F8 00
 B_BUTTON        = F8 01

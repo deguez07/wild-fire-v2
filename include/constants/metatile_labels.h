@@ -303,4 +303,67 @@
 #define METATILE_RSCave_CrackedFloor                     0x22F
 #define METATILE_RSCave_CrackedFloor_Hole                0x206
 
+// Battle Frontier (Emerald's numbers)
+#define METATILE_FrontierOutside_Door_PokeMart                 0x041
+#define METATILE_FrontierOutside_Door_PokeCenter               0x061
+#define METATILE_FrontierOutside_Door_Sliding                  0x396
+#define METATILE_FrontierOutside_Door                          0x3FC
+// In the primary tilesets of all the Battle Frontier's buildings
+#define METATILE_FrontierBuilding_PCOff                        0x004
+#define METATILE_FrontierBuilding_PCOn                         0x005
+
+#define METATILE_BattleFrontier_CorridorOpenDoor_Top           0x207
+#define METATILE_BattleFrontier_CorridorOpenDoor_Bottom        0x20F
+#define METATILE_BattleFrontier_Door_Elevator                  0x20E
+#define METATILE_BattleFrontier_Door_MultiCorridor             0x2AD // Its left half
+#define METATILE_BattleFrontier_Elevator_Top0                  0x329
+#define METATILE_BattleFrontier_Elevator_Top1                  0x32A
+#define METATILE_BattleFrontier_Elevator_Top2                  0x32B
+#define METATILE_BattleFrontier_Elevator_Mid0                  0x331
+#define METATILE_BattleFrontier_Elevator_Mid1                  0x332
+#define METATILE_BattleFrontier_Elevator_Mid2                  0x333
+#define METATILE_BattleFrontier_Elevator_Bottom0               0x339
+#define METATILE_BattleFrontier_Elevator_Bottom1               0x33A
+#define METATILE_BattleFrontier_Elevator_Bottom2               0x33B
+#define METATILE_BattleArena_Door                              0x21B
+#define METATILE_BattlePalace_Door                             0x219
+#define METATILE_BattleDome_Door_Lobby                         0x209
+#define METATILE_BattleDome_Door_Corridor                      0x25E
+#define METATILE_BattleDome_Door_PreBattleRoom                 0x20A
+#define METATILE_BattlePike_CurtainFrames_Start                0x201
+#define METATILE_BattlePike_Curtain_Stage0_Tile0               0x24A
+#define METATILE_BattlePike_Curtain_Stage0_Tile1               0x251
+#define METATILE_BattlePike_Curtain_Stage0_Tile2               0x252
+#define METATILE_BattlePike_Curtain_Stage0_Tile3               0x253
+#define METATILE_BattlePike_Curtain_Stage0_Tile4               0x259
+#define METATILE_BattlePike_Curtain_Stage0_Tile5               0x25A
+#define METATILE_BattlePike_Curtain_Stage0_Tile6               0x25B
+#define METATILE_BattlePike_Curtain_Stage1_Tile0               0x22A
+#define METATILE_BattlePike_Curtain_Stage1_Tile1               0x231
+#define METATILE_BattlePike_Curtain_Stage1_Tile2               0x232
+#define METATILE_BattlePike_Curtain_Stage1_Tile3               0x233
+#define METATILE_BattlePike_Curtain_Stage1_Tile4               0x239
+#define METATILE_BattlePike_Curtain_Stage1_Tile5               0x23A
+#define METATILE_BattlePike_Curtain_Stage1_Tile6               0x23B
+#define METATILE_BattlePike_Curtain_Stage2_Tile0               0x20A
+#define METATILE_BattlePike_Curtain_Stage2_Tile1               0x211
+#define METATILE_BattlePike_Curtain_Stage2_Tile2               0x212
+#define METATILE_BattlePike_Curtain_Stage2_Tile3               0x213
+#define METATILE_BattlePike_Curtain_Stage2_Tile4               0x219
+#define METATILE_BattlePike_Curtain_Stage2_Tile5               0x21A
+#define METATILE_BattlePike_Curtain_Stage2_Tile6               0x21B
+#define METATILE_BattlePike_Curtain_Stage3_Tile0               0x2AB
+#define METATILE_BattlePike_Curtain_Stage3_Tile1               0x2B2
+#define METATILE_BattlePike_Curtain_Stage3_Tile2               0x2B3
+#define METATILE_BattlePike_Curtain_Stage3_Tile3               0x2B4
+#define METATILE_BattlePike_Curtain_Stage3_Tile4               0x2BA
+#define METATILE_BattlePike_Curtain_Stage3_Tile5               0x2BB
+#define METATILE_BattlePike_Curtain_Stage3_Tile6               0x2BC
+#define METATILE_BattlePyramid_Floor                           0x28D
+#define METATILE_BattlePyramid_Exit                            0x28E
+#define METATILE_BattleFrontierOutsideWest_Door_BattleFactory  0x263
+#define METATILE_BattleFrontierOutsideWest_Door_BattleDome     0x28A
+#define METATILE_BattleFrontierOutsideEast_Door_BattleArena    0x291
+#define METATILE_BattleFrontierOutsideEast_Door_BattleTower    0x329
+
 #endif // GUARD_METATILE_LABELS_H

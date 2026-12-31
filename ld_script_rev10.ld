@@ -272,7 +272,6 @@ SECTIONS {
         src/union_room_chat_objects.o(.text);
         src/help_system.o(.text);
         src/quest_log_battle.o(.text);
-        src/fame_checker.o(.text);
         src/menu2.o(.text);
         src/oak_speech.o(.text);
         src/tm_case.o(.text);
@@ -283,7 +282,6 @@ SECTIONS {
         src/wild_pokemon_area.o(.text);
         src/dynamic_placeholder_text_util.o(.text);
         src/berry_pouch.o(.text);
-        src/itemfinder.o(.text);
         src/buy_menu_helpers.o(.text);
         src/slot_machine.o(.text);
         src/roamer.o(.text);
@@ -304,10 +302,8 @@ SECTIONS {
         src/text_window.o(.text);
         src/quest_log_player.o(.text);
         src/dodrio_berry_picking.o(.text);
-        src/battle_controller_pokedude.o(.text);
         src/quest_log_objects.o(.text);
         src/dodrio_berry_picking_comm.o(.text);
-        src/teachy_tv.o(.text);
         src/ereader_helpers.o(.text);
         src/digit_obj_util.o(.text);
         src/ss_anne.o(.text);
@@ -570,7 +566,6 @@ SECTIONS {
         src/union_room_chat_display.o(.rodata);
         src/union_room_chat_objects.o(.rodata);
         src/help_system.o(.rodata);
-        src/fame_checker.o(.rodata);
         src/menu2.o(.rodata);
         src/oak_speech.o(.rodata);
         src/tm_case.o(.rodata);
@@ -581,7 +576,6 @@ SECTIONS {
         src/wild_pokemon_area.o(.rodata);
         src/dynamic_placeholder_text_util.o(.rodata);
         src/berry_pouch.o(.rodata);
-        src/itemfinder.o(.rodata);
         src/buy_menu_helpers.o(.rodata);
         src/slot_machine.o(.rodata);
         src/roamer.o(.rodata);
@@ -604,8 +598,6 @@ SECTIONS {
         src/text_window_graphics.o(.rodata);
         src/quest_log_player.o(.rodata);
         src/dodrio_berry_picking.o(.rodata);
-        src/battle_controller_pokedude.o(.rodata);
-        src/teachy_tv.o(.rodata);
         src/digit_obj_util.o(.rodata);
         src/ss_anne.o(.rodata);
         src/cereader_tool.o(.rodata);
@@ -692,7 +684,6 @@ SECTIONS {
         sound/songs/midi/se_note_c_high.o(.rodata);
         sound/songs/midi/se_puddle.o(.rodata);
         sound/songs/midi/se_bridge_walk.o(.rodata);
-        sound/songs/midi/se_itemfinder.o(.rodata);
         sound/songs/midi/se_ding_dong.o(.rodata);
         sound/songs/midi/se_balloon_red.o(.rodata);
         sound/songs/midi/se_balloon_blue.o(.rodata);
@@ -959,7 +950,6 @@ SECTIONS {
         sound/songs/midi/mus_mystery_gift.o(.rodata);
         sound/songs/midi/mus_berry_pick.o(.rodata);
         sound/songs/midi/mus_sevii_cave.o(.rodata);
-        sound/songs/midi/mus_teachy_tv_show.o(.rodata);
         sound/songs/midi/mus_sevii_route.o(.rodata);
         sound/songs/midi/mus_sevii_dungeon.o(.rodata);
         sound/songs/midi/mus_sevii_123.o(.rodata);
@@ -973,7 +963,6 @@ SECTIONS {
         sound/songs/midi/mus_encounter_deoxys.o(.rodata);
         sound/songs/midi/mus_trainer_tower.o(.rodata);
         sound/songs/midi/mus_slow_pallet.o(.rodata);
-        sound/songs/midi/mus_teachy_tv_menu.o(.rodata);
         sound/songs/midi/se_m_flamethrower_fast.o(.rodata);
         sound/songs/midi/se_m_attract2_fast.o(.rodata);
         sound/songs/midi/se_m_solar_beam_fast.o(.rodata);

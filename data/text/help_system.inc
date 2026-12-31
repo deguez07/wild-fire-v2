@@ -166,9 +166,6 @@ Help_Text_WantToEndGame::
 Help_Text_WhatsAMon::
 	.string "What's a POKéMON?$"
 
-Help_Text_WhatIsThatPersonLike::
-	.string "What is that person like?$"
-
 Help_Text_WhatDoesHiddenMoveDo::
 	.string "What does a FIELD ITEM do?$"
 
@@ -487,11 +484,6 @@ Help_Text_AnswerWhatsAMon::
 	.string "see them in grass, the sea, and caves.\l"
 	.string "They appear to obey the wishes of the\l"
 	.string "TRAINERS that caught them.$"
-
-Help_Text_AnswerWhatIsThatPersonLike::
-	.string "Use the FAME CHECKER among the\n"
-	.string "KEY ITEMS in your BAG.\l"
-	.string "It may give you a hint, so try it out.$"
 
 Help_Text_AnswerWhatDoesHiddenMoveDo::
 	.string "FIELD ITEMS help you get past\n"

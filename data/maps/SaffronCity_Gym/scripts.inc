@@ -3,7 +3,6 @@ SaffronCity_Gym_MapScripts::
 
 SaffronCity_Gym_EventScript_Sabrina::
 	trainerbattle_double TRAINER_LEADER_SABRINA, SaffronCity_Gym_Text_SabrinaIntro, SaffronCity_Gym_Text_SabrinaDefeat, SaffronCity_Gym_Text_SabrinaNotEnoughMons, SaffronCity_Gym_EventScript_DefeatedSabrina, NO_MUSIC
-	famechecker FAMECHECKER_SABRINA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, SaffronCity_Gym_EventScript_SabrinaRematch
 	goto_if_unset FLAG_GOT_TM04_FROM_SABRINA, SaffronCity_Gym_EventScript_GiveTM04
@@ -18,9 +17,6 @@ SaffronCity_Gym_EventScript_SabrinaRematch::
 	end
 
 SaffronCity_Gym_EventScript_DefeatedSabrina::
-	famechecker FAMECHECKER_SABRINA, 2
-	famechecker FAMECHECKER_SABRINA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
-	famechecker FAMECHECKER_SABRINA, 3
 	clearflag FLAG_HIDE_SAFFRON_CITY_POKECENTER_SABRINA_JOURNALS
 	setflag FLAG_DEFEATED_SABRINA
 	setflag FLAG_BADGE06_GET
@@ -59,7 +55,6 @@ SaffronCity_Gym_EventScript_Tyron::
 	trainerbattle_double TRAINER_PSYCHIC_TYRON, SaffronCity_Gym_Text_TyronIntro, SaffronCity_Gym_Text_TyronDefeat, SaffronCity_Gym_Text_TyronNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, SaffronCity_Gym_EventScript_TyronRematch
-	famechecker FAMECHECKER_SABRINA, 5
 	msgbox SaffronCity_Gym_Text_TyronPostBattle, MSGBOX_AUTOCLOSE
 	end
 

@@ -24,6 +24,7 @@
 #include "field_message_box.h"
 #include "vs_seeker.h"
 #include "battle.h"
+#include "battle_pyramid.h"
 #include "battle_transition.h"
 #include "battle_controllers.h"
 #include "constants/battle_setup.h"
@@ -74,6 +75,8 @@ static const u8 *GetTrainerCantBattleSpeech(void);
 
 static EWRAM_DATA u16 sTrainerBattleMode = 0;
 EWRAM_DATA u16 gTrainerBattleOpponent_A = 0;
+EWRAM_DATA u16 gTrainerBattleOpponent_B = 0; // Only with BATTLE_TYPE_TWO_OPPONENTS
+EWRAM_DATA u16 gPartnerTrainerId = 0;        // Only with BATTLE_TYPE_INGAME_PARTNER
 static EWRAM_DATA u16 sTrainerObjectEventLocalId = 0;
 static EWRAM_DATA u8 *sTrainerAIntroSpeech = NULL;
 static EWRAM_DATA u8 *sTrainerADefeatSpeech = NULL;
@@ -263,6 +266,27 @@ static void DoStandardWildBattle(void)
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
 }
 
+// Goes back to the field in any case. The map's script checks who won.
+static void CB2_EndFrontierWildBattle(void)
+{
+    CpuFill16(0, (void *)BG_PLTT, BG_PLTT_SIZE);
+    ResetOamRange(0, 128);
+    SetMainCallback2(CB2_ReturnToField);
+    gFieldCallback = FieldCB_SafariZoneRanOutOfBalls;
+}
+
+void StartFrontierWildBattle(void)
+{
+    LockPlayerFieldControls();
+    FreezeObjectEvents();
+    StopPlayerAvatar();
+    gMain.savedCallback = CB2_EndFrontierWildBattle;
+    gBattleTypeFlags = BATTLE_TYPE_BATTLE_TOWER;
+    CreateBattleStartTask(GetWildBattleTransition(), 0);
+    IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
+    IncrementGameStat(GAME_STAT_WILD_BATTLES);
+}
+
 void StartRoamerBattle(void)
 {
     LockPlayerFieldControls();
@@ -303,15 +327,6 @@ static void DoTrainerBattle(void)
     CreateBattleStartTask(GetTrainerBattleTransition(), 0);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_TRAINER_BATTLES);
-}
-
-void StartOldManTutorialBattle(void)
-{
-    CreateMaleMon(&gEnemyParty[0], SPECIES_WEEDLE, 5);
-    LockPlayerFieldControls();
-    gMain.savedCallback = CB2_ReturnToFieldContinueScriptPlayMapMusic;
-    gBattleTypeFlags = BATTLE_TYPE_OLD_MAN_TUTORIAL;
-    CreateBattleStartTask(B_TRANSITION_SLICE, 0);
 }
 
 void StartScriptedWildBattle(void)
@@ -419,25 +434,6 @@ void StartRegiBattle(void)
     CreateBattleStartTask(B_TRANSITION_BLUR, MUS_RS_VS_TRAINER);
     IncrementGameStat(GAME_STAT_TOTAL_BATTLES);
     IncrementGameStat(GAME_STAT_WILD_BATTLES);
-}
-
-// Unused
-static void EndPokedudeBattle(void)
-{
-    LoadPlayerParty();
-    CB2_EndWildBattle();
-}
-
-// Unused
-static void StartPokedudeBattle(void)
-{
-    LockPlayerFieldControls();
-    FreezeObjectEvents();
-    StopPlayerAvatar();
-    gMain.savedCallback = EndPokedudeBattle;
-    SavePlayerParty();
-    InitPokedudePartyAndOpponent();
-    CreateBattleStartTask(GetWildBattleTransition(), 0);
 }
 
 static void CB2_EndWildBattle(void)
@@ -854,8 +850,15 @@ void ConfigureAndSetUpOneTrainerBattle(u8 trainerEventObjId, const u8 *trainerSc
 {
     gSelectedObjectEvent = trainerEventObjId;
     gSpecialVar_LastTalked = gObjectEvents[trainerEventObjId].localId;
-    BattleSetup_ConfigureTrainerBattle(trainerScript + 1);
-    ScriptContext_SetupScript(EventScript_DoTrainerBattleFromApproach);
+    if (InBattlePyramid())
+    {
+        ScriptContext_SetupScript(BattlePyramid_EventScript_TrainerApproach);
+    }
+    else
+    {
+        BattleSetup_ConfigureTrainerBattle(trainerScript + 1);
+        ScriptContext_SetupScript(EventScript_DoTrainerBattleFromApproach);
+    }
     LockPlayerFieldControls();
 }
 

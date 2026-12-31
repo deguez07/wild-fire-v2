@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "gflib.h"
 #include "bike.h"
 #include "coord_event_weather.h"
@@ -497,8 +498,6 @@ static const u8 *GetInteractedBackgroundEventScript(struct MapPosition *position
     case 5:
     case 6:
     case BG_EVENT_HIDDEN_ITEM:
-        if (GetHiddenItemAttr(bgEvent->bgUnion.hiddenItem, HIDDEN_ITEM_UNDERFOOT) == TRUE)
-            return NULL;
         gSpecialVar_0x8005 = GetHiddenItemAttr(bgEvent->bgUnion.hiddenItem, HIDDEN_ITEM_ITEM);
         gSpecialVar_0x8004 = GetHiddenItemAttr(bgEvent->bgUnion.hiddenItem, HIDDEN_ITEM_FLAG);
         gSpecialVar_0x8006 = GetHiddenItemAttr(bgEvent->bgUnion.hiddenItem, HIDDEN_ITEM_QUANTITY);
@@ -628,6 +627,11 @@ static bool8 TryStartStepBasedScript(struct MapPosition *position, u16 metatileB
 {
     if (TryStartCoordEventScript(position) == TRUE)
         return TRUE;
+    if (IsPyramidExitAt(position->x, position->y))
+    {
+        ScriptContext_SetupScript(BattlePyramid_EventScript_NextFloor);
+        return TRUE;
+    }
     if (TryStartWarpEventScript(position, metatileBehavior) == TRUE)
         return TRUE;
     if (TryStartMiscWalkingScripts(metatileBehavior) == TRUE)

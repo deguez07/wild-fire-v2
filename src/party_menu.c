@@ -5,7 +5,8 @@
 #include "battle_controllers.h"
 #include "battle_gfx_sfx_util.h"
 #include "battle_interface.h"
-#include "battle_tower.h"
+#include "battle_pike.h"
+#include "battle_pyramid.h"
 #include "berry_pouch.h"
 #include "data.h"
 #include "decompress.h"
@@ -17,6 +18,7 @@
 #include "field_specials.h"
 #include "field_fadetransition.h"
 #include "field_weather.h"
+#include "frontier_util.h"
 #include "fieldmap.h"
 #include "fldeff.h"
 #include "graphics.h"
@@ -53,7 +55,6 @@
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
-#include "teachy_tv.h"
 #include "text_window.h"
 #include "tm_case.h"
 #include "trade.h"
@@ -203,6 +204,7 @@ static void DisplayPartyPokemonMaxHPCheck(struct Pokemon *mon, struct PartyMenuB
 static void DisplayPartyPokemonHPBarCheck(struct Pokemon *mon, struct PartyMenuBox *menuBox);
 static void DisplayPartyPokemonDescriptionText(u8 stringId, struct PartyMenuBox *menuBox, u8 drawMenuBoxOrText);
 static bool8 GetBattleEntryEligibility(struct Pokemon *mon);
+static u8 GetMaxBattleEntries(void);
 static bool8 IsMonAllowedInMinigame(u8 slot);
 static void DisplayPartyPokemonDataToTeachMove(u8 slot, u16 item, u8 tutor);
 static u8 CanMonLearnTMTutor(struct Pokemon *mon, u16 item, u8 tutor);
@@ -381,10 +383,6 @@ static void Task_FirstBattleEnterParty_StartPrintMsg2(u8 taskId);
 static void Task_FirstBattleEnterParty_RunPrinterMsg2(u8 taskId);
 static void Task_FirstBattleEnterParty_FadeNormal(u8 taskId);
 static void Task_FirstBattleEnterParty_WaitFadeNormal(u8 taskId);
-static void Task_PartyMenu_PokedudeStep(u8 taskId);
-static void Task_PartyMenuFromBag_PokedudeStep(u8 taskId);
-static bool8 PartyMenuPokedudeIsCancelled(u8 taskId);
-static void PartyMenuHandlePokedudeCancel(void);
 static void PartyMenu_Oak_PrintText(u8 windowId, const u8 *str);
 static u8 FirstBattleEnterParty_CreateWindowAndMsg1Printer(void);
 static void FirstBattleEnterParty_DestroyVoiceoverWindow(u8 windowId);
@@ -410,7 +408,7 @@ EWRAM_DATA MainCallback gPostMenuFieldCallback = NULL;
 static EWRAM_DATA u16 *sSlot1TilemapBuffer = NULL; // for switching party slots
 static EWRAM_DATA u16 *sSlot2TilemapBuffer = NULL;
 static EWRAM_DATA struct Pokemon *sSacredAshQuestLogMonBackup = NULL;
-EWRAM_DATA u8 gSelectedOrderFromParty[3] = {0};
+EWRAM_DATA u8 gSelectedOrderFromParty[MAX_FRONTIER_PARTY_SIZE] = {0};
 static EWRAM_DATA u16 sPartyMenuItemId = ITEM_NONE;
 ALIGNED(4) EWRAM_DATA u8 gBattlePartyCurrentOrder[PARTY_SIZE / 2] = {0}; // bits 0-3 are the current pos of Slot 1, 4-7 are Slot 2, and so on
 
@@ -822,10 +820,7 @@ static void DisplayPartyPokemonDataForChooseMultiple(u8 slot)
         DisplayPartyPokemonDescriptionData(slot, PARTYBOX_DESC_NOT_ABLE);
     else
     {
-        if (gPartyMenu.chooseMonsBattleType == CHOOSE_MONS_FOR_UNION_ROOM_BATTLE)
-            maxBattlers = 2;
-        else
-            maxBattlers = 3;
+        maxBattlers = GetMaxBattleEntries();
         for (i = 0; i < maxBattlers; ++i)
         {
             if (order[i] != 0 && (order[i] - 1) == slot)
@@ -1071,7 +1066,7 @@ static void DrawCancelConfirmButtons(void)
 
 bool8 IsMultiBattle(void)
 {
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI && gBattleTypeFlags & BATTLE_TYPE_DOUBLE && gBattleTypeFlags & BATTLE_TYPE_TRAINER && gBattleTypeFlags & BATTLE_TYPE_LINK)
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI && gBattleTypeFlags & BATTLE_TYPE_DOUBLE && gBattleTypeFlags & BATTLE_TYPE_TRAINER && gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_INGAME_PARTNER))
         return TRUE;
     else
         return FALSE;
@@ -2023,85 +2018,6 @@ static void Task_FirstBattleEnterParty_WaitFadeNormal(u8 taskId)
     }
 }
 
-// Pokedude switches Pokemon
-static void Task_PartyMenu_Pokedude(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    data[0] = 0;
-    gTasks[taskId].func = Task_PartyMenu_PokedudeStep;
-}
-
-static void Task_PartyMenu_PokedudeStep(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    if (!gPaletteFade.active && PartyMenuPokedudeIsCancelled(taskId) != TRUE)
-    {
-        switch (data[0])
-        {
-        case 80:
-            UpdateCurrentPartySelection(&gPartyMenu.slotId, MENU_DIR_RIGHT);
-            break;
-        case 160:
-            PlaySE(SE_SELECT);
-            CreateSelectionWindow();
-            break;
-        case 240:
-            PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[2]);
-            sCursorOptions[sPartyMenuInternal->actions[0]].func(taskId);
-            break;
-        }
-        ++data[0];
-    }
-}
-
-static bool8 PartyMenuPokedudeIsCancelled(u8 taskId)
-{
-    if (JOY_NEW(B_BUTTON))
-    {
-        sPartyMenuInternal->exitCallback = PartyMenuHandlePokedudeCancel;
-        Task_ClosePartyMenu(taskId);
-        return TRUE;
-    }
-    return FALSE;
-}
-
-static void PartyMenuHandlePokedudeCancel(void)
-{
-    FreeRestoreBattleData();
-    LoadPlayerParty();
-    SetTeachyTvControllerModeToResume();
-    SetMainCallback2(CB2_ReturnToTeachyTV);
-}
-
-// Pokedude uses item on his own Pokemon
-static void Task_PartyMenuFromBag_Pokedude(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    data[0] = 0;
-    gTasks[taskId].func = Task_PartyMenuFromBag_PokedudeStep;
-}
-
-static void Task_PartyMenuFromBag_PokedudeStep(u8 taskId)
-{
-    s16 *data = gTasks[taskId].data;
-
-    if (!gPaletteFade.active && PartyMenuPokedudeIsCancelled(taskId) != TRUE)
-    {
-        if (data[0] != 80)
-        {
-            ++data[0];
-        }
-        else
-        {
-            sPartyMenuInternal->exitCallback = CB2_SetUpExitToBattleScreen;
-            gItemUseCB(taskId, Task_ClosePartyMenuAfterText);
-        }
-    }
-}
-
 static void InitPartyMenuWindows(u8 layout)
 {
     u8 i;
@@ -2157,8 +2073,8 @@ static void CreateCancelConfirmWindows(bool8 chooseMultiple)
         // Branches are functionally identical. Second branch is never reached, Spin Trade wasnt fully implemented
         if (gPartyMenu.menuType != PARTY_MENU_TYPE_SPIN_TRADE)
         {
-            offset += (48 - GetStringWidth(FONT_SMALL, gFameCheckerText_Cancel, 0)) / 2;
-            AddTextPrinterParameterized3(cancelWindowId, FONT_SMALL, offset, 1, sFontColorTable[0], -1, gFameCheckerText_Cancel);
+            offset += (48 - GetStringWidth(FONT_SMALL, gText_Cancel, 0)) / 2;
+            AddTextPrinterParameterized3(cancelWindowId, FONT_SMALL, offset, 1, sFontColorTable[0], -1, gText_Cancel);
         }
         else
         {
@@ -2986,12 +2902,16 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
             }
         }
     }
-    if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
-        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_SWITCH);
-    if (ItemIsMail(GetMonData(&mons[slotId], MON_DATA_HELD_ITEM)))
-        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_MAIL);
-    else
-        AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_ITEM);
+    // Neither the order nor the held items can be changed in the Battle Pike
+    if (!InBattlePike())
+    {
+        if (GetMonData(&mons[1], MON_DATA_SPECIES) != SPECIES_NONE)
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_SWITCH);
+        if (ItemIsMail(GetMonData(&mons[slotId], MON_DATA_HELD_ITEM)))
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_MAIL);
+        else
+            AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_ITEM);
+    }
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, CURSOR_OPTION_CANCEL1);
 }
 
@@ -3355,6 +3275,8 @@ static void SwitchPartyMon(void)
     *mon1 = *mon2;
     *mon2 = *monBuffer;
     Free(monBuffer);
+    if (InBattlePyramid())
+        SwapSelectedPartyMons(gPartyMenu.slotId, gPartyMenu.slotId2);
     SwitchMenuBoxSprites(&menuBoxes[0]->pokeballSpriteId, &menuBoxes[1]->pokeballSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->itemSpriteId, &menuBoxes[1]->itemSpriteId);
     SwitchMenuBoxSprites(&menuBoxes[0]->monSpriteId, &menuBoxes[1]->monSpriteId);
@@ -3771,16 +3693,13 @@ static void CursorCB_Enter(u8 taskId)
     u8 i;
     const u8 *str;
     
-    if (gPartyMenu.chooseMonsBattleType == CHOOSE_MONS_FOR_UNION_ROOM_BATTLE)
-    {
-        maxBattlers = 2;
+    maxBattlers = GetMaxBattleEntries();
+    if (maxBattlers == 2)
         str = gText_NoMoreThanTwoMayEnter;
-    }
-    else
-    {
-        maxBattlers = 3;
+    else if (maxBattlers == 3)
         str = gText_NoMoreThanThreeMayEnter;
-    }
+    else
+        str = gText_NoMoreThanFourMayEnter;
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
     for (i = 0; i < maxBattlers; ++i)
@@ -3816,31 +3735,23 @@ static void CursorCB_NoEntry(u8 taskId)
     PlaySE(SE_SELECT);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[0]);
     PartyMenuRemoveWindow(&sPartyMenuInternal->windowId[1]);
-    for (i = 0; i < 3; ++i)
+    for (i = 0; i < ARRAY_COUNT(gSelectedOrderFromParty); ++i)
     {
-        if (gSelectedOrderFromParty[i] ==  gPartyMenu.slotId + 1)
+        if (gSelectedOrderFromParty[i] == gPartyMenu.slotId + 1)
         {
+            // The ones chosen after it move up
+            for (; i < ARRAY_COUNT(gSelectedOrderFromParty) - 1; ++i)
+                gSelectedOrderFromParty[i] = gSelectedOrderFromParty[i + 1];
             gSelectedOrderFromParty[i] = 0;
-            switch (i)
-            {
-            case 0:
-                gSelectedOrderFromParty[0] = gSelectedOrderFromParty[1];
-                gSelectedOrderFromParty[1] = gSelectedOrderFromParty[2];
-                gSelectedOrderFromParty[2] = 0;
-                break;
-            case 1:
-                gSelectedOrderFromParty[1] = gSelectedOrderFromParty[2];
-                gSelectedOrderFromParty[2] = 0;
-                break;
-            }
             break;
         }
     }
     DisplayPartyPokemonDescriptionText(PARTYBOX_DESC_ABLE_3, &sPartyMenuBoxes[gPartyMenu.slotId], DRAW_MENU_BOX_AND_TEXT);
-    if (gSelectedOrderFromParty[0] != 0)
-        DisplayPartyPokemonDescriptionText(PARTYBOX_DESC_FIRST, &sPartyMenuBoxes[gSelectedOrderFromParty[0] - 1], DRAW_MENU_BOX_AND_TEXT);
-    if (gSelectedOrderFromParty[1] != 0)
-        DisplayPartyPokemonDescriptionText(PARTYBOX_DESC_SECOND, &sPartyMenuBoxes[gSelectedOrderFromParty[1] - 1], DRAW_MENU_BOX_AND_TEXT);
+    for (i = 0; i < ARRAY_COUNT(gSelectedOrderFromParty); ++i)
+    {
+        if (gSelectedOrderFromParty[i] != 0)
+            DisplayPartyPokemonDescriptionText(i + PARTYBOX_DESC_FIRST, &sPartyMenuBoxes[gSelectedOrderFromParty[i] - 1], DRAW_MENU_BOX_AND_TEXT);
+    }
     DisplayPartyMenuStdMessage(PARTY_MSG_CHOOSE_MON);
     gTasks[taskId].func = Task_HandleChooseMonInput;
 }
@@ -5691,35 +5602,51 @@ static bool8 GetBattleEntryEligibility(struct Pokemon *mon)
         if (GetMonData(mon, MON_DATA_HP) == 0)
             return FALSE;
         break;
-    case CHOOSE_MONS_FOR_BATTLE_TOWER:
-        if (gSaveBlock2Ptr->battleTower.battleTowerLevelType == 0 // level 50
-         && GetMonData(mon, MON_DATA_LEVEL) > 50)
-            return FALSE;
+    case CHOOSE_MONS_FOR_BATTLE_DOME: // They could already enter
+        break;
+    case CHOOSE_MONS_FOR_BATTLE_FRONTIER:
         species = GetMonData(mon, MON_DATA_SPECIES);
-        for (; gBattleTowerBannedSpecies[i] != 0xFFFF; ++i)
-            if (gBattleTowerBannedSpecies[i] == species)
+        for (; gFrontierBannedSpecies[i] != 0xFFFF; ++i)
+            if (gFrontierBannedSpecies[i] == species)
                 return FALSE;
+        if (VarGet(VAR_FRONTIER_FACILITY) == FRONTIER_FACILITY_PYRAMID && GetMonData(mon, MON_DATA_HELD_ITEM) != ITEM_NONE)
+            return FALSE;
         break;
     }
     return TRUE;
 }
 
+static u8 GetMaxBattleEntries(void)
+{
+    switch (gPartyMenu.chooseMonsBattleType)
+    {
+    case CHOOSE_MONS_FOR_BATTLE_FRONTIER:
+        return GetFrontierPartySize();
+    case CHOOSE_MONS_FOR_UNION_ROOM_BATTLE:
+    case CHOOSE_MONS_FOR_BATTLE_DOME:
+        return 2;
+    default:
+        return 3;
+    }
+}
+
 static u8 CheckBattleEntriesAndGetMessage(void)
 {
     u8 i, j;
+    u8 maxBattlers = GetMaxBattleEntries();
     struct Pokemon *party = gPlayerParty;
     u8 *order = gSelectedOrderFromParty;
     
     switch (gPartyMenu.chooseMonsBattleType)
     {
-    case CHOOSE_MONS_FOR_BATTLE_TOWER:
-        if (order[2] == 0)
-            return PARTY_MSG_THREE_MONS_ARE_NEEDED;
-        for (i = 0; i < 2; ++i)
+    case CHOOSE_MONS_FOR_BATTLE_FRONTIER:
+        if (order[maxBattlers - 1] == 0)
+            return maxBattlers == 4 ? PARTY_MSG_FOUR_MONS_ARE_NEEDED : PARTY_MSG_THREE_MONS_ARE_NEEDED;
+        for (i = 0; i < maxBattlers - 1; ++i)
         {
             sPartyMenuInternal->data[15] = GetMonData(&party[order[i] - 1], MON_DATA_SPECIES);
             sPartyMenuInternal->data[14] = GetMonData(&party[order[i] - 1], MON_DATA_HELD_ITEM);
-            for (j = i + 1; j < 3; ++j)
+            for (j = i + 1; j < maxBattlers; ++j)
             {
                 if (sPartyMenuInternal->data[15] == GetMonData(&party[order[j] - 1], MON_DATA_SPECIES))
                     return PARTY_MSG_MONS_CANT_BE_SAME;
@@ -5729,6 +5656,7 @@ static u8 CheckBattleEntriesAndGetMessage(void)
         }
         break;
     case CHOOSE_MONS_FOR_UNION_ROOM_BATTLE:
+    case CHOOSE_MONS_FOR_BATTLE_DOME:
         if (order[1] == 0)
             return PARTY_MSG_TWO_MONS_ARE_NEEDED;
         break;
@@ -5859,20 +5787,6 @@ void OpenPartyMenuInTutorialBattle(u8 partyAction)
     UpdatePartyToBattleOrder();
 }
 
-void Pokedude_OpenPartyMenuInBattle(void)
-{
-    InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), PARTY_ACTION_CHOOSE_MON, FALSE, PARTY_MSG_CHOOSE_MON, Task_PartyMenu_Pokedude, SetCB2ToReshowScreenAfterMenu);
-    ReshowBattleScreenDummy();
-    UpdatePartyToBattleOrder();
-}
-
-void Pokedude_ChooseMonForInBattleItem(void)
-{
-    InitPartyMenu(PARTY_MENU_TYPE_IN_BATTLE, GetPartyLayoutFromBattleType(), PARTY_ACTION_REUSABLE_ITEM, FALSE, PARTY_MSG_USE_ON_WHICH_MON, Task_PartyMenuFromBag_Pokedude, CB2_BagMenuFromBattle);
-    ReshowBattleScreenDummy();
-    UpdatePartyToBattleOrder();
-}
-
 void EnterPartyFromItemMenuInBattle(void)
 {
     if (!BtlCtrl_OakOldMan_TestState2Flag(FIRST_BATTLE_MSG_FLAG_PARTY_MENU) && (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE))
@@ -5912,6 +5826,8 @@ static u8 GetPartyMenuActionsTypeInBattle(struct Pokemon *mon)
         return ACTIONS_SUMMARY_ONLY;
     else if (gPartyMenu.action == PARTY_ACTION_SEND_OUT)
         return ACTIONS_SEND_OUT;
+    else if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        return ACTIONS_SUMMARY_ONLY;
     else
         return ACTIONS_SHIFT;
 }
@@ -6113,7 +6029,7 @@ void SwitchPartyOrderLinkMulti(u8 battlerId, u8 slot, u8 slot2)
     u8 *partyBattleOrder;
     u8 partyIdBuffer;
 
-    if (IsMultiBattle())
+    if (IS_BATTLE_TYPE_LINK_MULTI(gBattleTypeFlags))
     {
         partyBattleOrder = gBattleStruct->battlerPartyOrders[battlerId];
         for (i = j = 0; i < 3; ++j, ++i)

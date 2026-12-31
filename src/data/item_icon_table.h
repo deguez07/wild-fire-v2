@@ -281,7 +281,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     // Key items
     [ITEM_MACH_BIKE]      = {gItemIcon_MachBike, gItemIconPalette_MachBike},
     [ITEM_COIN_CASE]      = {gItemIcon_CoinCase, gItemIconPalette_CoinCase},
-    [ITEM_ITEMFINDER]     = {gItemIcon_Itemfinder, gItemIconPalette_Itemfinder},
+    [ITEM_ITEMFINDER]     = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_OLD_ROD]        = {gItemIcon_OldRod, gItemIconPalette_OldRod},
     [ITEM_GOOD_ROD]       = {gItemIcon_GoodRod, gItemIconPalette_GoodRod},
     [ITEM_SUPER_ROD]      = {gItemIcon_SuperRod, gItemIconPalette_SuperRod},
@@ -386,10 +386,10 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_BICYCLE]        = {gItemIcon_Bicycle, gItemIconPalette_Bicycle},
     [ITEM_TOWN_MAP]       = {gItemIcon_TownMap, gItemIconPalette_TownMap},
     [ITEM_VS_SEEKER]      = {gItemIcon_VSSeeker, gItemIconPalette_VSSeeker},
-    [ITEM_FAME_CHECKER]   = {gItemIcon_FameChecker, gItemIconPalette_FameChecker},
+    [ITEM_FAME_CHECKER]   = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_TM_CASE]        = {gItemIcon_TMCase, gItemIconPalette_TMCase},
     [ITEM_BERRY_POUCH]    = {gItemIcon_BerryPouch, gItemIconPalette_BerryPouch},
-    [ITEM_TEACHY_TV]      = {gItemIcon_TeachyTV, gItemIconPalette_TeachyTV},
+    [ITEM_TEACHY_TV]      = {gItemIcon_QuestionMark, gItemIconPalette_QuestionMark},
     [ITEM_TRI_PASS]       = {gItemIcon_TriPass, gItemIconPalette_TriPass},
     [ITEM_RAINBOW_PASS]   = {gItemIcon_RainbowPass, gItemIconPalette_RainbowPass},
     [ITEM_TEA]            = {gItemIcon_Tea, gItemIconPalette_Tea},
@@ -407,6 +407,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_IRON_GLOVES]    = {gItemIcon_IronGloves, gItemIconPalette_IronGloves},
     [ITEM_AQUA_ASCENDER]  = {gItemIcon_AquaAscender, gItemIconPalette_AquaAscender},
     [ITEM_EXP_BOOSTER]    = {gItemIcon_ExpBooster, gItemIconPalette_ExpBooster},
+    [ITEM_FRONTIER_PASS]  = {gItemIcon_FrontierPass, gItemIconPalette_FrontierPass},
     // Return to field arrow
     [ITEMS_COUNT]         = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

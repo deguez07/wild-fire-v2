@@ -2,6 +2,7 @@
 #include "save.h"
 #include "autosave.h"
 #include "decompress.h"
+#include "item.h"
 #include "overworld.h"
 #include "load_save.h"
 #include "task.h"
@@ -824,6 +825,7 @@ u8 LoadGameSave(u8 saveType)
     default:
         result = TryLoadSaveSlot(FULL_SAVE_SLOT, gRamSaveSectorLocations);
         LoadSerializedGame();
+        UpdateKeyItemsFromOldSave();
         if (result == SAVE_STATUS_OK)
             Autosave_OnGameSavedOrLoaded();
         gSaveFileStatus = result;

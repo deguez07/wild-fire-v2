@@ -1,0 +1,37 @@
+BattleFrontier_PokemonCenter_1F_MapScripts::
+	map_script MAP_SCRIPT_ON_TRANSITION, BattleFrontier_PokemonCenter_1F_OnTransition
+	map_script MAP_SCRIPT_ON_RESUME, CableClub_OnResume
+	.byte 0
+
+BattleFrontier_PokemonCenter_1F_OnTransition:
+	setrespawn HEAL_LOCATION_BATTLE_FRONTIER
+	end
+
+BattleFrontier_PokemonCenter_1F_EventScript_Nurse::
+	lock
+	faceplayer
+	call EventScript_PkmnCenterNurse
+	release
+	end
+
+BattleFrontier_PokemonCenter_1F_EventScript_SchoolKid::
+	msgbox BattleFrontier_PokemonCenter_1F_Text_NeverSeenPokemon, MSGBOX_NPC
+	end
+
+BattleFrontier_PokemonCenter_1F_EventScript_Man::
+	msgbox BattleFrontier_PokemonCenter_1F_Text_NextStopBattleArena, MSGBOX_NPC
+	end
+
+BattleFrontier_PokemonCenter_1F_EventScript_Picnicker::
+	msgbox BattleFrontier_PokemonCenter_1F_Text_GoingThroughEveryChallenge, MSGBOX_NPC
+	end
+
+BattleFrontier_PokemonCenter_1F_EventScript_Skitty::
+	lock
+	faceplayer
+	waitse
+	playmoncry SPECIES_SKITTY, CRY_MODE_NORMAL
+	msgbox BattleFrontier_PokemonCenter_1F_Text_Skitty, MSGBOX_DEFAULT
+	waitmoncry
+	release
+	end

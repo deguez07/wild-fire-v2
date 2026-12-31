@@ -66,7 +66,6 @@
 #define SE_NOTE_C_HIGH            62  // SE_TOY_C1
 #define SE_PUDDLE                 63  // SE_MIZU
 #define SE_BRIDGE_WALK            64  // SE_HASHI
-#define SE_ITEMFINDER             65  // SE_DAUGI
 #define SE_DING_DONG              66  // SE_PINPON
 #define SE_BALLOON_RED            67  // SE_FUUSEN1
 #define SE_BALLOON_BLUE           68  // SE_FUUSEN2
@@ -337,7 +336,6 @@
 #define MUS_MYSTERY_GIFT          329 // MUS_OKURIMONO
 #define MUS_BERRY_PICK            330 // MUS_KINOMIKUI
 #define MUS_SEVII_CAVE            331 // MUS_NANADUNGEON
-#define MUS_TEACHY_TV_SHOW        332 // MUS_OSHIE_TV
 #define MUS_SEVII_ROUTE           333 // MUS_NANASHIMA
 #define MUS_SEVII_DUNGEON         334 // MUS_NANAISEKI
 #define MUS_SEVII_123             335 // MUS_NANA123
@@ -351,7 +349,6 @@
 #define MUS_ENCOUNTER_DEOXYS      343 // MUS_DEOEYE
 #define MUS_TRAINER_TOWER         344 // MUS_T_TOWER
 #define MUS_SLOW_PALLET           345 // MUS_SLOWMASARA
-#define MUS_TEACHY_TV_MENU        346 // MUS_TVNOIZE
 
 // Shorter sounds for the GAME SPEED: FAST battle animations
 #define SE_M_FLAMETHROWER_FAST    347
@@ -392,8 +389,32 @@
 #define SE_M_FIRE_PUNCH_FAST      382
 #define SE_M_STAT_DECREASE_FAST   383
 #define SE_M_TAKE_DOWN_FAST       384
-#define SE_BIKE_GEAR_UP           385
-#define SE_BIKE_GEAR_DOWN         386
+
+// Battle Frontier
+#define MUS_B_FRONTIER            385
+#define MUS_B_TOWER_RS            386
+#define MUS_B_TOWER               387
+#define MUS_B_DOME                388
+#define MUS_B_DOME_LOBBY          389
+#define MUS_B_PALACE              390
+#define MUS_B_ARENA               391
+#define MUS_B_FACTORY             392
+#define MUS_B_PIKE                393
+#define MUS_B_PYRAMID             394
+#define MUS_B_PYRAMID_TOP         395
+#define MUS_VS_FRONTIER_BRAIN     396
+#define MUS_PETALBURG_WOODS       397
+#define MUS_OBTAIN_B_POINTS       398
+#define MUS_OBTAIN_SYMBOL         399
+#define SE_ARENA_TIMEUP1          400
+#define SE_ARENA_TIMEUP2          401
+#define SE_PIKE_CURTAIN_CLOSE     402
+#define SE_PIKE_CURTAIN_OPEN      403
+#define MUS_LILYCOVE_MUSEUM       404
+
+// Bicycle
+#define SE_BIKE_GEAR_UP           405
+#define SE_BIKE_GEAR_DOWN         406
 
 #define MUS_NONE                    0xFFFF
 

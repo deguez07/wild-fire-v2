@@ -1,0 +1,308 @@
+@ The rooms 1, 3, 5... of a challenge. VAR_TEMP_5 is 0 before deciding what's behind the doors, 1 until
+@ the player has been warned of the Pike Queen, and then 2
+BattleFrontier_BattlePikeThreePathRoom_MapScripts::
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, BattleFrontier_BattlePikeThreePathRoom_OnFrame
+	map_script MAP_SCRIPT_ON_WARP_INTO_MAP_TABLE, BattleFrontier_BattlePikeThreePathRoom_OnWarp
+	.byte 0
+
+BattleFrontier_BattlePikeThreePathRoom_OnWarp::
+	map_script_2 VAR_TEMP_4, 0, BattleFrontier_BattlePike_EventScript_TurnPlayerNorth
+	.2byte 0
+
+BattleFrontier_BattlePikeThreePathRoom_OnFrame::
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, 0, BattleFrontier_BattlePikeThreePathRoom_EventScript_GetChallengeStatus
+	map_script_2 VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_PAUSED, BattleFrontier_BattlePikeThreePathRoom_EventScript_ResumeChallenge
+	map_script_2 VAR_TEMP_5, 0, BattleFrontier_BattlePikeThreePathRoom_EventScript_SetHint
+	map_script_2 VAR_TEMP_5, 1, BattleFrontier_BattlePikeThreePathRoom_EventScript_WarnOfPikeQueen
+	.2byte 0
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GetChallengeStatus::
+	frontier_getstatus
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_ResumeChallenge::
+	lockall
+	textcolor NPC_TEXT_COLOR_FEMALE
+	message BattleFrontier_BattlePikeThreePathRoom_Text_AwaitingReturnSaveBeforeResume
+	waitmessage
+	frontier_setsavespot FRONTIER_SAVE_SPOT_LOBBY
+	frontier_save FRONTIER_STATUS_SAVING
+	playse SE_SAVE
+	waitse
+	setvar VAR_TEMP_CHALLENGE_STATUS, FRONTIER_STATUS_HANDLED
+	special SavePlayerParty
+	frontier_setpartyorder
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_PleaseEnjoyChallenge
+	closemessage
+	releaseall
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_SetHint::
+	pike_sethint
+	setvar VAR_TEMP_5, 2
+	goto_if_eq VAR_RESULT, FALSE, BattleFrontier_BattlePikeThreePathRoom_EventScript_EndSetHint
+	setvar VAR_TEMP_5, 1
+BattleFrontier_BattlePikeThreePathRoom_EventScript_EndSetHint::
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_WarnOfPikeQueen::
+	lockall
+	setvar VAR_TEMP_5, 2
+	applymovement LOCALID_PIKE_HINT_GIVER, BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverApproachPlayer
+	waitmovement 0
+	textcolor NPC_TEXT_COLOR_FEMALE
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_TerrifyingEvent
+	closemessage
+	applymovement LOCALID_PIKE_HINT_GIVER, BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverReturnToPos
+	waitmovement 0
+	releaseall
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_Attendant::
+	lock
+	faceplayer
+	frontier_get FRONTIER_DATA_BATTLE_NUM
+	switch VAR_RESULT
+	case 1, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom1
+	case 3, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom3
+	case 5, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom5
+	case 7, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom7
+	case 9, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom9
+	case 11, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom11
+	case 13, BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom13
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom1::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom1
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom3::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom3
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom5::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom5
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom7::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom7
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom9::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom9
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom11::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom11
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AttendantRoom13::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_CurrentlyInRoom13
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AskContinueChallenge::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_ContinueWithChallenge, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AskSaveChallenge::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SaveChallengeAndQuit, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge
+	message BattleFrontier_BattlePikeThreePathRoom_Text_SavingYourData
+	waitmessage
+	frontier_resetsketch
+	frontier_setsavespot FRONTIER_SAVE_SPOT_HERE
+	frontier_save FRONTIER_STATUS_PAUSED
+	playse SE_SAVE
+	waitse
+	fadescreen FADE_TO_BLACK
+	frontier_reset
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_AskRetireChallenge::
+	message BattleFrontier_BattlePikeThreePathRoom_Text_RetireFromChallenge
+	waitmessage
+	multichoicedefault 20, 8, MULTICHOICE_YES_NO, 1, FALSE
+	goto_if_eq VAR_RESULT, 0, BattleFrontier_BattlePike_EventScript_WarpToLobbyLost
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintGiver::
+	lock
+	faceplayer
+	pike_gethint
+	goto_if_eq VAR_RESULT, PIKE_HINT_BRAIN, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPikeQueen
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_FindingItDifficultToChoose, MSGBOX_YESNO
+	goto_if_ne VAR_RESULT, YES, BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint
+	pike_gethinteddoor
+	switch VAR_RESULT
+	case PIKE_DOOR_LEFT, BattleFrontier_BattlePikeThreePathRoom_EventScript_LeftDoorHint
+	case PIKE_DOOR_CENTER, BattleFrontier_BattlePikeThreePathRoom_EventScript_CenterDoorHint
+	case PIKE_DOOR_RIGHT, BattleFrontier_BattlePikeThreePathRoom_EventScript_RightDoorHint
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_DeclineHint::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_ApologizeForImpertinence
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_LeftDoorHint::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutLeftPath
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_CenterDoorHint::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutCenterPath
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_RightDoorHint::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_SomethingAboutRightPath
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GiveHint::
+	pike_gethint
+	switch VAR_RESULT
+	case PIKE_HINT_NOSTALGIA, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintNostalgia
+	case PIKE_HINT_WHISPERING, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintWhispering
+	case PIKE_HINT_POKEMON, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPokemon
+	case PIKE_HINT_PEOPLE, BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPeople
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintNostalgia::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_WaveOfNostalgia
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintWhispering::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_HeardWhispering
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPokemon::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_AromaOfPokemon
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPeople::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_PresenceOfPeople
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_HintPikeQueen::
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_DreadfulPresence
+	release
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_LeftRoomWarp::
+	setvar VAR_0x8007, PIKE_DOOR_LEFT
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GoThroughDoor
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_CenterRoomWarp::
+	setvar VAR_0x8007, PIKE_DOOR_CENTER
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GoThroughDoor
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_RightRoomWarp::
+	setvar VAR_0x8007, PIKE_DOOR_RIGHT
+	goto BattleFrontier_BattlePikeThreePathRoom_EventScript_GoThroughDoor
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GoThroughDoor::
+	lockall
+	frontier_battlewon
+	pike_enterroom
+	goto_if_eq VAR_RESULT, PIKE_ROOM_WILD_MONS, BattleFrontier_BattlePikeThreePathRoom_EventScript_GoToWildMonRoom
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_NORMAL, 4, 7
+	waitstate
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_EventScript_GoToWildMonRoom::
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS, 4, 19
+	waitstate
+	end
+
+@ The way back is closed. These are for all the rooms: VAR_TEMP_2 and 3 tell if the player has left the entrance
+BattleFrontier_BattlePike_EventScript_LeaveEntrance::
+	setvar VAR_TEMP_3, 1
+	setvar VAR_TEMP_2, 1
+	end
+
+BattleFrontier_BattlePike_EventScript_NoTurningBack::
+	setvar VAR_TEMP_3, 0
+	setvar VAR_TEMP_2, 0
+	lockall
+	textcolor NPC_TEXT_COLOR_NEUTRAL
+	msgbox BattleFrontier_BattlePikeThreePathRoom_Text_PathBlockedNoTurningBack
+	closemessage
+	releaseall
+	end
+
+@ From the rooms 2, 4, 6...
+BattleFrontier_BattlePike_EventScript_LeaveRoom::
+	lockall
+	pike_leaveroom
+	frontier_battlewon
+	goto_if_gt VAR_RESULT, NUM_PIKE_ROOMS, BattleFrontier_BattlePike_EventScript_GoToFinalRoom
+BattleFrontier_BattlePike_EventScript_GoToThreePathRoom::
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_THREE_PATH_ROOM, 6, 10
+	waitstate
+	end
+
+BattleFrontier_BattlePike_EventScript_GoToFinalRoom::
+	call BattleFrontier_BattlePike_EventScript_CloseCurtain
+	warpsilent MAP_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_FINAL, 2, 7
+	waitstate
+	end
+
+BattleFrontier_BattlePike_EventScript_CloseCurtain::
+	hideobjectat LOCALID_PLAYER, MAP_UNDEFINED
+	playse SE_PIKE_CURTAIN_CLOSE
+	special CloseBattlePikeCurtain
+	waitstate
+	waitse
+	return
+
+BattleFrontier_BattlePike_EventScript_WhitedOut::
+	msgbox Text_WhitedOut
+BattleFrontier_BattlePike_EventScript_WarpToLobbyLost::
+	closemessage
+	frontier_set FRONTIER_DATA_CHALLENGE_STATUS, FRONTIER_STATUS_LOST
+	warp MAP_BATTLE_FRONTIER_BATTLE_PIKE_LOBBY, 5, 6
+	waitstate
+	end
+
+BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverApproachPlayer::
+	walk_left
+	walk_left
+	walk_down
+	walk_down
+	walk_down
+	walk_down
+	step_end
+
+BattleFrontier_BattlePikeThreePathRoom_Movement_HintGiverReturnToPos::
+	walk_up
+	walk_up
+	walk_up
+	walk_up
+	walk_right
+	walk_right
+	face_down
+	step_end

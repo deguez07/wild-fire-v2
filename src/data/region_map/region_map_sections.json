@@ -1135,6 +1135,22 @@
       "y": 0,
       "width": 0,
       "height": 0
+    },
+    {
+      "id": "MAPSEC_KANTO_BATTLE_FRONTIER",
+      "name": "BATTLE FRONTIER",
+      "x": 2,
+      "y": 12,
+      "width": 1,
+      "height": 1
+    },
+    {
+      "id": "MAPSEC_KANTO_ARTISAN_CAVE",
+      "name": "ARTISAN CAVE",
+      "x": 2,
+      "y": 12,
+      "width": 1,
+      "height": 1
     }
   ]
 }

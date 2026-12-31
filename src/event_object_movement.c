@@ -1,5 +1,6 @@
 #include "global.h"
 #include "gflib.h"
+#include "battle_frontier.h"
 #include "event_data.h"
 #include "event_object_movement.h"
 #include "field_camera.h"
@@ -468,6 +469,16 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #define OBJ_EVENT_PAL_TAG_RS_GROUDON                  0x1119
 #define OBJ_EVENT_PAL_TAG_RS_GROUDON_REFLECTION       0x111A
 #define OBJ_EVENT_PAL_TAG_RS_SUBMARINE_SHADOW         0x111B
+// Battle Frontier maps load Emerald's NPC palettes instead of FireRed's
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_1                 0x111C
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_2                 0x111D
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_3                 0x111E
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_4                 0x111F
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_1_REFLECTION      0x1120
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_2_REFLECTION      0x1121
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_3_REFLECTION      0x1122
+#define OBJ_EVENT_PAL_TAG_HOENN_NPC_4_REFLECTION      0x1123
+#define OBJ_EVENT_PAL_TAG_SS_TIDAL                    0x1124
 #define OBJ_EVENT_PAL_TAG_NONE                        0x11FF
 
 #include "data/object_events/object_event_graphics_info_pointers.h"
@@ -477,6 +488,7 @@ static const u8 gInitialMovementTypeFacingDirections[MOVEMENT_TYPES_COUNT] = {
 #include "data/object_events/base_oam.h"
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
+#include "data/object_events/frontier_object_events.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_NpcBlue,                 OBJ_EVENT_PAL_TAG_NPC_BLUE},
@@ -497,6 +509,15 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Meteorite,               OBJ_EVENT_PAL_TAG_METEORITE},
     {gObjectEventPal_SSAnne,                  OBJ_EVENT_PAL_TAG_SS_ANNE},
     {gObjectEventPal_Seagallop,               OBJ_EVENT_PAL_TAG_SEAGALLOP},
+    {sObjectEventPal_HoennNpc1,               OBJ_EVENT_PAL_TAG_HOENN_NPC_1},
+    {sObjectEventPal_HoennNpc2,               OBJ_EVENT_PAL_TAG_HOENN_NPC_2},
+    {sObjectEventPal_HoennNpc3,               OBJ_EVENT_PAL_TAG_HOENN_NPC_3},
+    {sObjectEventPal_HoennNpc4,               OBJ_EVENT_PAL_TAG_HOENN_NPC_4},
+    {sObjectEventPal_HoennNpc1Reflection,     OBJ_EVENT_PAL_TAG_HOENN_NPC_1_REFLECTION},
+    {sObjectEventPal_HoennNpc2Reflection,     OBJ_EVENT_PAL_TAG_HOENN_NPC_2_REFLECTION},
+    {sObjectEventPal_HoennNpc3Reflection,     OBJ_EVENT_PAL_TAG_HOENN_NPC_3_REFLECTION},
+    {sObjectEventPal_HoennNpc4Reflection,     OBJ_EVENT_PAL_TAG_HOENN_NPC_4_REFLECTION},
+    {sObjectEventPal_SSTidal,                 OBJ_EVENT_PAL_TAG_SS_TIDAL},
     {},
 };
 
@@ -664,6 +685,19 @@ static const u16 sObjectPaletteTags3[] = {
     OBJ_EVENT_PAL_TAG_NPC_PINK_REFLECTION,
     OBJ_EVENT_PAL_TAG_NPC_GREEN_REFLECTION,
     OBJ_EVENT_PAL_TAG_NPC_WHITE_REFLECTION,
+};
+
+static const u16 sObjectPaletteTags_Frontier[] = {
+    OBJ_EVENT_PAL_TAG_PLAYER_RED,
+    OBJ_EVENT_PAL_TAG_PLAYER_RED_REFLECTION,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_1,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_2,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_3,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_4,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_1_REFLECTION,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_2_REFLECTION,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_3_REFLECTION,
+    OBJ_EVENT_PAL_TAG_HOENN_NPC_4_REFLECTION,
 };
 
 static const u16 *const gObjectPaletteTagSets[] = {
@@ -1756,39 +1790,6 @@ u8 CreateVirtualObject(u8 graphicsId, u8 virtualObjId, s16 x, s16 y, u8 elevatio
     return spriteId;
 }
 
-u8 CreateFameCheckerObject(u8 graphicsId, u8 localId, s16 x, s16 y)
-{
-    u8 spriteId;
-    struct Sprite *sprite;
-    struct SpriteTemplate spriteTemplate;
-    const struct SubspriteTable *subspriteTables;
-    const struct ObjectEventGraphicsInfo *graphicsInfo;
-
-    graphicsInfo = GetObjectEventGraphicsInfo(graphicsId);
-    CopyObjectGraphicsInfoToSpriteTemplate(graphicsId, SpriteCallbackDummy, &spriteTemplate, &subspriteTables);
-    *(u16 *)&spriteTemplate.paletteTag = TAG_NONE;
-
-    spriteId = CreateSpriteAtEnd(&spriteTemplate, x, y, 0);
-    if (spriteId != MAX_SPRITES)
-    {
-        sprite = &gSprites[spriteId];
-        sprite->centerToCornerVecY = -(graphicsInfo->height >> 1);
-        sprite->y += sprite->centerToCornerVecY;
-        sprite->oam.paletteNum = graphicsInfo->paletteSlot;
-        sprite->data[0] = localId;
-        if (graphicsInfo->paletteSlot == PALSLOT_NPC_SPECIAL)
-            LoadSpecialObjectReflectionPalette(graphicsInfo->paletteTag, graphicsInfo->paletteSlot);
-
-        if (subspriteTables != NULL)
-        {
-            SetSubspriteTables(sprite, subspriteTables);
-            sprite->subspriteMode = SUBSPRITES_IGNORE_PRIORITY;
-        }
-        StartSpriteAnim(sprite, GetFaceDirectionAnimNum(DIR_SOUTH));
-    }
-    return spriteId;
-}
-
 void TrySpawnObjectEvents(s16 cameraX, s16 cameraY)
 {
     u8 i;
@@ -2039,12 +2040,23 @@ void PlayerObjectTurn(struct PlayerAvatar *playerAvatar, u8 direction)
 
 const struct ObjectEventGraphicsInfo *GetObjectEventGraphicsInfo(u8 graphicsId)
 {
+    u32 i;
+
     if (graphicsId >= OBJ_EVENT_GFX_VARS)
         graphicsId = VarGetObjectEventGraphicsId(graphicsId - OBJ_EVENT_GFX_VARS);
     
     if (graphicsId >= NUM_OBJ_EVENT_GFX)
         graphicsId = OBJ_EVENT_GFX_LITTLE_BOY;
     
+    if (IsInBattleFrontierArea())
+    {
+        for (i = 0; i < ARRAY_COUNT(sFrontierGraphicsInfoOverrides); i++)
+        {
+            if (sFrontierGraphicsInfoOverrides[i].graphicsId == graphicsId)
+                return sFrontierGraphicsInfoOverrides[i].info;
+        }
+    }
+
     return gObjectEventGraphicsInfoPointers[graphicsId];
 }
 
@@ -2655,6 +2667,13 @@ void TryOverrideObjectEventTemplateCoords(u8 localId, u8 mapNum, u8 mapGroup)
         OverrideTemplateCoordsForObjectEvent(&gObjectEvents[objectEventId]);
 }
 
+static const u16 *GetCurrentObjectPaletteTagSet(void)
+{
+    if (sCurrentReflectionType == 0 && IsInBattleFrontierArea())
+        return sObjectPaletteTags_Frontier;
+    return gObjectPaletteTagSets[sCurrentReflectionType];
+}
+
 void InitObjectEventPalettes(u8 palSlot)
 {
     FreeAndReserveObjectSpritePalettes();
@@ -2662,12 +2681,12 @@ void InitObjectEventPalettes(u8 palSlot)
     sCurrentReflectionType = palSlot;
     if (palSlot == 1)
     {
-        PatchObjectPaletteRange(gObjectPaletteTagSets[sCurrentReflectionType], 0, 6);
+        PatchObjectPaletteRange(GetCurrentObjectPaletteTagSet(), 0, 6);
         gReservedSpritePaletteCount = 8;
     }
     else
     {
-        PatchObjectPaletteRange(gObjectPaletteTagSets[sCurrentReflectionType], 0, 10);
+        PatchObjectPaletteRange(GetCurrentObjectPaletteTagSet(), 0, 10);
     }
 }
 
@@ -2677,7 +2696,7 @@ u16 GetObjectPaletteTag(u8 palSlot)
 
     if (palSlot < 10)
     {
-        return gObjectPaletteTagSets[sCurrentReflectionType][palSlot];
+        return GetCurrentObjectPaletteTagSet()[palSlot];
     }
     for (i = 0; gSpecialObjectReflectionPaletteSets[i].tag != OBJ_EVENT_PAL_TAG_NONE; i++)
     {

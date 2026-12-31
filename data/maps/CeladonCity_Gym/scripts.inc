@@ -3,11 +3,9 @@ CeladonCity_Gym_MapScripts::
 
 CeladonCity_Gym_EventScript_Erika::
 	trainerbattle_double TRAINER_LEADER_ERIKA, CeladonCity_Gym_Text_ErikaIntro, CeladonCity_Gym_Text_ErikaDefeat, CeladonCity_Gym_Text_ErikaNotEnoughMons, CeladonCity_Gym_EventScript_DefeatedErika, NO_MUSIC
-	famechecker FAMECHECKER_ERIKA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_ErikaRematch
 	goto_if_unset FLAG_GOT_TM19_FROM_ERIKA, CeladonCity_Gym_EventScript_GiveTM19
-	famechecker FAMECHECKER_ERIKA, 4
 	msgbox CeladonCity_Gym_Text_ErikaPostBattle
 	release
 	end
@@ -19,8 +17,6 @@ CeladonCity_Gym_EventScript_ErikaRematch::
 	end
 
 CeladonCity_Gym_EventScript_DefeatedErika::
-	famechecker FAMECHECKER_ERIKA, 1
-	famechecker FAMECHECKER_ERIKA, FCPICKSTATE_COLORED, UpdatePickStateFromSpecialVar8005
 	clearflag FLAG_HIDE_FAME_CHECKER_ERIKA_JOURNALS
 	setflag FLAG_DEFEATED_ERIKA
 	setflag FLAG_BADGE04_GET
@@ -59,7 +55,6 @@ CeladonCity_Gym_EventScript_Lisa::
 	trainerbattle_double TRAINER_LASS_LISA, CeladonCity_Gym_Text_LisaIntro, CeladonCity_Gym_Text_LisaDefeat, CeladonCity_Gym_Text_LisaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_LisaRematch
-	famechecker FAMECHECKER_ERIKA, 2
 	msgbox CeladonCity_Gym_Text_LisaPostBattle, MSGBOX_AUTOCLOSE
 	end
 
@@ -96,7 +91,6 @@ CeladonCity_Gym_EventScript_Tamia::
 	trainerbattle_double TRAINER_BEAUTY_TAMIA, CeladonCity_Gym_Text_TamiaIntro, CeladonCity_Gym_Text_TamiaDefeat, CeladonCity_Gym_Text_TamiaNotEnoughMons
 	specialvar VAR_RESULT, ShouldTryRematchBattle
 	goto_if_eq VAR_RESULT, TRUE, CeladonCity_Gym_EventScript_TamiaRematch
-	famechecker FAMECHECKER_ERIKA, 3
 	msgbox CeladonCity_Gym_Text_TamiaPostBattle, MSGBOX_AUTOCLOSE
 	end
 

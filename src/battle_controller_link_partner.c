@@ -6,10 +6,14 @@
 #include "task.h"
 #include "util.h"
 #include "battle.h"
+#include "battle_ai_script_commands.h"
+#include "battle_ai_switch_items.h"
 #include "battle_anim.h"
 #include "battle_controllers.h"
 #include "battle_interface.h"
 #include "battle_message.h"
+#include "battle_tower.h"
+#include "party_menu.h"
 #include "constants/battle_anim.h"
 #include "constants/songs.h"
 #include "constants/sound.h"
@@ -1090,6 +1094,13 @@ static void LinkPartnerHandleDrawTrainerPic(void)
     s16 xPos;
     u32 trainerPicId;
 
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        CreateFrontPicForPlayerSide(GetFrontierTrainerFrontSpriteId(gPartnerTrainerId), 32);
+        gBattlerControllerFuncs[gActiveBattler] = CompleteOnBattlerSpriteCallbackDummy;
+        return;
+    }
+
     if ((GetBattlerPosition(gActiveBattler) & BIT_FLANK) != B_FLANK_LEFT) // Second mon, on the right.
         xPos = 90;
     else // First mon, on the left.
@@ -1281,6 +1292,8 @@ static void LinkPartnerHandlePrintSelectionString(void)
 
 static void LinkPartnerHandleChooseAction(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+        AI_TrySwitchOrUseItem();
     LinkPartnerBufferExecCompleted();
 }
 
@@ -1291,6 +1304,24 @@ static void LinkPartnerHandleUnknownYesNoBox(void)
 
 static void LinkPartnerHandleChooseMove(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+    {
+        struct ChooseMoveStruct *moveInfo = (struct ChooseMoveStruct *)(&gBattleBufferA[gActiveBattler][4]);
+        u8 chosenMoveId, target;
+
+        BattleAI_SetupAIData();
+        chosenMoveId = BattleAI_ChooseMoveOrAction();
+        target = gBattleMoves[moveInfo->moves[chosenMoveId]].target;
+        if (target & (MOVE_TARGET_USER | MOVE_TARGET_USER_OR_SELECTED))
+            gBattlerTarget = gActiveBattler;
+        if (target & MOVE_TARGET_BOTH)
+        {
+            gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT);
+            if (gAbsentBattlerFlags & gBitTable[gBattlerTarget])
+                gBattlerTarget = GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT);
+        }
+        BtlController_EmitTwoReturnValues(BUFFER_B, B_ACTION_EXEC_SCRIPT, chosenMoveId | (gBattlerTarget << 8));
+    }
     LinkPartnerBufferExecCompleted();
 }
 
@@ -1301,6 +1332,8 @@ static void LinkPartnerHandleChooseItem(void)
 
 static void LinkPartnerHandleChoosePokemon(void)
 {
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+        BtlController_EmitChosenMonReturnValue(BUFFER_B, AI_ChooseNextMon(), gBattlePartyCurrentOrder);
     LinkPartnerBufferExecCompleted();
 }
 
@@ -1490,32 +1523,39 @@ static void LinkPartnerHandleIntroTrainerBallThrow(void)
     u8 taskId;
     u32 trainerPicId;
 
-    SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
-
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 50;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[2] = -40;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].callback = StartAnimLinearTranslation;
-    gSprites[gBattlerSpriteIds[gActiveBattler]].data[5] = gActiveBattler;
-
-    StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
-    StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
-
-    paletteNum = AllocSpritePalette(0xD6F9);
-    if ((gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].version & 0xFF) == VERSION_RUBY
-        || (gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].version & 0xFF) == VERSION_SAPPHIRE
-        || (gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].version & 0xFF) == VERSION_EMERALD)
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
     {
-        trainerPicId = gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].gender + TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN;
+        SlideOutFrontPicForPlayerSide();
     }
     else
     {
-        trainerPicId = gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].gender;
+        SetSpritePrimaryCoordsFromSecondaryCoords(&gSprites[gBattlerSpriteIds[gActiveBattler]]);
+
+        gSprites[gBattlerSpriteIds[gActiveBattler]].data[0] = 50;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].data[2] = -40;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].data[4] = gSprites[gBattlerSpriteIds[gActiveBattler]].y;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].callback = StartAnimLinearTranslation;
+        gSprites[gBattlerSpriteIds[gActiveBattler]].data[5] = gActiveBattler;
+
+        StoreSpriteCallbackInData6(&gSprites[gBattlerSpriteIds[gActiveBattler]], SpriteCB_FreePlayerSpriteLoadMonSprite);
+        StartSpriteAnim(&gSprites[gBattlerSpriteIds[gActiveBattler]], 1);
+
+        paletteNum = AllocSpritePalette(0xD6F9);
+        if ((gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].version & 0xFF) == VERSION_RUBY
+            || (gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].version & 0xFF) == VERSION_SAPPHIRE
+            || (gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].version & 0xFF) == VERSION_EMERALD)
+        {
+            trainerPicId = gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].gender + TRAINER_BACK_PIC_RUBY_SAPPHIRE_BRENDAN;
+        }
+        else
+        {
+            trainerPicId = gLinkPlayers[GetBattlerMultiplayerId(gActiveBattler)].gender;
+        }
+
+        LoadCompressedPalette(gTrainerBackPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
+
+        gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;
     }
-
-    LoadCompressedPalette(gTrainerBackPicPaletteTable[trainerPicId].data, OBJ_PLTT_ID(paletteNum), PLTT_SIZE_4BPP);
-
-    gSprites[gBattlerSpriteIds[gActiveBattler]].oam.paletteNum = paletteNum;
 
     taskId = CreateTask(Task_StartSendOutAnim, 5);
     gTasks[taskId].data[0] = gActiveBattler;
@@ -1529,7 +1569,7 @@ static void LinkPartnerHandleIntroTrainerBallThrow(void)
 
 static void Task_StartSendOutAnim(u8 taskId)
 {
-    if (gTasks[taskId].data[1] < 24)
+    if (gTasks[taskId].data[1] < (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && IsFastBattleStart() ? 17 : 24))
     {
         gTasks[taskId].data[1]++;
     }

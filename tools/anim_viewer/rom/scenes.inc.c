@@ -121,7 +121,7 @@ struct ViewerScene
 #define KEYS_MASK  0x03FF
 
 #define STILL_FRAMES 12
-#define STILL_LIMIT  240 // some screens never are, such as the Teachy TV's
+#define STILL_LIMIT  240 // some screens never are
 #define MASH_EVERY   10
 
 enum
@@ -185,11 +185,6 @@ static bool8 Done_FieldFree(void)
 static bool8 Done_LeftField(void)
 {
     return gMain.callback2 != CB2_Overworld;
-}
-
-static bool8 Done_FadedIn(void)
-{
-    return sFadedIn;
 }
 
 static bool8 Done_RoundTrip(void)
@@ -266,9 +261,9 @@ static void Viewer_SetUpSave(void)
     static const u16 sItems[] =
     {
         ITEM_POTION, ITEM_RARE_CANDY, ITEM_ESCAPE_ROPE, ITEM_POKE_BALL, ITEM_MASTER_BALL, ITEM_BICYCLE,
-        ITEM_TOWN_MAP, ITEM_TM_CASE, ITEM_BERRY_POUCH, ITEM_TM01, ITEM_ORAN_BERRY, ITEM_FAME_CHECKER,
-        ITEM_TEACHY_TV, ITEM_FLASHLIGHT, ITEM_CHAINSAW, ITEM_FLIGHT_PASS, ITEM_EXOSKELETON, ITEM_KYOGRE_BOAT,
-        ITEM_IRON_GLOVES, ITEM_AQUA_ASCENDER, ITEM_OLD_ROD, ITEM_ITEMFINDER, ITEM_VS_SEEKER, ITEM_SILPH_SCOPE,
+        ITEM_TOWN_MAP, ITEM_TM_CASE, ITEM_BERRY_POUCH, ITEM_TM01, ITEM_ORAN_BERRY,
+        ITEM_FLASHLIGHT, ITEM_CHAINSAW, ITEM_FLIGHT_PASS, ITEM_EXOSKELETON, ITEM_KYOGRE_BOAT,
+        ITEM_IRON_GLOVES, ITEM_AQUA_ASCENDER, ITEM_OLD_ROD, ITEM_VS_SEEKER, ITEM_SILPH_SCOPE,
         ITEM_COIN_CASE,
     };
     u16 move = MOVE_SLASH;

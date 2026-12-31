@@ -10,6 +10,8 @@
 #include "constants/species.h"
 #include "constants/pokedex.h"
 #include "constants/easy_chat.h"
+#include "constants/battle_dome.h"
+#include "constants/battle_frontier.h"
 #include "constants/rgb.h"
 
 // Prevent cross-jump optimization.
@@ -114,8 +116,6 @@
 #define T2_READ_32(ptr) ((ptr)[0] + ((ptr)[1] << 8) + ((ptr)[2] << 16) + ((ptr)[3] << 24))
 #define T2_READ_PTR(ptr) (void *) T2_READ_32(ptr)
 
-// This macro is required to prevent the compiler from optimizing
-// a dpad up/down check in sub_812CAD8 (fame_checker.c).
 #define TEST_BUTTON(field, button) ({(field) & (button);})
 #define JOY_NEW(button)      TEST_BUTTON(gMain.newKeys,  button)
 #define JOY_HELD(button)     TEST_BUTTON(gMain.heldKeys, button)
@@ -271,18 +271,6 @@ struct RecordMixingGift
 #include "global.berry.h"
 #include "pokemon.h"
 
-struct BattleTowerRecord // record mixing
-{
-    /*0x00*/ u8 battleTowerLevelType; // 0 = level 50, 1 = level 100
-    /*0x01*/ u8 trainerClass;
-    /*0x02*/ u16 winStreak;
-    /*0x04*/ u8 name[PLAYER_NAME_LENGTH + 1];
-    /*0x0C*/ u8 trainerId[TRAINER_ID_LENGTH];
-    /*0x10*/ u16 greeting[EASY_CHAT_BATTLE_WORDS_COUNT];
-    /*0x1C*/ struct BattleTowerPokemon party[3];
-    /*0xA0*/ u32 checksum;
-};
-
 struct BattleTowerEReaderTrainer
 {
     /*0x4A0 0x3F0 0x00*/ u8 unk0;
@@ -297,31 +285,84 @@ struct BattleTowerEReaderTrainer
     /*0x558 0x4A8 0xB8*/ u32 checksum;
 };
 
-struct BattleTowerData // Leftover from R/S
+// Takes the place of R/S's Battle Tower data, which FireRed doesn't use, so it's
+// all zeros in saves from before the Battle Frontier.
+struct RentalMon
 {
-    /*0x0000, 0x00B0*/ struct BattleTowerRecord playerRecord;
-    /*0x00A4, 0x0154*/ struct BattleTowerRecord records[5]; // from record mixing
-    /*0x03D8, 0x0488*/ u16 firstMonSpecies; // species of the first pokemon in the player's battle tower party
-    /*0x03DA, 0x048A*/ u16 defeatedBySpecies; // species of the pokemon that defated the player
-    /*0x03DC, 0x048C*/ u8 defeatedByTrainerName[8];
-    /*0x03E4, 0x0494*/ u8 firstMonNickname[POKEMON_NAME_LENGTH]; // nickname of the first pokemon in the player's battle tower party
-    /*0x03F0, 0x04A0*/ struct BattleTowerEReaderTrainer ereaderTrainer;
-    /*0x04AC, 0x055C*/ u8 battleTowerLevelType:1; // 0 = level 50; 1 = level 100
-    /*0x04AC, 0x055C*/ u8 unk_554:1;
-    /*0x04AD, 0x055D*/ u8 battleOutcome;
-    /*0x04AE, 0x055E*/ u8 var_4AE[2];
-    /*0x04B0, 0x0560*/ u16 curChallengeBattleNum[2]; // 1-based index of battle in the current challenge. (challenges consist of 7 battles)
-    /*0x04B4, 0x0564*/ u16 curStreakChallengesNum[2]; // 1-based index of the current challenge in the current streak.
-    /*0x04B8, 0x0568*/ u16 recordWinStreaks[2];
-    /*0x04BC, 0x056C*/ u8 battleTowerTrainerId; // index for gBattleTowerTrainers table
-    /*0x04BD, 0x056D*/ u8 selectedPartyMons[0x3]; // indices of the 3 selected player party mons.
-    /*0x04C0, 0x0570*/ u16 prizeItem;
-    /*0x04C2, 0x0572*/ u8 battledTrainerIds[6];
-    /*0x04C8, 0x0578*/ u16 totalBattleTowerWins;
-    /*0x04CA, 0x057A*/ u16 bestBattleTowerWinStreak;
-    /*0x04CC, 0x057C*/ u16 currentWinStreaks[2];
-    /*0x04D0, 0x0580*/ u8 lastStreakLevelType; // 0 = level 50, 1 = level 100.  level type of the last streak. Used by tv to report the level mode.
-    /*0x04D1, 0x0581*/ u8 filler_4D1[0x317];
+    /*0x0*/ u16 monId; // FRONTIER_MON_*
+    /*0x2*/ u8 fixedIV;
+    /*0x4*/ u32 personality;
+}; /* size = 0x8 */
+
+struct BattleDomeTrainer
+{
+    u16 trainerId:10; // TRAINER_PLAYER, TRAINER_FRONTIER_BRAIN or in gBattleFrontierTrainers
+    u16 isEliminated:1;
+    u16 eliminatedAt:2; // DOME_ROUND*
+    u16 forfeited:1;
+}; /* size = 0x2 */
+
+struct BattleDomePlayerMon
+{
+    /*0x0*/ u16 moves[MAX_MON_MOVES];
+    /*0x8*/ u8 evs[NUM_STATS];
+    /*0xE*/ u8 nature;
+}; /* size = 0x10 */
+
+struct ItemSlot
+{
+    u16 itemId;
+    u16 quantity;
+};
+
+struct BattleFrontier
+{
+    /*0x000*/ u8 challengeStatus;
+    /*0x001*/ bool8 challengePaused;
+    /*0x002*/ u16 curChallengeBattleNum; // Battles won in the current challenge
+    /*0x004*/ u16 selectedPartyMons[MAX_FRONTIER_PARTY_SIZE]; // 1-based party slots. 0 is none
+    /*0x00C*/ u16 trainerIds[20]; // Already battled in the current challenge
+    /*0x034*/ u16 winStreaks[NUM_FRONTIER_FACILITIES][FRONTIER_MODE_COUNT];
+    /*0x06C*/ u16 recordWinStreaks[NUM_FRONTIER_FACILITIES][FRONTIER_MODE_COUNT];
+    /*0x0A4*/ u8 winStreakActiveFlags[NUM_FRONTIER_FACILITIES + 1]; // One bit per battle mode
+    /*0x0AC*/ u16 battledBrainFlags;
+    /*0x0AE*/ u16 battlePoints;
+    /*0x0B0*/ u32 battlesCount;
+    /*0x0B4*/ struct RentalMon rentalMons[FRONTIER_PARTY_SIZE * 2]; // Battle Factory. The player's and the last opponent's
+    /*0x0E4*/ u16 factoryRentsCount[2]; // Rentals and swaps in the current streak. Singles and Doubles
+    // Battle Dome. The tournament that's going on or the last one, by seed: the first is the favorite
+    /*0x0E8*/ struct BattleDomeTrainer domeTrainers[DOME_TRAINERS_COUNT];
+    /*0x128*/ u16 domeMonIds[DOME_TRAINERS_COUNT][FRONTIER_PARTY_SIZE]; // In gBattleFrontierMons. Species for the player and the Brain
+    /*0x188*/ u16 domeWinningMoves[DOME_TRAINERS_COUNT]; // The move that eliminated each one
+    /*0x1A8*/ struct BattleDomePlayerMon domePlayerMons[FRONTIER_PARTY_SIZE];
+    /*0x1D8*/ u8 domeSelectedMons[DOME_BATTLE_PARTY_SIZE]; // For the next battle, from 1, among selectedPartyMons. 0 if they aren't chosen
+    /*0x1DA*/ u8 domeBattleMode; // From 1. 0 if there's no tournament yet
+    /*0x1DB*/ u8 domeBrainSymbol; // Which team the Brain has, if they're in the tournament
+    /*0x1DC*/ u8 domeAttemptedFlags; // One bit per battle mode
+    /*0x1DE*/ u16 domeChampionships[2]; // Tournaments won in all. Singles and Doubles
+    // Battle Pike
+    /*0x1E2*/ u8 pikeHintedDoor; // PIKE_DOOR_*, or a row of sHealsBeforePikeQueen if she's next
+    /*0x1E3*/ u8 pikeHintedRoomType;
+    /*0x1E4*/ bool8 pikeNoHealingRooms; // While no Pokémon needs it
+    /*0x1E6*/ u16 pikeHeldItems[FRONTIER_PARTY_SIZE]; // Before the challenge
+    /*0x1EC*/ u16 pikeTimesCleared;
+    // Battle Pyramid
+    /*0x1EE*/ u8 pyramidTrainerFlags; // One bit per Trainer of the current floor who was battled
+    /*0x1EF*/ u8 pyramidLightRadius;
+    /*0x1F0*/ u16 pyramidRandoms[4]; // Everything that's random in the current floor
+    /*0x1F8*/ struct ItemSlot battleBag[BATTLE_BAG_ITEMS_COUNT];
+    /*0x220*/ bool8 usingBattleBag; // Instead of the player's own bag
+    // Ranking Hall
+    /*0x222*/ u16 pastWinStreaks[NUM_FRONTIER_FACILITIES][FRONTIER_MODE_COUNT][RANKING_HALL_PLACES]; // The best ones before the latest
+    // Lounges
+    /*0x2CA*/ u8 maniacEvent; // The FRONTIER MANIAC's news. In sFrontierEvents, like the next two
+    /*0x2CB*/ u8 gamblerEvent; // What he's looking for a Trainer for
+    /*0x2CC*/ u8 betEvent;
+    /*0x2CD*/ u8 betStatus; // FRONTIER_BET_*
+    /*0x2CE*/ u8 betAmount;
+    /*0x2CF*/ u8 unused_2CF[0x121];
+    /*0x3F0*/ struct BattleTowerEReaderTrainer ereaderTrainer; // Trainer House battles received by Mystery Event
+    /*0x4AC*/ u8 unused_4AC[0x33C];
 }; /* size = 0x7E8 */
 
 struct SaveBlock2
@@ -349,7 +390,7 @@ struct SaveBlock2
     /*0x0A8*/ u32 gcnLinkFlags; // Read by Pokemon Colosseum/XD
     /*0x0AC*/ bool8 unkFlag1; // Set TRUE, never read
     /*0x0AD*/ bool8 unkFlag2; // Set FALSE, never read
-    /*0x0B0*/ struct BattleTowerData battleTower;
+    /*0x0B0*/ struct BattleFrontier frontier;
     /*0x898*/ u16 mapView[0x100];
     /*0xA98*/ struct LinkBattleRecords linkBattleRecords;
     /*0xAF0*/ struct BerryCrush berryCrush;
@@ -396,12 +437,6 @@ struct WarpData
     s8 mapNum;
     s8 warpId;
     s16 x, y;
-};
-
-struct ItemSlot
-{
-    u16 itemId;
-    u16 quantity;
 };
 
 struct Pokeblock
@@ -627,14 +662,7 @@ struct QuestLogScene
     /*0x0668*/ u16 end[0];
 };
 
-#include "fame_checker.h"
-
-struct FameCheckerSaveData
-{
-    /*3a54*/ u16 pickState:2;
-    u16 flavorTextFlags:12;
-    u16 unk_0_E:2;
-};
+#include "main.h"
 
 struct WonderNewsMetadata
 {
@@ -812,7 +840,7 @@ struct SaveBlock1
     /*0x3A08*/ struct RecordMixingGift recordMixingGift; // unused
     /*0x3A18*/ u8 seen2[DEX_FLAGS_NO];
     /*0x3A4C*/ u8 rivalName[PLAYER_NAME_LENGTH + 1];
-    /*0x3A54*/ struct FameCheckerSaveData fameChecker[NUM_FAMECHECKER_PERSONS];
+    /*0x3A54*/ u8 unused_3A54[64]; // Was the Fame Checker, old saves still have it
     /*0x3A94*/ u8 unused_3A94[64];
     /*0x3AD4*/ u8 registeredTexts[UNION_ROOM_KB_ROW_COUNT][21];
     /*0x3BA8*/ struct TrainerNameRecord trainerNameRecords[20];

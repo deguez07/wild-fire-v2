@@ -11,6 +11,7 @@
 #include "event_data.h"
 #include "battle.h"
 #include "battle_anim.h"
+#include "battle_arena.h"
 #include "battle_scripts.h"
 #include "battle_message.h"
 #include "constants/battle_anim.h"
@@ -233,6 +234,8 @@ bool8 WasUnableToUseMove(u8 battler)
 void PrepareStringBattle(u16 stringId, u8 battler)
 {
     gActiveBattler = battler;
+    if (gBattleTypeFlags & BATTLE_TYPE_ARENA)
+        BattleArena_DeductSkillPoints(battler, stringId);
     BtlController_EmitPrintString(BUFFER_A, stringId);
     MarkBattlerForControllerExec(gActiveBattler);
 }
@@ -310,6 +313,9 @@ u8 TrySetCantSelectMoveBattleScript(void)
     u8 limitations = 0;
     u16 move = gBattleMons[gActiveBattler].moves[gBattleBufferB[gActiveBattler][2]];
     u16 *choicedMove = &gBattleStruct->choicedMove[gActiveBattler];
+
+    if (gBattleTypeFlags & BATTLE_TYPE_PALACE)
+        return 0; // Its turn is lost instead (BattlePalace_ChooseMoveAndTarget)
 
     if (gDisableStructs[gActiveBattler].disabledMove == move && move != MOVE_NONE)
     {
@@ -406,7 +412,6 @@ u8 CheckMoveLimitations(u8 battlerId, u8 unusableMoves, u8 check)
     return unusableMoves;
 }
 
-#define ALL_MOVES_MASK ((1 << MAX_MON_MOVES) - 1)
 bool8 AreAllMovesUnusable(void)
 {
     u8 unusable = CheckMoveLimitations(gActiveBattler, 0, MOVE_LIMITATIONS_ALL);
@@ -427,7 +432,6 @@ bool8 AreAllMovesUnusable(void)
 
     return (unusable == ALL_MOVES_MASK);
 }
-#undef ALL_MOVES_MASK
 
 u8 GetImprisonedMovesCount(u8 battlerId, u16 move)
 {
@@ -1136,6 +1140,19 @@ bool8 HandleWishPerishSongOnTurnEnd(void)
                 return TRUE;
             }
         }
+        gBattleStruct->wishPerishSongState = 2;
+        // fall through
+    case 2:
+        if (gBattleTypeFlags & BATTLE_TYPE_ARENA
+         && gBattleStruct->arenaTurnCounter == ARENA_TURNS - 1
+         && gBattleMons[0].hp != 0 && gBattleMons[1].hp != 0)
+        {
+            CancelMultiTurnMoves(0);
+            CancelMultiTurnMoves(1);
+            gBattleStruct->wishPerishSongState++;
+            BattleScriptExecute(BattleScript_ArenaDoJudgment);
+            return TRUE;
+        }
         break;
     }
 
@@ -1544,6 +1561,38 @@ u8 AtkCanceller_UnableToUseMove(void)
     return effect;
 }
 
+// Whether there are two trainers on this battler's side. One has the first half of the party and the other one has the
+// second half.
+bool8 IsBattlerPartyShared(u8 battler)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+        return TRUE;
+    return gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && GetBattlerSide(battler) == B_SIDE_OPPONENT;
+}
+
+// Returns where the half of this battler's trainer begins.
+u8 GetBattlerMultiPartyStart(u8 battler)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS)
+        return (GetBattlerPosition(battler) & BIT_FLANK) == B_FLANK_LEFT ? 0 : MULTI_PARTY_SIZE;
+    return GetLinkTrainerFlankId(GetBattlerMultiplayerId(battler)) * MULTI_PARTY_SIZE;
+}
+
+// The party slots with the Pokémon that this battler's trainer can send out: from *first up to, but not including, *end.
+void GetBattlerPartyRange(u8 battler, s32 *first, s32 *end)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_TWO_OPPONENTS && IsBattlerPartyShared(battler))
+    {
+        *first = GetBattlerMultiPartyStart(battler);
+        *end = *first + MULTI_PARTY_SIZE;
+    }
+    else
+    {
+        *first = 0;
+        *end = PARTY_SIZE;
+    }
+}
+
 bool8 HasNoMonsToSwitch(u8 battler, u8 partyIdBattlerOn1, u8 partyIdBattlerOn2)
 {
     u8 playerId, flankId;
@@ -1553,23 +1602,22 @@ bool8 HasNoMonsToSwitch(u8 battler, u8 partyIdBattlerOn1, u8 partyIdBattlerOn2)
     if (!(gBattleTypeFlags & BATTLE_TYPE_DOUBLE))
         return FALSE;
 
-    if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+    if (IsBattlerPartyShared(battler))
     {
-        flankId = GetBattlerMultiplayerId(battler);
         if (GetBattlerSide(battler) == B_SIDE_PLAYER)
             party = gPlayerParty;
         else
             party = gEnemyParty;
 
-        playerId = GetLinkTrainerFlankId(flankId);
-        for (i = playerId * MULTI_PARTY_SIZE; i < playerId * MULTI_PARTY_SIZE + MULTI_PARTY_SIZE; i++)
+        flankId = GetBattlerMultiPartyStart(battler);
+        for (i = flankId; i < flankId + MULTI_PARTY_SIZE; i++)
         {
             if (GetMonData(&party[i], MON_DATA_HP) != 0
              && GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) != SPECIES_NONE
              && GetMonData(&party[i], MON_DATA_SPECIES_OR_EGG) != SPECIES_EGG)
                 break;
         }
-        return (i == playerId * MULTI_PARTY_SIZE + MULTI_PARTY_SIZE);
+        return (i == flankId + MULTI_PARTY_SIZE);
     }
     else
     {
@@ -3151,10 +3199,12 @@ u8 IsMonDisobedient(void)
     s32 calc;
     u8 obedienceLevel = 0;
 
-    if ((gBattleTypeFlags & (BATTLE_TYPE_LINK | BATTLE_TYPE_POKEDUDE)))
+    if (gBattleTypeFlags & BATTLE_TYPE_LINK)
         return 0;
     if (GetBattlerSide(gBattlerAttacker) == B_SIDE_OPPONENT)
         return 0;
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER && GetBattlerPosition(gBattlerAttacker) == B_POSITION_PLAYER_RIGHT)
+        return 0; // The partner's Pokémon
 
     if (IsBattlerModernFatefulEncounter(gBattlerAttacker)) // only false if illegal Mew or Deoxys
     {

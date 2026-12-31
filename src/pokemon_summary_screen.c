@@ -16,6 +16,7 @@
 #include "item.h"
 #include "constants/party_menu.h"
 #include "trade.h"
+#include "battle_factory.h"
 #include "battle_main.h"
 #include "scanline_effect.h"
 #include "constants/moves.h"
@@ -2189,6 +2190,12 @@ static void BufferMonInfo(void)
     otId = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_OT_ID) & 0xffff;
     ConvertIntToDecimalStringN(sMonSummaryScreen->summary.unk306C, otId, STR_CONV_MODE_LEADING_ZEROS, 5);
 
+    if (IsFactoryChallengeInProgress())
+    {
+        StringCopy(sMonSummaryScreen->summary.otNameStrBuf, gText_PokeSum_RentalOT);
+        StringCopy(sMonSummaryScreen->summary.unk306C, gText_PokeSum_RentalId);
+    }
+
     ConvertIntToDecimalStringN(tempStr, GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_LEVEL), STR_CONV_MODE_LEFT_ALIGN, 3);
     StringCopy(sMonSummaryScreen->summary.levelStrBuf, gText_Lv);
     StringAppendN(sMonSummaryScreen->summary.levelStrBuf, tempStr, 4);
@@ -2654,7 +2661,7 @@ static void PrintMovesPage(void)
         else
             AddTextPrinterParameterized3(sMonSummaryScreen->windowIds[POKESUM_WIN_RIGHT_PANE], FONT_NORMAL,
                                          3, GetMoveNamePrinterYpos(4),
-                                         sPrintMoveTextColors[0], TEXT_SKIP_DRAW, gFameCheckerText_Cancel);
+                                         sPrintMoveTextColors[0], TEXT_SKIP_DRAW, gText_Cancel);
     }
 }
 
@@ -2748,6 +2755,14 @@ static void PokeSum_PrintTrainerMemo_Mon_HeldByOT(void)
     DynamicPlaceholderTextUtil_Reset();
     nature = GetNature(&sMonSummaryScreen->currentMon);
     DynamicPlaceholderTextUtil_SetPlaceholderPtr(0, gNatureNamePointers[nature]);
+
+    if (IsFactoryChallengeInProgress())
+    {
+        DynamicPlaceholderTextUtil_ExpandPlaceholders(natureMetOrHatchedAtLevelStr, gText_PokeSum_RentalMemo);
+        AddTextPrinterParameterized4(sMonSummaryScreen->windowIds[POKESUM_WIN_TRAINER_MEMO], FONT_NORMAL, 0, 3, 0, 0, sLevelNickTextColors[0], TEXT_SKIP_DRAW, natureMetOrHatchedAtLevelStr);
+        return;
+    }
+
     level = GetMonData(&sMonSummaryScreen->currentMon, MON_DATA_MET_LEVEL);
 
     if (level == 0)
@@ -3534,11 +3549,20 @@ void SetPokemonSummaryScreenMode(u8 mode)
     sMonSummaryScreen->mode = mode;
 }
 
+// A battle with a partner, who owns half of the party on the screen.
+static bool32 IsPartySharedWithPartner(void)
+{
+    if (gBattleTypeFlags & BATTLE_TYPE_INGAME_PARTNER)
+        return IsMultiBattle();
+
+    return !IsUpdateLinkStateCBActive()
+        && IsMultiBattle() == TRUE
+        && gReceivedRemoteLinkPlayers == 1;
+}
+
 static bool32 IsMultiBattlePartner(void)
 {
-    if (!IsUpdateLinkStateCBActive()
-        && IsMultiBattle() == TRUE
-        && gReceivedRemoteLinkPlayers == 1
+    if (IsPartySharedWithPartner()
         && (sLastViewedMonIndex >= 4 || sLastViewedMonIndex == 1))
         return TRUE;
 
@@ -5070,9 +5094,7 @@ static void PokeSum_SeekToNextMon(u8 taskId, s8 direction)
     }
     else
     {
-        if (IsUpdateLinkStateCBActive() == FALSE
-            && gReceivedRemoteLinkPlayers == 1
-            && IsMultiBattle() == TRUE)
+        if (IsPartySharedWithPartner())
             scrollResult = SeekToNextMonInMultiParty(direction);
         else
             scrollResult = SeekToNextMonInSingleParty(direction);

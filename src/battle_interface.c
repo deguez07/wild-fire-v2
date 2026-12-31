@@ -1212,7 +1212,7 @@ u8 CreatePartyStatusSummarySprites(u8 battlerId, struct HpAndStatus *partyInfo, 
         s = 5;
         for (i = 0; i < PARTY_SIZE; i++)
         {
-            if (gBattleTypeFlags & BATTLE_TYPE_MULTI)
+            if (gBattleTypeFlags & (BATTLE_TYPE_MULTI | BATTLE_TYPE_TWO_OPPONENTS))
             {
                 if (partyInfo[i].hp == HP_EMPTY_SLOT)
                 {
@@ -1344,6 +1344,7 @@ static void Task_HidePartyStatusSummary_BattleStart_2(u8 taskId)
     }
     else if (gTasks[taskId].tBlendWeight == -3)
     {
+        gBattleSpritesDataPtr->healthBoxesData[battlerId].partyStatusSummaryShown = FALSE;
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         DestroyTask(taskId);
@@ -1373,6 +1374,7 @@ static void Task_HidePartyStatusSummary_DuringBattle(u8 taskId)
     }
     else if (gTasks[taskId].tBlendWeight == -3)
     {
+        gBattleSpritesDataPtr->healthBoxesData[battlerId].partyStatusSummaryShown = FALSE;
         SetGpuReg(REG_OFFSET_BLDCNT, 0);
         SetGpuReg(REG_OFFSET_BLDALPHA, 0);
         DestroyTask(taskId);
@@ -1559,7 +1561,7 @@ void TryAddPokeballIconToHealthbox(u8 healthboxSpriteId, bool8 noStatus)
 {
     u8 battlerId, healthBarSpriteId;
 
-    if (gBattleTypeFlags & (BATTLE_TYPE_FIRST_BATTLE | BATTLE_TYPE_OLD_MAN_TUTORIAL | BATTLE_TYPE_POKEDUDE))
+    if (gBattleTypeFlags & BATTLE_TYPE_FIRST_BATTLE)
         return;
 
     if (gBattleTypeFlags & BATTLE_TYPE_TRAINER)

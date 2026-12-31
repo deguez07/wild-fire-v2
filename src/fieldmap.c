@@ -1,4 +1,5 @@
 #include "global.h"
+#include "battle_pyramid.h"
 #include "gflib.h"
 #include "overworld.h"
 #include "script.h"
@@ -108,7 +109,10 @@ static void InitMapLayoutData(struct MapHeader * mapHeader)
     VMap.Xsize = mapLayout->width + MAP_OFFSET_W;
     VMap.Ysize = mapLayout->height + MAP_OFFSET_H;
     AGB_ASSERT_EX(VMap.Xsize * VMap.Ysize <= VIRTUAL_MAP_SIZE, ABSPATH("fieldmap.c"), 158);
-    InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
+    if (InBattlePyramidFloor())
+        GeneratePyramidFloor(); // Bigger than its layout
+    else
+        InitBackupMapLayoutData(mapLayout->map, mapLayout->width, mapLayout->height);
     InitBackupMapLayoutConnections(mapHeader);
 }
 
@@ -758,39 +762,6 @@ static s32 IsPosInConnectingMap(const struct MapConnection *connection, s32 x, s
     return FALSE;
 }
 
-const struct MapConnection *GetMapConnectionAtPos(s16 x, s16 y)
-{
-    s32 count;
-    const struct MapConnection *connection;
-    s32 i;
-    u8 direction;
-    if (!gMapHeader.connections)
-    {
-        return NULL;
-    }
-    else
-    {
-        count = gMapHeader.connections->count;
-        connection = gMapHeader.connections->connections;
-        for (i = 0; i < count; i++, connection++)
-        {
-            direction = connection->direction;
-            if ((direction == CONNECTION_DIVE || direction == CONNECTION_EMERGE)
-                || (direction == CONNECTION_NORTH && y > MAP_OFFSET - 1)
-                || (direction == CONNECTION_SOUTH && y < gMapHeader.mapLayout->height + MAP_OFFSET)
-                || (direction == CONNECTION_WEST && x > MAP_OFFSET - 1)
-                || (direction == CONNECTION_EAST && x < gMapHeader.mapLayout->width + MAP_OFFSET))
-            {
-                continue;
-            }
-
-            if (IsPosInConnectingMap(connection, x - MAP_OFFSET, y - MAP_OFFSET) == TRUE)
-                return connection;
-        }
-    }
-    return NULL;
-}
-
 void SetCameraFocusCoords(u16 x, u16 y)
 {
     gSaveBlock1Ptr->pos.x = x - MAP_OFFSET;
@@ -922,9 +893,16 @@ void CopySecondaryTilesetToVramUsingHeap(const struct MapLayout *mapLayout)
     CopyTilesetToVramUsingHeap(mapLayout->secondaryTileset, NUM_TILES_TOTAL - NUM_TILES_IN_PRIMARY, NUM_TILES_IN_PRIMARY);
 }
 
-static void LoadPrimaryTilesetPalette(const struct MapLayout *mapLayout)
+void CopyPrimaryTilesetToVramUsingHeap(const struct MapLayout *mapLayout)
+{
+    CopyTilesetToVramUsingHeap(mapLayout->primaryTileset, NUM_TILES_IN_PRIMARY, 0);
+}
+
+void LoadPrimaryTilesetPalette(const struct MapLayout *mapLayout)
 {
     LoadTilesetPalette(mapLayout->primaryTileset, BG_PLTT_ID(0), NUM_PALS_IN_PRIMARY * PLTT_SIZE_4BPP);
+    if (InBattlePyramidFloor())
+        LoadPyramidFloorPalette();
 }
 
 void LoadSecondaryTilesetPalette(const struct MapLayout *mapLayout)
