@@ -245,7 +245,7 @@
 #define FLAG_TOOL_CASE_KYOGRE_BOAT                  0x0E1
 #define FLAG_TOOL_CASE_IRON_GLOVES                  0x0E2
 #define FLAG_TOOL_CASE_AQUA_ASCENDER                0x0E3
-#define FLAG_0x0E4               0x0E4
+#define FLAG_GOT_PLATINUM_COIN_FROM_OAKS_AIDE       0x0E4
 #define FLAG_0x0E5               0x0E5
 #define FLAG_0x0E6               0x0E6
 #define FLAG_0x0E7               0x0E7

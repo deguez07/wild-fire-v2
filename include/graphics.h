@@ -3091,6 +3091,7 @@ extern const u32 gItemIcon_FrontierPass[];
 extern const u32 gItemIconPalette_FrontierPass[];
 extern const u32 gItemIcon_ToolCase[];
 extern const u32 gItemIconPalette_ToolCase[];
+extern const u32 gItemIconPalette_PlatinumCoin[];
 extern const u32 gItemIcon_QuickClaw[];
 extern const u32 gItemIconPalette_QuickClaw[];
 extern const u32 gItemIcon_SootheBell[];

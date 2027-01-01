@@ -5414,6 +5414,16 @@ static void Cmd_hitanimation(void)
     }
 }
 
+// The AMULET COIN's multiplier, doubled by the PLATINUM COIN key item in the bag
+static u32 GetMoneyMultiplier(void)
+{
+    u32 multiplier = gBattleStruct->moneyMultiplier;
+
+    if (CheckBagHasItem(ITEM_PLATINUM_COIN, 1))
+        multiplier *= 2;
+    return multiplier;
+}
+
 static void Cmd_getmoneyreward(void)
 {
     u32 i = 0;
@@ -5426,7 +5436,7 @@ static void Cmd_getmoneyreward(void)
     {
         if (gTrainerBattleOpponent_A == TRAINER_SECRET_BASE)
         {
-            moneyReward = gBattleResources->secretBase->party.levels[0] * 20 * gBattleStruct->moneyMultiplier;
+            moneyReward = gBattleResources->secretBase->party.levels[0] * 20 * GetMoneyMultiplier();
         }
         else
         {
@@ -5467,7 +5477,7 @@ static void Cmd_getmoneyreward(void)
                     break;
             }
             party4 = gTrainers[gTrainerBattleOpponent_A].party.ItemCustomMoves; // Needed to Match. Has no effect.
-            moneyReward = 4 * lastMonLevel * gBattleStruct->moneyMultiplier * (gBattleTypeFlags & BATTLE_TYPE_DOUBLE ? 2 : 1) * gTrainerMoneyTable[i].value;
+            moneyReward = 4 * lastMonLevel * GetMoneyMultiplier() * (gBattleTypeFlags & BATTLE_TYPE_DOUBLE ? 2 : 1) * gTrainerMoneyTable[i].value;
         }
         AddMoney(&gSaveBlock1Ptr->money, moneyReward);
     }
@@ -7208,7 +7218,7 @@ static void Cmd_givepaydaymoney(void)
 {
     if (!(gBattleTypeFlags & BATTLE_TYPE_LINK) && gPaydayMoney != 0)
     {
-        u32 bonusMoney = gPaydayMoney * gBattleStruct->moneyMultiplier;
+        u32 bonusMoney = gPaydayMoney * GetMoneyMultiplier();
         AddMoney(&gSaveBlock1Ptr->money, bonusMoney);
 
         if (bonusMoney > MAX_MONEY)

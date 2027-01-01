@@ -429,6 +429,7 @@ const u32 gItemIcon_FrontierPass[] = INCBIN_U32("graphics/items/icons/frontier_p
 const u32 gItemIconPalette_FrontierPass[] = INCBIN_U32("graphics/items/icon_palettes/frontier_pass.gbapal.lz");
 const u32 gItemIcon_ToolCase[] = INCBIN_U32("graphics/items/icons/tool_case.4bpp.lz");
 const u32 gItemIconPalette_ToolCase[] = INCBIN_U32("graphics/items/icon_palettes/tool_case.gbapal.lz");
+const u32 gItemIconPalette_PlatinumCoin[] = INCBIN_U32("graphics/items/icon_palettes/platinum_coin.gbapal.lz");
 
 const u32 gItemIcon_QuickClaw[] = INCBIN_U32("graphics/items/icons/quick_claw.4bpp.lz");
 const u32 gItemIconPalette_QuickClaw[] = INCBIN_U32("graphics/items/icon_palettes/quick_claw.gbapal.lz");

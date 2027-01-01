@@ -1,6 +1,39 @@
+.equ REQUIRED_CAUGHT_MONS, 300
+
 SixIsland_House_MapScripts::
 	.byte 0
 
 SixIsland_House_EventScript_OldMan::
 	msgbox SixIsland_House_Text_GoodPlaceForNatureAndHistory, MSGBOX_NPC
 	end
+
+SixIsland_House_EventScript_Aide::
+	lock
+	faceplayer
+	goto_if_set FLAG_GOT_PLATINUM_COIN_FROM_OAKS_AIDE, SixIsland_House_EventScript_AlreadyGotPlatinumCoin
+	call SixIsland_House_EventScript_GetAideRequestInfo
+	msgbox SixIsland_House_Text_GivePlatinumCoinIfCaughtEnough, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, Aide_EventScript_DeclineCheckMons
+	setvar VAR_0x8004, 1
+	specialvar VAR_RESULT, GetPokedexCount
+	buffernumberstring STR_VAR_3, VAR_0x8006
+	call SixIsland_House_EventScript_GetAideRequestInfo
+	goto_if_lt VAR_0x8006, REQUIRED_CAUGHT_MONS, Aide_EventScript_HaventCaughtEnough
+	msgbox SixIsland_House_Text_GreatHereYouGo
+	checkitemspace ITEM_PLATINUM_COIN
+	goto_if_eq VAR_RESULT, FALSE, Aide_EventScript_NoRoomForItem
+	giveitem_msg SixIsland_House_Text_ReceivedPlatinumCoinFromAide, ITEM_PLATINUM_COIN, 1, MUS_OBTAIN_KEY_ITEM
+	setflag FLAG_GOT_PLATINUM_COIN_FROM_OAKS_AIDE
+	msgbox SixIsland_House_Text_ExplainPlatinumCoin
+	release
+	end
+
+SixIsland_House_EventScript_AlreadyGotPlatinumCoin::
+	msgbox SixIsland_House_Text_ExplainPlatinumCoin
+	release
+	end
+
+SixIsland_House_EventScript_GetAideRequestInfo::
+	buffernumberstring STR_VAR_1, REQUIRED_CAUGHT_MONS
+	bufferitemname STR_VAR_2, ITEM_PLATINUM_COIN
+	return
