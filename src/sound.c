@@ -584,10 +584,36 @@ void PlayBGM(u16 songNum)
     m4aSongNumStart(songNum);
 }
 
+// Whether a fanfare is still sounding. They all play on SE2.
+static bool8 IsFanfareSounding(void)
+{
+    u32 i;
+
+    if ((gMPlayInfo_SE2.status & MUSICPLAYER_STATUS_PAUSE) || !(gMPlayInfo_SE2.status & MUSICPLAYER_STATUS_TRACK))
+        return FALSE;
+    for (i = 0; i < ARRAY_COUNT(sFanfares); i++)
+    {
+        if (gMPlayInfo_SE2.songHeader == gSongTable[sFanfares[i].songNum].header)
+            return TRUE;
+    }
+    return FALSE;
+}
+
 void PlaySE(u16 songNum)
 {
+    const struct Song *song = &gSongTable[songNum];
+
     if (gDisableMapMusicChangeOnMapLoad == 0 && gQuestLogState != QL_STATE_PLAYBACK)
-        m4aSongNumStart(songNum);
+    {
+        // Some sounds, like SE_SELECT, share SE2 with the fanfares and would
+        // cut them off, so they play on SE1 (if they fit) until the fanfare is over.
+        if (gMPlayTable[song->ms].info == &gMPlayInfo_SE2
+         && song->header->trackCount <= gMPlayInfo_SE1.trackCount
+         && IsFanfareSounding())
+            MPlayStart(&gMPlayInfo_SE1, song->header);
+        else
+            m4aSongNumStart(songNum);
+    }
 }
 
 void PlaySE12WithPanning(u16 songNum, s8 pan)
