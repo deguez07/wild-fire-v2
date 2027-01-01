@@ -244,6 +244,7 @@ for it in set(re.findall(r'giveitem\s+(ITEM_\w+)', open('data/mystery_event_msg.
 # Granted by engine code rather than a script
 add(overworld, 'ITEM_TM_CASE', 'Automatic with the first TM obtained')
 add(overworld, 'ITEM_BERRY_POUCH', 'Automatic with the first Berry obtained')
+add(overworld, 'ITEM_TOOL_CASE', 'Automatic with the first field tool obtained (Flashlight, Chainsaw, Flight Pass...)')
 add(overworld, 'ITEM_SAFARI_BALL', 'Safari Zone (handed out each visit, Safari Zone only)')
 
 # ---------------------------------------------------------------- output

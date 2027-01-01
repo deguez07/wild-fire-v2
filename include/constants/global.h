@@ -53,7 +53,8 @@
 #define POCKET_POKE_BALLS        3
 #define POCKET_TM_CASE           4
 #define POCKET_BERRY_POUCH       5
-#define NUM_BAG_POCKETS          5
+#define POCKET_TOOL_CASE         6 // No item slots, each tool is a flag (see tool_case.c)
+#define NUM_BAG_POCKETS          5 // number of pockets with item slots
 #define NUM_BAG_POCKETS_NO_CASES 3 // number of pockets without considering TM case or berry pouch
 
 // Contests

@@ -463,8 +463,9 @@
 
 #define ITEM_EXP_BOOSTER 383
 #define ITEM_FRONTIER_PASS 384
+#define ITEM_TOOL_CASE 385 // Holds the field move key items
 
-#define ITEMS_COUNT 385
+#define ITEMS_COUNT 386
 
 #define ITEM_TO_BERRY(itemId)(((itemId - FIRST_BERRY_INDEX) + 1))
 #define MAIL_NONE 0xFF

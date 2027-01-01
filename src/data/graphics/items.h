@@ -427,6 +427,8 @@ const u32 gItemIcon_ExpBooster[] = INCBIN_U32("graphics/items/icons/exp_booster.
 const u32 gItemIconPalette_ExpBooster[] = INCBIN_U32("graphics/items/icon_palettes/exp_booster.gbapal.lz");
 const u32 gItemIcon_FrontierPass[] = INCBIN_U32("graphics/items/icons/frontier_pass.4bpp.lz");
 const u32 gItemIconPalette_FrontierPass[] = INCBIN_U32("graphics/items/icon_palettes/frontier_pass.gbapal.lz");
+const u32 gItemIcon_ToolCase[] = INCBIN_U32("graphics/items/icons/tool_case.4bpp.lz");
+const u32 gItemIconPalette_ToolCase[] = INCBIN_U32("graphics/items/icon_palettes/tool_case.gbapal.lz");
 
 const u32 gItemIcon_QuickClaw[] = INCBIN_U32("graphics/items/icons/quick_claw.4bpp.lz");
 const u32 gItemIconPalette_QuickClaw[] = INCBIN_U32("graphics/items/icon_palettes/quick_claw.gbapal.lz");

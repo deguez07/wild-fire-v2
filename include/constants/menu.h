@@ -150,6 +150,7 @@
 #define STDSTRING_POKEBALLS_POCKET  26
 #define STDSTRING_TM_CASE           27
 #define STDSTRING_BERRY_POUCH       28
+#define STDSTRING_TOOL_CASE         29
 
 enum
 {

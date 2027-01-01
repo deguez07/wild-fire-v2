@@ -686,7 +686,8 @@ static const u8 *const sFieldMoveItemBadgeNames[] = {
 };
 
 // Shared field function of the key items that replaced the HMs (FLASHLIGHT, CHAINSAW, FLIGHT PASS,
-// EXOSKELETON, KYOGRE BOAT, IRON GLOVES and AQUA ASCENDER). Works from the BAG and from SELECT.
+// EXOSKELETON, KYOGRE BOAT, IRON GLOVES and AQUA ASCENDER). They're picked from the TOOL CASE's list
+// (see tool_case.c), either in the BAG or in the field with SELECT.
 void FieldUseFunc_FieldMoveItem(u8 taskId)
 {
     u8 fieldMove = gSpecialVar_ItemId - FIRST_FIELD_MOVE_ITEM;

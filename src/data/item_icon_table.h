@@ -408,6 +408,7 @@ static const u32 *const sItemIconTable[ITEMS_COUNT + 1][2] =
     [ITEM_AQUA_ASCENDER]  = {gItemIcon_AquaAscender, gItemIconPalette_AquaAscender},
     [ITEM_EXP_BOOSTER]    = {gItemIcon_ExpBooster, gItemIconPalette_ExpBooster},
     [ITEM_FRONTIER_PASS]  = {gItemIcon_FrontierPass, gItemIconPalette_FrontierPass},
+    [ITEM_TOOL_CASE]      = {gItemIcon_ToolCase, gItemIconPalette_ToolCase},
     // Return to field arrow
     [ITEMS_COUNT]         = {gItemIcon_ReturnToFieldArrow, gItemIconPalette_ReturnToFieldArrow},
 };

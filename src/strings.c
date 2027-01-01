@@ -511,6 +511,7 @@ const u8 gText_KeyItemsPocket[] = _("KEY ITEMS POCKET");
 const u8 gText_PokeBallsPocket[] = _("POKé BALLS POCKET");
 const u8 gText_TmCase[] = _("TM CASE");
 const u8 gText_BerryPouch_2[] = _("BERRY POUCH");
+const u8 gText_ToolCase[] = _("TOOL CASE");
 const u8 gText_Other[] = _("OTHER");
 const u8 gText_OneIsland[] = _("ONE ISLAND");
 const u8 gText_TwoIsland[] = _("TWO ISLAND");

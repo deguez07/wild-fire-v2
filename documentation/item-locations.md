@@ -310,6 +310,7 @@ Items obtainable in Wild Fire that the Serebii list does not cover (vitamins, ex
 | Aqua Ascender | Four Island Icefall Cave 1F | — |
 | Exp. Booster | Route 15 West Entrance 2F (gift) | — |
 | Frontier Pass | Two Island House (gift) | — |
+| Tool Case | Automatic with the first field tool obtained (Flashlight, Chainsaw, Flight Pass...) | — |
 
 ## TMs
 

@@ -791,6 +791,7 @@ extern const u8 gText_KeyItemsPocket[];
 extern const u8 gText_PokeBallsPocket[];
 extern const u8 gText_TmCase[];
 extern const u8 gText_BerryPouch_2[];
+extern const u8 gText_ToolCase[];
 extern const u8 gText_FourIsland[];
 extern const u8 gText_FiveIsland[];
 extern const u8 gText_SixIsland[];

@@ -26,7 +26,7 @@ SSAnne_CaptainsOffice_Text_ExplainChainsaw::
     .string "With the CHAINSAW, you can chop\n"
     .string "down small trees and tall grass.\p"
     .string "Walk up to a tree to use it, or\n"
-    .string "use it from your BAG.\p"
+    .string "use it from your TOOL CASE.\p"
     .string "You'll need the CASCADEBADGE from\n"
     .string "CERULEAN GYM to use it, though.\p"
     .string "Why not try it with the trees\n"

@@ -237,13 +237,14 @@
 #define FLAG_MET_FRONTIER_GAMBLER                   0x0DA
 #define FLAG_MET_FRONTIER_LEFT_TUTOR                0x0DB
 #define FLAG_MET_FRONTIER_RIGHT_TUTOR               0x0DC
-#define FLAG_0x0DD               0x0DD
-#define FLAG_0x0DE               0x0DE
-#define FLAG_0x0DF               0x0DF
-#define FLAG_0x0E0               0x0E0
-#define FLAG_0x0E1               0x0E1
-#define FLAG_0x0E2               0x0E2
-#define FLAG_0x0E3               0x0E3
+// Tools inside the TOOL CASE, in the same order as their items and FIELD_MOVE_*
+#define FLAG_TOOL_CASE_FLASHLIGHT                   0x0DD
+#define FLAG_TOOL_CASE_CHAINSAW                     0x0DE
+#define FLAG_TOOL_CASE_FLIGHT_PASS                  0x0DF
+#define FLAG_TOOL_CASE_EXOSKELETON                  0x0E0
+#define FLAG_TOOL_CASE_KYOGRE_BOAT                  0x0E1
+#define FLAG_TOOL_CASE_IRON_GLOVES                  0x0E2
+#define FLAG_TOOL_CASE_AQUA_ASCENDER                0x0E3
 #define FLAG_0x0E4               0x0E4
 #define FLAG_0x0E5               0x0E5
 #define FLAG_0x0E6               0x0E6

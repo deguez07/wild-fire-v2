@@ -24,8 +24,9 @@ Route2_EastBuilding_Text_ExplainFlashlight::
     .string "The FLASHLIGHT lights up even the\n"
     .string "darkest of caves and dungeons.\p"
     .string "When a cave is pitch-black, use it\n"
-    .string "from the KEY ITEMS pocket of your\l"
-    .string "BAG, or register it to SELECT.\p"
+    .string "from the TOOL CASE in your BAG.\p"
+    .string "You can also register the TOOL CASE\n"
+    .string "to SELECT to open it right away.\p"
     .string "It only works once you have the\n"
     .string "BOULDERBADGE from PEWTER GYM.$"
 

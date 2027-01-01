@@ -400,12 +400,12 @@ Help_Text_AnswerWhatAreMoves::
 	.string "can be learned from machines.$"
 
 Help_Text_AnswerWhatAreHiddenMoves::
-	.string "FIELD ITEMS are KEY ITEMS that are\n"
+	.string "FIELD ITEMS are tools that are\n"
 	.string "especially important for your\l"
 	.string "adventure, like the CHAINSAW or the\l"
 	.string "KYOGRE BOAT. Walk up to an obstacle\l"
-	.string "to use one, or “USE” it from the\l"
-	.string "KEY ITEMS POCKET of the BAG. Each one\l"
+	.string "to use one, or “OPEN” the TOOL CASE in\l"
+	.string "the KEY ITEMS POCKET. Each one\l"
 	.string "needs a certain BADGE to work.$"
 
 Help_Text_AnswerWhatMovesShouldIUse::
@@ -1433,8 +1433,9 @@ Help_Text_DefineTM::
 	.string "A TM breaks after a single use.$"
 
 Help_Text_DefineHM::
-	.string "A FIELD ITEM is a KEY ITEM that helps\n"
-	.string "you get past obstacles: FLASHLIGHT,\l"
+	.string "A FIELD ITEM is a tool kept in the\n"
+	.string "TOOL CASE that helps you get past\l"
+	.string "obstacles: FLASHLIGHT,\l"
 	.string "CHAINSAW, FLIGHT PASS, EXOSKELETON,\l"
 	.string "KYOGRE BOAT, IRON GLOVES and AQUA\l"
 	.string "ASCENDER. Each one can be used only\l"

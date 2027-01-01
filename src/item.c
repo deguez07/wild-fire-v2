@@ -8,6 +8,7 @@
 #include "load_save.h"
 #include "quest_log.h"
 #include "strings.h"
+#include "tool_case.h"
 #include "constants/hold_effects.h"
 #include "constants/items.h"
 #include "constants/maps.h"
@@ -93,11 +94,18 @@ void SetBagPocketsPointers(void)
     gBagPockets[POCKET_BERRY_POUCH - 1].capacity = BAG_BERRIES_COUNT;
 }
 
-// For saves made when the fossils were still KEY ITEMS and the ITEMFINDER,
-// FAME CHECKER and TEACHY TV could be obtained
+// For saves made when the fossils were still KEY ITEMS, the ITEMFINDER, FAME CHECKER
+// and TEACHY TV could be obtained, and each field tool had its own slot
 void UpdateKeyItemsFromOldSave(void)
 {
     s32 i;
+    bool8 hasToolCase = FALSE;
+
+    for (i = 0; i < BAG_KEYITEMS_COUNT; i++)
+    {
+        if (gSaveBlock1Ptr->bagPocket_KeyItems[i].itemId == ITEM_TOOL_CASE)
+            hasToolCase = TRUE;
+    }
 
     for (i = 0; i < BAG_KEYITEMS_COUNT; i++)
     {
@@ -124,6 +132,24 @@ void UpdateKeyItemsFromOldSave(void)
             ClearItemSlots(slot, 1);
             if (gSaveBlock1Ptr->registeredItem == itemId)
                 gSaveBlock1Ptr->registeredItem = ITEM_NONE;
+            break;
+        case ITEM_FLASHLIGHT:
+        case ITEM_CHAINSAW:
+        case ITEM_FLIGHT_PASS:
+        case ITEM_EXOSKELETON:
+        case ITEM_KYOGRE_BOAT:
+        case ITEM_IRON_GLOVES:
+        case ITEM_AQUA_ASCENDER:
+            // The first tool's slot becomes the TOOL CASE. AddBagItem isn't used because
+            // it would add it to the BATTLE BAG in a save made in the Battle Pyramid
+            FlagSet(FLAG_TOOL_CASE_FLASHLIGHT + (itemId - ITEM_FLASHLIGHT));
+            if (!hasToolCase)
+                slot->itemId = ITEM_TOOL_CASE;
+            else
+                ClearItemSlots(slot, 1);
+            hasToolCase = TRUE;
+            if (gSaveBlock1Ptr->registeredItem == itemId)
+                gSaveBlock1Ptr->registeredItem = ITEM_TOOL_CASE;
             break;
         }
     }
@@ -175,6 +201,8 @@ bool8 CheckBagHasItem(u16 itemId, u16 count)
 
     if (ItemId_GetPocket(itemId) == 0)
         return FALSE;
+    if (ItemId_GetPocket(itemId) == POCKET_TOOL_CASE)
+        return ToolCase_HasTool(itemId);
 
     pocket = ItemId_GetPocket(itemId) - 1;
     // Check for item slots that contain the item
@@ -230,6 +258,8 @@ bool8 CheckBagHasSpace(u16 itemId, u16 count)
 
     if (ItemId_GetPocket(itemId) == 0)
         return FALSE;
+    if (ItemId_GetPocket(itemId) == POCKET_TOOL_CASE)
+        return ToolCase_HasSpace();
 
     pocket = ItemId_GetPocket(itemId) - 1;
     // Check for item slots that contain the item
@@ -265,6 +295,8 @@ bool8 AddBagItem(u16 itemId, u16 count)
 
     if (ItemId_GetPocket(itemId) == 0)
         return FALSE;
+    if (ItemId_GetPocket(itemId) == POCKET_TOOL_CASE)
+        return ToolCase_AddTool(itemId);
 
     pocket = ItemId_GetPocket(itemId) - 1;
     for (i = 0; i < gBagPockets[pocket].capacity; i++)
@@ -327,6 +359,8 @@ bool8 RemoveBagItem(u16 itemId, u16 count)
 
     if (ItemId_GetPocket(itemId) == 0)
         return FALSE;
+    if (ItemId_GetPocket(itemId) == POCKET_TOOL_CASE)
+        return ToolCase_RemoveTool(itemId);
 
     if (itemId == ITEM_NONE)
         return FALSE;
@@ -578,8 +612,12 @@ u16 BagGetQuantityByPocketPosition(u8 pocketId, u16 slotId)
 u16 BagGetQuantityByItemId(u16 itemId)
 {
     u16 i;
-    struct BagPocket * pocket = &gBagPockets[ItemId_GetPocket(itemId) - 1];
+    struct BagPocket * pocket;
 
+    if (ItemId_GetPocket(itemId) == POCKET_TOOL_CASE)
+        return ToolCase_HasTool(itemId);
+
+    pocket = &gBagPockets[ItemId_GetPocket(itemId) - 1];
     for (i = 0; i < pocket->capacity; i++)
     {
         if (pocket->itemSlots[i].itemId == itemId)

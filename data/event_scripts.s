@@ -1347,6 +1347,7 @@ EventScript_BufferPutAwayPocketName::
 	case POCKET_POKE_BALLS,  EventScript_BufferPutAwayPocketPokeBalls
 	case POCKET_TM_CASE,     EventScript_BufferPutAwayPocketTMCase
 	case POCKET_BERRY_POUCH, EventScript_BufferPutAwayPocketBerryPouch
+	case POCKET_TOOL_CASE,   EventScript_BufferPutAwayPocketToolCase
 	end
 
 EventScript_BufferPutAwayPocketItems::
@@ -1367,6 +1368,10 @@ EventScript_BufferPutAwayPocketTMCase::
 
 EventScript_BufferPutAwayPocketBerryPouch::
 	bufferstdstring STR_VAR_3, STDSTRING_BERRY_POUCH
+	return
+
+EventScript_BufferPutAwayPocketToolCase::
+	bufferstdstring STR_VAR_3, STDSTRING_TOOL_CASE
 	return
 
 	.include "data/scripts/seagallop.inc"

@@ -627,7 +627,7 @@ static void Bag_BuildListMenuTemplate(u8 pocket)
 
 static void BagListMenuGetItemNameColored(u8 *dest, u16 itemId)
 {
-    if (itemId == ITEM_TM_CASE || itemId == ITEM_BERRY_POUCH)
+    if (itemId == ITEM_TM_CASE || itemId == ITEM_BERRY_POUCH || itemId == ITEM_TOOL_CASE)
         StringCopy(dest, sListItemTextColor_TmCase_BerryPouch);
     else
         StringCopy(dest, sListItemTextColor_RegularItem);
@@ -714,6 +714,16 @@ static void PrintItemDescriptionOnMessageWindow(s32 itemIndex)
         description = gText_CloseBag;
     FillWindowPixelBuffer(1, PIXEL_FILL(0));
     BagPrintTextOnWindow(1, FONT_NORMAL, description, 0, 3, 2, 0, 0, 0);
+}
+
+// Shows an item that isn't in the open pocket, for the list of tools in the TOOL CASE
+void Bag_ShowItemIconAndDescription(u16 itemId)
+{
+    DestroyItemMenuIcon(sBagMenuDisplay->itemMenuIcon ^ 1);
+    CreateItemMenuIcon(itemId, sBagMenuDisplay->itemMenuIcon);
+    sBagMenuDisplay->itemMenuIcon ^= 1;
+    FillWindowPixelBuffer(1, PIXEL_FILL(0));
+    BagPrintTextOnWindow(1, FONT_NORMAL, ItemId_GetDescription(itemId), 0, 3, 2, 0, 0, 0);
 }
 
 static void CreatePocketScrollArrowPair(void)
@@ -1359,7 +1369,7 @@ static void OpenContextMenu(u8 taskId)
                     sContextMenuItemsBuffer[1] = ITEMMENUACTION_DESELECT;
                 else
                     sContextMenuItemsBuffer[1] = ITEMMENUACTION_REGISTER;
-                if (gSpecialVar_ItemId == ITEM_TM_CASE || gSpecialVar_ItemId == ITEM_BERRY_POUCH)
+                if (gSpecialVar_ItemId == ITEM_TM_CASE || gSpecialVar_ItemId == ITEM_BERRY_POUCH || gSpecialVar_ItemId == ITEM_TOOL_CASE)
                     sContextMenuItemsBuffer[0] = ITEMMENUACTION_OPEN;
                 else if (gSpecialVar_ItemId == ITEM_BICYCLE && TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_ACRO_BIKE | PLAYER_AVATAR_FLAG_MACH_BIKE))
                     sContextMenuItemsBuffer[0] = ITEMMENUACTION_WALK;

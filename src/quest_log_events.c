@@ -1100,6 +1100,7 @@ static const u16 *LoadEvent_UsedItem(const u16 *eventData)
         }
         break;
     case POCKET_KEY_ITEMS:
+    case POCKET_TOOL_CASE:
         StringCopy(gStringVar1, ItemId_GetName(rItemId));
         StringExpandPlaceholders(gStringVar4, gText_QuestLog_UsedTheKeyItem);
         break;

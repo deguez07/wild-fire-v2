@@ -31,6 +31,7 @@ EventScript_BufferPocketNameTryFanfare::
 	case POCKET_POKE_BALLS, EventScript_BufferPokeBallsPocket
 	case POCKET_TM_CASE, EventScript_BufferTMCase
 	case POCKET_BERRY_POUCH, EventScript_BufferBerryPouch
+	case POCKET_TOOL_CASE, EventScript_BufferToolCase
 	end
 
 EventScript_BufferItemsPocket::
@@ -55,6 +56,11 @@ EventScript_BufferTMCase::
 
 EventScript_BufferBerryPouch::
 	bufferstdstring STR_VAR_3, STDSTRING_BERRY_POUCH
+	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedItem
+	return
+
+EventScript_BufferToolCase::
+	bufferstdstring STR_VAR_3, STDSTRING_TOOL_CASE
 	call_if_eq VAR_0x8007, TRUE, EventScript_PlayFanfareObtainedItem
 	return
 

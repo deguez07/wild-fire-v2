@@ -11,9 +11,9 @@ Route16_House_Text_ReceivedFlightPassFromGirl::
 Route16_House_Text_ExplainFlightPass::
     .string "That's a FLIGHT PASS for the\n"
     .string "flying taxi. It's how I get here.\p"
-    .string "Use it from your BAG and a taxi\n"
-    .string "will fly you to any town you've\l"
-    .string "already visited.\p"
+    .string "Use it from your TOOL CASE and a\n"
+    .string "taxi will fly you to any town\l"
+    .string "you've already visited.\p"
     .string "It only works once you have the\n"
     .string "THUNDERBADGE from VERMILION GYM.\p"
     .string "Please, put it to good use.$"
